@@ -1,0 +1,216 @@
+"""Render publication lessons as plain HTML for GitHub Pages. Run with Python 3."""
+from dataclasses import dataclass
+from datetime import date
+from section_figure import render_figure
+from paper_films import render_film
+from visual_lessons import gallery, lesson_visuals
+from html import escape
+import json
+from pathlib import Path
+import re
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "https://industrial-data.github.io/web/"
+GITHUB = "https://github.com/industrial-data/"
+TITLES = {"review": "Industrial data science review", "batch": "Industrial data science for batch manufacturing processes", "noise": "All you need is noise"}
+REPOS = {"noise": "all-you-need-is-noise", "batch": "JMP-MES-connector", "review": "predictor-explainer"}
+READING_ORDER = {
+    'review': ('Process applications', 'Review', 'Industrial data science – a review',
+               'Start with the range of industrial applications. Follow a change in distillation yield from sensor screening to operating rules and prediction.'),
+    'batch': ('Batch manufacturing', 'Book chapter · preprint', 'Industrial Data Science for Batch Manufacturing Processes',
+              'Take the diagnostic workflow into a dryer. Connect phase-specific sensor readings to residual solvent, then align trajectories to monitor unusual runs.'),
+    'noise': ('Synthetic noise', 'Research article', 'All you need is noise',
+              'The review and chapter both use an artificial sensor as a reference. This paper investigates what that reference reveals in prediction, monitoring and experimental design.'),
+}
+
+
+def home_publications():
+    cards, items = [], []
+    for position,(paper,(topic,kind,title,lead)) in enumerate(READING_ORDER.items(),1):
+        source = (ROOT/'publications'/f'{paper}.html').read_text()
+        meta = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',source,re.S)[1])
+        published = date.fromisoformat(meta['datePublished'])
+        display_date = published.strftime('%d %b %Y').lstrip('0')
+        url = f'publications/{paper}.html'
+        cards.append(f'''<li class="card" data-year="{published.year}"><a href="{url}">
+<div class="art {paper}"><img alt="" loading="lazy" src="assets/{paper}.png"><span>{position} · {escape(topic)}</span></div>
+<div class="pad"><small><time datetime="{published.isoformat()}">{display_date}</time> · {escape(kind)}</small><h3>{escape(title)}</h3>
+<p>{escape(lead)}</p><b>Read the {'chapter' if paper=='batch' else 'paper'} <span>→</span></b></div></a>
+<a class="film-link" href="{url}#summary" aria-label="Watch the two-minute summary of {escape(title,quote=True)}"><span aria-hidden="true">▷</span> Watch the two-minute summary</a></li>''')
+        items.append({'@type':'ListItem','position':position,'url':BASE+url,'name':meta['headline']})
+    metadata = {'@context':'https://schema.org','@type':'ItemList','name':'Industrial data science publications',
+                'itemListOrder':'https://schema.org/ItemListOrderAscending','itemListElement':items}
+    return '<ol class="cards publication-order">'+''.join(cards)+'</ol><script type="application/ld+json">'+json.dumps(metadata)+'</script>'
+
+
+def reading_path(paper):
+    links = []
+    for i,(slug,(topic,*_)) in enumerate(READING_ORDER.items(),1):
+        current = ' aria-current="page"' if slug==paper else ''
+        links.append(f'<li><a href="{slug}.html"{current}>{i} · {escape(topic)}</a></li>')
+    return ('<div class="reading-path" role="navigation" aria-label="Publication reading order"><ol>'+''.join(links)+'</ol></div>'
+            +f'<p class="paper-bridge">{escape(READING_ORDER[paper][3])}</p>'
+            +'<div class="guide-links"><a href="#illustrated-guide">Read the illustrated guide ↓</a><a href="#sections">Browse sections ↓</a></div>')
+
+
+def replace_block(source, name, content):
+    pattern = rf'<!-- {name} -->.*?<!-- /{name} -->'
+    if not re.search(pattern, source, re.S):
+        raise ValueError(f'Missing {name} in page template')
+    return re.sub(pattern, lambda _: f'<!-- {name} -->\n{content}\n<!-- /{name} -->', source, flags=re.S)
+
+@dataclass
+class Section:
+    number: str
+    page: str
+    title: str
+    question: str
+    explanation: str
+    implication: str
+
+    @property
+    def filename(self):
+        slug = re.sub(r"[^a-z0-9]+", "-", self.title.lower()).strip("-")
+        return f"{self.number.lower().replace('.', '-')}-{slug}.html"
+
+def knowledge_check(paper, number, index):
+    for line in (ROOT / 'scripts/sections/checks.txt').read_text().splitlines():
+        subject, numbers, prompt, correct, alternative, explanation = line.split('|')
+        if subject != paper or number not in numbers.split():
+            continue
+        answers = [(correct, 'yes'), (alternative, 'no')]
+        if index % 2:
+            answers.reverse()
+        buttons = ''.join(f'<button data-answer="{value}">{escape(label)}</button>' for label,value in answers)
+        return f'''<section class="workbench check" data-check hidden>
+<small>Check your understanding</small><h2>{escape(prompt)}</h2>
+<div class="choices">{buttons}</div>
+<p aria-live="polite" class="feedback" data-explanation="{escape(explanation, quote=True)}"></p>
+</section>'''
+    return ''
+
+def groups(sections):
+    grouped = {}
+    for section in sections:
+        grouped.setdefault(section.number.split('.')[0], []).append(section)
+    return grouped.values()
+
+def section_link(section, prefix=''):
+    return f'<a href="{prefix}{section.filename}">{section.number} · {escape(section.title)}</a>'
+
+def contents(paper, sections):
+    blocks = []
+    for group in groups(sections):
+        chapter, *rest = group
+        links = ''.join(f'<li>{section_link(item, paper+"/")}</li>' for item in group)
+        blocks.append(f'<details><summary>{chapter.number} · {escape(chapter.title)}</summary><ul>{links}</ul></details>')
+    source_notes = {
+        'batch': (30, 'Copyright, declarations and references'),
+        'noise': (14, 'Author contributions, use statements and references'),
+        'review': (30, 'Author contributions, acknowledgements and references'),
+    }
+    page, label = source_notes[paper]
+    blocks.append(f'<p class="source"><a href="../papers/{paper}.pdf#page={page}">{label} · PDF page {page}</a></p>')
+    return '<section class="contents" id="sections"><h2>Explore the paper by section</h2><p>Choose a chapter or start with '+section_link(sections[0], paper+'/')+'.</p>'+ '\n'.join(blocks)+'</section>'
+
+def repository(paper, number):
+    repo = REPOS[paper]
+    link = GITHUB + repo
+    if paper == 'noise':
+        folder = {'2':'01_supervised','3':'02_unsupervised','4':'04_Act_Learning'}.get(number.split('.')[0])
+        if number == '4.2':
+            folder = '03_DoE'
+        if folder:
+            return f'<a href="{link}/tree/main/{folder}">Study data and code ↗</a>'
+    return f'<a href="{link}">{repo} ↗</a>'
+
+def render(paper, sections, index, header, footer):
+    item = sections[index]
+    title = escape(item.title)
+    path = f'publications/{paper}/{item.filename}'
+    url = BASE + path
+    experiment = render_figure(paper, item.number, '../../')
+    checks = {'noise': {'2.4','3.5','3.6','4.1'}, 'batch': {'2.3.2','3.2.1','4.1','4.2'}, 'review': {'2.2','3.1','3.3','3.4.9','3.5.1'}}
+    if item.number in checks[paper]:
+        experiment += knowledge_check(paper, item.number, index)
+    children = [section for section in sections if section.number.rpartition('.')[0] == item.number]
+    related = ''
+    if children:
+        related = '<div class="lessonnav"><h2>In this section</h2>' + ''.join(section_link(s) for s in children) + '</div>'
+    navigation = []
+    if index:
+        previous = sections[index-1]
+        navigation.append(f'<a rel="prev" href="{previous.filename}">← {escape(previous.title)}</a>')
+    if index+1<len(sections):
+        following = sections[index+1]
+        navigation.append(f'<a rel="next" href="{following.filename}">{escape(following.title)} →</a>')
+    parent = f'../{paper}.html'
+    desc = escape(item.explanation, quote=True)
+    metadata = {'@context':'https://schema.org','@type':'LearningResource','name':item.title,
+                'url':url,'description':item.explanation,'isPartOf':BASE+f'publications/{paper}.html',
+                'learningResourceType':'Lesson','inLanguage':'en'}
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · {TITLES[paper]} | Industrial Data</title>
+<meta name="description" content="{desc}"><link rel="canonical" href="{url}">
+<link rel="stylesheet" href="../../assets/site.css"><script type="application/ld+json">{json.dumps(metadata)}</script>
+</head><body>{header}
+<main id="main" class="wrap lesson">
+<a class="back" href="{parent}#sections">← {TITLES[paper]}</a><div><small>Section {item.number}</small></div>
+<h1>{title}</h1><h2>{escape(item.question)}</h2><p class="lead">{escape(item.explanation)}</p>
+<p>{escape(item.implication)}</p>
+{lesson_visuals(paper,item.number)}
+{experiment}
+{related}
+<div class="source"><a href="../../papers/{paper}.pdf#page={item.page}">Read the source · PDF page {item.page}</a> &nbsp; / &nbsp; {repository(paper,item.number)}</div>
+<div class="lessonlinks" role="navigation" aria-label="Adjacent lessons">{''.join(navigation)}</div>
+</main>{footer}<script src="../../assets/site.js" defer></script><script src="../../assets/lessons.js" defer></script><script src="../../assets/data-explorer.js" defer></script></body></html>
+'''
+
+def build():
+    home_path = ROOT/'index.html'
+    home = replace_block(home_path.read_text(), 'publication-list', home_publications())
+    home_path.write_text(home)
+    header = re.search(r'<a class="skip".*?</header>',home,re.S)[0].replace('./index.html','../../index.html')
+    footer = re.search(r'<footer>.*?</footer>',home,re.S)[0].replace('./index.html','../../index.html').replace('./credits.html','../../credits.html')
+    urls = [BASE, BASE+"credits.html"]
+    for paper in TITLES:
+        rows = (ROOT/'scripts/sections'/f'{paper}.txt').read_text().splitlines()
+        sections = [Section(*row.split('|')) for row in rows if row.strip()]
+        dest = ROOT/'publications'/paper
+        dest.mkdir(exist_ok=True)
+        hub = ROOT/'publications'/f'{paper}.html'
+        source = hub.read_text()
+        featured = {'batch':'2.2','noise':'2','review':'1'}[paper]
+        source = replace_block(source,'lessons',reading_path(paper)+render_film(paper, sections))
+        source = replace_block(source,'section-guide',render_figure(paper, featured, '../')+contents(paper,sections))
+        lesson_paths = {s.number:paper+'/'+s.filename for s in sections}
+        def place_visual(match):
+            key, numbers = match.groups()
+            block = gallery(paper,[int(n) for n in numbers.split(',')],'../',key,lesson_paths)
+            return f'<!-- study {key} {numbers} -->\n{block}\n<!-- /study -->'
+        source = re.sub(r'<!-- study ([a-z-]+) ([\d,]+) -->.*?<!-- /study -->',place_visual,source,flags=re.S)
+        if 'assets/data-explorer.js' not in source:
+            source = source.replace('</body>','<script defer src="../assets/data-explorer.js"></script></body>')
+        if 'assets/paper-film.js' not in source:
+            source = source.replace('</body>', '<script defer src="../assets/vendor/three-0.160.1.min.js"></script><script defer src="../assets/paper-film.js"></script></body>')
+        if 'assets/industrial-equipment.js' not in source:
+            player = '<script defer src="../assets/paper-film.js"></script>'
+            source = source.replace(player, '<script defer src="../assets/industrial-equipment.js"></script>' + player)
+        if paper in ('review','noise') and f'assets/{paper}-film.js' not in source:
+            player = '<script defer src="../assets/paper-film.js"></script>'
+            source = source.replace(player, f'<script defer src="../assets/{paper}-film.js"></script>' + player)
+        hub.write_text(source)
+        urls.append(BASE+f'publications/{paper}.html')
+        for index,section in enumerate(sections):
+            (dest/section.filename).write_text(render(paper,sections,index,header,footer))
+            urls.append(BASE+f'publications/{paper}/{section.filename}')
+    sitemap = ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    for url in urls:
+        ET.SubElement(ET.SubElement(sitemap,'url'),'loc').text=url
+    ET.indent(sitemap)
+    ET.ElementTree(sitemap).write(ROOT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+
+if __name__ == '__main__':
+    build()

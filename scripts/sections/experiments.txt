@@ -1,0 +1,88 @@
+noise|1|importance|Compare the normal-noise input with Temp1. Does their ordering survive when yield is shuffled?
+noise|1.1|noise-tower|Look at how much the yield varies among observations at similar temperatures. A sensor history contains much more than a single input–output curve.
+noise|1.2|importance|Switch tree models and look for tags that repeatedly outrank both random inputs.
+noise|1.3|density-load|In an unlabelled mixture, the reference moves from a feature ranking to the loadings of a component. Compare the first two components.
+noise|2|importance|Keep the forest fixed and switch targets. Inspect the same six terms before and after the sensor–yield pairing is broken.
+noise|2.1|importance|Find the importance assigned to a known irrelevant input. A model can reward chance associations even in the original dataset.
+noise|2.2|noise-tower|Inspect actual sensor–target pairs, then switch to the independent random input. Each point retains the date of the archived observation.
+noise|2.3|importance|Compare temperature, flow and random controls across all three fitted tree models.
+noise|2.4|penalty|Inspect the random-input span in the oversized network, then switch to the compact network.
+noise|3|density-load|Follow the random input from the first component to the second. Its loading changes the interpretation of the extra dimension.
+noise|3.1|density|Switch from oil fraction to random noise. Both vary across samples, but only one has a known physical link to mixture density.
+noise|3.2|density|Start with the three mixture variables. The next lessons apply the same diagnostic to a larger set of process measurements.
+noise|3.3|density-load|Find the first component dominated by random noise. The authors’ stopping rule retains the components before it.
+noise|3.4|density-load|Compare PC1 with PC2. One describes shared physical variation; the other mainly describes a random column.
+noise|3.5|tep-load|Step through PC1 to PC6 and locate the first component whose largest absolute loading belongs to random noise.
+noise|3.6|tep-gain|Inspect the leading contributors to the row-index model and then the sensors closest to the noise floor.
+noise|4|active|Follow the first forty experiments under one acquisition rule, then change the rule. A new measurement changes the information available for the next choice.
+noise|4.1|design-points|Inspect the sampled settings and their benchmark responses. X3 is recorded as a factor even though the response equation omits it.
+noise|4.2|design|Choose X1, X2 or the deliberately inert X3. Compare its importance with the random reference in each experimental design.
+noise|4.3|active|Choose the same acquisition rule at two exploration settings. Compare when the recorded responses improve or fall back.
+noise|4.4|length|Track the fitted length scale of the inert factor as the campaign progresses. The upper bound used in these runs is ten.
+noise|5|inert|Inspect the actual X3 settings after the initial design. Acquisitions can keep moving in an inert direction even after several dozen runs.
+batch|1|temperature|Choose a run and inspect how temperature changes through its phases. An end-of-batch result must be understood in the context of this history.
+batch|2|quality|Switch between the initial charge and measurements taken during heating. Each point retains the same batch-level outcome.
+batch|2.1|events|Choose a batch and inspect both its temperature and collection-tank level. The laboratory value is repeated as context.
+batch|2.2|align|Compare the same sensor on the clock and the common phase grid. Notice which timing information disappears.
+batch|2.3|fpca|Compare how much shape variation the first three components capture in tank level and dryer temperature. Summarising a trajectory by one score preserves different amounts of information for the two sensors.
+batch|2.3.1|finger|Select a phase and compare its final temperature with the maximum. These fingerprints encode different properties of one trace.
+batch|2.3.2|shape|Increase the number of retained shapes, then inspect where the reconstruction still leaves a temperature residual.
+batch|3|quality|Compare the assay with candidate inputs from several stages of the run. The same records can also support monitoring without the assay.
+batch|3.1|quality|Choose initial cake mass and then tank level. Which relationships merit a return to the original batch histories?
+batch|3.1.1|screen|Inspect the variables the screening model ranked highest and compare them with its held-out performance. A feature ranking can be informative even when a predictor generalises poorly.
+batch|3.2|monitor|Locate runs with large score distances. Changing the retained shapes changes which deviations are prominent.
+batch|3.2.1|duration|Choose a phase and inspect the timing of individual runs. The data table pairs each duration with its assay.
+batch|3.2.2|batch-scores|Compare the score distance and residual error for batch 34 with the other flagged runs. They measure different kinds of departure.
+batch|4|events|Follow the same batch through three tags. Reusable analysis depends on the links among sensor, phase, run and assay.
+batch|4.1|events|Choose a batch and tag, then open the data table to see how individual timestamps link to the final assay. These are the keys needed when joining historian and quality records.
+batch|4.2|tracking|Inspect when the dryer temperature falls behind its setpoint. Compare several runs before interpreting a deviation as a control problem.
+batch|A|align|Compare traces in elapsed time and on a common phase clock. Decide which differences matter for your investigation.
+batch|A.1|events|Follow individual observations within one batch. The trajectory varies with time while the final solvent result stays at the batch level.
+batch|A.2|align|Use the recorded phase boundaries to compare runs of different lengths. Follow the appendix to see alternative ways to establish correspondence.
+batch|A.2.1|tank|Inspect the collection-tank level for repeated or nearly constant values. These regions make it difficult to use level alone as a progress coordinate.
+batch|A.2.2|align|Switch to the aligned view. Each recorded automation phase now occupies the same number of positions across batches.
+batch|A.2.3|warp|Open the matching path for batch 12. A flat or steep segment means the samples are being paired at different local rates.
+batch|A.2.4|align|Inspect the phases in the clock-time and trigger-based views. Compare the event-aware correspondence here with the distance-based path in the next lesson.
+batch|A.3|warp|Switch from zero displacement to a wider matching window. The calculation recomputes a cost-minimising path for each permitted window.
+batch|A.3.1|warp|Hold the batch and sensor count fixed and change the permitted displacement. Inspect how far the match can depart from the diagonal.
+batch|A.3.2|warp|Keep the window fixed and change from one sensor to two. Tank level contributes new information about the alignment.
+batch|A.3.3|align|Inspect where the known phase boundaries fall on the original clock. A reference-based match should also be checked against these recorded events.
+review|1|tower|Start with a plant variable and a quality question. Inspect how individual sensor observations relate to the constructed yield.
+review|2|soft|Compare a recorded target with a model built from two sensor tags. The dated observations make supervised learning concrete.
+review|2.1|soft|Move from training dates into the held-out period. Compare the fitted and observed values for later rows.
+review|2.2|projection|Inspect the historic and current operating periods in the same PCA coordinate system. No yield or fault label enters the projection.
+review|2.3|policy|Change the control-policy parameter and inspect its terminal reward. The consequence is evaluated over a complete trajectory.
+review|3|tower|Choose a sensor and inspect the range of yields observed alongside it. Process understanding and quality prediction begin with the same records.
+review|3.1|tower|Inspect the spread at similar values of Temp1 or FlowC1. A ranked sensor deserves investigation in its operating context.
+review|3.1.1|explain|Inspect the contributions of temperature and flow to a particular prediction, then select another recorded date.
+review|3.2|tep-trace|Inspect feed and downstream responses across the historic and current periods. An operating transition can move many monitors at once.
+review|3.2.1|projection|Switch operating periods and inspect the relationship between the two leading component scores.
+review|3.2.2|thermal|Compare the changes predicted from the jacket-to-dryer temperature gap with observed temperature changes, then inspect the residual.
+review|3.2.3|tep-trace|Compare the feed, reactor pressure and reactor temperature at the same row. The ordering is a clue to propagation, not proof of a directed causal edge.
+review|3.3|soft|Inspect the held-out residuals. A soft sensor that is useful for early estimates must perform on later records.
+review|3.3.1|discrepancy|Compare the baseline residual with the result after fitting a correction using the flow tag.
+review|3.3.2|align|Select the same tag from two batches and switch between clock time and aligned phase position.
+review|3.3.2.1|iteration|Choose a correction gain and inspect the candidate next-run setpoint beside the original. The recorded deviation supplies the proposed update.
+review|3.3.3|uncertain|Compare the lower and upper fitted-mean percentiles at the same held-out date.
+review|3.3.3.1|effect|Use the within-bin range to judge a change in mean yield against the variation actually present in the records.
+review|3.3.3.2|soft|Compare early and late residuals. Preserving time order exposes changes that a random row split can obscure.
+review|3.3.3.3|uncertain|Inspect how much a prediction changes across bootstrap refits. This illustrates sensitivity to the training observations.
+review|3.3.3.4|uncertain|Inspect both tails of the fitted-mean distribution. Measurement noise would add further uncertainty to an individual future assay.
+review|3.4|response|Compare the state and accumulated product over time as you change the input.
+review|3.4.1|identify|Compare the one-step predictions with the observed trajectory on a run excluded from model fitting.
+review|3.4.2|identify|Switch from one-step to recursive prediction on the same batch. Reusing the model’s own output lets errors accumulate.
+review|3.4.3|planning|Change the prediction horizon and inspect both the chosen actions and the resulting amount of product.
+review|3.4.4|learned-mpc|Change the horizon of the identified-model planner. Compare the candidate setpoint sequence and its predicted temperature response.
+review|3.4.5|policy|Compare the terminal returns of different constant-action policies on the cited study’s model.
+review|3.4.5.1|response|Choose an action and inspect the evolving state and final product. The example uses terminal product as the reward.
+review|3.4.6|bellman|Compare two initial actions as the number of remaining decisions grows. Believing only the immediate gain gives a different decision problem.
+review|3.4.7|policy|Switch from return to its slope and locate where a small policy update would cease to improve the objective.
+review|3.4.8|compare|Compare the learned and planned actions on the same simulated process. Inspect both trajectories before comparing their terminal product.
+review|3.4.9|policy|Hold the policy parameter fixed and change the model parameter. A policy evaluation inherits the environment in which it was trained and tested.
+review|3.4.10|support|Inspect the observed yield and input range in each operating group. These are data constraints a proposed economic target must contend with.
+review|3.4.11|support|Compare the best and average yields in each group. A promising surrogate optimum needs support in the observed operating region.
+review|3.5|schedule|Change the order of three recorded dryer runs sharing one vessel. Completion times change even when processing times are fixed.
+review|3.5.1|schedule|Check which jobs can start next as the vessel becomes available. The scheduling example isolates one capacity constraint.
+review|3.5.2|inventory|Change when the retailer places its order. Lead time separates the action from the arrival that can prevent a stockout.
+review|4|support|Check the ranges spanned by the source observations before extending any recommendation beyond familiar operation.
+review|5|tower|Inspect the workbook behind Predictor Explainer. The source link opens the exact input file so the same records can be examined with the repository tools.

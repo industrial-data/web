@@ -1,0 +1,46 @@
+active|Acquisition rule|Exploration setting
+align|Dryer run|Time scale|Measurement
+batch-scores|Batch diagnostic
+bellman|First control action
+compare|Control policy|Quantity to compare
+density-load|Principal component
+density|Compare density with
+design|Experimental factor
+design-points|Experimental design
+discrepancy|Prediction error to examine
+duration|Recipe phase
+effect|Process measurement|Yield statistic
+events|Dryer run|Historian tag
+explain|Prediction date
+finger|Dryer run|Recipe phase
+fpca|Trajectory to decompose
+identify|Held-out batch|Prediction method
+importance|Tree model|Yield target
+inert|Acquisition rule|Exploration setting
+inventory|Place the replenishment order
+iteration|Dryer run|Correction gain|Setpoint trajectory
+learned-mpc|Planning horizon|Simulated quantity
+length|Acquisition rule|Exploration setting
+monitor|Shape components retained
+noise-tower|Input paired with constructed yield
+penalty|Network capacity
+planning|Planning horizon|Simulated quantity
+policy|Model parameter|Policy diagnostic
+projection|Operating period
+quality|Batch feature paired with the final assay
+response|Constant control input|Process response
+schedule|Processing order
+screen|Feature ranks to compare
+shape|Dryer run|Shapes retained|Trajectory to display
+soft|Yield series
+support|Process measurement|Yield statistic
+tank|Dryer run
+temperature|Dryer run
+tep-gain|Sensors to compare
+tep-load|Principal component
+tep-trace|Process variable
+thermal|Held-out batch|Temperature-change series
+tower|Sensor paired with constructed yield
+tracking|Dryer run
+uncertain|Bootstrap percentile
+warp|Run matched to batch 1|Matching signals|Allowed displacement

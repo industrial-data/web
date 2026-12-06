@@ -1,2 +1,34 @@
-# web
-Welcome page
+# Industrial Data
+
+Static research site for https://industrial-data.github.io/web/. The homepage links three publication pages and three software repositories. All article text and links are present in the HTML. Each numbered section and subsection has a static lesson URL linked from its article. JavaScript adds topic selection, the year filter and teaching exercises. Run `python3 scripts/build_lessons.py` after editing lesson text in `scripts/sections/` to regenerate the lessons, article contents and sitemap. In each paper’s text file the fields are section number, PDF page, title, question, explanation and interpretation, separated by vertical bars.
+
+The homepage and article navigation follow the review, the September 2022 chapter preprint, and the 2026 noise paper. The illustrated guides and matching lessons reuse the films’ WebP diagrams. Their source links and interactive readouts use the same storyboard data. Edit the written captions in `scripts/sections/visuals.txt`, then rebuild the pages. The `study` comments in the article HTML place comparisons beside their written explanations.
+
+## GitHub Pages
+
+Publish the repository root from the main branch in Settings → Pages. The site needs no build or dependencies. For a local preview, open index.html or run `python3 -m http.server` from the repository root. Update canonical URLs, publication metadata and sitemap.xml if the public address changes.
+
+## Publications
+
+The PDFs are unchanged copies distributed for noncommercial research dissemination. See [publication credits and licenses](papers/README.md) for individual terms. The repository LICENSE applies to the site code. The noise article chart uses the archived JMP model-importance workbook (CC BY 4.0). The Francisco, Antonio and Imanol portraits were supplied for this site. The other four portraits come from the author biographies on pages 1471–1472 of the review (CC BY 4.0 in the supplied edition). The publication card illustrations are synthetic.
+
+## Rebuilding the interactive charts
+
+The published site runs offline as plain HTML, CSS and JavaScript. Each section maps to a source-backed chart and an interpretation prompt in `scripts/sections/experiments.txt`. The chart data are stored in `scripts/figure_data` and embedded in the lesson HTML by `scripts/build_lessons.py`.
+
+To recompute the extracts, place checkouts of `industrial-data/predictor-explainer` and `industrial-data/all-you-need-is-noise` beside this repository, or set `RESEARCH_CHECKOUTS` to their parent directory. Use the revisions listed in `scripts/prepare_figures.py` (the Predictor Explainer data revision is on its v3 branch). Run that script with Python, NumPy and openpyxl, then run `python3 scripts/build_lessons.py`. The extraction checks each input file against the pinned Git object. The two-state and inventory calculations implement the documented equations or parameter subsets linked in their captions. See [Sources and reuse](credits.html) for the applicable notices.
+
+## Two-minute paper summaries
+
+Each article opens with twelve ten-second scenes. Edit the captions, data selections and lesson links in `scripts/paper_films.py`, then run `python3 scripts/build_lessons.py`. The generated HTML contains the transcript and chart data. The player in `assets/paper-film.js` keeps captions and controls inside the fullscreen player. The opening diagrams in `assets/industrial-equipment.js` and the charts render with the bundled [Three.js library](licenses/three.txt).
+
+The review film’s tree, dated trend, and hexagon maps render in `assets/review-film.js`. The overfitting scene uses the noise-input yield spans from the linked neural-network results. To regenerate the preceding flow-only teaching curves, run `python3 scripts/prepare_review_network.py` with NumPy, then rebuild the pages.
+
+The noise film uses the archived oil-mixture PCA, I-optimal response-surface design and probability-of-improvement search. Run `python3 scripts/prepare_noise_film.py` with NumPy and openpyxl to refresh its extracts from the pinned research checkout. For the fitted tree and digitized neural response profiles, run `python3 scripts/prepare_noise_supervised.py` with LightGBM, NumPy, OpenPyXL, Pillow and PyMuPDF. Then rebuild the pages.
+
+Browsers without WebGL play the captions alongside a still for each scene. After changing a visual, refresh its WebP in `assets/film-stills/` by capturing the animation canvas eight seconds into that scene.
+
+
+The three MP3 recordings in `assets/narration/` use Kokoro v1.0’s American English Heart voice. Each file runs for two minutes, with spoken captions timed to each scene. The recording drives the animation clock during playback.
+
+To re-record after editing captions, install `kokoro-onnx==0.5.0` and `imageio-ffmpeg` in a local Python 3.12 environment. Download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) into a directory outside the site. Run `python scripts/record_narration.py /path/to/that/directory`, optionally adding `--paper batch`, `--paper noise` or `--paper review`. Rebuild the pages with `python scripts/build_lessons.py` to update the visible captions and transcripts.
