@@ -1,4 +1,5 @@
 """Static markup and embedded, repository-derived views for each section."""
+from figure_links import source_anchors
 import json
 from html import escape as h
 from pathlib import Path
@@ -59,7 +60,7 @@ def render_figure(paper,number,prefix):
         return h(f'{value:.5g}' if isinstance(value,(int,float)) else str(value))
     rows=''.join('<tr><td>'+val(point[0])+'</td><td>'+val(point[1])+'</td></tr>' for point in first['points'][:6])
     values=json.dumps(views,ensure_ascii=False,separators=(',',':'),allow_nan=False).replace('<','\\u003c')
-    source=h(data['source'],quote=True)
+    source=data['source']
     label='Simulation source on GitHub' if ('REINFORCE-PSE/' in source or 'or-gym/' in source) else 'Source data on GitHub'
     return f'''<section class="evidence" data-explorer="{key}">
 <h2>{h(data['title'])}</h2><p class="caption">{h(prompt)}</p>
@@ -69,5 +70,5 @@ def render_figure(paper,number,prefix):
 <p>{h(data['method'])}</p>
 <details><summary>Data preview · {h(first['name'])}</summary>
 <div class="data-scroll" tabindex="0" aria-label="Chart data"><table><thead><tr><th>{h(first['x'])}</th><th>{h(first['y'])}</th></tr></thead><tbody>{rows}</tbody></table></div></details>
-<p class="data-source"><a href="{source}">{label} ↗</a> · <a href="{prefix}credits.html">Sources and reuse</a></p>
+<p class="data-source">{source_anchors(source,label+' ↗')} · <a href="{prefix}credits.html">Sources and reuse</a></p>
 <script type="application/json">{values}</script></section>'''

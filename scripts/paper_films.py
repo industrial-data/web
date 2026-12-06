@@ -1,5 +1,6 @@
 """Two-minute article films. Inputs are the same pinned extracts used in the lessons."""
 from html import escape
+from figure_links import source_anchors
 import json
 from pathlib import Path
 from statistics import mean
@@ -335,7 +336,7 @@ def render_film(paper, sections):
                 label = 'Dryer records'
             else:
                 label = 'Repository data' if len(item['sources']) == 1 else 'Data · ' + url.split('/blob/')[0].split('/')[-1]
-            references.append(f'<a href="{escape(url, quote=True)}">{escape(label)}</a>')
+            references.append(source_anchors(url,label))
         reference_links = ' · '.join(references)
         visual_note = f'<p>{escape(item["description"])}</p>' if item.get('description') else ''
         transcript.append(f'<li><a href="{item["url"]}">{escape(item["title"])}</a><p>{escape(" ".join(item["captions"]))}</p>{visual_note}<small>{reference_links}</small></li>')

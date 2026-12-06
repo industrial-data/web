@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 from paper_films import storyboard
+from figure_links import source_anchors
 
 SCENES = lru_cache(maxsize=3)(storyboard)
 VISUALS = {}
@@ -31,7 +32,7 @@ def lesson_visuals(paper, section):
 
 
 def point(x, y):
-    # Film stills use a 2:1 orthographic frame, x = −6…6 and y = −3…3.
+    # The scenes use a 2:1 orthographic frame, x = −6…6 and y = −3…3.
     return [round(100*(x+6)/12, 3), round(100*(3-y)/6, 3)]
 
 
@@ -95,7 +96,32 @@ def source_link(url, prefix):
             label = 'Process monitoring data'
         else:
             label = 'Study data'
-    return f'<a href="{escape(href,quote=True)}">{escape(label)}</a>'
+    return source_anchors(href, label)
+
+
+def live_scene(paper, index, markers='', inline=True):
+    scene = SCENES(paper)[index-1]
+    title = escape(scene['title'], quote=True)
+    data = ''
+    if inline:
+        values = json.dumps(scene, ensure_ascii=False, separators=(',', ':'), allow_nan=False).replace('<', '\\u003c')
+        data = f'<script type="application/json">{values}</script>'
+    return f'''<div class="scene-surface" data-scene-paper="{paper}" data-scene-index="{index}">
+<div class="scene-viewport"><div class="scene-frame"><canvas role="img" aria-label="{title}"></canvas>{markers}</div></div>
+<div class="scene-toolbar" hidden><button type="button" data-scene-play>Pause animation</button><button type="button" data-scene-enlarge>Enlarge diagram</button></div>
+<p class="scene-error" hidden>Interactive graphics are unavailable in this browser.</p>{data}</div>'''
+
+
+def scene_scripts(papers, prefix, film=False):
+    names = ['vendor/three-0.160.1.min']
+    if film:
+        names.append('industrial-equipment')
+    names.extend(f'{paper}-film' for paper in papers if paper in ('noise', 'review'))
+    names.append('paper-scene')
+    if film:
+        names.append('paper-film')
+    names.append('lesson-scenes')
+    return ''.join(f'<script defer src="{prefix}assets/{name}.js"></script>' for name in names)
 
 
 def gallery(paper, indexes, prefix, key, lesson_paths=None):
@@ -106,7 +132,6 @@ def gallery(paper, indexes, prefix, key, lesson_paths=None):
         scene = SCENES(paper)[index-1]
         label,caption = VISUALS[paper,index]
         ident = f'view-{paper}-{key}-{index}'
-        src = f'{prefix}assets/film-stills/{paper}-{index}.webp'
         buttons.append(f'<button type="button" aria-controls="{ident}" aria-pressed="{str(not figures).lower()}">{escape(label)}</button>')
         control = ''
         markers = ''
@@ -114,21 +139,23 @@ def gallery(paper, indexes, prefix, key, lesson_paths=None):
         if examples:
             prompt, cases = examples
             options = []
-            for name, result, positions in cases:
-                options.append(f'<option data-result="{escape(result,quote=True)}" data-marks="{json.dumps(positions)}">{escape(name)}</option>')
+            for i, (name, result, positions) in enumerate(cases):
+                # Stop the profile sweep at the selected input. Other plots show their full data.
+                progress = .04 + .66*i/(len(cases)-1) if scene['kind']=='responseProfiles' else 1
+                options.append(f'<option data-progress="{progress}" data-result="{escape(result,quote=True)}" data-marks="{json.dumps(positions)}">{escape(name)}</option>')
             markers = ''.join('<i aria-hidden="true" class="view-mark" hidden></i>' for _ in cases[0][2])
-            control = (f'<div class="view-inspect" hidden><label>{escape(prompt)}<select>{"".join(options)}</select></label>'
-                       f'<output aria-live="polite">{escape(cases[0][1])}</output></div>')
+            control = (f'<div class="view-inspect" hidden><label>{escape(prompt)}<select><option value="" selected disabled>Choose a value</option>{"".join(options)}</select></label>'
+                       f'<output aria-live="polite"></output></div>')
         sources = ' · '.join(source_link(url,prefix) for url in scene['sources'])
         lesson_link = ''
         if lesson_paths:
             section = scene['section']
             target = f'{lesson_paths[section]}#view-{paper}-{section}-{index}'
-            lesson_link = f'<a href="{target}">Explore the lesson →</a> · '
+            lesson_link = f'<a href="{target}">Explore the lesson →</a>'
         figures.append(f'''<figure class="study-view" id="{ident}">
-<div class="view-image"><img src="{src}" width="1200" height="600" alt="{escape(scene['title'],quote=True)}" loading="lazy" decoding="async">{markers}</div>
+{live_scene(paper, index, markers, inline=lesson_paths is None)}
 <figcaption><strong>{escape(label)}</strong><p>{escape(caption)}</p>{control}
-<div class="view-links"><span>{sources}</span><span>{lesson_link}<a href="{src}" aria-label="Enlarge diagram: {escape(label,quote=True)}">Enlarge diagram ↗</a></span></div></figcaption></figure>''')
+<div class="view-links"><span>{sources}</span>{lesson_link}</div></figcaption></figure>''')
     chooser = ''
     if len(buttons)>1:
         chooser = '<div class="view-choices" role="group" aria-label="Choose a diagram" hidden>'+''.join(buttons)+'</div>'

@@ -23,7 +23,10 @@ document.querySelectorAll('.visual-study').forEach(study => {
     }
     choices.addEventListener('click', event => {
       const button = event.target.closest('button');
-      if (button) choose(button);
+      if (!button) return;
+      choose(button);
+      // A copied address or reload should reopen the diagram the reader selected.
+      history.replaceState(history.state, '', '#' + button.getAttribute('aria-controls'));
     });
     function showLinkedDiagram() {
       const target = buttons.find(button => '#'+button.getAttribute('aria-controls')===location.hash);
@@ -42,6 +45,9 @@ document.querySelectorAll('.visual-study').forEach(study => {
     const marks = inspector.closest('figure').querySelectorAll('.view-mark');
     function inspect() {
       const option = select.selectedOptions[0];
+      inspector.closest('figure').querySelector('.scene-surface').dispatchEvent(
+        new CustomEvent('inspect-scene', {detail:Number(option.dataset.progress)})
+      );
       inspector.querySelector('output').textContent = option.dataset.result;
       JSON.parse(option.dataset.marks).forEach(([x,y],i) => {
         marks[i].style.left = x + '%';
@@ -50,7 +56,6 @@ document.querySelectorAll('.visual-study').forEach(study => {
       });
     }
     select.addEventListener('change', inspect);
-    inspect();
     inspector.hidden = false;
   }
 });

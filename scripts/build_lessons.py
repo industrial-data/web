@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from datetime import date
 from section_figure import render_figure
 from paper_films import render_film
-from visual_lessons import gallery, lesson_visuals
+from visual_lessons import gallery, lesson_visuals, live_scene, scene_scripts
 from html import escape
 import json
 from pathlib import Path
@@ -150,6 +150,8 @@ def render(paper, sections, index, header, footer):
     metadata = {'@context':'https://schema.org','@type':'LearningResource','name':item.title,
                 'url':url,'description':item.explanation,'isPartOf':BASE+f'publications/{paper}.html',
                 'learningResourceType':'Lesson','inLanguage':'en'}
+    diagrams = lesson_visuals(paper,item.number)
+    scripts = scene_scripts([paper], '../../') if diagrams else ''
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · {TITLES[paper]} | Industrial Data</title>
@@ -160,17 +162,20 @@ def render(paper, sections, index, header, footer):
 <a class="back" href="{parent}#sections">← {TITLES[paper]}</a><div><small>Section {item.number}</small></div>
 <h1>{title}</h1><h2>{escape(item.question)}</h2><p class="lead">{escape(item.explanation)}</p>
 <p>{escape(item.implication)}</p>
-{lesson_visuals(paper,item.number)}
+{diagrams}
 {experiment}
 {related}
 <div class="source"><a href="../../papers/{paper}.pdf#page={item.page}">Read the source · PDF page {item.page}</a> &nbsp; / &nbsp; {repository(paper,item.number)}</div>
 <div class="lessonlinks" role="navigation" aria-label="Adjacent lessons">{''.join(navigation)}</div>
-</main>{footer}<script src="../../assets/site.js" defer></script><script src="../../assets/lessons.js" defer></script><script src="../../assets/data-explorer.js" defer></script></body></html>
+</main>{footer}<script src="../../assets/site.js" defer></script><script src="../../assets/lessons.js" defer></script><script src="../../assets/data-explorer.js" defer></script>{scripts}</body></html>
 '''
 
 def build():
     home_path = ROOT/'index.html'
     home = replace_block(home_path.read_text(), 'publication-list', home_publications())
+    for paper, index in [('review',2), ('batch',4), ('noise',4)]:
+        home = replace_block(home, f'topic-{paper}', live_scene(paper,index))
+    home = replace_block(home, 'scene-scripts', scene_scripts(TITLES, './'))
     home_path.write_text(home)
     header = re.search(r'<a class="skip".*?</header>',home,re.S)[0].replace('./index.html','../../index.html')
     footer = re.search(r'<footer>.*?</footer>',home,re.S)[0].replace('./index.html','../../index.html').replace('./credits.html','../../credits.html')
@@ -193,14 +198,7 @@ def build():
         source = re.sub(r'<!-- study ([a-z-]+) ([\d,]+) -->.*?<!-- /study -->',place_visual,source,flags=re.S)
         if 'assets/data-explorer.js' not in source:
             source = source.replace('</body>','<script defer src="../assets/data-explorer.js"></script></body>')
-        if 'assets/paper-film.js' not in source:
-            source = source.replace('</body>', '<script defer src="../assets/vendor/three-0.160.1.min.js"></script><script defer src="../assets/paper-film.js"></script></body>')
-        if 'assets/industrial-equipment.js' not in source:
-            player = '<script defer src="../assets/paper-film.js"></script>'
-            source = source.replace(player, '<script defer src="../assets/industrial-equipment.js"></script>' + player)
-        if paper in ('review','noise') and f'assets/{paper}-film.js' not in source:
-            player = '<script defer src="../assets/paper-film.js"></script>'
-            source = source.replace(player, f'<script defer src="../assets/{paper}-film.js"></script>' + player)
+        source = replace_block(source, 'scene-scripts', scene_scripts([paper], '../', film=True))
         hub.write_text(source)
         urls.append(BASE+f'publications/{paper}.html')
         for index,section in enumerate(sections):
