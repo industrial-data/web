@@ -11,7 +11,7 @@ import re
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://industrial-data.github.io/web/"
+BASE = "https://industrialdata.org/"
 GITHUB = "https://github.com/industrial-data/"
 TITLES = {"review": "Industrial data science review", "batch": "Industrial data science for batch manufacturing processes", "noise": "All you need is noise"}
 REPOS = {"noise": "all-you-need-is-noise", "batch": "JMP-MES-connector", "review": "predictor-explainer"}
