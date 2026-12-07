@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from datetime import date
 from section_figure import render_figure
 from paper_films import render_film
-from visual_lessons import gallery, lesson_visuals, live_scene, scene_scripts
+from visual_lessons import gallery, lesson_visuals, article_graphic, article_scripts
 from html import escape
 import json
 from pathlib import Path
@@ -151,7 +151,7 @@ def render(paper, sections, index, header, footer):
                 'url':url,'description':item.explanation,'isPartOf':BASE+f'publications/{paper}.html',
                 'learningResourceType':'Lesson','inLanguage':'en'}
     diagrams = lesson_visuals(paper,item.number)
-    scripts = scene_scripts([paper], '../../') if diagrams else ''
+    scripts = article_scripts('../../') if diagrams else ''
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · {TITLES[paper]} | Industrial Data</title>
@@ -174,8 +174,8 @@ def build():
     home_path = ROOT/'index.html'
     home = replace_block(home_path.read_text(), 'publication-list', home_publications())
     for paper, index in [('review',2), ('batch',4), ('noise',4)]:
-        home = replace_block(home, f'topic-{paper}', live_scene(paper,index))
-    home = replace_block(home, 'scene-scripts', scene_scripts(TITLES, './'))
+        home = replace_block(home, f'topic-{paper}', article_graphic(paper,index))
+    home = replace_block(home, 'scene-scripts', article_scripts('./'))
     home_path.write_text(home)
     header = re.search(r'<a class="skip".*?</header>',home,re.S)[0].replace('./index.html','../../index.html')
     footer = re.search(r'<footer>.*?</footer>',home,re.S)[0].replace('./index.html','../../index.html').replace('./credits.html','../../credits.html')
@@ -198,7 +198,7 @@ def build():
         source = re.sub(r'<!-- study ([a-z-]+) ([\d,]+) -->.*?<!-- /study -->',place_visual,source,flags=re.S)
         if 'assets/data-explorer.js' not in source:
             source = source.replace('</body>','<script defer src="../assets/data-explorer.js"></script></body>')
-        source = replace_block(source, 'scene-scripts', scene_scripts([paper], '../', film=True))
+        source = replace_block(source, 'scene-scripts', article_scripts('../', film_paper=paper))
         hub.write_text(source)
         urls.append(BASE+f'publications/{paper}.html')
         for index,section in enumerate(sections):

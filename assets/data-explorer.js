@@ -134,7 +134,7 @@
   }
 
   function drawSeries(plot, view, views, reference, key) {
-    const W=580,H=216,L=61,R=14,T=14,B=26;
+    const W=Math.max(160,plot.clientWidth),H=W<420?195:216,L=W<420?45:61,R=14,T=14,B=26;
     const series=views.filter(v=>v.x===view.x && v.y===view.y);
     const all=series.flatMap(v=>v.points);
     if(reference)all.push(...reference.points);
@@ -247,7 +247,13 @@
     }
     details.addEventListener('toggle',populateTable);
     figure.querySelector('.scenario-controls').addEventListener('change',draw);
-    draw();
     figure.querySelector('.data-controls').hidden=false;
+    let width=plot.clientWidth;
+    draw();
+    new ResizeObserver(() => {
+      if(plot.clientWidth===width)return;
+      width=plot.clientWidth;
+      draw();
+    }).observe(plot);
   }
 })();
