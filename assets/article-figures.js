@@ -86,7 +86,7 @@
       }else{
         const control=element('label'), slider=element('input'), count=element('output'), chart=element('div');
         slider.type='range';slider.min=9;slider.max=s.trials.length;slider.value=12;
-        control.append('Trials completed ',slider,' ',count);
+        control.append(ArticlePlots.label('Trials completed')+' ',slider,' ',count);
         p.append(control,chart);
         function replay(){
           const n=Number(slider.value), tested=s.trials.slice(0,n);
@@ -98,7 +98,9 @@
             xLabel:'Factor X1',yLabel:'Factor X2',xDomain:[-2,2],yDomain:[-3,3],
             selected:n-1,describe:([x,y,k,v])=>'Trial '+k+' · X1 '+fmt(x)+' · X2 '+fmt(y)+' · response '+fmt(v)});
           legend(chart,[['Initial design',blue],['Bayesian search',green],['Trial '+n,rust]]);
-          note(chart,'Best response so far is '+fmt(best[4])+' at trial '+best[0]+'. After nine initial trials, a Bayesian model selects each new setting by its probability of improvement. Replay the simulated search from the noise study.');
+          note(chart,window.Spanish
+            ? `La mejor respuesta hasta ahora es ${fmt(best[4])}, en el ensayo ${best[0]}. Tras nueve ensayos iniciales, un modelo bayesiano elige las condiciones con mayor probabilidad de mejora. Reproduce la búsqueda simulada del estudio de ruido.`
+            : 'Best response so far is '+fmt(best[4])+' at trial '+best[0]+'. After nine initial trials, a Bayesian model selects each new setting by its probability of improvement. Replay the simulated search from the noise study.');
         }
         slider.addEventListener('input',replay);
         replay();

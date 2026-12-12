@@ -4,7 +4,17 @@ Static research site for https://industrialdata.org/. The homepage links three p
 
 The homepage and article navigation follow the review, the September 2022 chapter preprint, and the 2026 noise paper. The guides and matching lessons use responsive HTML tables and inline SVG figures built from the same published data as the films. Readers can compare models, select operating conditions and inspect plotted measurements by touch, mouse or keyboard. The article figures run without WebGL. Three.js is loaded only on publication hubs for the video player. Edit the written captions in `scripts/sections/visuals.txt`, then rebuild the pages. The `study` comments in the article HTML place comparisons beside their written explanations.
 
+## Spanish edition
+
+The [English homepage](index.html) and [Spanish homepage](es/index.html) link to parallel editions of the guides, lessons, credits and film page. The language switch keeps the current page and, with JavaScript enabled, the section anchor. Each edition has its own canonical URL and both appear in the sitemap.
+
+Edit the English source and the matching entries in `scripts/es/*.json`, then run `python3 -B scripts/build_lessons.py` with Python 3.9 or later. The build generates the pages under `es/` and updates the dictionary inside `assets/spanish.js` from `scripts/es/terms.json`. The catalog uses the English text as the key. Unmatched text stays in English. Keep original paper titles in citations, dataset identifiers and model inputs unchanged.
+
+The two-minute research summaries share the original English recordings. The Spanish pages have translated figures, captions, transcripts and controls. For browsers without WebGL, capture the same eight-second frames for both languages, with the link overlay hidden. Spanish stills use `assets/film-stills/es-{paper}-{scene}.webp`.
+
 ## Three Points
+
+The homepage plays the 1:57 vertical edit. The [full film](films/three-points/index.html) and [película completa](es/films/three-points/index.html) pages play the 4:40 widescreen edit and link to the corresponding transcript. Both editions have captions in the picture. The WebP posters in `films/three-points/watch/` come from frames at 83.8 seconds in the short and 257.8 seconds in the film. The players request the video on demand.
 
 | Language | Film · 4:40 | Vertical Short · 1:57 |
 | --- | --- | --- |
@@ -68,4 +78,4 @@ npm install --prefix "$test_dir" jsdom@31.2.0
 NODE_PATH="$test_dir/node_modules" node scripts/check_visuals.cjs main
 ```
 
-The check exercises charts, scenario controls, chapter seeking and fallback images at two simulated widths. It also checks local links and fragments. Inspect the rendered WebGL scenes and responsive layout separately in a browser.
+The check exercises both languages, charts, scenario controls, chapter seeking and fallback images at two simulated widths. It also checks language links, film paths, local links and fragments. Inspect video playback, the rendered WebGL scenes and responsive layout separately in a browser.

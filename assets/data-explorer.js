@@ -1,7 +1,9 @@
 // Controls change a modelling decision, experimental condition or physical quantity.
 // All scenario values come from the pinned data embedded in the lesson.
 (() => {
-  const format = new Intl.NumberFormat('en', { maximumSignificantDigits: 4 });
+  const {label} = ArticlePlots;
+  const es = window.Spanish;
+  const format = new Intl.NumberFormat(document.documentElement.lang, { maximumSignificantDigits: 4 });
   const fmt = n => typeof n === 'number' ? format.format(n) : n;
   const last = a => a[a.length - 1];
   const largest = points => points.reduce((a,b) => a[1] >= b[1] ? a : b);
@@ -9,7 +11,7 @@
   const parts = view => view.name.split(' · ');
   function html(tag, text, cls) {
     const node=document.createElement(tag);
-    if (text !== undefined) node.textContent=text;
+    if (text !== undefined) node.textContent=label(text);
     if (cls) node.className=cls;
     return node;
   }
@@ -52,6 +54,7 @@
     const span=peak[1]-low[1];
     const extreme=p.reduce((a,b)=>Math.abs(a[1])>=Math.abs(b[1])?a:b);
     const v=parts(view), cell=name=>p.find(row=>row[0]===name)?.[1];
+    if (es) return es.interpretation({key,view,views,p,start,end,peak,low,extreme,v,cell,mean,fmt});
     switch(key) {
       case 'importance': {
         const floor=Math.max(cell('Random Normal Noise'),cell('Random Uniform Noise'));
@@ -138,7 +141,7 @@
       block.style.width=(100*(finish-start)/end)+'%';
       block.style.backgroundColor=colours[name];
       block.append(html('b',name),html('span',fmt(finish-start)+' min'));
-      block.setAttribute('aria-label',name+' from '+start+' to '+finish+' minutes');
+      block.setAttribute('aria-label',es ? `${label(name)} de ${start} a ${finish} minutos` : name+' from '+start+' to '+finish+' minutes');
       axis.append(block);
       start=finish;
     }
@@ -214,7 +217,7 @@
       details.querySelector('tbody').replaceChildren(...rows);
     }
     function drawDesign(factor){
-      caption.textContent='Mean model contribution (%)';
+      caption.textContent=label('Mean model contribution (%)');
       const max=Math.max(...views.flatMap(v=>v.points.map(p=>p[1])));
       const comparisons=views.map(v=>{
         const value=v.points.find(p=>p[0]===factor)[1];
@@ -228,9 +231,9 @@
       const name=factor.split(' ')[0];
       const result=above.length===3?'exceeds the random reference in all three designs.':
         above.length===0?'falls at or below the random reference in every design.':'exceeds the random reference in '+above.join(' and ')+'.';
-      takeaway.textContent=name+' '+result+' '+(name==='X3'?'X3 is absent from the benchmark equation. Any importance it receives illustrates the credit a fitted model can assign to an inert factor.':'The benchmark response depends on '+name+'. Its measured importance depends on where the design samples that response.');
+      takeaway.textContent=es ? es.design(name,above) : name+' '+result+' '+(name==='X3'?'X3 is absent from the benchmark equation. Any importance it receives illustrates the credit a fitted model can assign to an inert factor.':'The benchmark response depends on '+name+'. Its measured importance depends on where the design samples that response.');
       table={headers:['Design',factor+' (%)','Random reference (%)'],rows:comparisons};
-      details.querySelector('summary').textContent='Compare exact contributions';
+      details.querySelector('summary').textContent=label('Compare exact contributions');
     }
     function draw(){
       const settings=[...figure.querySelectorAll('fieldset input:checked')].map(input=>input.value);
@@ -240,9 +243,9 @@
       }else{
         const view=views.find(v=>v.name===settings.join(' · '));
         const reference=companion(key,view,views);
-        caption.textContent=view.y+' by '+view.x;
+        caption.textContent=es ? label(view.y)+' según '+label(view.x) : view.y+' by '+view.x;
         if(key==='schedule'){
-          caption.textContent='Dryer occupancy and completion times (min)';
+          caption.textContent=label('Dryer occupancy and completion times (min)');
           schedule(plot,view);
         }else if(view.kind==='bar'){
           const max=Math.max(...views.filter(v=>v.y===view.y).flatMap(v=>v.points.map(p=>p[1])));
@@ -255,7 +258,7 @@
         const headers=[view.x,view.y];
         if(view.points[0].length>2)headers.push('Record context');
         table={headers,rows:view.points};
-        details.querySelector('summary').textContent='Data for '+view.name+' ('+view.points.length+' records)';
+        details.querySelector('summary').textContent=es ? `Datos de ${label(view.name)} (${view.points.length} registros)` : 'Data for '+view.name+' ('+view.points.length+' records)';
       }
       populateTable();
     }

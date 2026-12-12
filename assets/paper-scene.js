@@ -29,6 +29,10 @@ function createPaperScene(paper, s) {
     parent.add(object);return object;
   }
   function text(parent, value, x, y, height=.32, color=pale, align=.5) {
+    if (window.Spanish) {
+      value = window.Spanish.label(String(value));
+      if (!value.startsWith('DOI')) value = value.replace(/(\d)\.(\d)/g,'$1,$2');
+    }
     const tile=document.createElement('canvas'), ctx=tile.getContext('2d');
     const font='600 64px system-ui, sans-serif';
     ctx.font=font;tile.width=Math.ceil(ctx.measureText(value).width)+10;tile.height=84;
@@ -387,7 +391,7 @@ function createPaperScene(paper, s) {
     const cols=[-4.60,-2.01,.92,3.98], rows=[];
     rect(scene,0,1.52,10.84,1.02,0x214251);
     s.columns.forEach((name,i)=>{
-      text(scene,name,cols[i],1.69,.40,pale);
+      text(scene,name,cols[i],1.69,window.Spanish ? .35 : .40,pale);
       text(scene,s.units[i],cols[i],1.32,.30,subdued);
     });
     s.rows.forEach((values,row)=>{

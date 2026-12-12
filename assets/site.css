@@ -411,3 +411,110 @@ g.engraving{fill:#eef8fc}
  .pathpanel>.ranking{font-size:13px;padding:9px 14px}
  .ranking a{font-size:12px}
 }
+
+/* The language link stays with the brand on small screens. */
+nav .navlinks { margin-left:auto }
+.language {
+  margin-left:24px;
+  padding:6px 0 6px 22px;
+  border-left:1px solid var(--rule);
+  color:var(--teal);
+  font-weight:650;
+  font-size:14px;
+  text-underline-offset:3px;
+}
+.language:hover,.watch-link:hover { color:var(--accent) }
+.short {
+  display:grid;
+  grid-template-columns:clamp(150px,13vw,184px) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(18px,2vw,28px);
+  max-width:540px;
+  margin-top:30px;
+  padding-top:24px;
+  border-top:1px solid #b8cfce;
+}
+.short h2 { font-size:clamp(28px,2.4vw,36px); margin:9px 0 12px }
+.short p { font-size:16px; line-height:1.45; margin-bottom:16px }
+.watch-link { font-size:15px; font-weight:650; color:var(--teal); text-decoration-thickness:1px }
+.watch-link span { white-space:nowrap }
+.movie { position:relative; border-radius:10px; background:#0d2732; box-shadow:0 6px 20px #112f3926 }
+.movie video { display:block; width:100%; height:auto; border-radius:inherit }
+.movie button {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-content:center;
+  border:0;
+  border-radius:inherit;
+  background:transparent;
+}
+.movie button::before,.movie button::after { content:""; grid-area:1/1; place-self:center }
+.movie button::before { width:52px; height:52px; border-radius:50%; background:#fffffff5; box-shadow:0 2px 14px #0005 }
+.movie button::after { margin-left:5px; border:10px solid transparent; border-left:16px solid #112f39; border-right:0 }
+.movie button:hover::before,.movie button:focus-visible::before { background:#8ce7d4 }
+.movie-page { max-width:1040px; padding:32px 0 54px }
+.movie-page h1 { font-size:clamp(38px,5vw,66px); margin:12px 0 22px }
+.movie-page h2 { margin:30px 0 14px; font-size:28px }
+.movie-page .movie { max-width:calc(125vh); margin:auto }
+.movie-page .movie button::before { width:clamp(52px,7vw,80px); height:clamp(52px,7vw,80px) }
+.movie-page .lead { max-width:64ch; margin-top:24px }
+.movie-meta { display:flex; flex-wrap:wrap; gap:8px 26px; font-size:15px; margin:14px 0; color:var(--teal) }
+.movie-page li+li { margin-top:6px }
+@media(min-width:941px) {
+  .herogrid { align-items:start }
+  .intro h1 { margin:16px 0 }
+  .intro .actions { margin-top:20px }
+  .intro>p { font-size:clamp(17px,1.4vw,21px) }
+  .intro:lang(es) h1 { font-size:min(5.35vw,76px) }
+}
+@media(max-width:800px) {
+  .language { margin-left:14px; padding-left:14px }
+}
+@media(max-width:740px) {
+  nav { flex-wrap:wrap; gap:6px; padding-block:10px }
+  .navlinks { order:1; width:100%; justify-content:space-between; gap:6px }
+  .navlinks .git { margin-left:0; padding:2px 6px }
+  .language { border:0; margin-left:auto }
+}
+@media(max-width:500px) {
+  .short { grid-template-columns:42% minmax(0,1fr); gap:16px; margin-top:24px; padding-top:20px }
+  .short p,.watch-link { font-size:14px }
+  .short h2 { font-size:26px }
+  .short small { font-size:10px }
+  .intro:lang(es) h1 { font-size:11.5vw }
+}
+@media(max-width:370px) {
+  .navlinks a { font-size:11px }
+  .navlinks .git { padding-inline:4px }
+}
+.short .movie { aspect-ratio:9/16 }
+.short-screen {
+  padding:0;
+  border:0;
+  margin:auto;
+  width:min(94vw,calc((100dvh - 106px)*9/16));
+  max-width:none;
+  max-height:100dvh;
+  background:transparent;
+  color:white;
+}
+.short-screen::backdrop { background:#04151cf5 }
+.short-screen video { display:block; width:100%; height:auto; border-radius:8px }
+.short-screen button {
+  display:block;
+  margin-left:auto;
+  width:44px;
+  height:44px;
+  padding:0;
+  color:white;
+  font-size:30px;
+  background:transparent;
+  border:none;
+}
+.short-screen .watch-link { display:block; text-align:center; padding:12px 0; color:#8ce7d4 }
+html:has(.short-screen[open]) { overflow:hidden }
+:lang(es) .instrumented text[x="255"] { font-size:9.5px }
+:lang(es) .instrumented text[x="257"] { font-size:10.5px }
+:lang(es) .dryer .engraving { font-size:17px }
+:lang(es) .noise-grid .engraving { font-size:15px }

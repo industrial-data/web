@@ -1,6 +1,10 @@
 // Both time plots share a date cursor. Batch selection links the final assay
 // to one charge and a complete set of phase histories.
 (() => {
+  const es = document.documentElement.lang === 'es';
+  const locale = es ? 'es-ES' : 'en-GB';
+  const fixed = n => es ? n.toFixed(2).replace('.', ',') : n.toFixed(2);
+  const batchName = es ? 'Lote ' : 'Batch ';
   const {vector} = ArticlePlots;
   const panel = document.querySelector('.pathfinder');
   const amber = '#ffb16d', mint = '#76e3d3';
@@ -20,7 +24,7 @@
     }
     for(const v of ticks){
       svg.append(vector('path',{d:'M'+lowX+' '+y(v)+'H'+highX,stroke:'#365463'}),
-        vector('text',{x:lowX-5,y:y(v)+4,'text-anchor':'end'},number(v)));
+        vector('text',{x:lowX-5,y:y(v)+4,'text-anchor':'end'},number(v).toLocaleString(locale,{useGrouping:false})));
     }
     for(const [v,caption] of xticks){
       const anchor=v===domain[0]?'start':v===domain[1]?'end':'middle';
@@ -85,7 +89,7 @@
     const timeTicks=[[days[0],'Aug 2016'],[Date.parse('2017-11-01')/86400000,'Nov 2017'],[days.at(-1),'Feb 2019']];
     const select=one('select'), sensor=one('[data-value=sensor]'), value=one('[data-value=yield]');
     const time=one('time'), correlation=one('[data-correlation]');
-    const format=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+    const format=new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
     let current=105, tag, markSensor;
     const chart=axes(one('[data-trend=yield]'),'Inspect constructed yield by date',domain,[65,68,71,74],timeTicks);
     function history(chart,values,colour){
@@ -96,11 +100,11 @@
     const markYield=history(chart,target,amber);
     function selectDate(i){
       current=i;
-      value.textContent=target[i].toFixed(2)+'%';
-      sensor.textContent=tag.values[i].toFixed(2)+' '+tag.unit;
+      value.textContent=fixed(target[i])+'%';
+      sensor.textContent=fixed(tag.values[i])+' '+tag.unit;
       time.dateTime=dates[i];
       time.textContent=format.format(new Date(dates[i]));
-      const description=time.textContent+', yield '+value.textContent+', '+select.value+' '+sensor.textContent;
+      const description=time.textContent+(es?', rendimiento ':', yield ')+value.textContent+', '+select.value+' '+sensor.textContent;
       markYield(i,description);
       markSensor(i,description);
     }
@@ -110,10 +114,12 @@
       const step=[.5,1,2,5,10,20,25,50,100,150,200].find(n=>(Math.ceil(hi/n)-Math.floor(lo/n))<=4);
       const start=Math.floor(lo/step), end=Math.ceil(hi/step);
       const ticks=linear(end-start+1).map(i=>(start+i)*step);
-      const graph=axes(one('[data-trend=sensor]'),'Inspect '+select.value+' by date',domain,ticks,timeTicks);
+      const graph=axes(one('[data-trend=sensor]'),(es?'Examinar '+select.value+' por fecha':'Inspect '+select.value+' by date'),domain,ticks,timeTicks);
       markSensor=history(graph,tag.values,mint);
-      correlation.textContent='Pearson r = '+tag.r.toFixed(2).replace('-','−');
-      one('[data-rank]').textContent=select.value+'  ·  Rank '+tag.rank+' of 23  ·  '+tag.importance.toFixed(2)+'% importance';
+      correlation.textContent=(es?'r de Pearson = ':'Pearson r = ')+fixed(tag.r).replace('-','−');
+      one('[data-rank]').textContent=es
+        ? `${select.value} · Puesto ${tag.rank} de 23 · Importancia del ${fixed(tag.importance)} %`
+        : select.value+'  ·  Rank '+tag.rank+' of 23  ·  '+fixed(tag.importance)+'% importance';
       container.querySelectorAll('[data-tag]').forEach(g=>g.classList.toggle('active',g.dataset.tag===select.value));
       selectDate(current);
     }
@@ -166,19 +172,21 @@
     let aligned=true;
     function draw(){
       const i=Number(select.value), run=runs[i], reference=runs[i===0?11:0];
-      one('[data-value=solvent]').textContent=run.solvent.toFixed(2)+'%';
-      one('[data-charge]').textContent=run.charge.toLocaleString('en-GB');
+      one('[data-value=solvent]').textContent=fixed(run.solvent)+'%';
+      one('[data-charge]').textContent=run.charge.toLocaleString(locale);
       one('[data-duration]').textContent=run.minutes+' min';
-      mark(i,'Batch '+run.id+', final solvent '+run.solvent+'%');
-      markMass(i,'Batch '+run.id+', wet cake charge '+run.charge+' kg');
+      mark(i,batchName+run.id+(es?', disolvente final ':', final solvent ')+run.solvent+'%');
+      markMass(i,batchName+run.id+(es?', carga de torta húmeda ':', wet cake charge ')+run.charge+' kg');
       const end=Math.ceil(Math.max(run.minutes,reference.minutes)/10)*10;
       const ticks=aligned?[[.5,'Break-up'],[1.5,'Heating'],[2.5,'Cooling']]:[[0,'0 min'],[end/2,end/2],[end,end+' min']];
-      const plot=axes(one('[data-trend=dryer]'),'Dryer temperature for batches '+reference.id+' and '+run.id+
+      const plot=axes(one('[data-trend=dryer]'),es
+        ? `Temperatura del secador para los lotes ${reference.id} y ${run.id} ${aligned?'por fases alineadas':'en minutos'}`
+        : 'Dryer temperature for batches '+reference.id+' and '+run.id+
         (aligned?' by aligned phase':' in elapsed minutes'),[0,aligned?3:end],[0,30,60,90],ticks,aligned);
       trace(plot,temperatures(reference,aligned),'#c4d6ff',{dashed:true});
       trace(plot,temperatures(run,aligned),mint);
-      one('.reference').textContent='Batch '+reference.id+' · '+reference.solvent.toFixed(2)+'%';
-      one('.chosen').textContent='Batch '+run.id+' · '+run.solvent.toFixed(2)+'%';
+      one('.reference').textContent=batchName+reference.id+' · '+fixed(reference.solvent)+'%';
+      one('.chosen').textContent=batchName+run.id+' · '+fixed(run.solvent)+'%';
     }
     for(const plot of [chart,mass])inspect(plot,ids,()=>Number(select.value),i=>{select.value=i;draw();});
     select.addEventListener('change',draw);

@@ -1,5 +1,6 @@
 """Render publication lessons as plain HTML for GitHub Pages. Run with Python 3."""
 from dataclasses import dataclass
+from spanish import bilingual
 from datetime import date
 from section_figure import render_figure
 from paper_films import render_film
@@ -175,13 +176,13 @@ def render(paper, sections, index, header, footer):
 ASSET_URL = re.compile(r'((?:src|href)="[./]*assets/)([\w.-]+\.(?:js|css)|film-stills/[\w-]+\.webp)(?:\?v=[0-9a-f]+)?(?=")')
 
 
-def version_assets():
+def version_assets(pages):
     """Keep styles, scripts and fallback scenes in sync for returning readers."""
     assets = ROOT / 'assets'
     versions = {file.name: sha256(file.read_bytes()).hexdigest()[:12]
                 for file in assets.iterdir() if file.suffix in {'.css', '.js'}}
     # The player carries the first frame's version over to every scene in that film.
-    for paper in TITLES:
+    for paper in [*TITLES, *(f'es-{key}' for key in TITLES)]:
         digest = sha256()
         for frame in sorted((assets / 'film-stills').glob(f'{paper}-*.webp')):
             digest.update(frame.read_bytes())
@@ -191,7 +192,7 @@ def version_assets():
         prefix, name = match.groups()
         return f'{prefix}{name}?v={versions[name]}'
 
-    for page in [ROOT/'index.html', ROOT/'credits.html', *(ROOT/'publications').rglob('*.html')]:
+    for page in pages:
         html = page.read_text()
         updated = ASSET_URL.sub(stamp, html)
         if html != updated:
@@ -207,7 +208,9 @@ def build():
     home_path.write_text(home)
     header = re.search(r'<a class="skip".*?</header>',home,re.S)[0].replace('./index.html','../../index.html')
     footer = re.search(r'<footer>.*?</footer>',home,re.S)[0].replace('./index.html','../../index.html').replace('./credits.html','../../credits.html')
-    urls = [BASE, BASE+"credits.html"]
+    movie = ROOT/'films/three-points/index.html'
+    movie.write_text(replace_block(replace_block(movie.read_text(), 'site-header', header), 'site-footer', footer))
+    paths = ['index.html', 'credits.html', 'films/three-points/index.html']
     for paper in TITLES:
         rows = (ROOT/'scripts/sections'/f'{paper}.txt').read_text().splitlines()
         sections = [Section(*row.split('|')) for row in rows if row.strip()]
@@ -229,11 +232,14 @@ def build():
         source = source.replace('</body>', explorer+'</body>')
         source = replace_block(source, 'scene-scripts', article_scripts('../', film_paper=paper))
         hub.write_text(source)
-        urls.append(BASE+f'publications/{paper}.html')
+        paths.append(f'publications/{paper}.html')
         for index,section in enumerate(sections):
             (dest/section.filename).write_text(render(paper,sections,index,header,footer))
-            urls.append(BASE+f'publications/{paper}/{section.filename}')
-    version_assets()
+            paths.append(f'publications/{paper}/{section.filename}')
+    bilingual(ROOT, paths, BASE)
+    pages = [prefix + path for prefix in ('', 'es/') for path in paths]
+    version_assets(ROOT/path for path in pages)
+    urls = [BASE + path.removesuffix('index.html') for path in pages]
     sitemap = ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for url in urls:
         ET.SubElement(ET.SubElement(sitemap,'url'),'loc').text=url

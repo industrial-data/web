@@ -1,19 +1,20 @@
 // Document-native charts. Geometry is measured in CSS pixels so labels keep their
 // reading size when an article reflows or a homepage topic becomes visible.
 const ArticlePlots = (() => {
+  const label = window.Spanish?.label ?? (value => value);
   const colors = ['#086c69','#b44b20','#315ca0','#79539a'];
-  const format = new Intl.NumberFormat('en', {maximumSignificantDigits:4});
+  const format = new Intl.NumberFormat(document.documentElement.lang, {maximumSignificantDigits:4});
   const fmt = n => typeof n === 'number' ? format.format(n) : n;
   function element(tag, value, cls) {
     const node = document.createElement(tag);
-    if (value !== undefined) node.textContent = value;
+    if (value !== undefined) node.textContent = label(value);
     if (cls) node.className = cls;
     return node;
   }
   function vector(tag, attrs, value) {
     const node = document.createElementNS('http://www.w3.org/2000/svg',tag);
-    for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
-    if (value !== undefined) node.textContent = value;
+    for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,k === "aria-label" ? label(v) : v);
+    if (value !== undefined) node.textContent = label(value);
     return node;
   }
   function legend(parent, entries) {
@@ -30,15 +31,15 @@ const ArticlePlots = (() => {
     const max = limit || Math.max(...series.flatMap(s=>s.points.map(p=>p[1]))) || 1;
     const table = element('div',undefined,'article-bars');
     table.style.setProperty('--bar-series',series.length);
-    for (const [k, label] of series[0].points.map(row=>row[0]).entries()) {
+    for (const [k, name] of series[0].points.map(row=>row[0]).entries()) {
       const row = element('div',undefined,'article-bar-row');
-      row.append(element('span',label,'bar-name'));
+      row.append(element('span',name,'bar-name'));
       for (const [i,s] of series.entries()) {
         const val = s.points[k][1];
         const meter = element('div',undefined,'bar-meter');
         const fill = element('i');
         fill.style.width = 100*val/max+'%';
-        fill.style.backgroundColor = s.color || (series.length===1 && /noise|random/i.test(label) ? colors[1] : colors[i]);
+        fill.style.backgroundColor = s.color || (series.length===1 && /noise|random/i.test(name) ? colors[1] : colors[i]);
         meter.append(fill);
         if (reference !== undefined) {
           const cutoff = element('b');
@@ -46,7 +47,7 @@ const ArticlePlots = (() => {
           meter.append(cutoff);
         }
         const value = element('span',fmt(val),'bar-number');
-        value.setAttribute('aria-label',s.name+' · '+label+' · '+fmt(val));
+        value.setAttribute('aria-label',label(s.name+' · '+name+' · '+fmt(val)));
         row.append(meter,value);
       }
       table.append(row);
@@ -79,7 +80,7 @@ const ArticlePlots = (() => {
       const fill=({'Break-up':'#eaf3f1',Heat:'#fdf0e3',Cool:'#e7f2ff'})[name]||'#e3efed';
       svg.append(vector('rect',{x:a,y:T,width:b-a,height:H-T-B,fill}),
         vector('line',{x1:a,x2:a,y1:T,y2:H-B,stroke:'#98b2b6','stroke-dasharray':'3 3'}));
-      if(name&&b-a>name.length*6+5)svg.append(vector('text',{x:(a+b)/2,y:T-9,'text-anchor':'middle'},name));
+      if(name&&b-a>label(name).length*6+5)svg.append(vector('text',{x:(a+b)/2,y:T-9,'text-anchor':'middle'},name));
     }
     if(spec.band){
       const [lower,upper]=spec.band;
@@ -155,8 +156,8 @@ const ArticlePlots = (() => {
       marker.setAttribute('r',s.kind==='site'?11+row[2]*1.3:5.8);
       cursor.setAttribute('x1',px);cursor.setAttribute('x2',px);
       cursor.style.display=['hex','site'].includes(s.kind)?'none':'';
-      readout.textContent=spec.describe ? spec.describe(row,s) :
-        [s.name, xLabel+' '+formatX(row[0]),yLabel+' '+fmt(row[1]),row[2]].filter(v=>v!==undefined && v!=='').join(' · ');
+      readout.textContent=label(spec.describe ? spec.describe(row,s) :
+        [s.name, label(xLabel)+' '+formatX(row[0]),label(yLabel)+' '+fmt(row[1]),row[2]].filter(v=>v!==undefined && v!=='').join(' · '));
     }
     inspect(initial);
     function nearest(e){
@@ -180,8 +181,8 @@ const ArticlePlots = (() => {
     const t=element('table',undefined,'article-table'),head=t.createTHead().insertRow();
     headers.forEach(v=>{const th=element('th',v);th.scope='col';head.append(th);});
     const body=t.createTBody();
-    for(const row of rows){const tr=body.insertRow();row.forEach(v=>tr.insertCell().textContent=v);}
+    for(const row of rows){const tr=body.insertRow();row.forEach(v=>tr.insertCell().textContent=label(v));}
     parent.append(t);
   }
-  return {element,vector,plot,bars,legend,table,colors,fmt};
+  return {element,vector,plot,bars,legend,table,colors,fmt,label};
 })();
