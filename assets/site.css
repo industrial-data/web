@@ -471,9 +471,10 @@ nav .navlinks { margin-left:auto }
 @media(max-width:800px) {
   .language { margin-left:14px; padding-left:14px }
 }
-@media(max-width:740px) {
+@media(max-width:840px) {
   nav { flex-wrap:wrap; gap:6px; padding-block:10px }
-  .navlinks { order:1; width:100%; justify-content:space-between; gap:6px }
+  .navlinks { order:1; width:100%; justify-content:space-between; gap:6px; flex-wrap:wrap }
+  .navlinks a { padding-block:5px }
   .navlinks .git { margin-left:0; padding:2px 6px }
   .language { border:0; margin-left:auto }
 }
@@ -485,6 +486,7 @@ nav .navlinks { margin-left:auto }
   .intro:lang(es) h1 { font-size:11.5vw }
 }
 @media(max-width:370px) {
+  .navlinks { column-gap:4px }
   .navlinks a { font-size:11px }
   .navlinks .git { padding-inline:4px }
 }

@@ -216,6 +216,18 @@ def version_assets(pages):
             page.write_text(updated)
 
 
+def shared_header(home, prefix):
+    """Keep the short available off the homepage without preloading a second player."""
+    header = re.search(r'<header>.*?</header>', home, re.S)[0].replace('./index.html', prefix+'index.html')
+    short = re.search(r'<section class="short".*?</section>', home, re.S)[0]
+    video = re.search(r'<video .*?</video>', short, re.S)[0]
+    link = re.search(r'<a class="watch-link".*?</a>', short, re.S)[0]
+    label = re.search(r'aria-label="[^"]+"', video)[0]
+    dialog = re.search(r'<dialog .*?</dialog>', short, re.S)[0].replace('aria-labelledby="short-title"', label)
+    dialog = dialog.replace('</dialog>', video + link + '</dialog>').replace('"films/', '"'+prefix+'films/')
+    return header.replace('</header>', '<template id="short-player">'+dialog+'</template></header>')
+
+
 def build():
     home_path = ROOT/'index.html'
     home = replace_block(home_path.read_text(), 'publication-list', home_publications())
@@ -223,7 +235,10 @@ def build():
         home = replace_block(home, f'topic-{paper}', process_topic(paper,index))
     home = replace_block(home, 'scene-scripts', article_scripts('./')+'<script defer src="./assets/process-history.js"></script>')
     home_path.write_text(home)
-    header = re.search(r'<a class="skip".*?</header>',home,re.S)[0].replace('./index.html','../../index.html')
+    skip = re.search(r'<a class="skip".*?</a>', home)[0]
+    header = skip + shared_header(home, '../../')
+    credits = ROOT/'credits.html'
+    credits.write_text(re.sub(r'<header>.*?</header>', shared_header(home, './'), credits.read_text(), flags=re.S))
     footer = re.search(r'<footer>.*?</footer>',home,re.S)[0].replace('./index.html','../../index.html').replace('./credits.html','../../credits.html')
     paths = ['index.html', 'credits.html']
     for film in ('three-points', 'ten-high', 'the-fourth-point'):
@@ -237,7 +252,7 @@ def build():
         dest = ROOT/'publications'/paper
         dest.mkdir(exist_ok=True)
         hub = ROOT/'publications'/f'{paper}.html'
-        source = hub.read_text()
+        source = re.sub(r'<header>.*?</header>', shared_header(home, '../'), hub.read_text(), flags=re.S)
         featured = {'batch':'2.2','noise':'2','review':'1'}[paper]
         source = replace_block(source,'lessons',reading_path(paper)+render_film(paper, sections))
         source = replace_block(source,'section-guide',render_figure(paper, featured, '../')+contents(paper,sections))

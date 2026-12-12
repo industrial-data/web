@@ -80,6 +80,20 @@ function inspect(file, width, counts) {
       assert.equal(d.documentElement.lang, spanish ? 'es' : 'en');
       const other = spanish ? original : 'es/' + original;
       assert.equal(fileURLToPath(one('a.language').href), path.resolve(root, other));
+      const films = one('.navlinks .films');
+      assert.equal(films.textContent, spanish ? 'Películas' : 'Films');
+      assert.equal(films.previousElementSibling.hash, '#publications');
+      assert.equal(films.nextElementSibling.hash, '#software');
+      assert.equal(films.hash, '#short');
+      assert.equal(fileURLToPath(films.href), path.join(root,spanish?'es':'','index.html'));
+      if (original !== 'index.html') {
+        const dialog = one('#short-player').content.querySelector('dialog.short-screen');
+        const target = selector => fileURLToPath(new URL(dialog.querySelector(selector).getAttribute(
+          selector==='video'?'src':'href'),d.URL));
+        assert.equal(target('video'),path.join(root,'films/three-points/watch',spanish?'short-es.mp4':'short.mp4'));
+        assert.equal(target('.watch-link'),path.join(root,spanish?'es':'','films/three-points/index.html'));
+        assert.equal(dialog.querySelector('button').getAttribute('aria-label'),spanish?'Cerrar vídeo':'Close video');
+      }
       assert.equal(one('link[rel=canonical]').href, 'https://industrialdata.org/'+file.replace(/index\.html$/, ''));
       for (const language of ['en', 'es']) {
         const alt = one('link[hreflang='+language+']');

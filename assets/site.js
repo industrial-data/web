@@ -42,45 +42,82 @@ if (language) {
   window.addEventListener('hashchange', matchSection);
 }
 
-// The vertical edit needs room for its captions and controls. Without JS both
-// films still offer native inline playback.
+// The header and homepage thumbnail share one player and one playback position.
+const filmsLink = document.querySelector('.navlinks .films');
+const shortTemplate = document.querySelector('#short-player');
+const shortCard = document.querySelector('#short');
+
+function playMovie(video) {
+  video.controls = true;
+  video.focus({preventScroll:true});
+  video.play().catch(() => { /* Keep native controls if autoplay is restricted. */ });
+}
+
+function enableShort() {
+  const preview = shortCard?.querySelector('.movie');
+  const start = preview?.querySelector('button');
+  let screen = shortCard?.querySelector('.short-screen');
+  let video = preview?.querySelector('video');
+  let opener;
+  if (!filmsLink || !(video || shortTemplate?.content.querySelector('video'))?.canPlayType('video/mp4')) return;
+  if (typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
+
+  function openShort(event) {
+    if (event.currentTarget === filmsLink && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+    event.preventDefault();
+    opener = event.currentTarget;
+    for (const media of document.querySelectorAll('video, audio')) {
+      if (media !== video && !media.paused) media.pause();
+    }
+    if (!screen) {
+      // Import on first use so pages with articles or full films have no extra media requests.
+      screen = document.importNode(shortTemplate.content.querySelector('dialog'), true);
+      video = screen.querySelector('video');
+      document.body.append(screen);
+    }
+    if (preview) screen.insertBefore(video, screen.querySelector('a'));
+    screen.addEventListener('click', dismiss);
+    screen.addEventListener('close', restore, {once:true});
+    screen.showModal();
+    playMovie(video);
+  }
+  function dismiss(event) {
+    if (event.target === screen || event.target.closest('button')) screen.close();
+  }
+  function restore() {
+    screen.removeEventListener('click', dismiss);
+    video.pause();
+    if (preview) {
+      video.controls = false;
+      preview.prepend(video);
+    }
+    opener.focus({preventScroll:true});
+  }
+  filmsLink.setAttribute('aria-haspopup', 'dialog');
+  filmsLink.addEventListener('click', openShort);
+  if (start) {
+    screen.append(shortCard.querySelector('.watch-link').cloneNode(true));
+    video.controls = false;
+    start.hidden = false;
+    start.addEventListener('click', openShort);
+  }
+}
+enableShort();
+
+// Full films retain their inline controls. With no dialog support the short
+// also plays inline, and the header link points to its homepage thumbnail.
 for (const player of document.querySelectorAll('.movie')) {
   const video = player.querySelector('video');
   const start = player.querySelector('button');
-  if (!video.canPlayType('video/mp4')) continue;
-  const screen = player.parentElement.querySelector('.short-screen');
-  const expand = screen && typeof screen.showModal === 'function';
-  function preview() {
-    video.controls = false;
-    start.hidden = false;
-  }
-  function showControls() {
+  if (!start.hidden || !video.canPlayType('video/mp4')) continue;
+  video.controls = false;
+  start.hidden = false;
+  start.addEventListener('click', () => {
+    start.hidden = true;
+    playMovie(video);
+  });
+  video.addEventListener('play', () => {
     start.hidden = true;
     video.controls = true;
-  }
-  preview();
-  if (expand) {
-    const link = player.parentElement.querySelector('.watch-link').cloneNode(true);
-    screen.append(link);
-    screen.querySelector('button').addEventListener('click', () => screen.close());
-    screen.addEventListener('click', event => {
-      if (event.target === screen) screen.close();
-    });
-    screen.addEventListener('close', () => {
-      video.pause();
-      player.prepend(video);
-      preview();
-      start.focus({preventScroll:true});
-    });
-  }
-  start.addEventListener('click', () => {
-    if (expand) {
-      screen.insertBefore(video, screen.querySelector('a'));
-      screen.showModal();
-    }
-    showControls();
-    video.focus({preventScroll:true});
-    video.play().catch(showControls);
   });
-  video.addEventListener('play', showControls);
 }
