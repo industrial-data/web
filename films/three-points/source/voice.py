@@ -17,11 +17,19 @@ for i,line in enumerate(open('story.txt')):
  k,s,pause=line.strip().split('|')
  txt=s.replace("A I","AI").replace("sixty-seven","sixty seven").replace("fifty-three","fifty three").replace("twenty-three","twenty three").replace("sixty-six","sixty six").replace("seventy-six","seventy six")
  speed=({'E':.985,'T':.994,'M':.972}[k]+.012*np.sin(i*3.4)) if len(s)>20 else .945
+ if i==69:speed=1.185
  key=hashlib.sha256((txt+k+str(speed)).encode()).hexdigest()[:9]
  name=f'takes/{i:02}-{key}.wav'
  if not os.path.exists(name):
   wave,sr=model.create(txt,voice=cast[k],speed=float(speed),lang="en-gb" if k=='M' else 'en-us')
   ix=np.flatnonzero(abs(wave)>.001);wave=wave[max(0,ix[0]-1440):ix[-1]+2100]
+  if key=='f1ddb3790':
+   # Tighten the two breaths to fit the same take before the Short's credits.
+   for start,stop in [(2.978,3.151),(1.76,1.914)]:
+    a,b=round(start*sr),round(stop*sr)
+    ramp=np.linspace(0,1,192)
+    wave=np.concatenate([wave[:a],wave[a:a+192]*(1-ramp)+wave[b:b+192]*ramp,wave[b+192:]])
+   wave=wave[400:-720]
   wavfile.write(name,sr,wave.astype('float32'))
  else:sr,wave=wavfile.read(name)
  L=len(wave)/sr

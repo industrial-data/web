@@ -1,0 +1,36 @@
+Tom, el rendimiento/de la destilación|ha bajado tres puntos.
+¿Lo han comprobado?
+Dos veces.
+Si el viernes no/mantenemos el 70 %,|cierran la planta.
+El lunes, mi hija/empieza aquí|de aprendiz.
+Pues manos a la obra.
+23 sensores./¿Por dónde empezamos?
+Una regresión lineal.
+No capta el máximo.|Más caudal ayuda/y luego perjudica.
+No es lineal./Probemos con IA.
+¿Qué tipo de IA?
+Aprendizaje automático.|Un bosque aleatorio/detecta esos patrones.
+Los ha puntuado todos.|¿Dónde ponemos el corte?
+Añade otro sensor.
+Elena, son las dos/de la mañana.
+Invéntatelo./Solo ruido.
+Repite la prueba./¿Qué supera al ruido?
+Temperatura y caudal.
+Genial. ¿Cómo explico|400 árboles/al equipo de turno?
+Enséñales uno.
+Temperatura baja,/caudal intermedio.|Ahí está el óptimo.
+Espera. Misma rama,|datos casi idénticos.|Tres puntos de diferencia.
+¿Estaba la columna/en régimen estacionario?
+Mira la presión.|En la segunda/cayó un 8 %.
+Añade la magnitud/del cambio|a la red neuronal.
+En la prueba, el error/bajó un tercio.
+Se prevé un 70,7 %.
+¿Te jugarías la planta/a esa cifra?
+La planta, no./Una prueba, sí.
+70,4 %.|Pureza en regla y menos/vapor por tonelada.
+¿Y el cierre?
+Cancelado.|Dile a tu hija que/nos vemos el lunes.
+Ya hacíamos esto|mucho antes de llamarlo/inteligencia artificial.
+¿Ajustar correlaciones/a los datos?|Lo vimos en el primer/curso de diseño.
+Eso es. Ahora, con/la IA industrial,|podemos optimizar/todo el proceso.
+Y el ingeniero de procesos/siempre debe preguntar|y tomar decisiones/seguras.

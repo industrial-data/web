@@ -1,4 +1,7 @@
 const fs=require('fs'),{createCanvas,ImageData}=require('@napi-rs/canvas'),{spawn}=require('child_process'),{once}=require('events')
+const spanish=process.env.FILM_LANG==='es'
+const labels=spanish?require('./labels.json'):null
+if(spanish)require('../fonts.cjs')
 const W=1080,H=1920,F=24,cv=createCanvas(W,H),c=cv.getContext('2d'),cut=process.argv[2]==='frames'
 const edl=require('./cuts.json'),cues=require('./cues.json'),data=require('../graph/res.json'),fit=require('../graph/fit.json'),series=require('../graph/series.json'),r0=require('../graph/rank0.json'),r1=require('../graph/rank1.json')
 const {round,floor,max,min,abs,cos,sin,PI,pow,exp,log,sqrt}=Math,sat=x=>min(1,max(0,x)),mix=(x,y,p)=>x+(y-x)*p,e=t=>sat(t)**2*(3-2*sat(t)),out=x=>1-(1-sat(x))**3,frac=x=>x-floor(x),rand=i=>frac(35719.217*sin(i*31.7+48.19))
@@ -7,6 +10,13 @@ const save=()=>c.save(),back=()=>c.restore()
 let t=0,k=0
 function fade(p,fn){if(p<=.001)return;save();c.globalAlpha*=sat(p);fn();back()}
 function type(s,x,y,size,fill=white,al='left',font='Inter',b=true,tracking=0,mw=874){
+ if(spanish){
+   s=labels[s]??String(s).replace(/^VapourPressure$/,'P. vapor').replace(/^PressureC/,'PresiónC').replace(/^FlowC/,'CaudalC')
+   if(/^[+−-]?\d/.test(s))s=s.replace(/(\d)\.(\d)/g,'$1,$2').replace(/(\d)%/g,'$1 %')
+   font=font==='DM Mono'?'Mono':b?'Fuerte':'Normal'
+   if(s==='Rendimiento')mw=310
+   if(s==='Cambio de')mw=215
+ }
  c.font=(b?'bold ':'')+size+'px "'+font+'"';c.textAlign=al;c.textBaseline='middle'
  c.letterSpacing=tracking+'px';c.fillStyle=fill;c.fillText(s,x,y,mw)}
 const mono=(s,x,y,sz=32,col=gray,al='left',space=1,mw=840)=>type(s,x,y,sz,col,al,'DM Mono',false,space,mw)
@@ -161,7 +171,7 @@ function caption(){
  rect(88,loc-3,42,6,co)
  cap(who+alt,153,loc,30,co,'left',3.3,747)
  let size=61
- c.font='bold '+size+'px "Inter"';c.letterSpacing='-1.45px'
+ c.font='bold '+size+'px "'+(spanish?'Fuerte':'Inter')+'"';c.letterSpacing='-1.45px'
  let ratio=max(...lines.map(v=>c.measureText(v).width))/823
  size/=max(1,ratio)
  for(let i=0;i<lines.length;i++)type(lines[i],82,loc+83+i*75,size,white,'left','Inter',true,-1.45,830)
@@ -301,12 +311,14 @@ function ending(x,L){
  cap('AN INDUSTRIAL AI FILM',87,343,32,ice,'left',5)
  big('THREE POINTS',79,505,142,white)
  rect(88,654,174,6,amber)
+ cap('IndustrialData.org',298,657,50,amber,'left',1,620)
  let lines=['Industrial AI gives','process engineers a','faster way to trace','problems, protect','people and cut waste.']
  for(let [i,s] of lines.entries())disp(s,84,790+i*95,76,white,'left',830)
  mono('FICTIONAL PLANT AND TRIAL',89,1340,31,amber,'left',2)
  })
  fade(e((x-6.02)/.46),()=>{
  cap('THREE POINTS',84,237,29,ice,'left',5)
+ cap('IndustrialData.org',914,237,36,white,'right',.5,403)
  disp('The research',81,344,86,white)
  line(86,430,913,430,'#a2c2d584',2)
  function ref(y,by,ttl,journal,doi){

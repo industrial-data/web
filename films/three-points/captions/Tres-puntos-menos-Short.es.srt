@@ -1,0 +1,215 @@
+1
+00:00:00,175 --> 00:00:01,970
+Tom, el rendimiento de la destilación
+
+2
+00:00:01,970 --> 00:00:03,373
+ha bajado tres puntos.
+
+3
+00:00:03,391 --> 00:00:04,663
+¿Lo han comprobado?
+
+4
+00:00:04,681 --> 00:00:05,746
+Dos veces.
+
+5
+00:00:05,764 --> 00:00:08,440
+Si el viernes no mantenemos el 70 %,
+
+6
+00:00:08,440 --> 00:00:10,118
+cierran la planta.
+
+7
+00:00:10,136 --> 00:00:12,020
+El lunes, mi hija empieza aquí
+
+8
+00:00:12,020 --> 00:00:13,254
+de aprendiz.
+
+9
+00:00:13,272 --> 00:00:15,053
+Pues manos a la obra.
+
+10
+00:00:15,071 --> 00:00:17,538
+23 sensores. ¿Por dónde empezamos?
+
+11
+00:00:17,556 --> 00:00:19,135
+Una regresión lineal.
+
+12
+00:00:19,153 --> 00:00:20,370
+No capta el máximo.
+
+13
+00:00:20,370 --> 00:00:22,267
+Más caudal ayuda y luego perjudica.
+
+14
+00:00:22,285 --> 00:00:24,468
+No es lineal. Probemos con IA.
+
+15
+00:00:24,486 --> 00:00:25,915
+¿Qué tipo de IA?
+
+16
+00:00:25,933 --> 00:00:27,430
+Aprendizaje automático.
+
+17
+00:00:27,430 --> 00:00:29,941
+Un bosque aleatorio detecta esos patrones.
+
+18
+00:00:29,959 --> 00:00:31,190
+Los ha puntuado todos.
+
+19
+00:00:31,190 --> 00:00:32,646
+¿Dónde ponemos el corte?
+
+20
+00:00:32,664 --> 00:00:34,077
+Añade otro sensor.
+
+21
+00:00:34,095 --> 00:00:35,965
+Elena, son las dos de la mañana.
+
+22
+00:00:35,983 --> 00:00:38,127
+Invéntatelo. Solo ruido.
+
+23
+00:00:38,145 --> 00:00:40,459
+Repite la prueba. ¿Qué supera al ruido?
+
+24
+00:00:40,477 --> 00:00:42,390
+Temperatura y caudal.
+
+25
+00:00:42,408 --> 00:00:43,840
+Genial. ¿Cómo explico
+
+26
+00:00:43,840 --> 00:00:46,247
+400 árboles al equipo de turno?
+
+27
+00:00:46,265 --> 00:00:47,455
+Enséñales uno.
+
+28
+00:00:47,473 --> 00:00:49,620
+Temperatura baja, caudal intermedio.
+
+29
+00:00:49,620 --> 00:00:50,742
+Ahí está el óptimo.
+
+30
+00:00:50,760 --> 00:00:52,160
+Espera. Misma rama,
+
+31
+00:00:52,160 --> 00:00:53,550
+datos casi idénticos.
+
+32
+00:00:53,550 --> 00:00:55,070
+Tres puntos de diferencia.
+
+33
+00:00:55,088 --> 00:00:57,507
+¿Estaba la columna en régimen estacionario?
+
+34
+00:00:57,525 --> 00:00:58,700
+Mira la presión.
+
+35
+00:00:58,700 --> 00:01:00,969
+En la segunda cayó un 8 %.
+
+36
+00:01:00,987 --> 00:01:02,610
+Añade la magnitud del cambio
+
+37
+00:01:02,610 --> 00:01:03,977
+a la red neuronal.
+
+38
+00:01:03,995 --> 00:01:06,671
+En la prueba, el error bajó un tercio.
+
+39
+00:01:06,689 --> 00:01:09,628
+Se prevé un 70,7 %.
+
+40
+00:01:09,646 --> 00:01:11,947
+¿Te jugarías la planta a esa cifra?
+
+41
+00:01:11,965 --> 00:01:14,585
+La planta, no. Una prueba, sí.
+
+42
+00:01:14,603 --> 00:01:16,720
+70,4 %.
+
+43
+00:01:16,720 --> 00:01:18,848
+Pureza en regla y menos vapor por tonelada.
+
+44
+00:01:18,866 --> 00:01:20,627
+¿Y el cierre?
+
+45
+00:01:20,645 --> 00:01:21,580
+Cancelado.
+
+46
+00:01:21,580 --> 00:01:23,865
+Dile a tu hija que nos vemos el lunes.
+
+47
+00:01:23,883 --> 00:01:25,260
+Ya hacíamos esto
+
+48
+00:01:25,260 --> 00:01:27,725
+mucho antes de llamarlo inteligencia artificial.
+
+49
+00:01:27,743 --> 00:01:29,720
+¿Ajustar correlaciones a los datos?
+
+50
+00:01:29,720 --> 00:01:31,881
+Lo vimos en el primer curso de diseño.
+
+51
+00:01:31,899 --> 00:01:34,910
+Eso es. Ahora, con la IA industrial,
+
+52
+00:01:34,910 --> 00:01:37,346
+podemos optimizar todo el proceso.
+
+53
+00:01:37,364 --> 00:01:39,880
+Y el ingeniero de procesos siempre debe preguntar
+
+54
+00:01:39,880 --> 00:01:41,427
+y tomar decisiones seguras.

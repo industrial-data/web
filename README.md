@@ -6,7 +6,12 @@ The homepage and article navigation follow the review, the September 2022 chapte
 
 ## Three Points
 
-[Watch or rebuild Three Points](films/three-points/README.md) in widescreen or as a credited YouTube Short. The project includes the editable scenes, scripts, captions, preview MP4s and a verified restore command for the original masters, voice takes, audio stems and 3D models. Keep the separate `three-points-media` branch available for future restores.
+| Language | Film · 4:40 | Vertical Short · 1:57 |
+| --- | --- | --- |
+| English | [Three Points](films/three-points/watch/widescreen.mp4) | [Watch the Short](films/three-points/watch/short.mp4) |
+| Español de España | [Tres puntos menos](films/three-points/watch/widescreen-es.mp4) | [Ver el corto](films/three-points/watch/short-es.mp4) |
+
+The [film project](films/three-points/README.md) includes the editable scenes, scripts, captions and rebuild instructions. Keep the separate `three-points-media` branch available for restoring the original English masters, takes, audio stems and 3D models.
 
 ## GitHub Pages
 

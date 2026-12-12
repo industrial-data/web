@@ -104,7 +104,11 @@ function scene(fx,x,L){
  switch(fx){
  case 'quay':fade(ft(x,0,L),()=>{label('East Quay','DISTILLATION   /   SUNDAY   23.48')});break
  case 'elena':fade(ft(x,0,L),()=>label('Elena Marín','PROCESS ENGINEER'));break
- case 'title':rect(0,0,W,H,'#01081380');fade(ft(x,0,L,.77),()=>{color('THREE POINTS',960,378,135,white,'center',head,true,13+2*x);cap('A N   I N D U S T R I A L   A I   F I L M',960,519,22,gold,'center',3)});break
+ case 'title':rect(0,0,W,H,'#01081380');fade(ft(x,0,L,.77),()=>{
+ color('THREE POINTS',960,378,135,white,'center',head,true,13+2*x)
+ cap('A N   I N D U S T R I A L   A I   F I L M',960,519,22,gold,'center',3)
+ cap('IndustrialData.org',960,622,42,white,'center',1)
+ });break
  case 'ruth':fade(ft(x,0,L,.39),()=>label('Ruth Shaw','PLANT MANAGER   /   OFF CAMERA'));break
  case 'tom':fade(ft(x,0,L),()=>label('Tom Ellis','SENIOR PROCESS ENGINEER',true));break
  case 'opening':fade(ft(x,0,L,.39),()=>opening(x));break
@@ -317,6 +321,7 @@ function finish(fx,x,L){
  case 'end':fade(ft(x,0,L,.81),()=>{
  ramp(0,0,1794,0,'#020a11f7','#00071774')
  cap('THREE POINTS',118,144,25,gold,'left',6)
+ cap('IndustrialData.org',1803,144,36,white,'right',1)
  display('Industrial AI gives process engineers',115,273,72)
  display('a faster way to trace problems,',115,366,72)
  display('protect people and cut waste.',115,459,72)

@@ -33,4 +33,4 @@ M|Three shifts. Seventy point four percent. On spec. Less steam per tonne.|.38
 66|.19
 67|.21
 T|Same idea. Now we can use industrial AI to optimize the whole process.|.22
-E|And it still takes an engineer to ask what happened before the sample.|1.55
+69|1.55

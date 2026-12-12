@@ -1,0 +1,77 @@
+TRES PUNTOS MENOS
+Guion de doblaje en español de España  ·  04:40
+
+Elena Marín  ·  Ingeniera de procesos
+Tom Ellis  ·  Ingeniero sénior de procesos
+Ruth Shaw  ·  Directora de planta
+
+00:00:01,50   Elena Marín        ¿Tom? Soy Elena. Estoy en la columna.
+00:00:04,93   Tom Ellis          ¿Ha llamado el laboratorio?
+00:00:06,50   Elena Marín        Han repetido el análisis.
+00:00:08,16   Tom Ellis          ¿Y bien?
+00:00:09,61   Elena Marín        67,14.
+00:00:11,99   Tom Ellis          Tres puntos menos.
+00:00:14,47   Elena Marín        Ya lo veo.
+00:00:20,08   Ruth Shaw          Elena, Tom. Cerrad la puerta, por favor.
+00:00:23,18   Ruth Shaw          El rendimiento lleva una semana dando bandazos. Ahora se ha estabilizado.
+00:00:27,32   Elena Marín        Y a este nivel perdemos dinero.
+00:00:29,47   Ruth Shaw          Necesitamos un 70 % para cubrir costes. Si no lo mantenemos, cierran la planta.
+00:00:35,49   Tom Ellis          ¿Cuándo lo deciden?
+00:00:37,31   Ruth Shaw          El viernes. Puedo conseguiros una prueba.
+00:00:40,58   Tom Ellis          El lunes, mi hija empieza aquí de aprendiz.
+00:00:44,41   Elena Marín        Pues habrá que ponerse a trabajar.
+00:00:47,84   Tom Ellis          Composición de la alimentación, vapor, reflujo… ¿Por dónde empezamos?
+00:00:52,13   Elena Marín        Por el histórico de planta. Crucemos cada análisis con los datos de la columna de ese día.
+00:00:58,22   Tom Ellis          253 muestras. 23 señales.
+00:01:02,53   Elena Marín        Empecemos por lo más sencillo. Una regresión lineal.
+00:01:06,72   Tom Ellis          La recta apenas se mueve y el rendimiento sube y baja varios puntos.
+00:01:11,93   Elena Marín        Mira el caudal. Hasta aquí, aumentarlo ayuda. Luego perjudica.
+00:01:16,64   Tom Ellis          Con una sola pendiente, los dos efectos se anulan.
+00:01:20,20   Elena Marín        Exacto. No es lineal. ¿Y si usamos inteligencia artificial para buscar esas combinaciones?
+00:01:26,10   Tom Ellis          ¿De qué tipo?
+00:01:28,02   Elena Marín        Aprendizaje automático. Hay una técnica que se llama bosque aleatorio.
+00:01:32,68   Elena Marín        Construye cientos de árboles de decisión. Cada uno usa una muestra distinta de los datos.
+00:01:38,40   Tom Ellis          ¿Podemos detectar rectas, curvas e incluso efectos que dependen de otro sensor?
+00:01:44,09   Elena Marín        Sí. Y en muy poco tiempo.
+00:01:47,13   Tom Ellis          Cada señal tiene su puntuación. ¿Dónde ponemos el corte?
+00:01:51,10   Elena Marín        Añade otro sensor.
+00:01:52,85   Tom Ellis          Elena, son las dos de la mañana.
+00:01:55,13   Elena Marín        Invéntatelo.
+00:01:56,92   Elena Marín        Una columna de números al azar. Sabemos que no aporta información sobre la planta.
+00:02:01,76   Tom Ellis          Vuelve a entrenar el bosque. A ver qué supera al ruido.
+00:02:05,96   Elena Marín        Temperatura y caudal. Mira qué diferencia.
+00:02:09,19   Tom Ellis          Genial. ¿Y cómo le explico 400 árboles al equipo de turno?
+00:02:13,36   Elena Marín        Enséñales uno.
+00:02:15,09   Elena Marín        Un árbol sencillo nos da una pista. Primero, separamos los datos por temperatura.
+00:02:20,15   Tom Ellis          Por debajo de 66,5 grados, gana el caudal intermedio.
+00:02:24,89   Elena Marín        Un 70,65 % de media.
+00:02:28,09   Tom Ellis          Ahí está el punto óptimo. Voy a avisar al turno.
+00:02:31,68   Elena Marín        Tom. Espera.
+00:02:34,26   Elena Marín        Estas dos muestras caen en la misma rama.
+00:02:37,09   Tom Ellis          Medio grado de diferencia y casi el mismo caudal.
+00:02:40,54   Elena Marín        Y ahí están los tres puntos.
+00:02:43,25   Tom Ellis          Dábamos por hecho que la columna siempre estaba en régimen estacionario.
+00:02:48,15   Tom Ellis          ¿Qué pasaba justo antes de que tomaran esas muestras?
+00:02:51,99   Elena Marín        Abre el histórico de presión.
+00:02:54,44   Elena Marín        Ahí. En la primera apenas cambió. En la otra, la presión cayó un 8 %.
+00:03:00,11   Tom Ellis          Una lectura no basta. ¿Cuánto cambió la presión?
+00:03:04,92   Elena Marín        Añadamos la magnitud del cambio, suba o baje. Y ajustemos una red neuronal pequeña.
+00:03:10,56   Tom Ellis          Compárala con la misma red usando solo temperatura y caudal.
+00:03:15,02   Elena Marín        Dejé las últimas 76 muestras fuera del entrenamiento. Probemos con ellas.
+00:03:20,79   Tom Ellis          El error baja más de un tercio.
+00:03:23,49   Elena Marín        Con la presión estable, el modelo predice un 70,7 % en esta zona.
+00:03:28,71   Ruth Shaw          ¿Te jugarías la planta a esa cifra?
+00:03:31,60   Elena Marín        La planta, no. Una prueba, sí.
+00:03:34,51   Tom Ellis          Revisaremos las oscilaciones de presión con los operadores, sin salirnos de los límites autorizados.
+00:03:40,55   Elena Marín        Y vigilaremos la pureza, la alimentación y el vapor. Si gastamos más energía, de poco sirve.
+00:03:47,42   Ruth Shaw          Autorizo la prueba.
+00:03:52,21   Tom Ellis          ¿Elena? Llaman del laboratorio.
+00:03:55,10   Elena Marín        Adelante.
+00:03:57,31   Ruth Shaw          Tres turnos seguidos. Rendimiento medio del 70,4 %.
+00:04:01,80   Ruth Shaw          Pureza en regla. Menos alimentación y vapor por tonelada.
+00:04:05,95   Tom Ellis          ¿Y el cierre?
+00:04:08,88   Ruth Shaw          Cancelado. Dile a tu hija que nos vemos el lunes.
+00:04:13,77   Tom Ellis          Ya hacíamos esto mucho antes de llamarlo inteligencia artificial.
+00:04:18,02   Elena Marín        ¿Ajustar correlaciones a los datos? Lo vimos en el primer curso de diseño.
+00:04:22,39   Tom Ellis          Ahora buscamos esas relaciones en los datos de toda la planta.
+00:04:26,77   Elena Marín        Y el ingeniero de procesos siempre debe preguntar y tomar decisiones seguras.

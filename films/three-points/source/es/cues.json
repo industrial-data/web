@@ -1,0 +1,566 @@
+[
+ [
+  1.442,
+  4.4405,
+  "E",
+  "¿Tom? Soy Elena. Estoy en la columna."
+ ],
+ [
+  4.8740000000000006,
+  6.388,
+  "T",
+  "¿Ha llamado el laboratorio?"
+ ],
+ [
+  6.445,
+  8.047,
+  "E",
+  "Han repetido el análisis."
+ ],
+ [
+  8.104000000000001,
+  9.262,
+  "T",
+  "¿Y bien?"
+ ],
+ [
+  9.552,
+  11.569083333333333,
+  "E",
+  "67,14."
+ ],
+ [
+  11.933,
+  13.488916666666666,
+  "T",
+  "Tres puntos menos."
+ ],
+ [
+  14.42,
+  15.578,
+  "E",
+  "Ya lo veo."
+ ],
+ [
+  20.03,
+  23.065541666666668,
+  "M",
+  "Elena, Tom. Cerrad la puerta, por favor."
+ ],
+ [
+  23.128,
+  25.63,
+  "M",
+  "El rendimiento lleva una semana dando bandazos."
+ ],
+ [
+  25.63,
+  27.209000000000003,
+  "M",
+  "Ahora se ha estabilizado."
+ ],
+ [
+  27.266000000000002,
+  29.088875,
+  "E",
+  "Y a este nivel perdemos dinero."
+ ],
+ [
+  29.413,
+  32.514,
+  "M",
+  "Necesitamos un 70 % para cubrir costes."
+ ],
+ [
+  32.514,
+  35.381,
+  "M",
+  "Si no lo mantenemos, cierran la planta."
+ ],
+ [
+  35.438,
+  36.74166666666667,
+  "T",
+  "¿Cuándo lo deciden?"
+ ],
+ [
+  37.259,
+  39.960708333333336,
+  "M",
+  "El viernes. Puedo conseguiros una prueba."
+ ],
+ [
+  40.528,
+  43.61358333333333,
+  "T",
+  "El lunes, mi hija empieza aquí de aprendiz."
+ ],
+ [
+  44.353,
+  46.273903954802265,
+  "E",
+  "Pues habrá que ponerse a trabajar."
+ ],
+ [
+  47.783,
+  50.618,
+  "T",
+  "Composición de la alimentación, vapor, reflujo…"
+ ],
+ [
+  50.618,
+  51.910333333333334,
+  "T",
+  "¿Por dónde empezamos?"
+ ],
+ [
+  52.079,
+  53.83,
+  "E",
+  "Por el histórico de planta."
+ ],
+ [
+  53.83,
+  57.16374576271186,
+  "E",
+  "Crucemos cada análisis con los datos de la columna de ese día."
+ ],
+ [
+  58.171,
+  61.558125,
+  "T",
+  "253 muestras. 23 señales."
+ ],
+ [
+  62.477,
+  65.73966666666666,
+  "E",
+  "Empecemos por lo más sencillo. Una regresión lineal."
+ ],
+ [
+  66.669,
+  68.035,
+  "T",
+  "La recta apenas se mueve"
+ ],
+ [
+  68.035,
+  70.51080790960452,
+  "T",
+  "y el rendimiento sube y baja varios puntos."
+ ],
+ [
+  71.877,
+  74.77,
+  "E",
+  "Mira el caudal. Hasta aquí, aumentarlo ayuda."
+ ],
+ [
+  74.77,
+  76.11095833333333,
+  "E",
+  "Luego perjudica."
+ ],
+ [
+  76.586,
+  79.63045833333334,
+  "T",
+  "Con una sola pendiente, los dos efectos se anulan."
+ ],
+ [
+  80.151,
+  81.89,
+  "E",
+  "Exacto. No es lineal."
+ ],
+ [
+  81.89,
+  83.93,
+  "E",
+  "¿Y si usamos inteligencia artificial"
+ ],
+ [
+  83.93,
+  85.74483333333333,
+  "E",
+  "para buscar esas combinaciones?"
+ ],
+ [
+  86.05,
+  87.208,
+  "T",
+  "¿De qué tipo?"
+ ],
+ [
+  87.963,
+  89.47,
+  "E",
+  "Aprendizaje automático."
+ ],
+ [
+  89.47,
+  92.00275,
+  "E",
+  "Hay una técnica que se llama bosque aleatorio."
+ ],
+ [
+  92.63099999999999,
+  94.88,
+  "E",
+  "Construye cientos de árboles de decisión."
+ ],
+ [
+  94.88,
+  97.6592485875706,
+  "E",
+  "Cada uno usa una muestra distinta de los datos."
+ ],
+ [
+  98.34299999999999,
+  99.974,
+  "T",
+  "¿Podemos detectar rectas, curvas"
+ ],
+ [
+  99.974,
+  102.81304166666666,
+  "T",
+  "e incluso efectos que dependen de otro sensor?"
+ ],
+ [
+  104.03399999999999,
+  105.87970833333333,
+  "E",
+  "Sí. Y en muy poco tiempo."
+ ],
+ [
+  107.077,
+  110.75200000000001,
+  "T",
+  "Cada señal tiene su puntuación. ¿Dónde ponemos el corte?"
+ ],
+ [
+  111.04799999999999,
+  112.47087499999999,
+  "E",
+  "Añade otro sensor."
+ ],
+ [
+  112.8,
+  115.02000000000001,
+  "T",
+  "Elena, son las dos de la mañana."
+ ],
+ [
+  115.077,
+  116.235,
+  "E",
+  "Invéntatelo."
+ ],
+ [
+  116.869,
+  118.589,
+  "E",
+  "Una columna de números al azar."
+ ],
+ [
+  118.589,
+  121.50176836158192,
+  "E",
+  "Sabemos que no aporta información sobre la planta."
+ ],
+ [
+  121.70599999999999,
+  124.81334463276835,
+  "T",
+  "Vuelve a entrenar el bosque. A ver qué supera al ruido."
+ ],
+ [
+  125.90899999999999,
+  128.73058333333333,
+  "E",
+  "Temperatura y caudal. Mira qué diferencia."
+ ],
+ [
+  129.132,
+  133.01749999999998,
+  "T",
+  "Genial. ¿Y cómo le explico 400 árboles al equipo de turno?"
+ ],
+ [
+  133.309,
+  134.54908333333333,
+  "E",
+  "Enséñales uno."
+ ],
+ [
+  135.038,
+  137.044,
+  "E",
+  "Un árbol sencillo nos da una pista."
+ ],
+ [
+  137.044,
+  139.85475,
+  "E",
+  "Primero, separamos los datos por temperatura."
+ ],
+ [
+  140.096,
+  144.04516666666666,
+  "T",
+  "Por debajo de 66,5 grados, gana el caudal intermedio."
+ ],
+ [
+  144.836,
+  147.79012500000002,
+  "E",
+  "Un 70,65 % de media."
+ ],
+ [
+  148.038,
+  150.83575,
+  "T",
+  "Ahí está el punto óptimo. Voy a avisar al turno."
+ ],
+ [
+  151.624,
+  153.01129166666666,
+  "E",
+  "Tom. Espera."
+ ],
+ [
+  154.20600000000002,
+  156.53166666666667,
+  "E",
+  "Estas dos muestras caen en la misma rama."
+ ],
+ [
+  157.038,
+  159.83575,
+  "T",
+  "Medio grado de diferencia y casi el mismo caudal."
+ ],
+ [
+  160.489,
+  162.33470833333334,
+  "E",
+  "Y ahí están los tres puntos."
+ ],
+ [
+  163.198,
+  164.96,
+  "T",
+  "Dábamos por hecho que la columna"
+ ],
+ [
+  164.96,
+  167.2657966101695,
+  "T",
+  "siempre estaba en régimen estacionario."
+ ],
+ [
+  168.092,
+  171.08635028248588,
+  "T",
+  "¿Qué pasaba justo antes de que tomaran esas muestras?"
+ ],
+ [
+  171.93200000000002,
+  173.68629166666668,
+  "E",
+  "Abre el histórico de presión."
+ ],
+ [
+  174.382,
+  176.533,
+  "E",
+  "Ahí. En la primera apenas cambió."
+ ],
+ [
+  176.533,
+  179.255875,
+  "E",
+  "En la otra, la presión cayó un 8 %."
+ ],
+ [
+  180.06,
+  182.91254166666667,
+  "T",
+  "Una lectura no basta. ¿Cuánto cambió la presión?"
+ ],
+ [
+  184.87,
+  187.704,
+  "E",
+  "Añadamos la magnitud del cambio, suba o baje."
+ ],
+ [
+  187.704,
+  190.06383333333332,
+  "E",
+  "Y ajustemos una red neuronal pequeña."
+ ],
+ [
+  190.505,
+  193.89483050847457,
+  "T",
+  "Compárala con la misma red usando solo temperatura y caudal."
+ ],
+ [
+  194.963,
+  198.21,
+  "E",
+  "Dejé las últimas 76 muestras fuera del entrenamiento."
+ ],
+ [
+  198.21,
+  199.69979166666664,
+  "E",
+  "Probemos con ellas."
+ ],
+ [
+  200.732,
+  202.48341242937852,
+  "T",
+  "El error baja más de un tercio."
+ ],
+ [
+  203.43800000000002,
+  204.91,
+  "E",
+  "Con la presión estable,"
+ ],
+ [
+  204.91,
+  208.10620833333334,
+  "E",
+  "el modelo predice un 70,7 % en esta zona."
+ ],
+ [
+  208.65200000000002,
+  210.89004166666666,
+  "M",
+  "¿Te jugarías la planta a esa cifra?"
+ ],
+ [
+  211.542,
+  214.17616666666666,
+  "E",
+  "La planta, no. Una prueba, sí."
+ ],
+ [
+  214.46,
+  216.57,
+  "T",
+  "Revisaremos las oscilaciones de presión"
+ ],
+ [
+  216.57,
+  220.1097175141243,
+  "T",
+  "con los operadores, sin salirnos de los límites autorizados."
+ ],
+ [
+  220.499,
+  223.571,
+  "E",
+  "Y vigilaremos la pureza, la alimentación y el vapor."
+ ],
+ [
+  223.571,
+  226.25279166666667,
+  "E",
+  "Si gastamos más energía, de poco sirve."
+ ],
+ [
+  227.363,
+  228.89012499999998,
+  "M",
+  "Autorizo la prueba."
+ ],
+ [
+  232.156,
+  234.65220833333333,
+  "T",
+  "¿Elena? Llaman del laboratorio."
+ ],
+ [
+  235.048,
+  236.206,
+  "E",
+  "Adelante."
+ ],
+ [
+  237.256,
+  241.68358333333333,
+  "M",
+  "Tres turnos seguidos. Rendimiento medio del 70,4 %."
+ ],
+ [
+  241.747,
+  245.41308333333333,
+  "M",
+  "Pureza en regla. Menos alimentación y vapor por tonelada."
+ ],
+ [
+  245.898,
+  247.05599999999998,
+  "T",
+  "¿Y el cierre?"
+ ],
+ [
+  248.826,
+  252.25716666666665,
+  "M",
+  "Cancelado. Dile a tu hija que nos vemos el lunes."
+ ],
+ [
+  253.715,
+  255.29,
+  "T",
+  "Ya hacíamos esto mucho antes"
+ ],
+ [
+  255.29,
+  257.3873163841808,
+  "T",
+  "de llamarlo inteligencia artificial."
+ ],
+ [
+  257.967,
+  259.9,
+  "E",
+  "¿Ajustar correlaciones a los datos?"
+ ],
+ [
+  259.9,
+  262.23524999999995,
+  "E",
+  "Lo vimos en el primer curso de diseño."
+ ],
+ [
+  262.334,
+  263.98,
+  "T",
+  "Ahora buscamos esas relaciones"
+ ],
+ [
+  263.98,
+  265.83682485875704,
+  "T",
+  "en los datos de toda la planta."
+ ],
+ [
+  266.718,
+  269.35,
+  "E",
+  "Y el ingeniero de procesos siempre debe preguntar"
+ ],
+ [
+  269.35,
+  271.275,
+  "E",
+  "y tomar decisiones seguras."
+ ]
+]

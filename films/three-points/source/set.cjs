@@ -72,6 +72,7 @@ for(let i=0;i<170;i++)light(rand()*300-150,1+rand()*10,-104-rand()*45,choose([ho
 save('yard')}
 if(process.argv.includes('yard'))site();
 function texture(){
+if(process.argv.includes('--es'))return require('./screens.cjs')(rand,choose)
 const cv=createCanvas(3072,3072),p=cv.getContext('2d');
 for(let h=0;h<16;h++){
 p.save();p.translate(h%4*768,Math.floor(h/4)*768);p.scale(1,768/432);p.beginPath();p.rect(0,0,768,432);p.clip();

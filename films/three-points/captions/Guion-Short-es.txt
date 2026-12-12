@@ -1,0 +1,46 @@
+TRES PUNTOS MENOS  ·  VERSIÓN VERTICAL
+Guion de doblaje en español de España  ·  01:57
+
+Elena Marín  ·  Ingeniera de procesos
+Tom Ellis  ·  Ingeniero sénior de procesos
+Ruth Shaw  ·  Directora de planta
+
+00:00:00,23   Elena Marín        Tom, el rendimiento de la destilación ha bajado tres puntos.
+00:00:03,44   Tom Ellis          ¿Lo han comprobado?
+00:00:04,73   Elena Marín        Dos veces.
+00:00:05,81   Ruth Shaw          Si el viernes no mantenemos el 70 %, cierran la planta.
+00:00:10,19   Tom Ellis          El lunes, mi hija empieza aquí de aprendiz.
+00:00:13,32   Elena Marín        Pues manos a la obra.
+00:00:15,12   Tom Ellis          23 sensores. ¿Por dónde empezamos?
+00:00:17,61   Elena Marín        Una regresión lineal.
+00:00:19,20   Tom Ellis          No capta el máximo. Más caudal ayuda y luego perjudica.
+00:00:22,34   Elena Marín        No es lineal. Probemos con IA.
+00:00:24,54   Tom Ellis          ¿Qué tipo de IA?
+00:00:25,98   Elena Marín        Aprendizaje automático. Un bosque aleatorio detecta esos patrones.
+00:00:30,01   Tom Ellis          Los ha puntuado todos. ¿Dónde ponemos el corte?
+00:00:32,71   Elena Marín        Añade otro sensor.
+00:00:34,15   Tom Ellis          Elena, son las dos de la mañana.
+00:00:36,03   Elena Marín        Invéntatelo. Solo ruido.
+00:00:38,20   Tom Ellis          Repite la prueba. ¿Qué supera al ruido?
+00:00:40,53   Elena Marín        Temperatura y caudal.
+00:00:42,46   Tom Ellis          Genial. ¿Cómo explico 400 árboles al equipo de turno?
+00:00:46,32   Elena Marín        Enséñales uno.
+00:00:47,52   Tom Ellis          Temperatura baja, caudal intermedio. Ahí está el óptimo.
+00:00:50,81   Elena Marín        Espera. Misma rama, datos casi idénticos. Tres puntos de diferencia.
+00:00:55,14   Tom Ellis          ¿Estaba la columna en régimen estacionario?
+00:00:57,58   Elena Marín        Mira la presión. En la segunda cayó un 8 %.
+00:01:01,04   Tom Ellis          Añade la magnitud del cambio a la red neuronal.
+00:01:04,05   Elena Marín        En la prueba, el error bajó un tercio.
+00:01:06,74   Elena Marín        Se prevé un 70,7 %.
+00:01:09,70   Ruth Shaw          ¿Te jugarías la planta a esa cifra?
+00:01:12,02   Elena Marín        La planta, no. Una prueba, sí.
+00:01:14,65   Ruth Shaw          70,4 %. Pureza en regla y menos vapor por tonelada.
+00:01:18,92   Tom Ellis          ¿Y el cierre?
+00:01:20,70   Ruth Shaw          Cancelado. Dile a tu hija que nos vemos el lunes.
+00:01:23,93   Tom Ellis          Ya hacíamos esto mucho antes de llamarlo inteligencia artificial.
+00:01:27,79   Elena Marín        ¿Ajustar correlaciones a los datos? Lo vimos en el primer curso de diseño.
+00:01:31,95   Tom Ellis          Eso es. Ahora, con la IA industrial, podemos optimizar todo el proceso.
+00:01:37,41   Elena Marín        Y el ingeniero de procesos siempre debe preguntar y tomar decisiones seguras.
+
+00:01:41,50   Música y referencias bibliográficas
+00:01:57,00   Fin

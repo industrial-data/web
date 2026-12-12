@@ -1,0 +1,375 @@
+1
+00:00:01,442 --> 00:00:04,440
+¿Tom? Soy Elena. Estoy en la columna.
+
+2
+00:00:04,874 --> 00:00:06,388
+¿Ha llamado el laboratorio?
+
+3
+00:00:06,445 --> 00:00:08,047
+Han repetido el análisis.
+
+4
+00:00:08,104 --> 00:00:09,262
+¿Y bien?
+
+5
+00:00:09,552 --> 00:00:11,569
+67,14.
+
+6
+00:00:11,933 --> 00:00:13,489
+Tres puntos menos.
+
+7
+00:00:14,420 --> 00:00:15,578
+Ya lo veo.
+
+8
+00:00:20,030 --> 00:00:23,066
+Elena, Tom. Cerrad la puerta, por favor.
+
+9
+00:00:23,128 --> 00:00:25,630
+El rendimiento lleva una semana dando bandazos.
+
+10
+00:00:25,630 --> 00:00:27,209
+Ahora se ha estabilizado.
+
+11
+00:00:27,266 --> 00:00:29,089
+Y a este nivel perdemos dinero.
+
+12
+00:00:29,413 --> 00:00:32,514
+Necesitamos un 70 % para cubrir costes.
+
+13
+00:00:32,514 --> 00:00:35,381
+Si no lo mantenemos, cierran la planta.
+
+14
+00:00:35,438 --> 00:00:36,742
+¿Cuándo lo deciden?
+
+15
+00:00:37,259 --> 00:00:39,961
+El viernes. Puedo conseguiros una prueba.
+
+16
+00:00:40,528 --> 00:00:43,614
+El lunes, mi hija empieza aquí de aprendiz.
+
+17
+00:00:44,353 --> 00:00:46,274
+Pues habrá que ponerse a trabajar.
+
+18
+00:00:47,783 --> 00:00:50,618
+Composición de la alimentación, vapor, reflujo…
+
+19
+00:00:50,618 --> 00:00:51,910
+¿Por dónde empezamos?
+
+20
+00:00:52,079 --> 00:00:53,830
+Por el histórico de planta.
+
+21
+00:00:53,830 --> 00:00:57,164
+Crucemos cada análisis con los datos de la columna de ese día.
+
+22
+00:00:58,171 --> 00:01:01,558
+253 muestras. 23 señales.
+
+23
+00:01:02,477 --> 00:01:05,740
+Empecemos por lo más sencillo. Una regresión lineal.
+
+24
+00:01:06,669 --> 00:01:08,035
+La recta apenas se mueve
+
+25
+00:01:08,035 --> 00:01:10,511
+y el rendimiento sube y baja varios puntos.
+
+26
+00:01:11,877 --> 00:01:14,770
+Mira el caudal. Hasta aquí, aumentarlo ayuda.
+
+27
+00:01:14,770 --> 00:01:16,111
+Luego perjudica.
+
+28
+00:01:16,586 --> 00:01:19,630
+Con una sola pendiente, los dos efectos se anulan.
+
+29
+00:01:20,151 --> 00:01:21,890
+Exacto. No es lineal.
+
+30
+00:01:21,890 --> 00:01:23,930
+¿Y si usamos inteligencia artificial
+
+31
+00:01:23,930 --> 00:01:25,745
+para buscar esas combinaciones?
+
+32
+00:01:26,050 --> 00:01:27,208
+¿De qué tipo?
+
+33
+00:01:27,963 --> 00:01:29,470
+Aprendizaje automático.
+
+34
+00:01:29,470 --> 00:01:32,003
+Hay una técnica que se llama bosque aleatorio.
+
+35
+00:01:32,631 --> 00:01:34,880
+Construye cientos de árboles de decisión.
+
+36
+00:01:34,880 --> 00:01:37,659
+Cada uno usa una muestra distinta de los datos.
+
+37
+00:01:38,343 --> 00:01:39,974
+¿Podemos detectar rectas, curvas
+
+38
+00:01:39,974 --> 00:01:42,813
+e incluso efectos que dependen de otro sensor?
+
+39
+00:01:44,034 --> 00:01:45,880
+Sí. Y en muy poco tiempo.
+
+40
+00:01:47,077 --> 00:01:50,752
+Cada señal tiene su puntuación. ¿Dónde ponemos el corte?
+
+41
+00:01:51,048 --> 00:01:52,471
+Añade otro sensor.
+
+42
+00:01:52,800 --> 00:01:55,020
+Elena, son las dos de la mañana.
+
+43
+00:01:55,077 --> 00:01:56,235
+Invéntatelo.
+
+44
+00:01:56,869 --> 00:01:58,589
+Una columna de números al azar.
+
+45
+00:01:58,589 --> 00:02:01,502
+Sabemos que no aporta información sobre la planta.
+
+46
+00:02:01,706 --> 00:02:04,813
+Vuelve a entrenar el bosque. A ver qué supera al ruido.
+
+47
+00:02:05,909 --> 00:02:08,731
+Temperatura y caudal. Mira qué diferencia.
+
+48
+00:02:09,132 --> 00:02:13,017
+Genial. ¿Y cómo le explico 400 árboles al equipo de turno?
+
+49
+00:02:13,309 --> 00:02:14,549
+Enséñales uno.
+
+50
+00:02:15,038 --> 00:02:17,044
+Un árbol sencillo nos da una pista.
+
+51
+00:02:17,044 --> 00:02:19,855
+Primero, separamos los datos por temperatura.
+
+52
+00:02:20,096 --> 00:02:24,045
+Por debajo de 66,5 grados, gana el caudal intermedio.
+
+53
+00:02:24,836 --> 00:02:27,790
+Un 70,65 % de media.
+
+54
+00:02:28,038 --> 00:02:30,836
+Ahí está el punto óptimo. Voy a avisar al turno.
+
+55
+00:02:31,624 --> 00:02:33,011
+Tom. Espera.
+
+56
+00:02:34,206 --> 00:02:36,532
+Estas dos muestras caen en la misma rama.
+
+57
+00:02:37,038 --> 00:02:39,836
+Medio grado de diferencia y casi el mismo caudal.
+
+58
+00:02:40,489 --> 00:02:42,335
+Y ahí están los tres puntos.
+
+59
+00:02:43,198 --> 00:02:44,960
+Dábamos por hecho que la columna
+
+60
+00:02:44,960 --> 00:02:47,266
+siempre estaba en régimen estacionario.
+
+61
+00:02:48,092 --> 00:02:51,086
+¿Qué pasaba justo antes de que tomaran esas muestras?
+
+62
+00:02:51,932 --> 00:02:53,686
+Abre el histórico de presión.
+
+63
+00:02:54,382 --> 00:02:56,533
+Ahí. En la primera apenas cambió.
+
+64
+00:02:56,533 --> 00:02:59,256
+En la otra, la presión cayó un 8 %.
+
+65
+00:03:00,060 --> 00:03:02,913
+Una lectura no basta. ¿Cuánto cambió la presión?
+
+66
+00:03:04,870 --> 00:03:07,704
+Añadamos la magnitud del cambio, suba o baje.
+
+67
+00:03:07,704 --> 00:03:10,064
+Y ajustemos una red neuronal pequeña.
+
+68
+00:03:10,505 --> 00:03:13,895
+Compárala con la misma red usando solo temperatura y caudal.
+
+69
+00:03:14,963 --> 00:03:18,210
+Dejé las últimas 76 muestras fuera del entrenamiento.
+
+70
+00:03:18,210 --> 00:03:19,700
+Probemos con ellas.
+
+71
+00:03:20,732 --> 00:03:22,483
+El error baja más de un tercio.
+
+72
+00:03:23,438 --> 00:03:24,910
+Con la presión estable,
+
+73
+00:03:24,910 --> 00:03:28,106
+el modelo predice un 70,7 % en esta zona.
+
+74
+00:03:28,652 --> 00:03:30,890
+¿Te jugarías la planta a esa cifra?
+
+75
+00:03:31,542 --> 00:03:34,176
+La planta, no. Una prueba, sí.
+
+76
+00:03:34,460 --> 00:03:36,570
+Revisaremos las oscilaciones de presión
+
+77
+00:03:36,570 --> 00:03:40,110
+con los operadores, sin salirnos de los límites autorizados.
+
+78
+00:03:40,499 --> 00:03:43,571
+Y vigilaremos la pureza, la alimentación y el vapor.
+
+79
+00:03:43,571 --> 00:03:46,253
+Si gastamos más energía, de poco sirve.
+
+80
+00:03:47,363 --> 00:03:48,890
+Autorizo la prueba.
+
+81
+00:03:52,156 --> 00:03:54,652
+¿Elena? Llaman del laboratorio.
+
+82
+00:03:55,048 --> 00:03:56,206
+Adelante.
+
+83
+00:03:57,256 --> 00:04:01,684
+Tres turnos seguidos. Rendimiento medio del 70,4 %.
+
+84
+00:04:01,747 --> 00:04:05,413
+Pureza en regla. Menos alimentación y vapor por tonelada.
+
+85
+00:04:05,898 --> 00:04:07,056
+¿Y el cierre?
+
+86
+00:04:08,826 --> 00:04:12,257
+Cancelado. Dile a tu hija que nos vemos el lunes.
+
+87
+00:04:13,715 --> 00:04:15,290
+Ya hacíamos esto mucho antes
+
+88
+00:04:15,290 --> 00:04:17,387
+de llamarlo inteligencia artificial.
+
+89
+00:04:17,967 --> 00:04:19,900
+¿Ajustar correlaciones a los datos?
+
+90
+00:04:19,900 --> 00:04:22,235
+Lo vimos en el primer curso de diseño.
+
+91
+00:04:22,334 --> 00:04:23,980
+Ahora buscamos esas relaciones
+
+92
+00:04:23,980 --> 00:04:25,837
+en los datos de toda la planta.
+
+93
+00:04:26,718 --> 00:04:29,350
+Y el ingeniero de procesos siempre debe preguntar
+
+94
+00:04:29,350 --> 00:04:31,275
+y tomar decisiones seguras.

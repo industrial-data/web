@@ -37,7 +37,7 @@ ENGLISH RECORDING SCRIPT     •     01:57
 01:23.938   Tom Ellis          You know, we were doing this long before anyone called it AI.
 01:27.798   Elena Marín        Fitting correlations to data? We did that in our first design course.
 01:31.954   Tom Ellis          Same idea. Now we can use industrial AI to optimize the whole process.
-01:37.419   Elena Marín        And it still takes a process engineer to ask what happened before the sample.
+01:37.419   Elena Marín        And it’s always up to the process engineer to ask questions and make safe decisions.
 
 01:41.500   Music and paper credits
 01:57.000   End of film

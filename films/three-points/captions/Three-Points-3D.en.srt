@@ -347,9 +347,9 @@ We did that in our first design course.
 Now we can look for those relationships across a whole plant.
 
 88
-00:04:26,715 --> 00:04:28,750
-And it still takes a process engineer
+00:04:26,715 --> 00:04:28,858
+And it’s always up to the process engineer
 
 89
-00:04:28,750 --> 00:04:30,951
-to ask what happened before the sample.
+00:04:28,858 --> 00:04:31,000
+to ask questions and make safe decisions.

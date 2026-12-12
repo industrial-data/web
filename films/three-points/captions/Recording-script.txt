@@ -74,4 +74,4 @@ Ruth Shaw   /   Plant manager
 00:04:13,77   Tom Ellis          You know, we were doing this long before anyone called it AI.
 00:04:18,02   Elena Marín        Fitting correlations to data? We did that in our first design course.
 00:04:22,39   Tom Ellis          Now we can look for those relationships across a whole plant.
-00:04:26,77   Elena Marín        And it still takes a process engineer to ask what happened before the sample.
+00:04:26,77   Elena Marín        And it’s always up to the process engineer to ask questions and make safe decisions.

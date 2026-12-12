@@ -67,4 +67,4 @@ M|Cancelled. Tell your daughter I'll see her Monday.|2.35
 T|You know, we were doing this long before anyone called it A I.|0.54
 E|Fitting correlations to data? We did that in our first design course.|0.42
 T|Now we can look for those relationships across a whole plant.|0.63
-E|And it still takes a process engineer to ask what happened before the sample.|4.6
+E|And it's always up to the process engineer to ask questions and make safe decisions.|4.6
