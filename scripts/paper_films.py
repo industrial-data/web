@@ -385,7 +385,7 @@ def render_film(paper, sections):
         cover_link = f'<div class="film-cover-link"><a href="{escape(first["coverLink"], quote=True)}">{link_label} ↗</a></div>'
     poster_alt = escape(first['captions'][0] + ' ' + first['description'], quote=True) if cover_link else ''
     return f'''<section id="summary" class="film" data-film="{paper}" aria-label="Two-minute animated paper summary">
-<div class="film-head"><h2>Two-minute summary</h2><span class="film-voice-credit">AI narration · Kokoro Heart</span></div>
+<div class="film-head"><h2>Two-minute summary</h2></div>
 <div class="film-player" role="group" aria-label="Paper summary player">
 <div class="film-screen"><div class="film-visual"><img class="film-still" src="../assets/film-stills/{paper}-1.webp" alt="{poster_alt}"><canvas aria-hidden="true" hidden></canvas>{cover_link}</div>
 <div class="film-subtitles">
@@ -393,7 +393,7 @@ def render_film(paper, sections):
 <p class="film-caption">{escape(first["captions"][0])}</p>
 <div class="film-read-more" hidden><a href="{PAPER_LINKS[paper]}">Read the {'chapter' if paper == 'batch' else 'paper'} ↗</a><a href="../papers/{paper}.pdf">Open full text (PDF)</a></div></div></div>
 <audio data-voice-track controls preload="metadata" aria-label="Listen to the narrated paper summary" src="../assets/narration/{paper}.mp3"></audio>
-<div class="film-controls" hidden><button type="button" data-play>Play summary</button><input type="range" min="0" max="{duration}" step="0.1" value="0" aria-label="Summary playback time"><time>0:00 / {timestamp(duration)}</time><button type="button" class="film-sound" data-sound aria-label="AI narration" aria-pressed="true" title="Mute narration"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-cross" d="m16 9 5 6m0-6-5 6"/></svg></button><button type="button" class="film-expand" data-fullscreen aria-label="Enter fullscreen" title="Enter fullscreen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></div>
+<div class="film-controls" hidden><button type="button" data-play>Play summary</button><input type="range" min="0" max="{duration}" step="0.1" value="0" aria-label="Summary playback time"><time>0:00 / {timestamp(duration)}</time><button type="button" class="film-sound" data-sound aria-label="Narration" aria-pressed="true" title="Mute narration"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-cross" d="m16 9 5 6m0-6-5 6"/></svg></button><button type="button" class="film-expand" data-fullscreen aria-label="Enter fullscreen" title="Enter fullscreen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></div>
 <details class="film-chapters" hidden><summary>Jump to a scene</summary><div>{''.join(chapters)}</div></details>
 <details class="film-transcript"><summary>Read the captions and explore the lessons</summary><ol>{''.join(transcript)}</ol></details>
 <a class="film-next" href="{next_paper}.html#summary">{next_label} →</a>

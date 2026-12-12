@@ -172,8 +172,8 @@ def audio_analogy():
     noise = [v*.34 for v in data]
     shapes = ['<text x="121" y="98" style="font-size:22px">−</text><text x="237" y="98" style="font-size:21px">=</text>']
     for i, (name, values, stroke) in enumerate([
-        ('Noisy audio',[v+n for v,n in zip(clean,noise)],'#395698'),
-        ('Noise',noise,'#b14b27'), ('Signal',clean,'#086c69')]):
+        ('Noisy signal',[v+n for v,n in zip(clean,noise)],'#395698'),
+        ('Synthetic noise',noise,'#b14b27'), ('Signal',clean,'#086c69')]):
         x = 17+i*116
         points = ' '.join(f'{x+j*.94:.1f},{90-21*v:.1f}' for j,v in enumerate(values))
         shapes.append(f'<path d="M{x} 91h93" stroke="#b3c5d2"/><polyline fill="none" stroke="{stroke}" stroke-linejoin="round" stroke-width="1.6" points="{points}"/><text x="{x+46}" y="151">{name}</text>')

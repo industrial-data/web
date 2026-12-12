@@ -109,7 +109,6 @@
     sound.setAttribute('aria-pressed', 'false');
     sound.title = 'Narration unavailable';
     sound.setAttribute('aria-label', sound.title);
-    film.querySelector('.film-voice-credit').textContent = 'Narration unavailable';
   }
   narration.addEventListener('error', continueWithoutAudio);
   if (narration.error) continueWithoutAudio();
