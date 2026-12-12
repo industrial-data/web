@@ -301,12 +301,9 @@ g.engraving{fill:#eef8fc}
 .evidence .article-plot svg{max-height:none}
 .evidence .article-plot .plot-readout{margin:4px 0}
 .pulse{opacity:0}
-.exchanger-flow{stroke-dasharray:6 13}
 @keyframes forward{0%{stroke-dashoffset:.08;opacity:0}10%,90%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
-@keyframes exchange{to{stroke-dashoffset:-38}}
 @media(prefers-reduced-motion:no-preference){
  .pulse{stroke-width:2.25;stroke-dasharray:.08 1;animation:forward .75s linear calc(.75s * var(--stage)) both}
- .exchanger-flow{animation:exchange 1.1s linear 4}
  .tree-split{animation:reveal .3s ease-out backwards}
 }
 
@@ -320,4 +317,103 @@ g.engraving{fill:#eef8fc}
  .evidence,.study-view{padding:12px}
  .article-plot .plot-key{gap:4px 12px}
  .article-plot .plot-key li{font-size:.77rem}
+}
+
+/* Plant histories sit beside the equipment at wide sizes. */
+@media(min-width:941px){
+ .herogrid{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:3.5%;padding-block:clamp(24px,3vw,44px)}
+ .intro h1{font-size:clamp(54px,5.95vw,82px)}
+}
+.pathfinder .plothead{padding:10px 20px 0}
+.pathbuttons{margin:0;padding-bottom:0}
+.pathbuttons button{padding-block:8px 11px}
+.pathpanel>.study-heading{padding:19px 21px 13px;background:#0d2732}
+.study-source,.trend-head,.readings{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.study-source{margin-top:5px;color:#bed3dd;font-size:14px}
+.study-source a{font-size:13px}
+.pathpanel>.history-grid{padding:0;display:grid;grid-template-columns:46% minmax(0,1fr);background:#0d2732;align-items:center}
+.rig .process{background-color:transparent;background-size:22px 22px}
+.instrumented .stream{stroke-width:2;stroke-dasharray:4 13}
+.probe{cursor:pointer;fill:#c5dbe4;font:600 12.5px Arial,sans-serif}
+.probe path{stroke:#739bad;fill:none;stroke-dasharray:2 2}
+.probe circle{fill:#143845;stroke:#a8cad5;stroke-width:1.4}
+.probe rect{fill:transparent;rx:4px}
+.probe.active,.probe:hover{fill:#94ffea}
+.probe.active path,.probe:hover path{stroke:#76e3d3;stroke-dasharray:none}
+.probe.active rect,.probe:hover rect{fill:#71e6d328}
+.probe.active circle,.probe:hover circle{fill:#76e3d3;stroke:#76e3d3}
+.history-plots{padding:2px 18px 9px 14px;border-left:1px solid #254653;min-width:0}
+.trend-head{min-height:31px;line-height:1.2;font-size:14px}
+.trend-head output{font:600 14px ui-monospace,monospace;color:#ffb16d}
+.trend-head [data-value=sensor]{color:#76e3d3}
+.trend svg{display:block;width:100%;overflow:visible}
+.trend svg[role=slider]:focus-visible{outline:2px solid #ffb16d;outline-offset:1px}
+.trend svg[role=slider]{cursor:crosshair;touch-action:pan-y}
+.trend text{font:13px Arial,sans-serif;fill:#b8d0d9;font-variant-numeric:tabular-nums}
+.trend+.trend-head{margin-top:6px}
+.history-grid select,.scale button{border:1px solid #507483;border-radius:5px;padding:5px 7px;background:#143846;color:#90f4df;cursor:pointer;font:600 14px Arial,sans-serif}
+.history-grid select{max-width:100%;color-scheme:dark}
+.readings{font-size:13px;color:#d2e6ee;font-variant-numeric:tabular-nums;margin-top:8px;line-height:1.3}
+.readings [data-correlation],.readings .chosen{color:#76e3d3}
+.readings .reference{color:#c4d6ff}
+.readings .reference:before,.readings .chosen:before{display:inline-block;content:"";width:13px;margin:0 4px 3px 0;border-top:2px dashed}
+.readings .chosen:before{border-top-style:solid}
+.scale{display:flex}
+.scale button{font-size:13px;color:#d1e6ef;background:transparent}
+.scale button:first-child{border-radius:5px 0 0 5px}
+.scale button:last-child{border-radius:0 5px 5px 0}
+.scale button[aria-pressed=true]{background:#76e3d3;color:#0d2732;border-color:#76e3d3}
+.charge{padding:10px 19px 6px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}
+.charge select{justify-self:start}
+.charge [data-duration]{font-size:14px;color:#c4dce6}
+.charge .trend-head,.charge .trend{grid-column:1/-1}
+.charge .trend-head output{color:#76e3d3}
+.dryer .engraving{font-size:19px}
+.dryer .tag-text{font-size:16px}
+.dryer .trend svg{max-height:92px}
+.pathpanel>.noise-grid{display:grid;grid-template-columns:302fr 325fr;padding:0;background:#0d2732}
+.noise-grid .bar-labels{display:none}
+.pathpanel>.process{order:0}
+.pathpanel .topic-link{padding:13px 21px 16px}
+.topic-link p{margin:0 0 8px}
+.pathpanel summary{padding:12px 21px}
+.pathpanel .article-plot p{font-size:14px}
+.article-plot input[type=range]{accent-color:var(--teal);vertical-align:middle;max-width:100%}
+.process .spark{stroke-dasharray:1;animation:trace 1.5s ease-out backwards}
+.paused .process .spark{animation:none}
+@container(max-width:600px){
+ .trend-head,.trend-head output,.history-grid select{font-size:12px}
+ .charge{padding-inline:10px}
+ .history-plots{padding-inline:9px}
+ .readings,.scale button{font-size:11.5px}
+ .study-source{font-size:13px}
+ .pathpanel>.study-heading,.pathpanel .topic-link,.pathpanel summary{padding-inline:14px}
+ .pathbuttons{gap:15px}
+}
+@container(max-width:514px){
+ .pathpanel>.history-grid{grid-template-columns:minmax(0,1fr)}
+ .history-plots{grid-row:1;border:0;padding:0 15px 12px}
+ .rig .process{max-width:335px}
+ .dryer .process{max-width:420px}
+ .pathpanel>.noise-grid{grid-template-columns:1fr}
+ .noise-grid .process{max-width:345px}
+ .noise-grid .bar-labels{display:block;transform:translateY(-28px)}
+ .trend-head,.trend-head output,.history-grid select{font-size:14px}
+ .trend svg{max-height:132px}
+ .readings,.scale button{font-size:13px}
+ .pathbuttons{flex-wrap:nowrap;justify-content:space-between;gap:4px}
+ .pathbuttons button{font-size:clamp(11px,3.8cqw,14px)}
+}
+.schematic-note{display:block;color:#a6c4cd;text-align:center;font-size:12px;padding:0 0 7px}
+.pathpanel>.ranking{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px;background:#153e49;padding:10px 21px}
+.ranking [data-rank]{font-variant-numeric:tabular-nums;font-weight:600}
+.ranking a{font-size:13px}
+@media(min-width:941px) and (max-width:1070px){
+ .herogrid{width:94%;grid-template-columns:minmax(0,1fr) minmax(515px,56%)}
+ .intro h1{font-size:5.7vw}
+ .actions{gap:15px;flex-wrap:wrap}
+}
+@container(max-width:600px){
+ .pathpanel>.ranking{font-size:13px;padding:9px 14px}
+ .ranking a{font-size:12px}
 }

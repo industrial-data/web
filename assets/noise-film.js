@@ -114,7 +114,7 @@ function buildNoiseScene(s, scene, {mesh, text, line, rect, ramp}) {
     label('Enlarged yield scale',5.39,1.72,.29,sage,1);
     rule(.32,-2.0,.32,1.96);
     const bottom=-1.24,top=1.23;
-    const names=['ΔₜP','FlowC1','Temp1','Random normal noise'];
+    const names=['ΔₜP (bar)','FlowC1','Temp1 (°C)','Random normal noise'];
     const moving=[];
     let guide;
     s.domains.forEach(([low,high],j)=>{
@@ -128,8 +128,8 @@ function buildNoiseScene(s, scene, {mesh, text, line, rect, ramp}) {
         rule(left,y(tick),left+width,y(tick));
         if(j===0||onNoise)label(String(tick),left-.10,y(tick),.29,sage,1);
       }
-      label(String(low),left,-1.52,.29,sage);
-      label(String(high),left+width,-1.52,.29,sage,1);
+      label(String(+low.toFixed(1)),left,-1.52,.29,sage);
+      label(String(+high.toFixed(1)),left+width,-1.52,.29,sage,1);
       label(names[j],left+width/2,-1.91,.34,pale,.5);
       for(const [i,profiles] of s.profiles.entries()){
         const values=profiles[j];
@@ -141,7 +141,7 @@ function buildNoiseScene(s, scene, {mesh, text, line, rect, ramp}) {
         guide.position.z=.16;
       }
     });
-    label('Fixed for sweep   ·   300 MSCFD   /   135 °F   /   ΔₜP = 0',0,-2.57,.34,sage,.5);
+    label('Fixed for sweep   ·   354 std m³/h   /   57.2 °C   /   ΔₜP = 0 bar',0,-2.57,.34,sage,.5);
     return p=>{
       const n=moving[0].values.length, index=ramp(p,.07,.78)*(n-1);
       guide.position.x=moving[0].x(index);

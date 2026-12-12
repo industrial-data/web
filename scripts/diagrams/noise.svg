@@ -1,13 +1,26 @@
-<svg viewBox="0 0 580 330" role="img" aria-labelledby="noise-title" xmlns="http://www.w3.org/2000/svg" class="process">
-  <title id="noise-title">Forest feature importance for constructed yield and shuffled yield. The original process tags outrank a synthetic reference only with the original pairing.</title>
-  <g class="engraving">
-    <text x="26" y="32">Forest importance (%)</text>
-    <text x="26" y="76">Temp1</text><text x="26" y="148">FlowC1</text><text x="26" y="220">Noise</text>
-    <text x="26" y="96" class="dim">°F</text><text x="26" y="168" class="dim">MSCFD</text><text x="26" y="240" class="dim">Synthetic</text>
-    <text x="249" y="305" class="cool">Original yield</text><text x="424" y="305" class="warm">Shuffled yield</text>
-    <path d="M216 299h23" stroke="#76e3d3" stroke-width="9"/><path d="M392 299h23" stroke="#ffb16d" stroke-width="9"/>
-  </g>
-  <g stroke="#3b5966"><path d="M140 47V253M262 47V253M384 47V253M506 47V253"/></g>
-  <g class="engraving dim" text-anchor="middle"><text x="140" y="273">0</text><text x="262" y="273">10</text><text x="384" y="273">20</text><text x="506" y="273">30</text></g>
-  <!-- contributions -->
-</svg>
+<div class="noise-grid">
+  <svg viewBox="0 0 302 302" role="img" aria-labelledby="signals-title" xmlns="http://www.w3.org/2000/svg" class="process">
+    <title id="signals-title">Temperature, standard flow and synthetic noise over the same sampling dates. Each line uses its own range.</title>
+    <g class="engraving">
+      <text x="18" y="29">Input histories</text>
+      <text x="18" y="75">Temp1</text><text x="18" y="144">FlowC1</text><text x="18" y="213">Noise</text>
+      <text x="18" y="96" class="dim">°C</text><text x="18" y="165" class="dim">std m³/h</text><text x="18" y="234" class="dim">Normal</text>
+      <text x="97" y="286" class="dim">Aug 2016</text><text x="287" y="286" text-anchor="end" class="dim">Feb 2019</text>
+    </g>
+    <!-- histories -->
+  </svg>
+  <svg viewBox="295 0 325 302" role="img" aria-labelledby="noise-title" xmlns="http://www.w3.org/2000/svg" class="process">
+    <title id="noise-title">Bootstrap forest contributions of Temp1, FlowC1 and normal noise. Shuffling yield reverses their ranking.</title>
+    <g class="engraving">
+      <text x="310" y="29">Forest importance (%)</text>
+      <text x="340" y="286" class="cool">Original</text><text x="478" y="286" class="warm">Shuffled yield</text>
+      <path d="M310 280h21" stroke="#76e3d3" stroke-width="8"/><path d="M448 280h21" stroke="#ffb16d" stroke-width="8"/>
+    </g>
+    <path stroke="#3b5966" d="M310 46V233M387 46V233M464 46V233M541 46V233"/>
+    <g class="engraving dim" text-anchor="middle"><text x="310" y="252">0</text><text x="387" y="252">10</text><text x="464" y="252">20</text><text x="541" y="252">30</text></g>
+    <g class="engraving bar-labels" text-anchor="end">
+      <text x="601" y="73">Temp1</text><text x="601" y="142">FlowC1</text><text x="601" y="211">Noise</text>
+    </g>
+    <!-- contributions -->
+  </svg>
+</div>

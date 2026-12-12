@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from column_units import gas_flow, SPLITS
 
 DATA = Path(__file__).parent / 'figure_data'
 
@@ -24,13 +25,13 @@ def main():
 
     # Show how two weighted, smooth transitions can form a hump. The flow splits
     # supply the centers of these illustrative hidden units. Fit the output weights.
-    cool = temp < 151.6495
+    cool = temp < SPLITS[0]
     cf, cy = flow[cool], y[cool]
     grid = np.linspace(cf.min(),cf.max(),81)
     curves = []
-    for centers in ([], [315.2029], [315.2029,429.8535]):
+    for centers in ([], SPLITS[1:2], SPLITS[1:]):
         def features(values):
-            terms = [np.tanh((values-center)/40) for center in centers] or [(values-350)/100]
+            terms = [np.tanh((values-center)/gas_flow(40)) for center in centers] or [(values-gas_flow(350))/gas_flow(100)]
             return np.column_stack([np.ones(len(values)),*terms])
         weights = np.linalg.lstsq(features(cf),cy,rcond=None)[0]
         curves.append((features(grid)@weights).round(5).tolist())

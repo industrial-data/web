@@ -68,36 +68,41 @@
   const options=(label,names,draw,initial=0)=>({label,names,draw,initial});
   const single=draw=>options('',[],draw);
   const title=(parent,value)=>parent.append(element('p',value,'plot-unit'));
-  function exchanger(){
-    const names=['Regression','Monitoring','Experiment design'];
-    return options('Engineering task',names,(p,i)=>{
-      const {svg,w}=drawing(p,'Countercurrent exchanger. A hot stream in the tube flows right. The cold annular stream flows left.',188);
-      const left=w*.18,right=w*.82;
-      const caption=(x,y,msg,colour='#163c49')=>{
-        const label=vector('text',{x,y,'text-anchor':'middle'},msg);
-        label.style.fill=colour;
-        svg.append(label);
-      };
-      const path=(d,stroke,thickness,flow=false)=>{
-        svg.append(vector('path',{d,stroke,'stroke-width':thickness,fill:'none','stroke-linejoin':'round',
-          class:flow?'exchanger-flow':''}));
-      };
-      svg.append(vector('rect',{x:left,y:47,width:right-left,height:81,rx:10,fill:'#c4e7ef',stroke:blue,'stroke-width':1.7}));
-      const cold='M'+(right-13)+' 27V64H'+(left+13)+'V27';
-      const hot='M10 90H'+(w-10);
-      path(cold,blue,5);path(hot,rust,18);
-      path(cold,'#e1faff',2,true);path(hot,'#ffdea3',3,true);
-      path('M'+(left+7)+' 37l6-10 6 10',blue,3);
-      path('M'+(w-23)+' 84l10 6-10 6','#fff4e2',2);
-      caption(left+13,17,'Cold out',blue);caption(right-13,17,'Cold in',blue);
-      caption(24,118,'Hot in',rust);caption(w-26,118,'Hot out',rust);
-      caption(w/2,153,['Q = U A ΔTₗₘ','Q measured − Q predicted','Flow setting → measured duty'][i]);
-      caption(w/2,176,'Countercurrent flow');
-      note(p,[
-        'At steady state with negligible heat loss, estimate the overall coefficient U from heat duty Q, area A and the log mean temperature difference ΔTₗₘ.',
-        'Compare heat duty with its expected value at similar flows and inlet temperatures. A persistent shift in the residual warrants investigation.',
-        'Use observations from completed trials to select the next flow setting within the experimental limits.'
-      ][i]);
+  function engineering(s){
+    return options('Engineering task',['Regression','Monitoring','Experimental design'],(p,i)=>{
+      if(i===0){
+        plot(p,{series:[series('Nu = 0.89 Re⁰·⁴⁸ Pr⁰·⁴',s.curves[0]),
+                        series('Nu = 0.75 Re⁰·⁵ Pr⁰·³³',s.curves[1])],
+          xLabel:'Local Reynolds number, Re',yLabel:'Local Nusselt number, Nu',
+          ticks:[200,5000,10000],selected:48});
+        note(p,'The two pseudo-empirical correlations come from Fig. 2 of the review. This example holds the Prandtl number at 5. Compare their predictions at the same Reynolds number. A change of flow regime can invalidate either fit.');
+      }else if(i===1){
+        const pts=s.signal, lo=pts[0][0], hi=pts.at(-1)[0];
+        plot(p,{series:[series('A feed',pts)],lines:[-3,0,3].map(z=>[lo,z,hi,z]),
+          xLabel:'Tennessee Eastman simulation · workbook row',yLabel:'Feed A · standard deviations from baseline',
+          yDomain:[-5,Math.ceil(Math.max(...pts.map(r=>r[1])))+1],yTicks:[-3,3,10,20],
+          ticks:[lo,641,hi],selected:pts.findIndex(([row,v])=>row>1000&&v>3)});
+        note(p,'The historic feed readings set the centre line and ±3σ limits. The feed jumps after row 1,129. A sustained shift calls for investigation even if the product still meets specification.');
+      }else{
+        const control=element('label'), slider=element('input'), count=element('output'), chart=element('div');
+        slider.type='range';slider.min=9;slider.max=s.trials.length;slider.value=12;
+        control.append('Trials completed ',slider,' ',count);
+        p.append(control,chart);
+        function replay(){
+          const n=Number(slider.value), tested=s.trials.slice(0,n);
+          count.textContent=n+' / '+s.trials.length;
+          const best=tested.reduce((a,b)=>a[4]>b[4]?a:b);
+          chart.replaceChildren();
+          plot(chart,{series:[{kind:'dots',name:'Tested settings',points:tested.map(([trial,x,y,,v])=>[x,y,trial,v]),
+            paint:r=>r[2]===n?rust:r[2]<=9?blue:green,radius:4.5}],
+            xLabel:'Factor X1',yLabel:'Factor X2',xDomain:[-2,2],yDomain:[-3,3],
+            selected:n-1,describe:([x,y,k,v])=>'Trial '+k+' · X1 '+fmt(x)+' · X2 '+fmt(y)+' · response '+fmt(v)});
+          legend(chart,[['Initial design',blue],['Bayesian search',green],['Trial '+n,rust]]);
+          note(chart,'Best response so far is '+fmt(best[4])+' at trial '+best[0]+'. After nine initial trials, a Bayesian model selects each new setting by its probability of improvement. Replay the simulated search from the noise study.');
+        }
+        slider.addEventListener('input',replay);
+        replay();
+      }
     });
   }
   function forest(){
@@ -133,11 +138,11 @@
     });
   }
   function rules(s){
-    const [t,l,h]=s.splits;
+    const [t,l,h]=s.splits.map(v=>v.toFixed(2));
     const names=['High temperature','Cooler · low flow','Cooler · middle flow','Cooler · high flow'];
     return options('Operating group',names,(p,i)=>{
-      const rows=[['Temp1',i===0?'≥ '+t+' °F':'< '+t+' °F']];
-      if(i) rows.push(['FlowC1',[null,'< '+l,l+' to < '+h,'≥ '+h][i]+' MSCFD']);
+      const rows=[['Temp1',i===0?'≥ '+t+' °C':'< '+t+' °C']];
+      if(i) rows.push(['FlowC1',[null,'< '+l,l+' to < '+h,'≥ '+h][i]+' std m³/h']);
       rows.push(['Samples in group',s.leaves[i].count],['Mean yield',s.leaves[i].value.toFixed(2)+'%']);
       table(p,['Tree rule','Selected group'],rows);
     },2);
@@ -148,34 +153,34 @@
     return 'rgb('+stops[k].map((c,j)=>Math.round(c+(t-k)*(stops[k+1][j]-c))).join(',')+')';
   }
   function columnMap(s){
-    const domain={xLabel:'FlowC1 (MSCFD)',yLabel:'Temp1 (°F)',xDomain:[150,530],yDomain:[103,176],ticks:[200,300,400,500],yTicks:[110,130,150,170],plotRatio:8.24/3.35};
+    const domain={xLabel:'FlowC1 (std m³/h)',yLabel:'Temp1 (°C)',xDomain:[175,625],yDomain:[40,80],ticks:[200,400,600],yTicks:[40,50,60,70,80],plotRatio:8.24/3.35};
     if(s.kind==='partitions'){
       const [t,l,h]=s.splits,group=([x,y])=>y>=t?0:x<l?1:x<h?2:3;
       const leaves=s.leaves.map((leaf,i)=>s.rows.filter(r=>group(r)===i));
       return options('Locate an operating group',['Hot','Cool · low flow','Cool · middle flow','Cool · high flow'],(p,i)=>{
         const example=leaves[i][Math.floor(leaves[i].length/2)];
         plot(p,{...domain,series:[{kind:'dots',name:'Column record',points:s.rows,paint:r=>yieldShade(s.leaves[group(r)].value)}],
-          selected:s.rows.indexOf(example),lines:[[150,t,530,t],[l,103,l,t],[h,103,h,t]],
-          describe:r=>'Flow '+fmt(r[0])+' MSCFD · '+fmt(r[1])+' °F · recorded yield '+fmt(r[2])+'% · tree mean '+fmt(s.leaves[group(r)].value)+'%'});
+          selected:s.rows.indexOf(example),lines:[[175,t,625,t],[l,40,l,t],[h,40,h,t]],
+          describe:r=>'Flow '+fmt(r[0])+' std m³/h · '+fmt(r[1])+' °C · recorded yield '+fmt(r[2])+'% · tree mean '+fmt(s.leaves[group(r)].value)+'%'});
         legend(p,s.leaves.map((v,k)=>[['Hot','Low flow','Middle flow','High flow'][k]+' · '+v.value.toFixed(2)+'%',yieldShade(v.value)]));
       },2);
     }
     // Fixed bins in physical coordinates. Resizing cannot change the bin membership.
     const bins=new Map(),root3=Math.sqrt(3),rad=.32;
     for(const [flow,temp,v] of s.rows){
-      const u=(flow-150)*8.24/380, vv=(temp-103)*3.35/73;
+      const u=(flow-175)*8.24/450, vv=(temp-40)*3.35/40;
       const q=(root3*u-vv)/(3*rad),r=2*vv/(3*rad);
       let a=Math.round(q),b=Math.round(r);const c=Math.round(-q-r);
       const da=Math.abs(a-q),db=Math.abs(b-r),dc=Math.abs(c+q+r);
       if(da>db && da>dc)a=-b-c;else if(db>dc)b=-a-c;
       const key=a+','+b;
-      if(!bins.has(key))bins.set(key,[150+380*rad*root3*(a+b/2)/8.24,103+73*1.5*rad*b/3.35,0,0]);
+      if(!bins.has(key))bins.set(key,[175+450*rad*root3*(a+b/2)/8.24,40+40*1.5*rad*b/3.35,0,0]);
       const cell=bins.get(key);cell[2]+=v;cell[3]++;
     }
     const pts=[...bins.values()].map(([x,y,total,n])=>[x,y,total/n,n]);
     return single(p=>{
       plot(p,{...domain,series:[{kind:'hex',name:'Populated bin',points:pts,rx:rad/8.24,ry:rad/3.35,paint:r=>yieldShade(r[2])}],
-        describe:([x,y,v,n])=>'Bin near '+fmt(x)+' MSCFD and '+fmt(y)+' °F · '+n+(n===1?' sample':' samples')+' · mean yield '+fmt(v)+'%'});
+        describe:([x,y,v,n])=>'Bin near '+fmt(x)+' std m³/h and '+fmt(y)+' °C · '+n+(n===1?' sample':' samples')+' · mean yield '+fmt(v)+'%'});
       legend(p,[65,69.5,74].map(v=>[v+'% yield',yieldShade(v)]));
     });
   }
@@ -224,7 +229,7 @@
     });
   }
   function profiles(s){
-    const labels=['Random normal noise','Pressure change (bar)','FlowC1 (MSCFD)','Temp1 (°F)'];
+    const labels=['Random normal noise','Pressure change (bar)','FlowC1 (std m³/h)','Temp1 (°C)'];
     return options('Vary one model input',labels,(p,i)=>{
       const j=[3,0,1,2][i],[low,high]=s.domains[j];
       const traces=s.profiles.map((v,k)=>series(models[k],v[j].map((y,n)=>[low+(high-low)*n/(v[j].length-1),y]),'line',k===0?rust:green));
@@ -277,7 +282,7 @@
   }
   function recipe(s){
     switch(s.kind){
-      case 'triangle': return exchanger();
+      case 'engineering': return engineering(s);
       case 'forestScreen': return forest();
       case 'yieldTrend': return yieldTrend(s);
       case 'noiseCutoff': {
@@ -299,7 +304,7 @@
         const names=['Straight line','One hidden unit','Two hidden units'];
         return options('Fit to the cooler records',names,(p,i)=>plot(p,{series:[
           series('Training samples',s.samples,'dots','#8b9c8c'),xy(names[i],s.grid,s.curves[i])
-        ],xLabel:'FlowC1 (MSCFD)',yLabel:'Constructed yield (%)'}),2);
+        ],xLabel:'FlowC1 (std m³/h)',yLabel:'Constructed yield (%)'}),2);
       }
       case 'noiseResponse': return single(p=>bars(p,[series('Average prediction span',models.map((m,i)=>[m,s.spans[i]]))],'Yield response to noise (percentage points)'));
       case 'applications':return applications(s);

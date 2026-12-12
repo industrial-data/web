@@ -105,6 +105,42 @@ function inspect(file, width, counts) {
       button.click();
       assert(!one('[data-topic-panel="' + button.dataset.topic + '"]').hidden);
     }
+    if (file === 'index.html') {
+      const tower = one('[data-topic-panel="review"]'), dryer = one('[data-topic-panel="batch"]');
+      const select = one('select', tower), run = one('select', dryer);
+      assert.equal(select.length, 23);
+      assert.equal(run.length, 71);
+      assert.equal(all('[data-tag]', tower).length, select.length);
+      const ranks = new Set();
+      for (const option of select.options) {
+        select.value = option.value;
+        select.dispatchEvent(new w.Event('change'));
+        assert.equal(one('.probe.active', tower).dataset.tag, option.value);
+        const rank = one('[data-rank]', tower).textContent.match(/Rank (\d+) of 23/);
+        ranks.add(Number(rank[1]));
+        check(one('[data-trend=sensor]', tower));
+      }
+      assert.equal(ranks.size, 23);
+      one('[data-tag=FlowC1]', tower).dispatchEvent(new w.MouseEvent('click', {bubbles:true}));
+      one('[data-trend=sensor] svg', tower).dispatchEvent(new w.KeyboardEvent('keydown', {key:'Home'}));
+      assert.equal(one('time', tower).dateTime, '2016-08-21');
+      assert.equal(one('[data-value=yield]', tower).textContent, '69.40%');
+      assert.equal(one('[data-value=sensor]', tower).textContent, '509.78 std m³/h');
+      assert.equal(one('[data-trend=yield] svg', tower).getAttribute('aria-valuenow'), '1');
+      assert.equal(one('[data-value=solvent]', dryer).textContent, '4.30%');
+      one('[data-trend=charge] svg', dryer).dispatchEvent(new w.KeyboardEvent('keydown', {key:'Home'}));
+      assert.equal(one('[data-value=solvent]', dryer).textContent, '4.98%');
+      for (const button of all('.scale button', dryer)) {
+        button.click();
+        check(one('[data-trend=dryer]', dryer));
+        assert.equal(button.getAttribute('aria-pressed'), 'true');
+      }
+      all('.figure-choices button', tower).at(-1).click();
+      const search = one('.article-plot input[type=range]', tower);
+      search.value = search.max;
+      search.dispatchEvent(new w.Event('input'));
+      assert.match(one('.article-plot', tower).textContent, /Trial 100/);
+    }
     for (const button of all('[data-filter]')) {
       button.click();
       const year = button.dataset.filter;

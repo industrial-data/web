@@ -3,7 +3,8 @@ from html import escape
 from figure_links import source_anchors
 import json
 from pathlib import Path
-from statistics import mean
+from statistics import mean, stdev
+from column_units import SPLITS, celsius, gas_flow
 
 SCENE_SECONDS = 10
 PAPER_LINKS = {
@@ -40,6 +41,10 @@ def neural_noise_spans():
 def noise_story():
     film_data = json.loads((DATA/'noise-film.json').read_text())
     supervised = json.loads((DATA/'noise-supervised-film.json').read_text())
+    # Original profile coordinates are stored in the digitised source's units.
+    domains = supervised['profiler']['domains']
+    domains[1] = [round(gas_flow(v), 5) for v in domains[1]]
+    domains[2] = [round(celsius(v), 5) for v in domains[2]]
     authors = ['Mattia Vallerio', 'Antonio del Rio Chanona', 'Francisco J. Navarro-Brull']
     mixture = json.loads((DATA/'density.json').read_text())
     oil, noise = [v['points'] for v in mixture['views']]
@@ -224,6 +229,21 @@ def batch_story():
     ]
 
 
+def engineering_examples():
+    # Figure 2 of the review, evaluated at one illustrative Prandtl number.
+    reynolds = [200 + 100*i for i in range(99)]
+    curves = [[[re, round(c*re**a*5**b, 3)] for re in reynolds]
+              for c, a, b in [(0.89, 0.48, 0.4), (0.75, 0.5, 0.33)]]
+    feed = json.loads((DATA/'tep-trace.json').read_text())
+    points = feed['views'][0]['points']
+    historical = [v for _, v, period in points if period == 'historic']
+    center, sd = mean(historical), stdev(historical)
+    signal = [[row, round((v-center)/sd, 3)] for row, v, _ in points[:160]]
+    search = json.loads((DATA/'noise-film.json').read_text())['bayes']
+    return dict(curves=curves, signal=signal, trials=[r[:5] for r in search['rows']],
+                exampleSources=['../papers/review.pdf#page=25', feed['source'], search['source']])
+
+
 def review_story():
     column = json.loads((DATA/'noise-tower.json').read_text())
     temperature, flow = [v['points'] for v in column['views'][:2]]
@@ -232,7 +252,7 @@ def review_story():
         if (day, y) != (other_day, other_y):
             raise ValueError('Column tags and yield must share the same sampling date.')
         rows.append([f, t, y])
-    splits = [151.6495, 315.2029, 429.8535]
+    splits = SPLITS
     groups = [[] for _ in range(4)]
     for f, t, y in rows:
         leaf = 0 if t >= splits[0] else 1 if f < splits[1] else 2 if f < splits[2] else 3
@@ -254,7 +274,8 @@ def review_story():
         scene('Three familiar engineering problems', '2',
               'Engineers have long fitted heat-transfer correlations and monitored control charts.',
               'In active learning, the last result guides the next trial.',
-              'triangle', description='Regression fits an output such as a heat-transfer coefficient. Monitoring detects departures from a baseline. Active learning chooses a new trial using previous results.',
+              'engineering', **engineering_examples(),
+              description='Regression fits an output such as a heat-transfer coefficient. Monitoring detects departures from a baseline. Active learning chooses a new trial using previous results.',
               sources=['../papers/review.pdf#page=3','../papers/review.pdf#page=4']),
         scene('Yield varies from sample to sample', '3.1',
               'Each date pairs column readings with a constructed yield. Look at the variation.',
@@ -329,6 +350,7 @@ def render_film(paper, sections):
         minutes, seconds = divmod(seconds, 60)
         return f'{minutes}:{seconds:02d}'
     links={s.number:paper+'/'+s.filename for s in sections}
+    # Preserve the recorded transcript and its notes in the original publication units.
     transcript=[]
     chapters=[]
     for i, item in enumerate(scenes):

@@ -59,7 +59,8 @@ def article_graphic(paper, index, use_film_data=False):
     data = ''
     if not use_film_data:
         scene = SCENES(paper)[index-1]
-        values = json.dumps(scene, ensure_ascii=False, separators=(',', ':'), allow_nan=False).replace('<', '\\u003c')
+        # The metric caption accompanies each standalone figure.
+        values = json.dumps({k:v for k,v in scene.items() if k not in ('description','captions')}, ensure_ascii=False, separators=(',', ':'), allow_nan=False).replace('<', '\\u003c')
         data = f'<script type="application/json">{values}</script>'
     return f'<div class="article-graphic" data-paper="{paper}" data-study="{index}">{data}</div>'
 
@@ -81,7 +82,7 @@ def gallery(paper, indexes, prefix, key, lesson_paths=None):
         scene = SCENES(paper)[index-1]
         label, caption = VISUALS[paper,index]
         ident = f'view-{paper}-{key}-{index}'
-        sources = ' · '.join(source_link(url,prefix) for url in scene['sources'])
+        sources = ' · '.join(source_link(url,prefix) for url in scene['sources']+scene.get('exampleSources', []))
         lesson_link = ''
         if lesson_paths:
             section = scene['section']
