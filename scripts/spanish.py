@@ -85,6 +85,9 @@ def resource(url, path):
         'films/three-points/watch/short.mp4': 'films/three-points/watch/short-es.mp4',
         'films/three-points/watch/widescreen.mp4': 'films/three-points/watch/widescreen-es.mp4',
         'films/three-points/captions/Recording-script.txt': 'films/three-points/captions/Guion-es.txt',
+        'films/ten-high/watch/widescreen.mp4': 'films/ten-high/watch/widescreen-es.mp4',
+        'films/ten-high/watch/widescreen.webp': 'films/ten-high/watch/widescreen-es.webp',
+        'films/ten-high/captions/Recording-script.txt': 'films/ten-high/captions/Guion-es.txt',
     }
     return relpath(localized.get(target, target), join('es', dirname(path)))
 
@@ -101,6 +104,9 @@ class SpanishPage(HTMLParser):
     def handle_starttag(self, tag, attrs):
         source = self.get_starttag_text()
         attributes = dict(attrs)
+        # Diez seguidos includes captions timed to the Spanish performance.
+        if tag == 'track' and self.path == 'films/ten-high/index.html' and attributes.get('srclang') == 'es':
+            return
         if tag == 'script':
             self.script = attributes.get('type') in ('application/json', 'application/ld+json')
         def attribute(match):

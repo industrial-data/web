@@ -208,9 +208,12 @@ def build():
     home_path.write_text(home)
     header = re.search(r'<a class="skip".*?</header>',home,re.S)[0].replace('./index.html','../../index.html')
     footer = re.search(r'<footer>.*?</footer>',home,re.S)[0].replace('./index.html','../../index.html').replace('./credits.html','../../credits.html')
-    movie = ROOT/'films/three-points/index.html'
-    movie.write_text(replace_block(replace_block(movie.read_text(), 'site-header', header), 'site-footer', footer))
-    paths = ['index.html', 'credits.html', 'films/three-points/index.html']
+    paths = ['index.html', 'credits.html']
+    for film in ('three-points', 'ten-high'):
+        path = f'films/{film}/index.html'
+        movie = ROOT/path
+        movie.write_text(replace_block(replace_block(movie.read_text(), 'site-header', header), 'site-footer', footer))
+        paths.append(path)
     for paper in TITLES:
         rows = (ROOT/'scripts/sections'/f'{paper}.txt').read_text().splitlines()
         sections = [Section(*row.split('|')) for row in rows if row.strip()]

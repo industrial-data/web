@@ -1,0 +1,102 @@
+DIEZ SEGUIDOS    /    EAST QUAY    /    SEGUNDA PELÍCULA
+IndustrialData.org   •   Español   •   06:12
+
+Maya Ellis    /    Aprendiz
+Tom Ellis     /    Ingeniero de procesos sénior
+Elena Marín   /    Ingeniera de procesos
+Ruth Shaw     /    Directora de planta
+
+00:00:01,80    Maya Ellis         Papá, ya puedes soltar mi pase.
+00:00:04,78    Tom Ellis          La semana pasada pensé que no llegarías a usarlo.
+00:00:07,99    Maya Ellis         ¿Cuál es la primera regla del aprendiz?
+00:00:10,60    Tom Ellis          Si algo te parece raro, dilo en voz alta.
+00:00:14,09    Ruth Shaw          Tom, soy Ruth. Venid tú y Elena a la sala de control.
+00:00:18,03    Tom Ellis          ¿Qué pasa?
+00:00:19,65    Ruth Shaw          Vuelve a salir alto el disolvente residual.
+00:00:23,35    Tom Ellis          ¿Cuántos llevamos?
+00:00:25,56    Ruth Shaw          Diez. Seguidos.
+00:00:32,83    Elena Marín        Lote 71. Queda un 5,28 % de disolvente en los sólidos.
+00:00:37,70    Ruth Shaw          Hay un camión en la puerta. Si se va vacío, perdemos el pedido.
+00:00:42,02    Tom Ellis          Sin el visto bueno del laboratorio, se va vacío.
+00:00:45,53    Ruth Shaw          Ya. Y hay otra carga esperando. ¿Calentamos más tiempo todos los lotes?
+00:00:50,42    Elena Marín        Gastaríamos mucho vapor, Ruth. Déjanos investigar.
+00:00:54,48    Tom Ellis          Maya, ¿ya te han formado?
+00:00:56,30    Maya Ellis         Sí. Me han dejado quedarme.
+00:00:58,63    Elena Marín        Acércate una silla. Ayúdame con el reloj.
+00:01:02,05    Elena Marín        Cargamos la torta húmeda. El agitador deshace los grumos.
+00:01:05,50    Tom Ellis          El disolvente se evapora. Lo condensamos y lo recogemos en ese depósito.
+00:01:09,76    Elena Marín        Calentamos hasta la consigna, enfriamos y descargamos.
+00:01:13,19    Maya Ellis         ¿Y el laboratorio mide lo que queda?
+00:01:15,38    Elena Marín        Un resultado por lote. Tenemos 71.
+00:01:18,68    Tom Ellis          Y diez señales registradas cada minuto. Superpón las curvas de temperatura.
+00:01:24,91    Maya Ellis         ¿Cuánto dura un lote?
+00:01:26,99    Tom Ellis          El 12 duró una hora y 38 minutos. El 34, tres horas y veinte.
+00:01:32,75    Maya Ellis         Espera. Para en el minuto 70.
+00:01:35,96    Maya Ellis         Ese se enfría. Ese se calienta.
+00:01:38,45    Tom Ellis          Y en el 34 aún deshacemos grumos.
+00:01:41,44    Maya Ellis         Entonces, ¿qué sentido tiene compararlos ahí?
+00:01:44,89    Elena Marín        Ninguno. Enséñame cuándo empieza a calentarse cada lote.
+00:01:48,65    Tom Ellis          Aquí. Y aquí empieza a enfriarse.
+00:01:50,92    Elena Marín        Alinea los cambios de fase. Dale a cada fase la misma anchura.
+00:01:55,14    Maya Ellis         Ahora la mitad del calentamiento coincide en todos los lotes.
+00:01:59,44    Tom Ellis          Guarda también los tiempos reales. Un retraso puede darnos la pista.
+00:02:03,75    Elena Marín        Volvamos a los datos originales. Señal por señal, fase por fase.
+00:02:08,46    Tom Ellis          Media, mínimo, máximo y desviación típica.
+00:02:12,05    Elena Marín        Y la dispersión respecto a la media. Cinco valores.
+00:02:15,88    Maya Ellis         ¿Por diez señales y tres fases? ¿150 columnas?
+00:02:20,41    Elena Marín        Y solo 71 filas. Una por lote, con su resultado de laboratorio.
+00:02:25,41    Tom Ellis          Prueba con un bosque aleatorio. A ver qué columnas ayudan a predecir el disolvente.
+00:02:30,82    Maya Ellis         Todas puntúan. ¿Cómo sabéis dónde cortar?
+00:02:34,19    Tom Ellis          ¿Recuerdas aquel sensor tan malo de la columna?
+00:02:37,99    Elena Marín        ¿El que nos inventamos?
+00:02:39,56    Tom Ellis          Era ruido puro. El peor sensor de la planta.
+00:02:42,47    Maya Ellis         ¿Lo guardasteis?
+00:02:44,35    Elena Marín        Es útil. Con números aleatorios, calcula los mismos cinco estadísticos en cada fase.
+00:02:49,49    Tom Ellis          Vuelve a ajustar el bosque. ¿Qué peso les da por azar?
+00:02:54,54    Maya Ellis         Hay que superar de sobra al mejor de los falsos.
+00:02:58,20    Elena Marín        Ahí. El par del agitador.
+00:03:00,81    Tom Ellis          El esfuerzo del motor para girar el eje.
+00:03:03,68    Elena Marín        Al calentar, lo que destaca es la variación del par respecto a su media.
+00:03:08,94    Tom Ellis          Y antes, al deshacer los grumos, destaca el par medio.
+00:03:13,05    Maya Ellis         ¿Vemos las curvas reales? Usa un color para cada resultado del laboratorio.
+00:03:17,61    Elena Marín        Compara el 34 y el 69. El de más disolvente tiene mayor par en ambas fases.
+00:03:23,35    Tom Ellis          Pon los 71.
+00:03:25,93    Maya Ellis         Se solapan mucho.
+00:03:28,31    Elena Marín        Sí. Y el par medio durante el calentamiento, por sí solo, apenas nos dice nada.
+00:03:33,49    Ruth Shaw          El conductor pide una respuesta. ¿Es el agitador?
+00:03:38,04    Tom Ellis          Siempre sale el par. Creo que deberíamos cambiar la velocidad.
+00:03:42,80    Maya Ellis         ¿Papá?
+00:03:44,84    Tom Ellis          Dime.
+00:03:46,53    Maya Ellis         ¿Y si al motor le cuesta más porque la torta venía más húmeda?
+00:03:51,43    Tom Ellis          ¿Sabemos cuánto disolvente entró?
+00:03:53,86    Elena Marín        Solo sabemos cuánto pesaba la torta.
+00:03:57,69    Tom Ellis          Tiene razón. Podría ser un síntoma.
+00:04:00,74    Elena Marín        Piensa en un regulador de temperatura. La torta se enfría y el regulador pide más calor.
+00:04:06,16    Maya Ellis         Y en los datos vería más aporte de calor cuando la torta está más fría.
+00:04:10,15    Tom Ellis          Exacto. En lazo cerrado, la respuesta puede parecer la causa.
+00:04:14,34    Elena Marín        Y en cada ciclo la receta cambia varias cosas a la vez.
+00:04:18,38    Maya Ellis         La IA detecta la correlación. No sabe qué es causa y qué es efecto.
+00:04:23,27    Elena Marín        Ahí hacen falta los principios físicos. ¿De qué depende la carga del eje?
+00:04:27,30    Tom Ellis          De la resistencia de la torta a las palas. Y evaporar más disolvente exige más energía.
+00:04:33,22    Elena Marín        Comprobemos qué entró antes de tocar el accionamiento.
+00:04:36,84    Elena Marín        Ruth, retén el producto. No cambiamos la velocidad. Tampoco vamos a calentar más todos los lotes.
+00:04:43,57    Ruth Shaw          Se lo diré al conductor.
+00:04:47,75    Ruth Shaw          ¿Qué le digo al siguiente turno?
+00:04:50,08    Elena Marín        Quizá podamos detectarlo antes. Pon la curva del par en la pantalla del turno.
+00:04:54,75    Tom Ellis          Revisad con los operarios el accionamiento y la torta de entrada. El laboratorio decide si se libera el lote.
+00:05:01,05    Elena Marín        Una prueba supervisada, dentro de los límites aprobados. Medid el disolvente, el vapor y los residuos por tonelada.
+00:05:08,04    Ruth Shaw          Aprobado. Maya, apunta tu pregunta para el relevo.
+00:05:12,10    Maya Ellis         Creía que íbamos a salvar el pedido.
+00:05:15,22    Tom Ellis          Yo también.
+00:05:17,27    Tom Ellis          ¿Sabes qué puede ahorrar un ingeniero de procesos en cada turno?
+00:05:21,11    Maya Ellis         ¿Dinero en vapor?
+00:05:23,13    Tom Ellis          También. Pero piensa en el combustible que no quemamos.
+00:05:26,59    Elena Marín        Y en el material que no tendremos que tirar. Eso es lo que más importa.
+00:05:31,64    Maya Ellis         Papá, apunté la primera regla.
+00:05:34,48    Tom Ellis          Hiciste algo mejor.
+00:05:36,84    Tom Ellis          La aplicaste.
+
+Dramatización. Los personajes, la retención del lote y la propuesta de ensayo son ficticios.
+Los resultados y las señales proceden de 71 lotes reales de un secador industrial.
+La vista del interior del secador y el ejemplo de regulación son ilustrativos.
+Investigación y datos en IndustrialData.org/es/films/ten-high/

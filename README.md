@@ -23,6 +23,10 @@ The homepage plays the 1:57 vertical edit. The [full film](films/three-points/in
 
 The [film project](films/three-points/README.md) includes the editable scenes, scripts, captions and rebuild instructions. Keep the separate `three-points-media` branch available for restoring the original English masters, takes, audio stems and 3D models.
 
+## Ten High
+
+The [second East Quay film](films/ten-high/index.html) follows the crew from *Three Points* through a dryer investigation. Both full-length film pages link to the 6:12 sequel in the same language. Watch [Ten High in English](films/ten-high/index.html) or [Diez seguidos in Spanish](es/films/ten-high/index.html). Each edition includes its own dialogue, graphics, captions and transcript. The [film project](films/ten-high/README.md) includes the data analysis, 3D dryer, script and rebuild instructions.
+
 ## GitHub Pages
 
 Publish the repository root from the main branch in Settings → Pages. The site needs no build or dependencies. For a local preview, open index.html or run `python3 -m http.server` from the repository root. Update canonical URLs, publication metadata and sitemap.xml if the public address changes.

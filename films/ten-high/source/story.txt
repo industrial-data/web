@@ -1,0 +1,89 @@
+A|Dad. You can let go of my pass now.|0.76
+T|Last week I didn't think you'd get to use it.|0.72
+A|First rule of the apprenticeship?|0.63
+T|If something looks wrong, you say it out loud.|1.03
+M|Tom, it's Ruth. I need you and Elena in the control room.|0.55
+T|What's wrong?|0.68
+M|The dryer's just given us another high solvent result.|0.61
+T|How many is that?|1.00
+M|Ten. In a row.|5.92
+E|Batch seventy-one. Five point two eight percent solvent left in the solids.|0.50
+M|There's a truck at the gate. If it leaves empty, we lose the order.|0.84
+T|And if the lab won't clear it, it leaves empty.|0.95
+M|Agreed. But the next load's waiting. Do we give every batch more time on heat?|0.54
+E|That's a lot of steam, Ruth. Let us look first.|1.44
+T|Maya, induction done?|0.54
+A|Yes. They said I could sit in.|0.48
+E|Pull up a chair. You can help me with the clock.|1.1
+E|We load wet cake. The agitator breaks up the lumps.|0.46
+T|Solvent evaporates. We condense it and collect it in that tank.|0.42
+E|Then we heat the cake to its target, cool it and unload.|0.57
+A|And the lab sees what's left?|0.45
+E|One result per batch. Seventy-one results.|0.59
+T|And ten signals recorded every minute. Put the temperatures on top of each other.|1.15
+A|How long does a batch take?|0.45
+T|Twelve took an hour and thirty-eight minutes. Thirty-four took three hours and twenty.|0.62
+A|Wait. Stop it at seventy minutes.|1.12
+A|That one's cooling. That one's heating.|0.53
+T|And thirty-four's still breaking up the cake.|0.69
+A|So what's the point of comparing them there?|1.23
+E|There isn't one. Show me where heating starts on each run.|0.80
+T|Got it. And where cooling starts.|0.50
+E|Line those switches up. Stretch each phase to the same width.|0.72
+A|Now halfway through heating means halfway through heating for everyone.|0.56
+T|Keep the real times too. A delay might be the clue.|1.03
+E|Back to the original readings. Take every signal, one phase at a time.|0.42
+T|Average. Minimum. Maximum. Standard deviation.|0.48
+E|And the spread relative to the average. That's five numbers.|0.52
+A|For ten signals, in three phases. A hundred and fifty columns?|0.72
+E|And only seventy-one rows. One for each batch, next to its lab result.|0.67
+T|Run a random forest. See which columns help the trees predict solvent.|0.83
+A|They all get a score. How do you know where to stop?|0.76
+T|Remember that terrible sensor we used on the column?|0.66
+E|The one we made up?|0.44
+T|Pure noise. Worst sensor in the plant.|0.60
+A|You kept it?|0.75
+E|It's useful. Give random numbers the same five statistics in every phase.|0.54
+T|Run it again. How much credit does the forest give them, just by chance?|0.69
+A|So look for something well above the best of the fakes.|0.82
+E|There. Agitator torque.|1.09
+T|How hard the motor has to twist the shaft.|0.53
+E|During heating, it's the variation in torque relative to its mean that stands out.|0.56
+T|And earlier, while we're breaking up the cake, it's the average torque.|0.61
+A|Can we see the actual curves? Colour them by what the lab found.|1.02
+E|Look at thirty-four and sixty-nine. The higher solvent batch pulls harder in both phases.|0.51
+T|Show all seventy-one.|1.17
+A|There's a lot of overlap.|0.73
+E|Yes. And the average torque during heating alone tells us almost nothing.|0.90
+M|The driver's asking for a decision. Is it the agitator?|0.96
+T|The torque keeps coming up. I think we should change the speed.|1.35
+A|Dad?|1.16
+T|Go on.|0.90
+A|What if the motor's working harder because the cake came in wetter?|1.65
+T|Do we know how much solvent went in?|0.49
+E|We know the weight of the cake. We don't know that.|1.49
+T|She's right. We could be looking at a symptom.|0.81
+E|Think about a temperature controller. The cake cools, so the controller calls for more heat.|0.49
+A|And in the log I'd see more heat going in when the cake's colder.|0.62
+T|Exactly. With feedback, the response can look like the cause.|0.52
+E|And every cycle, the recipe changes several things together.|0.56
+A|So the A I finds the correlation. It can't tell us which way it goes.|0.73
+E|That's where we need first principles. What sets the load on the shaft?|0.46
+T|How the cake resists the paddles. And any extra solvent takes energy to evaporate.|0.55
+E|So check what went in before we touch the drive.|1.12
+E|Ruth, hold the product. No change to speed. No extra heat across the board.|1.70
+M|I'll tell the driver.|2.73
+M|What do I tell the next shift?|0.62
+E|We've got a possible early warning. Put the torque trace on the shift display.|0.47
+T|Check the drive and the incoming cake with the operators. Keep the lab in charge of release.|0.58
+E|One supervised trial, inside the approved limits. Track solvent, steam and waste per tonne.|1.04
+M|Approved. Maya, put your question in the handover.|1.43
+A|I thought we were supposed to save the order.|0.95
+T|So did I.|1.05
+T|You know what a process engineer can save, every shift?|0.68
+A|Money on steam?|0.60
+T|That too. But think about the fuel we don't have to burn.|0.44
+E|And the material we don't have to throw away. That's the bigger saving.|1.35
+A|Dad? I wrote down the first rule.|0.89
+T|You did better than that.|1.00
+T|You used it.|2.75

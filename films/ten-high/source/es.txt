@@ -1,0 +1,111 @@
+Papá, ya puedes soltar mi pase.
+La semana pasada pensé que no llegarías a usarlo.
+¿Cuál es la primera regla del aprendiz?
+Si algo te parece raro, dilo en voz alta.
+Tom, soy Ruth. Os necesito a Elena y a ti en la sala de control.
+¿Qué pasa?
+Otra vez ha salido alto el disolvente en el secador.
+¿Cuántos llevamos?
+Diez. Seguidos.
+El lote 71 tiene un 5,28 %
+de disolvente residual en los sólidos.
+Hay un camión en la puerta. Si se va vacío, perdemos el pedido.
+Sin el visto bueno del laboratorio, se va vacío.
+De acuerdo. Pero ya espera la siguiente carga.
+¿Alargamos el calentamiento de todos los lotes?
+Eso supone mucho vapor, Ruth. Déjanos investigar.
+Maya, ¿ya has terminado la formación inicial?
+Sí. Me han dicho que podía quedarme.
+Acércate una silla. Ayúdame con el reloj.
+Cargamos la torta húmeda. El agitador deshace los grumos.
+El disolvente se evapora. Lo condensamos y recogemos en ese depósito.
+Calentamos la torta hasta la consigna, enfriamos y descargamos.
+¿Y el laboratorio mide cuánto queda?
+Un resultado por lote. Tenemos 71.
+Y diez señales registradas cada minuto.
+Superpón las temperaturas.
+¿Cuánto dura un lote?
+El 12 duró una hora y 38 minutos.
+El 34, tres horas y veinte.
+Espera. Para en el minuto 70.
+Ese se está enfriando. Ese se está calentando.
+Y en el 34 aún se están deshaciendo los grumos.
+¿Qué sentido tiene compararlos ahí?
+Ninguno. Enséñame cuándo empieza a calentarse cada lote.
+Aquí. Y aquí empieza el enfriamiento.
+Alinea esos cambios. Dale la misma anchura a cada fase.
+Ahora la mitad del calentamiento
+coincide en todos los lotes.
+Guarda también los tiempos reales. Un retraso puede darnos la pista.
+Volvamos a los datos originales.
+Ve señal por señal y fase por fase.
+Media, mínimo, máximo y desviación típica.
+Y la dispersión respecto a la media. Cinco valores.
+¿Por diez señales y tres fases? ¿150 columnas?
+Y solo 71 filas.
+Una por lote, con su resultado de laboratorio.
+Prueba con un bosque aleatorio.
+A ver qué columnas ayudan a predecir el disolvente.
+Todas puntúan. ¿Cómo sabéis dónde cortar?
+¿Recuerdas aquel sensor tan malo de la columna?
+¿El que nos inventamos?
+Ruido puro. El peor sensor de la planta.
+¿Lo guardasteis?
+Es útil. Con números aleatorios,
+calcula los mismos cinco estadísticos en cada fase.
+Ajusta otra vez el bosque.
+¿Qué importancia les da por puro azar?
+Hay que buscar algo que supere con creces al mejor de los falsos.
+Ahí. El par del agitador.
+El esfuerzo que hace el motor para girar el eje.
+Al calentar, destaca la variación del par
+en relación con su media.
+Y antes, al deshacer los grumos,
+destaca el par medio.
+¿Vemos las curvas reales? Usa el color para el resultado del laboratorio.
+Mira el 34 y el 69.
+El de más disolvente tiene mayor par en ambas fases.
+Pon los 71.
+Se solapan mucho.
+Sí. Y el par medio durante el calentamiento,
+por sí solo, apenas nos dice nada.
+El conductor pide una respuesta. ¿Es el agitador?
+Siempre sale el par. Creo que deberíamos cambiar la velocidad.
+¿Papá?
+Dime.
+¿Y si al motor le cuesta más porque la torta entró más húmeda?
+¿Sabemos cuánto disolvente entró?
+Sabemos el peso de la torta. Eso no lo sabemos.
+Tiene razón. Podría ser un síntoma.
+Piensa en un regulador de temperatura. La torta se enfría
+y el regulador pide más calor.
+Y en el registro vería más aporte de calor cuando la torta está más fría.
+Exacto. En lazo cerrado, la respuesta puede parecer la causa.
+Y en cada ciclo la receta cambia varias cosas a la vez.
+La IA encuentra la correlación. No sabe qué es causa y qué es efecto.
+Ahí hacen falta los principios físicos.
+¿De qué depende la carga del eje?
+De la resistencia de la torta a las palas.
+Y evaporar más disolvente exige más energía.
+Comprobemos qué entró antes de tocar el accionamiento.
+Ruth, retén el producto. No cambiamos la velocidad.
+Tampoco vamos a calentar más todos los lotes.
+Se lo diré al conductor.
+¿Qué le digo al siguiente turno?
+Quizá podamos detectar el problema antes.
+Pon la curva del par en la pantalla del turno.
+Revisad con los operarios el accionamiento y la torta de entrada.
+El laboratorio sigue autorizando la salida.
+Una prueba supervisada, dentro de los límites aprobados.
+Medid el disolvente, el vapor y los residuos por tonelada.
+Aprobado. Maya, apunta tu pregunta para el relevo.
+Creía que íbamos a salvar el pedido.
+Yo también.
+¿Sabes qué puede ahorrar un ingeniero de procesos en cada turno?
+¿Dinero en vapor?
+También. Pero piensa en el combustible que no habrá que quemar.
+Y en el material que no tendremos que tirar.
+Ese es el mayor ahorro.
+Papá, apunté la primera regla.
+Hiciste algo mejor.
+La aplicaste.

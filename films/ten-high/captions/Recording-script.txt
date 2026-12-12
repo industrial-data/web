@@ -1,0 +1,102 @@
+TEN HIGH    /    EAST QUAY    /    FILM TWO
+IndustrialData.org   •   English   •   06:12
+
+Maya Ellis    /    Apprentice
+Tom Ellis     /    Senior process engineer
+Elena Marín   /    Process engineer
+Ruth Shaw     /    Plant manager
+
+00:00:01,80    Maya Ellis         Dad. You can let go of my pass now.
+00:00:04,78    Tom Ellis          Last week I didn’t think you’d get to use it.
+00:00:07,99    Maya Ellis         First rule of the apprenticeship?
+00:00:10,60    Tom Ellis          If something looks wrong, you say it out loud.
+00:00:14,09    Ruth Shaw          Tom, it’s Ruth. I need you and Elena in the control room.
+00:00:18,03    Tom Ellis          What’s wrong?
+00:00:19,65    Ruth Shaw          The dryer’s just given us another high solvent result.
+00:00:23,35    Tom Ellis          How many is that?
+00:00:25,56    Ruth Shaw          Ten. In a row.
+00:00:32,83    Elena Marín        Batch seventy-one. Five point two eight percent solvent left in the solids.
+00:00:37,70    Ruth Shaw          There’s a truck at the gate. If it leaves empty, we lose the order.
+00:00:42,02    Tom Ellis          And if the lab won’t clear it, it leaves empty.
+00:00:45,53    Ruth Shaw          Agreed. But the next load’s waiting. Do we give every batch more time on heat?
+00:00:50,42    Elena Marín        That’s a lot of steam, Ruth. Let us look first.
+00:00:54,48    Tom Ellis          Maya, induction done?
+00:00:56,30    Maya Ellis         Yes. They said I could sit in.
+00:00:58,63    Elena Marín        Pull up a chair. You can help me with the clock.
+00:01:02,05    Elena Marín        We load wet cake. The agitator breaks up the lumps.
+00:01:05,50    Tom Ellis          Solvent evaporates. We condense it and collect it in that tank.
+00:01:09,76    Elena Marín        Then we heat the cake to its target, cool it and unload.
+00:01:13,19    Maya Ellis         And the lab sees what’s left?
+00:01:15,38    Elena Marín        One result per batch. Seventy-one results.
+00:01:18,68    Tom Ellis          And ten signals recorded every minute. Put the temperatures on top of each other.
+00:01:24,91    Maya Ellis         How long does a batch take?
+00:01:26,99    Tom Ellis          Twelve took an hour and thirty-eight minutes. Thirty-four took three hours and twenty.
+00:01:32,75    Maya Ellis         Wait. Stop it at seventy minutes.
+00:01:35,96    Maya Ellis         That one’s cooling. That one’s heating.
+00:01:38,45    Tom Ellis          And thirty-four’s still breaking up the cake.
+00:01:41,44    Maya Ellis         So what’s the point of comparing them there?
+00:01:44,89    Elena Marín        There isn’t one. Show me where heating starts on each run.
+00:01:48,65    Tom Ellis          Got it. And where cooling starts.
+00:01:50,92    Elena Marín        Line those switches up. Stretch each phase to the same width.
+00:01:55,14    Maya Ellis         Now halfway through heating means halfway through heating for everyone.
+00:01:59,44    Tom Ellis          Keep the real times too. A delay might be the clue.
+00:02:03,75    Elena Marín        Back to the original readings. Take every signal, one phase at a time.
+00:02:08,46    Tom Ellis          Average. Minimum. Maximum. Standard deviation.
+00:02:12,05    Elena Marín        And the spread relative to the average. That’s five numbers.
+00:02:15,88    Maya Ellis         For ten signals, in three phases. A hundred and fifty columns?
+00:02:20,41    Elena Marín        And only seventy-one rows. One for each batch, next to its lab result.
+00:02:25,41    Tom Ellis          Run a random forest. See which columns help the trees predict solvent.
+00:02:30,82    Maya Ellis         They all get a score. How do you know where to stop?
+00:02:34,19    Tom Ellis          Remember that terrible sensor we used on the column?
+00:02:37,99    Elena Marín        The one we made up?
+00:02:39,56    Tom Ellis          Pure noise. Worst sensor in the plant.
+00:02:42,47    Maya Ellis         You kept it?
+00:02:44,35    Elena Marín        It’s useful. Give random numbers the same five statistics in every phase.
+00:02:49,49    Tom Ellis          Run it again. How much credit does the forest give them, just by chance?
+00:02:54,54    Maya Ellis         So look for something well above the best of the fakes.
+00:02:58,20    Elena Marín        There. Agitator torque.
+00:03:00,81    Tom Ellis          How hard the motor has to twist the shaft.
+00:03:03,68    Elena Marín        During heating, it’s the variation in torque relative to its mean that stands out.
+00:03:08,94    Tom Ellis          And earlier, while we’re breaking up the cake, it’s the average torque.
+00:03:13,05    Maya Ellis         Can we see the actual curves? Colour them by what the lab found.
+00:03:17,61    Elena Marín        Look at thirty-four and sixty-nine. The higher solvent batch pulls harder in both phases.
+00:03:23,35    Tom Ellis          Show all seventy-one.
+00:03:25,93    Maya Ellis         There’s a lot of overlap.
+00:03:28,31    Elena Marín        Yes. And the average torque during heating alone tells us almost nothing.
+00:03:33,49    Ruth Shaw          The driver’s asking for a decision. Is it the agitator?
+00:03:38,04    Tom Ellis          The torque keeps coming up. I think we should change the speed.
+00:03:42,80    Maya Ellis         Dad?
+00:03:44,84    Tom Ellis          Go on.
+00:03:46,53    Maya Ellis         What if the motor’s working harder because the cake came in wetter?
+00:03:51,43    Tom Ellis          Do we know how much solvent went in?
+00:03:53,86    Elena Marín        We know the weight of the cake. We don’t know that.
+00:03:57,69    Tom Ellis          She’s right. We could be looking at a symptom.
+00:04:00,74    Elena Marín        Think about a temperature controller. The cake cools, so the controller calls for more heat.
+00:04:06,16    Maya Ellis         And in the log I’d see more heat going in when the cake’s colder.
+00:04:10,15    Tom Ellis          Exactly. With feedback, the response can look like the cause.
+00:04:14,34    Elena Marín        And every cycle, the recipe changes several things together.
+00:04:18,38    Maya Ellis         So the AI finds the correlation. It can’t tell us which way it goes.
+00:04:23,27    Elena Marín        That’s where we need first principles. What sets the load on the shaft?
+00:04:27,30    Tom Ellis          How the cake resists the paddles. And any extra solvent takes energy to evaporate.
+00:04:33,22    Elena Marín        So check what went in before we touch the drive.
+00:04:36,84    Elena Marín        Ruth, hold the product. No change to speed. No extra heat across the board.
+00:04:43,57    Ruth Shaw          I’ll tell the driver.
+00:04:47,75    Ruth Shaw          What do I tell the next shift?
+00:04:50,08    Elena Marín        We’ve got a possible early warning. Put the torque trace on the shift display.
+00:04:54,75    Tom Ellis          Check the drive and the incoming cake with the operators. Keep the lab in charge of release.
+00:05:01,05    Elena Marín        One supervised trial, inside the approved limits. Track solvent, steam and waste per tonne.
+00:05:08,04    Ruth Shaw          Approved. Maya, put your question in the handover.
+00:05:12,10    Maya Ellis         I thought we were supposed to save the order.
+00:05:15,22    Tom Ellis          So did I.
+00:05:17,27    Tom Ellis          You know what a process engineer can save, every shift?
+00:05:21,11    Maya Ellis         Money on steam?
+00:05:23,13    Tom Ellis          That too. But think about the fuel we don’t have to burn.
+00:05:26,59    Elena Marín        And the material we don’t have to throw away. That’s the bigger saving.
+00:05:31,64    Maya Ellis         Dad? I wrote down the first rule.
+00:05:34,48    Tom Ellis          You did better than that.
+00:05:36,84    Tom Ellis          You used it.
+
+A dramatization. The crew, the hold and the trial decision are fictional.
+The assay results and sensor histories come from 71 recorded dryer batches.
+The dryer cutaway and controller example are illustrative.
+Research and source data at IndustrialData.org/films/ten-high/

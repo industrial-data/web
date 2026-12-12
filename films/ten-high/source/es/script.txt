@@ -1,0 +1,89 @@
+1.800|4.022|A|Papá, ya puedes soltar mi pase.
+4.782|7.278|T|La semana pasada pensé que no llegarías a usarlo.
+7.998|9.978|A|¿Cuál es la primera regla del aprendiz?
+10.608|13.062|T|Si algo te parece raro, dilo en voz alta.
+14.092|17.484|M|Tom, soy Ruth. Venid tú y Elena a la sala de control.
+18.034|18.972|T|¿Qué pasa?
+19.652|22.746|M|Vuelve a salir alto el disolvente residual.
+23.356|24.569|T|¿Cuántos llevamos?
+25.569|26.913|M|Diez. Seguidos.
+32.833|37.206|E|Lote 71. Queda un 5,28 % de disolvente en los sólidos.
+37.706|41.183|M|Hay un camión en la puerta. Si se va vacío, perdemos el pedido.
+42.023|44.583|T|Sin el visto bueno del laboratorio, se va vacío.
+45.533|49.885|M|Ya. Y hay otra carga esperando. ¿Calentamos más tiempo todos los lotes?
+50.425|53.049|E|Gastaríamos mucho vapor, Ruth. Déjanos investigar.
+54.489|55.769|T|Maya, ¿ya te han formado?
+56.309|58.150|A|Sí. Me han dejado quedarme.
+58.630|60.955|E|Acércate una silla. Ayúdame con el reloj.
+62.055|65.042|E|Cargamos la torta húmeda. El agitador deshace los grumos.
+65.502|69.342|T|El disolvente se evapora. Lo condensamos y lo recogemos en ese depósito.
+69.762|72.620|E|Calentamos hasta la consigna, enfriamos y descargamos.
+73.190|74.937|A|¿Y el laboratorio mide lo que queda?
+75.387|78.096|E|Un resultado por lote. Tenemos 71.
+78.686|83.763|T|Y diez señales registradas cada minuto. Superpón las curvas de temperatura.
+84.913|86.546|A|¿Cuánto dura un lote?
+86.996|92.137|T|El 12 duró una hora y 38 minutos. El 34, tres horas y veinte.
+92.757|94.841|A|Espera. Para en el minuto 70.
+95.961|97.924|A|Ese se enfría. Ese se calienta.
+98.454|100.758|T|Y en el 34 aún deshacemos grumos.
+101.448|103.662|A|Entonces, ¿qué sentido tiene compararlos ahí?
+104.892|107.858|E|Ninguno. Enséñame cuándo empieza a calentarse cada lote.
+108.658|110.428|T|Aquí. Y aquí empieza a enfriarse.
+110.928|114.427|E|Alinea los cambios de fase. Dale a cada fase la misma anchura.
+115.147|118.880|A|Ahora la mitad del calentamiento coincide en todos los lotes.
+119.440|122.726|T|Guarda también los tiempos reales. Un retraso puede darnos la pista.
+123.756|128.044|E|Volvamos a los datos originales. Señal por señal, fase por fase.
+128.464|131.578|T|Media, mínimo, máximo y desviación típica.
+132.058|135.365|E|Y la dispersión respecto a la media. Cinco valores.
+135.885|139.692|A|¿Por diez señales y tres fases? ¿150 columnas?
+140.412|144.743|E|Y solo 71 filas. Una por lote, con su resultado de laboratorio.
+145.413|149.999|T|Prueba con un bosque aleatorio. A ver qué columnas ayudan a predecir el disolvente.
+150.829|153.439|A|Todas puntúan. ¿Cómo sabéis dónde cortar?
+154.199|157.335|T|¿Recuerdas aquel sensor tan malo de la columna?
+157.995|159.126|E|¿El que nos inventamos?
+159.566|161.870|T|Era ruido puro. El peor sensor de la planta.
+162.470|163.601|A|¿Lo guardasteis?
+164.351|168.959|E|Es útil. Con números aleatorios, calcula los mismos cinco estadísticos en cada fase.
+169.499|173.851|T|Vuelve a ajustar el bosque. ¿Qué peso les da por azar?
+174.541|177.386|A|Hay que superar de sobra al mejor de los falsos.
+178.206|179.721|E|Ahí. El par del agitador.
+180.811|183.158|T|El esfuerzo del motor para girar el eje.
+183.688|188.381|E|Al calentar, lo que destaca es la variación del par respecto a su media.
+188.941|192.440|T|Y antes, al deshacer los grumos, destaca el par medio.
+193.050|196.596|A|¿Vemos las curvas reales? Usa un color para cada resultado del laboratorio.
+197.616|202.843|E|Compara el 34 y el 69. El de más disolvente tiene mayor par en ambas fases.
+203.353|204.761|T|Pon los 71.
+205.931|207.581|A|Se solapan mucho.
+208.311|212.599|E|Sí. Y el par medio durante el calentamiento, por sí solo, apenas nos dice nada.
+213.499|217.083|M|El conductor pide una respuesta. ¿Es el agitador?
+218.043|221.456|T|Siempre sale el par. Creo que deberíamos cambiar la velocidad.
+222.806|223.689|A|¿Papá?
+224.849|225.638|T|Dime.
+226.538|229.781|A|¿Y si al motor le cuesta más porque la torta venía más húmeda?
+231.431|233.372|T|¿Sabemos cuánto disolvente entró?
+233.862|236.209|E|Solo sabemos cuánto pesaba la torta.
+237.699|239.939|T|Tiene razón. Podría ser un síntoma.
+240.749|245.677|E|Piensa en un regulador de temperatura. La torta se enfría y el regulador pide más calor.
+246.167|249.537|A|Y en los datos vería más aporte de calor cuando la torta está más fría.
+250.157|253.826|T|Exacto. En lazo cerrado, la respuesta puede parecer la causa.
+254.346|257.823|E|Y en cada ciclo la receta cambia varias cosas a la vez.
+258.383|262.548|A|La IA detecta la correlación. No sabe qué es causa y qué es efecto.
+263.278|266.840|E|Ahí hacen falta los principios físicos. ¿De qué depende la carga del eje?
+267.300|272.676|T|De la resistencia de la torta a las palas. Y evaporar más disolvente exige más energía.
+273.226|275.722|E|Comprobemos qué entró antes de tocar el accionamiento.
+276.842|281.877|E|Ruth, retén el producto. No cambiamos la velocidad. Tampoco vamos a calentar más todos los lotes.
+283.577|285.028|M|Se lo diré al conductor.
+287.758|289.464|M|¿Qué le digo al siguiente turno?
+290.084|294.287|E|Quizá podamos detectarlo antes. Pon la curva del par en la pantalla del turno.
+294.757|300.474|T|Revisad con los operarios el accionamiento y la torta de entrada. El laboratorio decide si se libera el lote.
+301.054|307.006|E|Una prueba supervisada, dentro de los límites aprobados. Medid el disolvente, el vapor y los residuos por tonelada.
+308.046|310.670|M|Aprobado. Maya, apunta tu pregunta para el relevo.
+312.100|314.272|A|Creía que íbamos a salvar el pedido.
+315.222|316.229|T|Yo también.
+317.279|320.437|T|¿Sabes qué puede ahorrar un ingeniero de procesos en cada turno?
+321.117|322.530|A|¿Dinero en vapor?
+323.130|326.159|T|También. Pero piensa en el combustible que no quemamos.
+326.599|330.290|E|Y en el material que no tendremos que tirar. Eso es lo que más importa.
+331.640|333.593|A|Papá, apunté la primera regla.
+334.483|335.848|T|Hiciste algo mejor.
+336.848|337.872|T|La aplicaste.

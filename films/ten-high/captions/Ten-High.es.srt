@@ -1,0 +1,427 @@
+1
+00:00:01,748 --> 00:00:04,332
+Maya: Papá, ya puedes soltar mi pase.
+
+2
+00:00:04,730 --> 00:00:07,532
+Tom: La semana pasada pensé que no llegarías a usarlo.
+
+3
+00:00:07,946 --> 00:00:10,449
+Maya: ¿Cuál es la primera regla del aprendiz?
+
+4
+00:00:10,556 --> 00:00:13,246
+Tom: Si algo te parece raro, dilo en voz alta.
+
+5
+00:00:14,040 --> 00:00:17,759
+Ruth: Tom, soy Ruth. Venid tú y Elena a la sala de control.
+
+6
+00:00:17,982 --> 00:00:19,264
+Tom: ¿Qué pasa?
+
+7
+00:00:19,600 --> 00:00:22,591
+Ruth: Vuelve a salir alto el disolvente residual.
+
+8
+00:00:23,304 --> 00:00:24,693
+Tom: ¿Cuántos llevamos?
+
+9
+00:00:25,517 --> 00:00:27,300
+Ruth: Diez. Seguidos.
+
+10
+00:00:32,781 --> 00:00:37,571
+Elena: Lote 71. Queda un 5,28 % de disolvente en los sólidos.
+
+11
+00:00:37,654 --> 00:00:41,815
+Ruth: Hay un camión en la puerta. Si se va vacío, perdemos el pedido.
+
+12
+00:00:41,971 --> 00:00:44,824
+Tom: Sin el visto bueno del laboratorio, se va vacío.
+
+13
+00:00:45,481 --> 00:00:47,581
+Ruth: Ya. Y hay otra carga esperando.
+
+14
+00:00:47,581 --> 00:00:50,290
+Ruth: ¿Calentamos más tiempo todos los lotes?
+
+15
+00:00:50,373 --> 00:00:53,663
+Elena: Gastaríamos mucho vapor, Ruth. Déjanos investigar.
+
+16
+00:00:54,437 --> 00:00:56,023
+Tom: Maya, ¿ya te han formado?
+
+17
+00:00:56,257 --> 00:00:58,432
+Maya: Sí. Me han dejado quedarme.
+
+18
+00:00:58,578 --> 00:01:01,508
+Elena: Acércate una silla. Ayúdame con el reloj.
+
+19
+00:01:02,003 --> 00:01:05,367
+Elena: Cargamos la torta húmeda. El agitador deshace los grumos.
+
+20
+00:01:05,450 --> 00:01:06,900
+Tom: El disolvente se evapora.
+
+21
+00:01:06,900 --> 00:01:09,627
+Tom: Lo condensamos y lo recogemos en ese depósito.
+
+22
+00:01:09,710 --> 00:01:13,055
+Elena: Calentamos hasta la consigna, enfriamos y descargamos.
+
+23
+00:01:13,138 --> 00:01:15,200
+Maya: ¿Y el laboratorio mide lo que queda?
+
+24
+00:01:15,335 --> 00:01:18,520
+Elena: Un resultado por lote. Tenemos 71.
+
+25
+00:01:18,634 --> 00:01:21,126
+Tom: Y diez señales registradas cada minuto.
+
+26
+00:01:21,126 --> 00:01:23,426
+Tom: Superpón las curvas de temperatura.
+
+27
+00:01:24,861 --> 00:01:26,447
+Maya: ¿Cuánto dura un lote?
+
+28
+00:01:26,944 --> 00:01:32,251
+Tom: El 12 duró una hora y 38 minutos. El 34, tres horas y veinte.
+
+29
+00:01:32,705 --> 00:01:35,287
+Maya: Espera. Para en el minuto 70.
+
+30
+00:01:35,909 --> 00:01:38,319
+Maya: Ese se enfría. Ese se calienta.
+
+31
+00:01:38,402 --> 00:01:41,064
+Tom: Y en el 34 aún deshacemos grumos.
+
+32
+00:01:41,396 --> 00:01:44,305
+Maya: Entonces, ¿qué sentido tiene compararlos ahí?
+
+33
+00:01:44,840 --> 00:01:48,397
+Elena: Ninguno. Enséñame cuándo empieza a calentarse cada lote.
+
+34
+00:01:48,606 --> 00:01:50,793
+Tom: Aquí. Y aquí empieza a enfriarse.
+
+35
+00:01:50,876 --> 00:01:54,909
+Elena: Alinea los cambios de fase. Dale a cada fase la misma anchura.
+
+36
+00:01:55,095 --> 00:01:59,165
+Maya: Ahora la mitad del calentamiento coincide en todos los lotes.
+
+37
+00:01:59,388 --> 00:02:03,293
+Tom: Guarda también los tiempos reales. Un retraso puede darnos la pista.
+
+38
+00:02:03,704 --> 00:02:08,248
+Elena: Volvamos a los datos originales. Señal por señal, fase por fase.
+
+39
+00:02:08,412 --> 00:02:11,488
+Tom: Media, mínimo, máximo y desviación típica.
+
+40
+00:02:12,006 --> 00:02:15,702
+Elena: Y la dispersión respecto a la media. Cinco valores.
+
+41
+00:02:15,833 --> 00:02:20,110
+Maya: ¿Por diez señales y tres fases? ¿150 columnas?
+
+42
+00:02:20,360 --> 00:02:25,278
+Elena: Y solo 71 filas. Una por lote, con su resultado de laboratorio.
+
+43
+00:02:25,361 --> 00:02:27,179
+Tom: Prueba con un bosque aleatorio.
+
+44
+00:02:27,179 --> 00:02:30,227
+Tom: A ver qué columnas ayudan a predecir el disolvente.
+
+45
+00:02:30,777 --> 00:02:33,719
+Maya: Todas puntúan. ¿Cómo sabéis dónde cortar?
+
+46
+00:02:34,147 --> 00:02:36,808
+Tom: ¿Recuerdas aquel sensor tan malo de la columna?
+
+47
+00:02:37,943 --> 00:02:39,431
+Elena: ¿El que nos inventamos?
+
+48
+00:02:39,514 --> 00:02:42,335
+Tom: Era ruido puro. El peor sensor de la planta.
+
+49
+00:02:42,418 --> 00:02:43,853
+Maya: ¿Lo guardasteis?
+
+50
+00:02:44,299 --> 00:02:46,229
+Elena: Es útil. Con números aleatorios,
+
+51
+00:02:46,229 --> 00:02:49,364
+Elena: calcula los mismos cinco estadísticos en cada fase.
+
+52
+00:02:49,447 --> 00:02:52,554
+Tom: Vuelve a ajustar el bosque. ¿Qué peso les da por azar?
+
+53
+00:02:54,489 --> 00:02:57,503
+Maya: Hay que superar de sobra al mejor de los falsos.
+
+54
+00:02:58,154 --> 00:03:00,178
+Elena: Ahí. El par del agitador.
+
+55
+00:03:00,759 --> 00:03:03,438
+Tom: El esfuerzo del motor para girar el eje.
+
+56
+00:03:03,636 --> 00:03:05,874
+Elena: Al calentar, lo que destaca es la
+
+57
+00:03:05,874 --> 00:03:08,519
+Elena: variación del par respecto a su media.
+
+58
+00:03:08,889 --> 00:03:12,151
+Tom: Y antes, al deshacer los grumos, destaca el par medio.
+
+59
+00:03:12,998 --> 00:03:14,404
+Maya: ¿Vemos las curvas reales?
+
+60
+00:03:14,404 --> 00:03:17,217
+Maya: Usa un color para cada resultado del laboratorio.
+
+61
+00:03:17,564 --> 00:03:19,223
+Elena: Compara el 34 y el 69.
+
+62
+00:03:19,223 --> 00:03:23,218
+Elena: El de más disolvente tiene mayor par en ambas fases.
+
+63
+00:03:23,301 --> 00:03:25,036
+Tom: Pon los 71.
+
+64
+00:03:25,879 --> 00:03:27,500
+Maya: Se solapan mucho.
+
+65
+00:03:28,259 --> 00:03:30,990
+Elena: Sí. Y el par medio durante el calentamiento,
+
+66
+00:03:30,990 --> 00:03:33,163
+Elena: por sí solo, apenas nos dice nada.
+
+67
+00:03:33,447 --> 00:03:37,387
+Ruth: El conductor pide una respuesta. ¿Es el agitador?
+
+68
+00:03:37,991 --> 00:03:41,603
+Tom: Siempre sale el par. Creo que deberíamos cambiar la velocidad.
+
+69
+00:03:42,754 --> 00:03:44,036
+Maya: ¿Papá?
+
+70
+00:03:44,797 --> 00:03:46,079
+Tom: Dime.
+
+71
+00:03:46,486 --> 00:03:50,185
+Maya: ¿Y si al motor le cuesta más porque la torta venía más húmeda?
+
+72
+00:03:51,379 --> 00:03:53,572
+Tom: ¿Sabemos cuánto disolvente entró?
+
+73
+00:03:53,810 --> 00:03:56,476
+Elena: Solo sabemos cuánto pesaba la torta.
+
+74
+00:03:57,647 --> 00:04:00,210
+Tom: Tiene razón. Podría ser un síntoma.
+
+75
+00:04:00,697 --> 00:04:03,001
+Elena: Piensa en un regulador de temperatura.
+
+76
+00:04:03,001 --> 00:04:06,032
+Elena: La torta se enfría y el regulador pide más calor.
+
+77
+00:04:06,115 --> 00:04:07,986
+Maya: Y en los datos vería más aporte de
+
+78
+00:04:07,986 --> 00:04:10,022
+Maya: calor cuando la torta está más fría.
+
+79
+00:04:10,105 --> 00:04:13,950
+Tom: Exacto. En lazo cerrado, la respuesta puede parecer la causa.
+
+80
+00:04:14,294 --> 00:04:18,248
+Elena: Y en cada ciclo la receta cambia varias cosas a la vez.
+
+81
+00:04:18,331 --> 00:04:23,026
+Maya: La IA detecta la correlación. No sabe qué es causa y qué es efecto.
+
+82
+00:04:23,226 --> 00:04:25,330
+Elena: Ahí hacen falta los principios físicos.
+
+83
+00:04:25,330 --> 00:04:27,165
+Elena: ¿De qué depende la carga del eje?
+
+84
+00:04:27,248 --> 00:04:29,962
+Tom: De la resistencia de la torta a las palas.
+
+85
+00:04:29,962 --> 00:04:32,870
+Tom: Y evaporar más disolvente exige más energía.
+
+86
+00:04:33,174 --> 00:04:36,292
+Elena: Comprobemos qué entró antes de tocar el accionamiento.
+
+87
+00:04:36,790 --> 00:04:39,812
+Elena: Ruth, retén el producto. No cambiamos la velocidad.
+
+88
+00:04:39,812 --> 00:04:42,538
+Elena: Tampoco vamos a calentar más todos los lotes.
+
+89
+00:04:43,525 --> 00:04:45,262
+Ruth: Se lo diré al conductor.
+
+90
+00:04:47,706 --> 00:04:49,687
+Ruth: ¿Qué le digo al siguiente turno?
+
+91
+00:04:50,032 --> 00:04:51,856
+Elena: Quizá podamos detectarlo antes.
+
+92
+00:04:51,856 --> 00:04:54,622
+Elena: Pon la curva del par en la pantalla del turno.
+
+93
+00:04:54,705 --> 00:04:58,173
+Tom: Revisad con los operarios el accionamiento y la torta de entrada.
+
+94
+00:04:58,173 --> 00:05:00,521
+Tom: El laboratorio decide si se libera el lote.
+
+95
+00:05:01,002 --> 00:05:04,204
+Elena: Una prueba supervisada, dentro de los límites aprobados.
+
+96
+00:05:04,204 --> 00:05:07,577
+Elena: Medid el disolvente, el vapor y los residuos por tonelada.
+
+97
+00:05:07,994 --> 00:05:11,307
+Ruth: Aprobado. Maya, apunta tu pregunta para el relevo.
+
+98
+00:05:12,048 --> 00:05:14,609
+Maya: Creía que íbamos a salvar el pedido.
+
+99
+00:05:15,170 --> 00:05:16,452
+Tom: Yo también.
+
+100
+00:05:17,227 --> 00:05:20,431
+Tom: ¿Sabes qué puede ahorrar un ingeniero de procesos en cada turno?
+
+101
+00:05:21,065 --> 00:05:22,361
+Maya: ¿Dinero en vapor?
+
+102
+00:05:23,078 --> 00:05:26,451
+Tom: También. Pero piensa en el combustible que no quemamos.
+
+103
+00:05:26,547 --> 00:05:29,197
+Elena: Y en el material que no tendremos que tirar.
+
+104
+00:05:29,197 --> 00:05:30,824
+Elena: Eso es lo que más importa.
+
+105
+00:05:31,588 --> 00:05:33,836
+Maya: Papá, apunté la primera regla.
+
+106
+00:05:34,431 --> 00:05:35,941
+Tom: Hiciste algo mejor.
+
+107
+00:05:36,796 --> 00:05:38,078
+Tom: La aplicaste.

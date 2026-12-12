@@ -9,7 +9,7 @@ const { pathToFileURL, fileURLToPath } = require('node:url');
 const { JSDOM } = require('jsdom');
 
 const root = path.resolve(__dirname, '..');
-const originals = ['index.html', 'credits.html', 'films/three-points/index.html', ...fs.readdirSync(path.join(root, 'publications'), {recursive:true})
+const originals = ['index.html', 'credits.html', 'films/three-points/index.html', 'films/ten-high/index.html', ...fs.readdirSync(path.join(root, 'publications'), {recursive:true})
   .filter(name => name.endsWith('.html')).map(name => 'publications/' + name)];
 const pages = [...originals, ...originals.map(name => 'es/' + name)];
 const base = process.argv[2];
@@ -84,15 +84,31 @@ function inspect(file, width, counts) {
         const alt = one('link[hreflang='+language+']');
         assert.equal(alt.href, 'https://industrialdata.org/'+(language==='es'?'es/':'')+original.replace(/index\.html$/, ''));
       }
-      if (original==='index.html' || original==='films/three-points/index.html') {
+      if (original==='index.html' || original.startsWith('films/')) {
         const short = original==='index.html';
         const video = one('video');
+        const slug = short ? 'three-points' : original.split('/')[1];
         const name = (short?'short':'widescreen')+(spanish?'-es':'');
-        assert.equal(fileURLToPath(video.src),path.join(root,'films/three-points/watch',name+'.mp4'));
+        assert.equal(fileURLToPath(video.src),path.join(root,'films',slug,'watch',name+'.mp4'));
         assert(fs.existsSync(fileURLToPath(video.poster)));
         assert(video.controls && video.playsInline && !video.autoplay);
         assert.equal(video.preload,'none');
-        if (short) assert.equal(fileURLToPath(one('.watch-link').href),path.join(root,spanish?'es':'','films/three-points/index.html'));
+        const filmPage = name => path.join(root,spanish?'es':'','films',name,'index.html');
+        if (short) {
+          assert.equal(fileURLToPath(one('.watch-link').href),filmPage('three-points'));
+          assert(!one('a[href*="films/ten-high/"]'));
+        } else {
+          assert.equal(one('.movie-meta a[download]').href,video.src);
+          assert.equal(fileURLToPath(one('.movie-meta a:not([download])').href),
+            path.join(root,'films',slug,'captions',spanish?'Guion-es.txt':'Recording-script.txt'));
+          if (slug==='three-points') {
+            assert.equal(fileURLToPath(one('.watch-link').href),filmPage('ten-high'));
+          } else {
+            assert.equal(fileURLToPath(one('.back').href),filmPage('three-points'));
+            assert.equal(fileURLToPath(video.poster),path.join(root,'films',slug,'watch',name+'.webp'));
+            assert.equal(all('video track[srclang="es"]').length,spanish?0:1);
+          }
+        }
       }
       if (spanish) {
         const source = fs.readFileSync(path.join(root,original),'utf8');
