@@ -1,18 +1,15 @@
 // Original Three.js schematics. Dimensions and layouts are illustrative.
-function buildIndustrialEquipment(scene, paper, inputs, {mesh, text, line, rect}, layout) {
+function buildIndustrialEquipment(scene, paper, inputs, {mesh}) {
   const tau = 2 * Math.PI;
   const up = new THREE.Vector3(0, 1, 0);
   const model = new THREE.Group();
   scene.add(model);
-  model.rotation.set(.21, -.27, 0);
-  model.position.y = -2.02;
-  if (layout === 'cover') {
-    model.scale.setScalar(.54);
-    model.position.set(3.43,-1.34,0);
-  }
+  model.rotation.set(.19, -.26, 0);
+  model.scale.setScalar(.60);
+  model.position.set(3.12, paper==='batch' ? -1.13 : -1.32, 0);
+  const liquidColour=0x5fffe3, vapourColour=0xffb358;
+  const motion=[];
 
-  scene.background = new THREE.Color(0xe4ebe8);
-  scene.children.filter(item => item.isLight).forEach(item => scene.remove(item));
   scene.add(new THREE.HemisphereLight(0xfffaf0, 0x7b9294, 1.65));
   const sun = new THREE.DirectionalLight(0xfff0dc, 2.45);
   sun.position.set(-5, 7, 5);
@@ -42,7 +39,7 @@ function buildIndustrialEquipment(scene, paper, inputs, {mesh, text, line, rect}
     material.envMap=reflection; material.combine=THREE.MixOperation; material.reflectivity=.28;
   }
   scene.userData.equipmentReflection=reflection;
-  const ink = 0x1d383d, diagramLine = 0x526e70;
+  const pipes={liquid:enamel(0x219e97),gas:enamel(0xe9923e)};
   const unitBox = new THREE.BoxGeometry(), unitCylinder = new THREE.CylinderGeometry(1, 1, 1, 36);
   const unitBall = new THREE.SphereGeometry(1, 28, 16);
   const vec = a => new THREE.Vector3(...a);
@@ -97,10 +94,20 @@ function buildIndustrialEquipment(scene, paper, inputs, {mesh, text, line, rect}
     mesh(g, new THREE.TubeGeometry(path, points.length*14, radius, 10, false), material);
     return path;
   }
-  function flow(g, path, color, radius) {
-    const marker = mesh(g, unitBall, new THREE.MeshBasicMaterial({color}));
-    marker.scale.setScalar(radius);
-    return phase => marker.position.copy(path.getPointAt(phase % 1));
+  // Arc-length sampling gives a constant speed through both straight runs and elbows.
+  // Distances are schematic. Neither marker count nor speed represents a measured rate.
+  function stream(path, gas=false, speed=.95, radius=.077, colour=gas?vapourColour:liquidColour) {
+    const length=path.getLength(), n=Math.max(1,Math.round(length/1.48));
+    const material=new THREE.MeshBasicMaterial({color:colour});
+    const marks=Array.from({length:n},()=>mesh(model,unitBall,material));
+    motion.push(seconds=>{
+      marks.forEach((mark,i)=>{
+        const u=(i/n+seconds*speed/length)%1;
+        mark.position.copy(path.getPointAt(u));
+        mark.quaternion.setFromUnitVectors(up,path.getTangentAt(u));
+        mark.scale.set(radius,radius*1.65,radius).multiplyScalar(Math.min(1,u*22,(1-u)*22));
+      });
+    });
   }
   function vessel(g, x,y,z, radius, length, horizontal = false) {
     const body = group(g, x,y,z);
@@ -111,20 +118,6 @@ function buildIndustrialEquipment(scene, paper, inputs, {mesh, text, line, rect}
       ring(body, seams, 0,sign*length/2,0, radius,.018);
     }
     return body;
-  }
-  function platform(g, x,y,z, w,d) {
-    box(g, frame, x,y-.06,z,w,.16,d);
-    // Grating, toe board and three-sided handrails.
-    box(g, deck, x,y+.035,z,w,.055,d);
-    const xmin=x-w/2, xmax=x+w/2, back=z-d/2, front=z+d/2;
-    for (let xx=xmin+.08; xx<xmax; xx+=.16) box(g, seams, xx,y+.067,z,.018,.012,d);
-    for (const xx of [xmin,(xmin+xmax)/2,xmax]) {
-      for (const zz of [back,front]) rod(g, gold,[xx,y+.075,zz],[xx,y+.48,zz],.018);
-    }
-    for (const h of [.27,.48]) {
-      for (const zz of [back,front]) rod(g,gold,[xmin,y+h,zz],[xmax,y+h,zz],.019);
-      rod(g,gold,[xmax,y+h,back],[xmax,y+h,front],.019);
-    }
   }
   function ladder(g,x,z,bottom,top) {
     for (const xx of [x-.11,x+.11]) rod(g,seams,[xx,bottom,z],[xx,top+.15,z],.024);
@@ -171,7 +164,15 @@ function buildIndustrialEquipment(scene, paper, inputs, {mesh, text, line, rect}
         const tray=group(t,0,low+.20+i*.32,0);
         tray.rotation.y=i%2*Math.PI;
         mesh(tray,plate,teal);
-        box(tray,seams,trayRadius*Math.cos(angle),-.094,0,.026,.24,2*trayRadius*Math.sin(angle));
+        box(tray,seams,trayRadius*Math.cos(angle),-.105,0,.026,.30,2*trayRadius*Math.sin(angle));
+        // A liquid layer crosses each tray, spilling on alternating sides.
+        mesh(tray,plate,pipes.liquid,0,.032,0);
+        const drop=oval(tray,pipes.liquid,.40,0,0,.046,.066,.046);
+        const bubbles=[-.19,.015,.19].map(x=>oval(tray,pipes.gas,x,0,.09,.032,.032,.032));
+        motion.push(t=>{
+          drop.position.y=.045-.29*((t*.91+.5*i)%1);
+          bubbles.forEach((b,j)=>b.position.y=.08+.21*((t*1.32+j/3+i*.33)%1));
+        });
       }
     } else {
       vessel(t,0,(base+top)/2,0,r,top-base);
@@ -183,7 +184,7 @@ function buildIndustrialEquipment(scene, paper, inputs, {mesh, text, line, rect}
       rod(t,shell,[0,height,0],[0,height,r+.12],.16);
       flange(t,0,height,r+.13,.20);
     }
-    for(const height of [top*.42,top*.84]) {
+    for(const height of [top*.29,top*.84]) {
       // Annular maintenance walkways leave the tower shell visible in the centre.
       const walk=mesh(t,new THREE.RingGeometry(r,r+.22,48),deck,0,height,0);
       walk.rotation.x=-Math.PI/2;
@@ -236,24 +237,10 @@ function buildIndustrialEquipment(scene, paper, inputs, {mesh, text, line, rect}
     const o=mesh(g,new THREE.PlaneGeometry(rx*2.7,rz*2.7),material,x,.014,z);
     o.rotation.x=-Math.PI/2;
   }
-  function leader(label, g, anchor, x, y, side='left') {
-    if (layout === 'cover') return;
-    model.updateMatrixWorld(true);
-    const end=g.localToWorld(vec(anchor));
-    const left = side === 'left', attach = x + (left ? .05 : -.05);
-    const knee=end.x+(attach-end.x)*.58;
-    const points=[[end.x,end.y,5.1],[knee,y-.19,5.1],[attach,y-.19,5.1]];
-    const leaderLine=line(scene,points,diagramLine);
-    leaderLine.material.depthTest=false;
-    leaderLine.renderOrder=8;
-    const dot=mesh(scene,new THREE.CircleGeometry(.048,18),new THREE.MeshBasicMaterial({color:ink,depthTest:false}),end.x,end.y,5.15);
-    dot.renderOrder=9;
-    text(scene,label,x,y,.36,ink,left?0:1);
-  }
   function distillation() {
     foundation(model,7.9,2.25);
     shadow(model,-1.2,.1,.76,.62); shadow(model,1.55,0,1.18,.52);
-    const col=tower(model,-1.1,0,4.05,.48,true);
+    tower(model,-1.1,0,4.05,.48,true);
     supports(model,1.62,0,1.47,.85,2.69);
     exchanger(model,1.62,2.98,0,1.40,.23);
     vessel(model,1.63,1.62,0,.30,1.24,true);
@@ -262,24 +249,23 @@ function buildIndustrialEquipment(scene, paper, inputs, {mesh, text, line, rect}
     pump(model,1.60,.26,.18);
     supports(model,-2.83,.19,.72,.44,.62);
     exchanger(model,-2.83,.88,.19,.99,.22);
-    const vapour=pipe(model,[[-1.10,4.0,0],[-1.10,4.53,0],[.60,4.53,0],[.60,2.98,0],[.91,2.98,0]],.069);
-    pipe(model,[[2.34,2.98,0],[2.65,2.98,0],[2.65,2.16,0],[1.68,2.16,0],[1.68,1.91,0]]);
-    pipe(model,[[1.65,1.34,0],[1.65,.83,0],[1.28,.83,0],[1.28,.26,.18],[1.60,.26,.18]]);
-    const reflux=pipe(model,[[1.60,.42,.18],[1.60,.59,.65],[.03,.59,.65],[.03,3.22,.65],[-1.10,3.22,.65],[-1.10,3.22,.33]],.05,teal);
-    pipe(model,[[1.60,.59,.65],[3.85,.59,.65]],.049,teal);
-    pipe(model,[[-3.97,1.90,0],[-1.50,1.90,0]],.064,copper);
-    pipe(model,[[-1.1,.49,0],[-1.1,.31,0],[-2.08,.31,0],[-2.08,.88,.19],[-2.32,.88,.19]],.055);
-    pipe(model,[[-2.83,1.09,.19],[-2.83,1.37,.19],[-1.48,1.37,.19]],.060);
-    pipe(model,[[-2.08,.31,0],[-3.93,.31,0]],.05);
-    leader('Distillation column',col,[-.30,3.66,.25],-5.50,2.10);
-    leader('Trays',col,[.05,2.32,.19],-5.50,1.07);
-    leader('Feed',model,[-3.65,1.90,0],-5.50,.12);
-    leader('Reboiler',model,[-2.82,.91,.39],-5.50,-.85);
-    leader('Condenser',model,[1.76,3.04,.18],5.48,1.64,'right');
-    leader('Reflux drum',model,[1.91,1.68,.22],5.48,.28,'right');
-    leader('Reflux return',model,[.03,.86,.65],5.48,-1.63,'right');
-    const overhead=flow(model,vapour,0xefaf40,.086), back=flow(model,reflux,0x68f7da,.072);
-    return p=>{overhead(p*2.0);back(p*1.5+.30);};
+    // Overhead vapour → total condenser → drum → pump → reflux / distillate.
+    stream(pipe(model,[[-1.10,4.0,0],[-1.10,4.53,0],[.60,4.53,0],[.60,2.98,0],[.91,2.98,0]],.064,pipes.gas),true,1.35,.094);
+    stream(pipe(model,[[2.34,2.98,0],[2.65,2.98,0],[2.65,2.16,0],[1.68,2.16,0],[1.68,1.91,0]],.05,pipes.liquid));
+    stream(pipe(model,[[1.65,1.34,0],[1.65,.83,0],[1.28,.83,0],[1.28,.26,.18],[1.60,.26,.18]],.05,pipes.liquid));
+    pipe(model,[[1.60,.42,.18],[1.60,.59,.65]],.05,pipes.liquid);
+    stream(pipe(model,[[1.60,.59,.65],[.03,.59,.65],[.03,3.22,.65],[-1.10,3.22,.65],[-1.10,3.22,.33]],.05,pipes.liquid));
+    stream(pipe(model,[[1.60,.59,.65],[3.85,.59,.65]],.049,pipes.liquid));
+    stream(pipe(model,[[-3.97,1.90,0],[-1.50,1.90,0]],.058,seams),false,.90,.079,0xeaf8ff);
+    // Sump draw to a partial reboiler. Bottoms leave on the liquid side.
+    stream(pipe(model,[[-1.1,.49,0],[-1.1,.31,0],[-2.08,.31,0],[-2.08,.88,.19],[-2.32,.88,.19]],.05,pipes.liquid));
+    stream(pipe(model,[[-2.83,1.09,.19],[-2.83,1.37,.19],[-1.48,1.37,.19]],.056,pipes.gas),true);
+    stream(pipe(model,[[-3.30,.88,.19],[-3.57,.88,.19],[-3.57,.31,0],[-3.93,.31,0]],.05,pipes.liquid));
+    instrument(model,-3.18,1.95,0);
+    for(const h of [2.77,3.54]){
+      rod(model,seams,[-1.10,h,0],[-1.68,h,0],.042);
+      instrument(model,-1.68,h,0);
+    }
   }
   function dryer() {
     foundation(model,8,2.4);
@@ -331,110 +317,48 @@ function buildIndustrialEquipment(scene, paper, inputs, {mesh, text, line, rect}
     const hatch=barrel(model,shell,-2.13,2.33,-.18,.19,.26);
     hatch.rotation.z=.12;
     flange(model,-2.13,2.47,-.18,.226,'y');
-    const vapour=pipe(model,[[.13,2.25,0],[.13,3.38,0],[1.10,3.38,0],[1.10,2.88,0],[1.44,2.88,0]],.071);
+    stream(pipe(model,[[.13,2.25,0],[.13,3.38,0],[1.10,3.38,0],[1.10,2.88,0],[1.44,2.88,0]],.065,pipes.gas),true,1.0,.091);
     supports(model,2.08,-.04,1.22,.78,2.60);
     exchanger(model,2.08,2.88,-.04,1.27,.22);
-    pipe(model,[[2.73,2.88,-.04],[3.02,2.88,-.04],[3.02,2.22,0],[2.25,2.22,0],[2.25,1.77,0]],.056);
+    stream(pipe(model,[[2.73,2.88,-.04],[3.02,2.88,-.04],[3.02,2.22,0],[2.25,2.22,0],[2.25,1.77,0]],.056,pipes.liquid));
     vessel(model,2.25,1.08,0,.51,1.07);
     for(const x of [1.90,2.60])box(model,frame,x,.26,0,.09,.52,.52);
     pipe(model,[[2.25,.34,0],[2.25,.17,0],[3.37,.17,0]],.052);
     // A sight glass displays the archived tank-level readings for batch 1.
     const sight=group(model,2.40,.56,.52);
-    box(sight,frame,0,.51,0,.125,1.11,.065);
-    const liquid=box(sight,teal,0,.01,.045,.086,1,.04);
+    box(sight,frame,0,.51,0,.21,1.11,.065);
+    const liquid=box(sight,new THREE.MeshBasicMaterial({color:liquidColour}),0,.01,.045,.15,1,.04);
     for(const yy of [0,1.02])box(sight,seams,0,yy,-.05,.17,.08,.23);
     pipe(model,[[-1.78,.74,-.45],[-1.78,.48,-.56],[-3.70,.48,-.56]],.046,teal);
     pipe(model,[[-1.95,2.12,-.60],[-1.95,2.50,-.60],[-3.70,2.50,-.60]],.046,teal);
-    leader('Agitator drive',model,[-3.25,cy,.21],-5.50,1.26);
-    leader('Heating jacket',drum,[-.65,-.60,.71],-5.50,-1.70);
-    leader('Paddle shaft',drum,[.03,.04,.05],-1.42,1.84);
-    leader('Wet cake',drum,[.51,-.39,.42],-.85,-2.61);
-    leader('Condenser',model,[2.10,2.91,.16],5.48,1.65,'right');
-    leader('Solvent tank',model,[2.50,1.25,.43],5.48,-.12,'right');
-    const moving=flow(model,vapour,0xefaf40,.085);
+    // A small number of illustrative cake fragments follow the blades up out
+    // of the bed and fall back under gravity. Keep paths inside the cutaway.
+    const fragments=Array.from({length:24},(_,j)=>{
+      const x=-1.05+2.10*((j*7)%24)/23;
+      return oval(drum,cake,x,-.36,0,.052,.044,.035);
+    });
     const levels=inputs[0].points;
-    return p=>{
-      shaft.rotation.x=p*tau*2.7;
-      moving(p*2.2);
-      const fraction=levels[Math.round(p*(levels.length-1))][1]/100;
+    motion.push(seconds=>{
+      const t=seconds/10;
+      shaft.rotation.x=-tau*2.7*t;
+      fragments.forEach((piece,j)=>{
+        const u=(5.4*t+j*.377)%1;
+        piece.position.y=-.40+(.28+(j%4)*.06)*4*u*(1-u);
+        piece.position.z=.42-.59*u;
+      });
+      const k=t*(levels.length-1), i=Math.floor(k);
+      const fraction=THREE.MathUtils.lerp(levels[i][1],levels[Math.min(i+1,levels.length-1)][1],k-i)/100;
       liquid.scale.y=Math.max(.006,fraction);
       liquid.position.y=fraction/2;
-    };
+    });
   }
   function instrument(g,x,y,z) {
     rod(g,seams,[x,y,z],[x,y+.22,z],.032);
     rod(g,teal,[x,y+.26,z-.07],[x,y+.26,z+.04],.097);
     rod(g,shell,[x,y+.26,z+.037],[x,y+.26,z+.05],.067);
   }
-  function noisePlant() {
-    if(layout==='cover'){
-      model.position.set(3.43,-1.44,0);
-      model.scale.setScalar(.68);
-    }else{
-      model.position.set(-2.01,-1.82,0);
-      model.scale.setScalar(.91);
-    }
-    model.rotation.set(.26,-.37,0);
-    foundation(model,6.20,3.55);
-    shadow(model,-1.1,-.38,.68,.59);
-    tower(model,-1.10,-.45,3.92,.36);
-    // Pair of vertical storage vessels and a supported three-line pipe rack.
-    for(const x of [.63,1.83]){
-      vessel(model,x,1.08,-.83,.47,1.45);
-      barrel(model,frame,x,.17,-.83,.39,.33);
-      for(const h of [.73,1.31])ring(model,seams,x,h,-.83,.478,.014);
-      barrel(model,shell,x,1.97,-.83,.09,.24);
-      flange(model,x,2.10,-.83,.12,'y');
-      pipe(model,[[x,.28,-.83],[x,.20,-.83],[x,.20,.63]],.054);
-    }
-    for(const x of [-2.27,.08,2.22]) {
-      box(model,frame,x,.89,.76,.072,1.78,.08);
-      box(model,frame,x,.89,1.34,.072,1.78,.08);
-      box(model,frame,x,1.78,1.05,.14,.12,.86);
-      rod(model,frame,[x,.75,.76],[x,1.76,1.34],.024);
-    }
-    for(const [i,material] of [shell,teal,shell].entries()){
-      const z=.81+i*.23;
-      pipe(model,[[-2.86,1.91,z],[2.49,1.91,z],[2.49,.34,z],[2.03,.34,z]],.049,material);
-    }
-    exchanger(model,-1.83,.60,.82,1.10,.19);
-    supports(model,-1.83,.82,.80,.36,.37);
-    pipe(model,[[-1.10,3.89,-.45],[-1.10,4.22,-.45],[-2.62,4.22,-.45],[-2.62,.60,.82],[-2.40,.60,.82]],.067);
-    pipe(model,[[-1.27,.60,.82],[-.50,.60,.82],[-.50,.37,-.83],[.39,.37,-.83]],.051);
-    platform(model,1.73,.86,-.05,1.18,.56);
-    ladder(model,1.24,.28,.05,.97);
-    pump(model,.67,.26,1.13);
-    pipe(model,[[1.83,.20,.63],[.22,.20,.63],[.22,.26,1.13],[.67,.26,1.13]],.053);
-    pipe(model,[[.67,.43,1.13],[.67,.71,1.13],[.67,.71,1.50],[.67,1.91,1.50],[.67,1.91,1.27]],.046);
-    const tempProbe=[-1.10,2.32,-.02], flowProbe=[.13,1.97,1.04];
-    instrument(model,...tempProbe);
-    pipe(model,[[-1.1,2.32,-.23],tempProbe],.048);
-    instrument(model,...flowProbe);
-    leader('Temperature',model,[-1.1,2.58,-.02],-5.68,2.42);
-    leader('Flow',model,[.13,2.23,1.04],-.48,1.24,'right');
-
-    if(layout==='cover')return ()=>{};
-
-    // The synthetic reference lives in the data table. Only real tags appear on the plant.
-    rect(scene,3.37,0,4.49,4.79,0x203b40);
-    text(scene,'Model inputs',1.40,1.98,.49,0xffffff,0);
-    text(scene,'First 35 observations · standardised',1.40,1.55,.272,0xc0d8d6,0);
-    const colors=[0x9fe0d7,0xaecaf5,0xffb779];
-    const draws=inputs.map((input,i)=>{
-      const y=.98-i*1.14;
-      text(scene,input.name,1.42,y,.37,colors[i],0);
-      const mid=y-.46, x0=1.48, width=3.79;
-      line(scene,[[x0,mid,.13],[x0+width,mid,.13]],0x557174);
-      const points=input.points.map(([x,v])=>[x0+(x-1)*width/(input.points.length-1),mid+v*.097,.16]);
-      return line(scene,points,colors[i]).geometry;
-    });
-    return p=>draws.forEach((geo,i)=>{
-      const progress=i===2?(p-.5)*3:.24+p*1.9;
-      geo.setDrawRange(0,Math.ceil(THREE.MathUtils.clamp(progress,0,1)*inputs[i].points.length));
-    });
-  }
-
-  const animate=paper==='batch' ? dryer() : paper==='noise' ? noisePlant() : distillation();
+  if(paper==='batch')dryer();
+  else distillation();
   // Batch repeated rigid parts (rails, motors, legs and bolts) into instanced draws.
   // Animated parts are single meshes or children of the moving paddle shaft.
   const fixed=[];
@@ -452,5 +376,10 @@ function buildIndustrialEquipment(scene, paper, inputs, {mesh, text, line, rect}
     items.forEach((item,i)=>{item.updateMatrix();instances.setMatrixAt(i,item.matrix);parent.remove(item);});
     parent.add(instances);
   }
-  return animate;
+  return progress=>{
+    const swing=Math.sin((progress-.5)*Math.PI);
+    model.rotation.y=-.24 + swing*(paper==='noise'?-.25:.19);
+    model.rotation.x=.18+.035*Math.cos(progress*Math.PI);
+    motion.forEach(run=>run(10*progress));
+  };
 }

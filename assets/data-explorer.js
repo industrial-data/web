@@ -7,13 +7,6 @@
   const largest = points => points.reduce((a,b) => a[1] >= b[1] ? a : b);
   const mean = values => values.reduce((a,b) => a+b,0)/values.length;
   const parts = view => view.name.split(' · ');
-  const svgNS = 'http://www.w3.org/2000/svg';
-  function svgNode(tag, attrs, content) {
-    const node = document.createElementNS(svgNS,tag);
-    for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
-    if (content !== undefined) node.textContent=content;
-    return node;
-  }
   function html(tag, text, cls) {
     const node=document.createElement(tag);
     if (text !== undefined) node.textContent=text;
@@ -133,60 +126,78 @@
     return row;
   }
 
-  function drawSeries(plot, view, views, reference, key) {
-    const W=Math.max(160,plot.clientWidth),H=W<420?195:216,L=W<420?45:61,R=14,T=14,B=26;
-    const series=views.filter(v=>v.x===view.x && v.y===view.y);
-    const all=series.flatMap(v=>v.points);
-    if(reference)all.push(...reference.points);
-    const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
-    const xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
-    const px=x=>L+(x-xmin)/(xmax-xmin||1)*(W-L-R);
-    const py=y=>H-B-(y-ymin)/(ymax-ymin||1)*(H-T-B);
-    const svg=svgNode('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':view.y+' by '+view.x+' for '+view.name});
-    for(let i=0;i<3;i++){
-      const n=ymin+(ymax-ymin)*i/2, y=py(n);
-      svg.append(svgNode('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'#d7dcd0'}),
-        svgNode('text',{x:L-6,y:y+4,'text-anchor':'end'},fmt(n)));
+  function schedule(plot, view) {
+    // All jobs occupy the same vessel. The x positions are cumulative
+    // completion times, while block widths show the time spent in the unit.
+    const end=last(view.points)[1];
+    const axis=html('div',undefined,'schedule');
+    const colours={'Batch 1':'#086c69','Batch 12':'#a34a24','Batch 34':'#315575'};
+    let start=0;
+    for(const [name,finish] of view.points){
+      const block=html('span');
+      block.style.width=(100*(finish-start)/end)+'%';
+      block.style.backgroundColor=colours[name];
+      block.append(html('b',name),html('span',fmt(finish-start)+' min'));
+      block.setAttribute('aria-label',name+' from '+start+' to '+finish+' minutes');
+      axis.append(block);
+      start=finish;
     }
-    svg.append(svgNode('text',{x:L,y:H-4},fmt(xmin)),
-      svgNode('text',{x:W-R,y:H-4,'text-anchor':'end'},fmt(xmax)));
-    // Boundaries belong to the selected run. They move with its time coordinate.
-    let boundaries=[];
-    if(['align','temperature','tracking','tank','shape'].includes(key)){
-      boundaries=view.points.filter((point,i)=>i>0 && point[2]!==view.points[i-1][2])
-        .map(([x,,phase])=>[x,phase==='Heat'?'Heating':phase]);
-    }else if(key==='soft'){
-      const change=view.points.find(point=>point[2].endsWith('held out'));
-      if(change) boundaries=[[change[0],'Held-out dates']];
+    const times=html('div',undefined,'schedule-times');
+    for(const t of [0,...view.points.map(p=>p[1])]){
+      const tick=html('span',fmt(t));
+      tick.style.left=100*t/end+'%';
+      times.append(tick);
     }
-    for(const [x,name] of boundaries){
-      const offset=px(x);
-      svg.append(svgNode('line',{x1:offset,x2:offset,y1:T,y2:H-B,stroke:'#778476','stroke-dasharray':'2 4'}),
-        svgNode('text',{x:offset,y:T-3,'text-anchor':'middle'},name));
-    }
-    function add(series, secondary){
-      const color=secondary?'#a65126':'#315d42';
-      if(series.kind==='scatter'){
-        for(const [x,y] of series.points){
-          svg.append(svgNode('circle',{cx:px(x),cy:py(y),r:secondary?3.5:3,
-            fill:secondary?'none':color,stroke:color,opacity:secondary?.6:.75}));
-        }
-      } else {
-        const path=series.points.map(([x,y])=>px(x)+','+py(y)).join(' ');
-        svg.append(svgNode('polyline',{points:path,fill:'none',stroke:color,'stroke-width':secondary?2.3:2.7,'stroke-dasharray':secondary?'7 4':'none'}));
-      }
-    }
-    add(view,false);
-    if(reference)add(reference,true);
-    plot.append(svg);
+    plot.append(axis,times);
   }
 
+  const units=name=>name.replace('Dryer Temp PV [degC]','Dryer temperature (°C)')
+    .replace('Dryer Temp SP [degC]','Temperature setpoint (°C)').replace('Tank level [%]','Tank level (%)')
+    .replace('1 sensor(s)','Temperature').replace('2 sensor(s)','Temperature and level');
+
+  function drawSeries(plot, view, views, reference, key) {
+    const {plot:chart, colors}=ArticlePlots;
+    const all=views.filter(v=>v.x===view.x && v.y===view.y).flatMap(v=>v.points);
+    if(reference)all.push(...reference.points);
+    const domain=i=>{
+      const values=all.map(p=>p[i]);
+      return [Math.min(...values),Math.max(...values)];
+    };
+    const bands=[];
+    const points=view.points;
+    if(['align','temperature','tracking','tank','shape','events','thermal','iteration'].includes(key)){
+      const phase=r=>key==='events'?r[2].split(' · ')[1]:r[2];
+      const starts=points.filter((p,i)=>!i || phase(p)!==phase(points[i-1]));
+      starts.forEach((p,i)=>{
+        const title={Deagglomerate:'Break-up',Heat:'Heat',Cooldown:'Cool'}[phase(p)];
+        bands.push([p[0],starts[i+1]?.[0]??last(points)[0],title]);
+      });
+    }else if(key==='soft'||key==='tep-trace'){
+      const change=points.find(p=>p[2]?.endsWith(key==='soft'?'held out':'current'));
+      if(change)bands.push([change[0],last(points)[0],key==='soft'?'Test':'Current']);
+    }
+    const band=key==='uncertain'?[views[0].points,views.at(-1).points]:null;
+    const series=[view,reference].filter(Boolean).map((v,i)=>({
+      ...v, name:units(v.name),color:colors[i],secondary:i===1,
+      kind:v.kind==='scatter'?'dots':'line',
+      step:v.y==='Chosen U1'||v.y?.startsWith('Chosen setpoint')||v.name==='Best response so far'
+    }));
+    const xDomain=domain(0);
+    const aligned=view.x.startsWith('Phase coordinate')||view.x==='Aligned sample';
+    const ticks=aligned?[0,31,62,92]:key==='explain'?[1,2]:undefined;
+    chart(plot,{series,xDomain,yDomain:domain(1),bands,band,ticks,
+      xLabel:units(view.x),yLabel:units(view.y),integerX:points.every(p=>Number.isInteger(p[0])),
+      describe:([x,y,context],s)=>[s.name,fmt(x)+' → '+fmt(y),context].filter(Boolean).join(' · ')
+    });
+    if(bands.length===3&&reference)plot.append(html('p','Phase shading follows '+parts(view)[0]+'.','plot-note'));
+    if(band)plot.append(html('p','Shading spans the 5th to 95th percentiles of the fitted mean.','plot-note'));
+  }
   for(const figure of document.querySelectorAll('[data-explorer]')){
     const key=figure.dataset.explorer;
     const views=JSON.parse(figure.querySelector('script[type="application/json"]').textContent);
     const plot=figure.querySelector('.evidence-plot');
     const caption=figure.querySelector('.axis-caption');
-    const legend=figure.querySelector('.chart-legend');
+    plot.classList.add('article-plot');
     const takeaway=figure.querySelector('.interpretation');
     const details=figure.querySelector('details');
     let table;
@@ -223,19 +234,22 @@
     }
     function draw(){
       const settings=[...figure.querySelectorAll('fieldset input:checked')].map(input=>input.value);
-      plot.replaceChildren();legend.replaceChildren();
+      plot.replaceChildren();
       if(key==='design'){
         drawDesign(settings[0]);
       }else{
         const view=views.find(v=>v.name===settings.join(' · '));
         const reference=companion(key,view,views);
         caption.textContent=view.y+' by '+view.x;
-        if(view.kind==='bar'){
+        if(key==='schedule'){
+          caption.textContent='Dryer occupancy and completion times (min)';
+          schedule(plot,view);
+        }else if(view.kind==='bar'){
           const max=Math.max(...views.filter(v=>v.y===view.y).flatMap(v=>v.points.map(p=>p[1])));
           for(const [name,y] of view.points)plot.append(bar(name,y,max,/noise|random/i.test(name)?'reference-bar':''));
         }else{
           drawSeries(plot,view,views,reference,key);
-          if(reference)legend.append(html('span',view.name,'series-primary'),html('span',reference.name,'series-reference'));
+          caption.textContent='';
         }
         takeaway.textContent=interpretation(key,view,views);
         const headers=[view.x,view.y];

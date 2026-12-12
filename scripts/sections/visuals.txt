@@ -1,4 +1,4 @@
-review|2|Three engineering questions|The triangle links familiar tasks to three ways of learning. Historical measurements can fit a heat-transfer correlation, define a baseline for monitoring, or guide the choice of the next experiment.
+review|2|Three engineering questions|In a double-pipe exchanger, the streams flow in opposite directions and exchange heat through the tube wall. Use measurements to fit a correlation, monitor heat duty or select a new trial.
 review|3|Yield over time|Each date pairs column readings with a constructed yield. The 253 samples vary from 65.2% to 73.5%. The distribution counts those same observations and shows how often unusually high or low yields occur.
 review|4|Forest predictions|Each illustrated tree uses a different sample of records and can split on different sensors. Averaging the trees gives the forest yield prediction. Summing the contributions of their splits gives a way to screen the sensor list.
 review|5|Noise cutoff|FlowC1 contributes 19.88% in the published forest. The independent random input contributes 2.27%, just above vapour pressure. Tags above that reference are candidates for an engineering investigation.
@@ -10,7 +10,7 @@ review|10|Fitting a bend|The dots are cooler training records. A straight line m
 review|11|Overfitting check|The review proposes adding an independent noise input to check model complexity. In the later repository refits, sweeping noise changes the average predicted yield by 0.077 percentage points in the larger network and 0.010 in the compact network.
 review|12|Other applications|The pressure trace illustrates condition monitoring. The interval shows how a fitted mean changes across bootstrap samples. The dryer trace compares observed temperature with a one-step dynamic prediction.
 batch|2|Solvent assays|Each point is the laboratory solvent result for one finished dryer batch. Linking an assay to earlier operation requires joining it to the full sensor history of that run.
-batch|3|Elapsed time|Batches 1 and 12 differ by 49 minutes in total phase duration. At the same elapsed minute, one dryer run can still be heating while the other has begun to cool.
+batch|3|Elapsed time|Batches 1 and 12 differ by 49 minutes in total phase duration. At minute 85, batch 1 is still heating while batch 12 is already cooling.
 batch|4|Phase alignment|The same two temperature traces now share an index for cake break-up, heating and cooling. The midpoint of heating represents equal progress through that phase in each batch.
 batch|5|Phase durations|The phase clock makes shapes comparable and removes real timing differences from the horizontal axis. Keep the minutes spent in each phase as separate candidate predictors of residual solvent.
 batch|6|One row per batch|Each row pairs mean temperatures during break-up and heating with the finished batch’s solvent assay. Other phase summaries can capture peaks or variability that a mean would miss.

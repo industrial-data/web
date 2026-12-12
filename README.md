@@ -10,7 +10,13 @@ Publish the repository root from the main branch in Settings → Pages. The site
 
 ## Publications
 
-The PDFs are unchanged copies distributed for noncommercial research dissemination. See [publication credits and licenses](papers/README.md) for individual terms. The repository LICENSE applies to the site code. The noise article chart uses the archived JMP model-importance workbook (CC BY 4.0). The Francisco, Antonio and Imanol portraits were supplied for this site. The other four portraits come from the author biographies on pages 1471–1472 of the review (CC BY 4.0 in the supplied edition). The publication card illustrations are synthetic.
+The PDFs are unchanged copies distributed for noncommercial research dissemination. See [publication credits and licenses](papers/README.md) for individual terms. The repository LICENSE applies to the site code. The noise article chart uses the archived JMP model-importance workbook (CC BY 4.0). The Francisco, Antonio and Imanol portraits were supplied for this site. The other four portraits come from the author biographies on pages 1471–1472 of the review (CC BY 4.0 in the supplied edition). The publication cards show the measured flow and temperature pairs, aligned dryer temperatures and neural network responses to a synthetic input. The plots use the same extracts as the films.
+
+## Process illustrations
+
+Edit the homepage equipment diagrams in `scripts/diagrams/` and their data bindings in `scripts/process_art.py`. Run `python3 -B scripts/build_lessons.py` to update the static HTML. Animated paths indicate direction. Their speeds, equipment dimensions and instrument positions are illustrative. The column assumes steady state, one feed, two products, a total condenser and a partial reboiler. In the dryer, the level transmitter measures condensate in the receiver. The final solvent assay refers to the solids.
+
+The batch film uses the phase changes recorded in `align.json`. It shows elapsed minutes first, then maps each of the three phases to 31 samples including its endpoints. Adjacent phase endpoints share an axis position. The next scene retains the actual durations so that differences in heating time remain visible.
 
 ## Rebuilding the interactive charts
 
@@ -20,15 +26,27 @@ To recompute the extracts, place checkouts of `industrial-data/predictor-explain
 
 ## Two-minute paper summaries
 
-Each article opens with twelve ten-second scenes. Edit the captions, data selections and lesson links in `scripts/paper_films.py`, then run `python3 scripts/build_lessons.py`. The generated HTML contains the transcript and chart data. The player in `assets/paper-film.js` keeps captions and controls inside the fullscreen player. The opening diagrams in `assets/industrial-equipment.js` and the charts render with the bundled [Three.js library](licenses/three.txt).
+Each article opens with twelve ten-second scenes. Edit the captions, data selections and lesson links in `scripts/paper_films.py`, then run `python3 scripts/build_lessons.py`. The generated HTML contains the transcript and chart data. The player in `assets/paper-film.js` keeps captions and controls inside the fullscreen player. The equipment in `assets/industrial-equipment.js` and the animated plots in `assets/paper-scene.js`, `assets/review-film.js` and `assets/noise-film.js` render with the bundled [Three.js library](licenses/three.txt).
 
 The review film’s tree, dated trend, and hexagon maps render in `assets/review-film.js`. The overfitting scene uses the noise-input yield spans from the linked neural-network results. To regenerate the preceding flow-only teaching curves, run `python3 scripts/prepare_review_network.py` with NumPy, then rebuild the pages.
 
 The noise film uses the archived oil-mixture PCA, I-optimal response-surface design and probability-of-improvement search. Run `python3 scripts/prepare_noise_film.py` with NumPy and openpyxl to refresh its extracts from the pinned research checkout. For the fitted tree and digitized neural response profiles, run `python3 scripts/prepare_noise_supervised.py` with LightGBM, NumPy, OpenPyXL, Pillow and PyMuPDF. Then rebuild the pages.
 
-Browsers without WebGL play the captions alongside a still for each scene. After changing a visual, refresh its WebP in `assets/film-stills/` by capturing the animation canvas eight seconds into that scene.
+Browsers without WebGL play the captions alongside a still for each scene. With reduced motion enabled, the player holds each scene at the same eight-second position while the recording and captions continue. After changing a visual, refresh its WebP in `assets/film-stills/` by capturing the animation canvas eight seconds into that scene.
 
 
 The three MP3 recordings in `assets/narration/` use Kokoro v1.0’s American English Heart voice. Each file runs for two minutes, with spoken captions timed to each scene. The recording drives the animation clock during playback.
 
 To re-record after editing captions, install `kokoro-onnx==0.5.0` and `imageio-ffmpeg` in a local Python 3.12 environment. Download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) into a directory outside the site. Run `python scripts/record_narration.py /path/to/that/directory`, optionally adding `--paper batch`, `--paper noise` or `--paper review`. Rebuild the pages with `python scripts/build_lessons.py` to update the visible captions and transcripts.
+
+## Checking visual changes
+
+Run the following from the repository root with Node.js 24 and Git. The temporary installation is only for tests. Use the base branch or a known commit as the last argument to check that the recordings, transcripts and captions are unchanged.
+
+```sh
+test_dir=$(mktemp -d)
+npm install --prefix "$test_dir" jsdom@31.2.0
+NODE_PATH="$test_dir/node_modules" node scripts/check_visuals.cjs main
+```
+
+The check exercises charts, scenario controls, chapter seeking and fallback images at two simulated widths. It also checks local links and fragments. Inspect the rendered WebGL scenes and responsive layout separately in a browser.

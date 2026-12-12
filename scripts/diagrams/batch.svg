@@ -1,0 +1,37 @@
+<svg viewBox="0 0 580 330" role="img" aria-labelledby="dryer-title" xmlns="http://www.w3.org/2000/svg" class="process">
+  <title id="dryer-title">Agitated jacketed dryer with an external condenser. The level transmitter measures collected solvent. The lab tests the solids at the end of the run.</title>
+  <defs>
+    <linearGradient id="drum" x2="0" y2="100%"><stop stop-color="#335b6b"/><stop offset=".3" stop-color="#142d39"/><stop offset="1" stop-color="#477480"/></linearGradient>
+    <path id="vapours" d="M288 115V52H389"/><path id="condensate" d="M431 52H490V147"/>
+    <g id="blade"><path d="M0-36V36" stroke="#92b1be" stroke-width="5"/><path d="M-14-36h28M-14 36h28" stroke="#d7eff2" stroke-width="9"/></g>
+  </defs>
+  <g stroke="#bacfd4" fill="url(#drum)" stroke-width="2">
+    <rect x="111" y="115" width="211" height="119" rx="33"/>
+    <path d="M143 116v118M289 116v118M139 116v118M293 116v118"/>
+    <rect x="33" y="154" width="59" height="41" rx="8"/><path d="M47 155v39M55 155v39M63 155v39M71 155v39"/>
+    <path d="M92 175H310" stroke-width="6"/><path d="M144 115V99L122 56H166L144 99" fill="none" stroke="#dbe9ea" stroke-dasharray="4 5"/>
+    <path d="M135 99h18" stroke-width="4"/>
+    <circle cx="410" cy="52" r="21"/><path d="M389 52h8l6-10 14 20 6-10h8" fill="none"/>
+    <rect x="450" y="147" width="80" height="110" rx="23"/>
+    <path d="M490 257v18m-8 0h16M209 234v24m-9 0h18" stroke-width="4"/>
+  </g>
+  <path d="M148 111H282M148 238H282" stroke="#ed8853" stroke-width="8"/>
+  <path d="M146 193l31 3 35-6 28 5 46-3v37H146z" fill="#c29458"/>
+  <g class="paddles"><use href="#blade" x="170" y="175"/><use href="#blade" x="216" y="175"/><use href="#blade" x="262" y="175"/></g>
+  <g fill="#f3c084" class="grain"><circle cx="160" cy="205" r="3"/><circle cx="184" cy="217" r="3"/><circle cx="240" cy="207" r="4"/><circle cx="278" cy="218" r="3"/></g>
+  <g stroke="#42616d" stroke-width="4" fill="none"><use href="#vapours"/><use href="#condensate"/></g>
+  <use href="#vapours" class="stream gas"/><use href="#condensate" class="stream water"/>
+  <path fill="#ffb16d" d="M389 52l-10-6v12z"/><path fill="#7ef3db" d="M490 147l-6-10h12z"/>
+  <path d="M453 196H527V231Q527 254 504 254H476Q453 254 453 231Z" fill="#318b92"/>
+  <path d="M453 196H527" stroke="#7cf9dd" stroke-width="2"/>
+  <g class="tags"><path d="M322 197H332M450 197H423M209 259V284H291" fill="none" stroke-dasharray="4 4"/>
+    <circle cx="348" cy="197" r="16"/><circle cx="407" cy="197" r="16"/></g>
+  <g class="tag-text"><text x="348" y="202">TT</text><text x="407" y="202">LT</text></g>
+  <g class="engraving">
+    <text x="26" y="137">Drive</text><text x="92" y="31">Wet cake</text><text x="196" y="91">Jacket</text>
+    <text x="245" y="32" class="warm">Solvent vapour</text><text x="363" y="96">Condenser</text>
+    <text x="365" y="245" class="cool">Receiver</text><text x="28" y="281">Batch dryer</text>
+    <text x="300" y="289">Final solvent assay (%)</text>
+    <text x="300" y="311" class="dim">One result per batch</text>
+  </g>
+</svg>

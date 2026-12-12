@@ -3,7 +3,8 @@ from dataclasses import dataclass
 from datetime import date
 from section_figure import render_figure
 from paper_films import render_film
-from visual_lessons import gallery, lesson_visuals, article_graphic, article_scripts
+from visual_lessons import gallery, lesson_visuals, article_scripts
+from process_art import process_topic, thumbnail
 from html import escape
 import json
 from pathlib import Path
@@ -17,11 +18,11 @@ TITLES = {"review": "Industrial data science review", "batch": "Industrial data 
 REPOS = {"noise": "all-you-need-is-noise", "batch": "JMP-MES-connector", "review": "predictor-explainer"}
 READING_ORDER = {
     'review': ('Process applications', 'Review', 'Industrial data science – a review',
-               'Start with the range of industrial applications. Follow a change in distillation yield from sensor screening to operating rules and prediction.'),
+               'Follow 253 column records from sensor screening to yield prediction. Compare the tree’s operating regions with the measured flow and temperature pairs.'),
     'batch': ('Batch manufacturing', 'Book chapter · preprint', 'Industrial Data Science for Batch Manufacturing Processes',
-              'Take the diagnostic workflow into a dryer. Connect phase-specific sensor readings to residual solvent, then align trajectories to monitor unusual runs.'),
+              'Compare dryer temperatures at the same stage of two batches. See what phase duration and agitator torque can tell you about residual solvent.'),
     'noise': ('Synthetic noise', 'Research article', 'All you need is noise',
-              'The review and chapter both use an artificial sensor as a reference. This paper investigates what that reference reveals in prediction, monitoring and experimental design.'),
+              'Hold the process inputs fixed and vary a random input. Compare two networks, then try the same idea in monitoring and experimental design.'),
 }
 
 
@@ -34,7 +35,7 @@ def home_publications():
         display_date = published.strftime('%d %b %Y').lstrip('0')
         url = f'publications/{paper}.html'
         cards.append(f'''<li class="card" data-year="{published.year}"><a href="{url}">
-<div class="art {paper}"><img alt="" loading="lazy" src="assets/{paper}.png"><span>{position} · {escape(topic)}</span></div>
+<div class="art {paper}">{thumbnail(paper)}<span>{position} · {escape(topic)}</span></div>
 <div class="pad"><small><time datetime="{published.isoformat()}">{display_date}</time> · {escape(kind)}</small><h3>{escape(title)}</h3>
 <p>{escape(lead)}</p><b>Read the {'chapter' if paper=='batch' else 'paper'} <span>→</span></b></div></a>
 <a class="film-link" href="{url}#summary" aria-label="Watch the two-minute summary of {escape(title,quote=True)}"><span aria-hidden="true">▷</span> Watch the two-minute summary</a></li>''')
@@ -151,7 +152,7 @@ def render(paper, sections, index, header, footer):
                 'url':url,'description':item.explanation,'isPartOf':BASE+f'publications/{paper}.html',
                 'learningResourceType':'Lesson','inLanguage':'en'}
     diagrams = lesson_visuals(paper,item.number)
-    scripts = article_scripts('../../') if diagrams else ''
+    scripts = article_scripts('../../') if diagrams else '<script defer src="../../assets/article-plots.js"></script>'
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · {TITLES[paper]} | Industrial Data</title>
@@ -167,14 +168,14 @@ def render(paper, sections, index, header, footer):
 {related}
 <div class="source"><a href="../../papers/{paper}.pdf#page={item.page}">Read the source · PDF page {item.page}</a> &nbsp; / &nbsp; {repository(paper,item.number)}</div>
 <div class="lessonlinks" role="navigation" aria-label="Adjacent lessons">{''.join(navigation)}</div>
-</main>{footer}<script src="../../assets/site.js" defer></script><script src="../../assets/lessons.js" defer></script><script src="../../assets/data-explorer.js" defer></script>{scripts}</body></html>
+</main>{footer}<script src="../../assets/site.js" defer></script><script src="../../assets/lessons.js" defer></script>{scripts}<script src="../../assets/data-explorer.js" defer></script></body></html>
 '''
 
 def build():
     home_path = ROOT/'index.html'
     home = replace_block(home_path.read_text(), 'publication-list', home_publications())
     for paper, index in [('review',2), ('batch',4), ('noise',4)]:
-        home = replace_block(home, f'topic-{paper}', article_graphic(paper,index))
+        home = replace_block(home, f'topic-{paper}', process_topic(paper,index))
     home = replace_block(home, 'scene-scripts', article_scripts('./'))
     home_path.write_text(home)
     header = re.search(r'<a class="skip".*?</header>',home,re.S)[0].replace('./index.html','../../index.html')
@@ -196,8 +197,8 @@ def build():
             block = gallery(paper,[int(n) for n in numbers.split(',')],'../',key,lesson_paths)
             return f'<!-- study {key} {numbers} -->\n{block}\n<!-- /study -->'
         source = re.sub(r'<!-- study ([a-z-]+) ([\d,]+) -->.*?<!-- /study -->',place_visual,source,flags=re.S)
-        if 'assets/data-explorer.js' not in source:
-            source = source.replace('</body>','<script defer src="../assets/data-explorer.js"></script></body>')
+        explorer = '<script defer src="../assets/data-explorer.js"></script>'
+        source = source.replace(explorer, '').replace('</body>', explorer+'</body>')
         source = replace_block(source, 'scene-scripts', article_scripts('../', film_paper=paper))
         hub.write_text(source)
         urls.append(BASE+f'publications/{paper}.html')

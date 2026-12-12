@@ -1,0 +1,53 @@
+<svg viewBox="0 0 580 330" role="img" aria-labelledby="column-title" xmlns="http://www.w3.org/2000/svg" class="process">
+  <title id="column-title">Tray column with a total condenser. Condensate splits into reflux and distillate. A partial reboiler returns vapour to the sump and discharges bottoms.</title>
+  <defs>
+    <linearGradient id="steel"><stop stop-color="#213f49"/><stop offset=".25" stop-color="#47717b"/><stop offset=".75" stop-color="#173c46"/><stop offset="1" stop-color="#38616c"/></linearGradient>
+    <linearGradient id="core" x2="0" y2="100%"><stop stop-color="#15565c"/><stop offset=".5" stop-color="#213c47"/><stop offset="1" stop-color="#70402e"/></linearGradient>
+    <g id="tray"><path d="M0 0H82V23" stroke="#bfd8dd" stroke-width="2" fill="none"/>
+      <path d="M2-4H87V20" class="water stream"/><path d="M32 17V4m23 13V4" class="gas stream"/>
+      <g fill="#fcb372"><circle cx="32" cy="-7" r="2"/><circle cx="39" cy="-11" r="1.5"/><circle cx="54" cy="-8" r="2"/></g>
+    </g>
+    <g id="hx" stroke="#badddf" stroke-width="2"><circle r="21" fill="url(#steel)"/><path d="M-21 0h8l6-10L7 10l6-10h8" fill="none"/></g>
+    <path id="liquid-path" d="M446 40H477V84H425V95 M425 139V175H384 M350 175H324V77H248 M202 263V295H133 M91 295H23"/>
+    <path id="gas-path" d="M202 50V21H347V40H404 M112 274V238H156"/>
+    <path id="draw-path" d="M324 175V235H549"/>
+  </defs>
+  <rect x="156" y="49" width="92" height="215" rx="38" fill="url(#steel)" stroke="#b2ccd3" stroke-width="2"/>
+  <rect x="161" y="72" width="82" height="165" rx="4" fill="url(#core)"/>
+  <path d="M161 247H243Q236 262 216 262H188Q168 262 161 244" fill="#40c9bc" opacity=".8"/>
+  <g transform="translate(156 0)">
+    <use href="#tray" y="92"/><use href="#tray" transform="translate(92 117) scale(-1 1)"/>
+    <use href="#tray" y="142"/><use href="#tray" transform="translate(92 167) scale(-1 1)"/>
+    <use href="#tray" y="192"/><use href="#tray" transform="translate(92 217) scale(-1 1)"/>
+  </g>
+  <g fill="none" stroke="#b6d2d7" stroke-width="2"><path d="M151 72H253M151 237H253"/>
+    <path d="M141 81V232m-7-151V232" stroke-width="1"/><path d="M137 81V232" stroke-width="8" stroke-dasharray="1 9"/></g>
+  <rect x="374" y="95" width="102" height="44" rx="20" fill="url(#steel)" stroke="#b9d1d7" stroke-width="2"/>
+  <path d="M377 117h96q0 20-20 20h-56q-20 0-20-20" fill="#309e9e"/>
+  <path d="M378 117H472" stroke="#7cf9dd" stroke-width="2"/>
+  <use href="#hx" x="425" y="40"/><use href="#hx" x="112" y="295"/>
+  <g fill="none" stroke="#396573" stroke-width="4" stroke-linejoin="round">
+    <use href="#gas-path"/><use href="#liquid-path"/><use href="#draw-path"/><path d="M24 161H156"/>
+  </g>
+  <use href="#gas-path" class="stream gas"/><use href="#liquid-path" class="stream water"/><use href="#draw-path" class="stream water"/>
+  <path d="M24 161H156" class="stream feed"/>
+  <g fill="#7ef3db"><path d="M248 77l10-6v12zM548 235l-11-6v12zM22 295l11-6v12zM425 95l-6-10h12z"/><circle cx="324" cy="175" r="4"/></g>
+  <path fill="#ffb16d" d="M403 40l-10-6v12zM156 238l-10-6v12z"/>
+  <path fill="#eefaff" d="M156 161l-10-6v12z"/>
+  <path stroke="#b9d5d9" stroke-width="2" d="M351 195l16-20 16 20z" fill="#264653"/>
+  <circle cx="367" cy="175" r="17" stroke="#c3e1e4" stroke-width="2" fill="url(#steel)"/>
+  <path d="M357 175l17 9v-18z" fill="#71e1d3"/>
+  <g class="tags"><path d="M95 161V134M156 92H90M156 206H90"/>
+    <circle cx="95" cy="117" r="17"/><circle cx="73" cy="206" r="17"/>
+  </g>
+  <g class="tags"><path d="M90 92V68"/><circle cx="90" cy="51" r="17"/></g>
+  <g class="tag-text"><text x="90" y="56">TT</text><text x="95" y="122">FT</text><text x="73" y="211">PT</text></g>
+  <g class="engraving">
+    <text x="25" y="149">Feed · F</text><text x="252" y="47" class="warm">Vapour</text>
+    <text x="461" y="20">Condenser</text><text x="488" y="113">Reflux</text><text x="488" y="130">drum</text>
+    <text x="259" y="102" class="cool">Reflux</text><text x="398" y="201">Pump</text>
+    <text x="444" y="221" class="cool">Distillate · D</text><text x="9" y="278">Bottoms · B</text>
+    <text x="145" y="318">Reboiler</text><text x="26" y="241" class="warm">Boil-up</text>
+    <text x="275" y="284">F = D + B</text><text x="275" y="307" class="dim">Steady-state mass balance</text>
+  </g>
+</svg>

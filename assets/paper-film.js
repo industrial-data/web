@@ -48,8 +48,7 @@
     seek.value=time;seek.setAttribute('aria-valuetext',formatTime(time)+' of '+formatTime(duration));
     clock.textContent=formatTime(time)+' / '+formatTime(duration);
     if(renderer){
-      const stillPosition = film.dataset.film === 'noise' && i === 0 && local < .5 ? .45 : .9;
-      drawing.animate(reduce.matches ? stillPosition : local, canvas.clientWidth);
+      drawing.animate(reduce.matches ? .8 : local);
       renderer.render(drawing.scene,camera);
     }
   }

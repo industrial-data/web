@@ -24,7 +24,15 @@
     const positions=layers.map((n,k)=>Array.from({length:n},(_,j)=>[
       15+(w-30)*k/(layers.length-1), 81+(j-(n-1)/2)*28
     ]));
-    positions.slice(1).forEach((col,k)=>{for(const a of positions[k])for(const b of col)edge(svg,...a,...b);});
+    positions.slice(1).forEach((col,k)=>{
+      for(const a of positions[k])for(const b of col){
+        edge(svg,...a,...b,'#b3c9cf');
+        const pulse=vector('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],pathLength:1,
+          class:'pulse',stroke:k===0&&highlightNoise&&a===positions[0].at(-1)?rust:blue});
+        pulse.style.setProperty('--stage',k);
+        svg.append(pulse);
+      }
+    });
     positions.forEach((col,k)=>col.forEach(([x,y],j)=>dot(svg,x,y,6,
       focusLayer!==undefined && focusLayer!==(k===0?0:k===layers.length-1?2:1) ? '#c1cbbf' :
         k===0 && highlightNoise && j===col.length-1 ? rust : k===layers.length-1?blue:green)));
@@ -46,7 +54,11 @@
         svg.append(vector('path',{d:'M'+x(n)+' '+y(n)+'V'+(y(n)+y(child))/2+'H'+x(child)+'V'+y(child),fill:'none',stroke:'#9caf9e','stroke-width':1.5}));
         branch(child);
       }
-      dot(svg,x(n),y(n),n.children?4.3:2.4,n.children?(n.feature===s.noiseFeature?rust:green):'#869990');
+      dot(svg,x(n),y(n),n.children?Math.min(4.3,w/leaf*.45):2.4,n.children?(n.feature===s.noiseFeature?rust:green):'#869990');
+      if(n.children){
+        svg.lastChild.classList.add('tree-split');
+        svg.lastChild.style.animationDelay=(n.id*.024)+'s';
+      }
       if(n.id===first)svg.append(vector('circle',{cx:x(n),cy:y(n),r:7,fill:'none',stroke:rust,'stroke-width':1.8}));
     }
     branch(root);
@@ -56,24 +68,35 @@
   const options=(label,names,draw,initial=0)=>({label,names,draw,initial});
   const single=draw=>options('',[],draw);
   const title=(parent,value)=>parent.append(element('p',value,'plot-unit'));
-  function triangle(){
+  function exchanger(){
     const names=['Regression','Monitoring','Experiment design'];
     return options('Engineering task',names,(p,i)=>{
-      const {svg,w}=drawing(p,'Three learning tasks in chemical engineering',175);
-      const ox=w/2,sz=Math.min(w*.47,147),y=8,base=163,mid=(y+base)/2;
-      const triangles=[
-        [[ox,y],[ox-sz/2,mid],[ox+sz/2,mid]],
-        [[ox-sz/2,mid],[ox-sz,base],[ox,base]],
-        [[ox+sz/2,mid],[ox,base],[ox+sz,base]]
-      ];
-      triangles.forEach((points,k)=>{
-        svg.append(vector('polygon',{points:points.map(a=>a.join(',')).join(' '),fill:i===k?green:'#dce7dc'}));
-        svg.append(vector('text',{x:points.reduce((a,b)=>a+b[0],0)/3,y:points.reduce((a,b)=>a+b[1],0)/3+4,'text-anchor':'middle',class:i===k?'inverse-label':'diagram-label'},['Predict','Monitor','Choose a trial'][k]));
-      });
+      const {svg,w}=drawing(p,'Countercurrent exchanger. A hot stream in the tube flows right. The cold annular stream flows left.',188);
+      const left=w*.18,right=w*.82;
+      const caption=(x,y,msg,colour='#163c49')=>{
+        const label=vector('text',{x,y,'text-anchor':'middle'},msg);
+        label.style.fill=colour;
+        svg.append(label);
+      };
+      const path=(d,stroke,thickness,flow=false)=>{
+        svg.append(vector('path',{d,stroke,'stroke-width':thickness,fill:'none','stroke-linejoin':'round',
+          class:flow?'exchanger-flow':''}));
+      };
+      svg.append(vector('rect',{x:left,y:47,width:right-left,height:81,rx:10,fill:'#c4e7ef',stroke:blue,'stroke-width':1.7}));
+      const cold='M'+(right-13)+' 27V64H'+(left+13)+'V27';
+      const hot='M10 90H'+(w-10);
+      path(cold,blue,5);path(hot,rust,18);
+      path(cold,'#e1faff',2,true);path(hot,'#ffdea3',3,true);
+      path('M'+(left+7)+' 37l6-10 6 10',blue,3);
+      path('M'+(w-23)+' 84l10 6-10 6','#fff4e2',2);
+      caption(left+13,17,'Cold out',blue);caption(right-13,17,'Cold in',blue);
+      caption(24,118,'Hot in',rust);caption(w-26,118,'Hot out',rust);
+      caption(w/2,153,['Q = U A ΔTₗₘ','Q measured − Q predicted','Flow setting → measured duty'][i]);
+      caption(w/2,176,'Countercurrent flow');
       note(p,[
-        'Supervised learning · Fit a heat-transfer correlation using measurements with a known response.',
-        'Unsupervised learning · Learn normal operating variation from historical sensors, then look for departures.',
-        'Active learning · Use the response from completed trials to choose the next experimental setting.'
+        'At steady state with negligible heat loss, estimate the overall coefficient U from heat duty Q, area A and the log mean temperature difference ΔTₗₘ.',
+        'Compare heat duty with its expected value at similar flows and inlet temperatures. A persistent shift in the residual warrants investigation.',
+        'Use observations from completed trials to select the next flow setting within the experimental limits.'
       ][i]);
     });
   }
@@ -83,8 +106,10 @@
       [0,1,2].forEach(k=>{
         const cx=w*(k+.5)/3, spread=w/24;
         edge(svg,cx,20,cx-spread,56);edge(svg,cx,20,cx+spread,56);
-        if(k!==1){edge(svg,cx-spread,56,cx-1.6*spread,76);edge(svg,cx-spread,56,cx-.4*spread,76);}
-        if(k!==0){edge(svg,cx+spread,56,cx+.4*spread,76);edge(svg,cx+spread,56,cx+1.6*spread,76);}
+        if(k!==1){edge(svg,cx-spread,56,cx-1.6*spread,76);edge(svg,cx-spread,56,cx-.4*spread,76);
+          for(const d of [1.6,.4])dot(svg,cx-d*spread,76,3.8,blue);}
+        if(k!==0){edge(svg,cx+spread,56,cx+.4*spread,76);edge(svg,cx+spread,56,cx+1.6*spread,76);
+          for(const d of [1.6,.4])dot(svg,cx+d*spread,76,3.8,blue);}
         dot(svg,cx,20,6,i===0?rust:green);
         for(const v of [-1,1]) dot(svg,cx+spread*v,56,4.6,i===1?rust:green);
         svg.append(vector('text',{x:cx,y:100,'text-anchor':'middle'},'Tree '+(k+1)));
@@ -118,8 +143,8 @@
     },2);
   }
   function yieldShade(v){
-    const stops=[[78,69,117],[58,117,132],[85,157,126],[194,196,105],[243,207,100]];
-    const t=Math.max(0,Math.min(3.999,(v-65)*4/7)),k=Math.floor(t);
+    const stops=[[120,84,168],[66,102,167],[35,137,144],[73,173,129],[160,206,102],[250,230,91]];
+    const t=Math.max(0,Math.min(4.999,(v-65)*5/9)),k=Math.floor(t);
     return 'rgb('+stops[k].map((c,j)=>Math.round(c+(t-k)*(stops[k+1][j]-c))).join(',')+')';
   }
   function columnMap(s){
@@ -151,17 +176,22 @@
     return single(p=>{
       plot(p,{...domain,series:[{kind:'hex',name:'Populated bin',points:pts,rx:rad/8.24,ry:rad/3.35,paint:r=>yieldShade(r[2])}],
         describe:([x,y,v,n])=>'Bin near '+fmt(x)+' MSCFD and '+fmt(y)+' °F · '+n+(n===1?' sample':' samples')+' · mean yield '+fmt(v)+'%'});
-      legend(p,[65,68.5,72].map(v=>[v+'% yield',yieldShade(v)]));
+      legend(p,[65,69.5,74].map(v=>[v+'% yield',yieldShade(v)]));
     });
   }
   function applications(s){
     return options('Engineering application',['Monitoring','Uncertainty','System identification'],(p,i)=>{
       const v=[[0],[1,2],[3,4]][i].map(j=>s.series[j]);
-      plot(p,{series:v,xLabel:['Workbook row','Held-out observation','Elapsed time (min)'][i],yLabel:['Reactor pressure (workbook units)','Predicted yield (%)','Dryer temperature (°C)'][i]});
+      plot(p,{series:v,band:i===1?v.map(t=>t.points):null,xLabel:['Workbook row','Held-out observation','Elapsed time (min)'][i],yLabel:['Reactor pressure (workbook units)','Predicted yield (%)','Dryer temperature (°C)'][i]});
     });
   }
   function batchLines(s){
-    if(!s.phases)return single(p=>plot(p,{series:s.series,xLabel:s.xlabel,yLabel:s.axis}));
+    if(!s.phases)return options('Show recipe phases for',s.series.map(v=>v.name),(p,i)=>{
+      const run=s.series[i],times=[0,...run.transitions,run.points.at(-1)[0]];
+      const bands=['Break-up','Heat','Cool'].map((name,k)=>[times[k],times[k+1],name]);
+      plot(p,{series:s.series,xLabel:s.xlabel,yLabel:s.axis,bands,selected:85,integerX:true});
+      note(p,'Shading follows '+run.name+'. At 85 min, batch 1 is heating and batch 12 is cooling.');
+    });
     return options('Compare recipe phases',['Whole batch',...phases],(p,i)=>{
       const start=i || 1, end=i ? i+1 : 4;
       // Adjacent phases share a boundary index but have separate endpoint measurements.
@@ -173,6 +203,7 @@
       const middle=start+.5;
       const index=traces[0].points.findIndex(r=>Math.abs(r[0]-middle)<.00001);
       plot(p,{series:traces,yLabel:s.axis,xLabel:s.xlabel,xDomain:[start,end],yDomain:[lo,hi],
+        bands:i?[]:[[1,2,'Break-up'],[2,3,'Heat'],[3,4,'Cool']],
         ticks:i?[start,middle,end]:[1,2,3,4], lines:i?[]:[[2,lo,2,hi],[3,lo,3,hi]],selected:Math.max(index,0)});
       if(i){
         const values=traces.map(v=>v.name+' · '+fmt(v.points.find(r=>Math.abs(r[0]-middle)<.00001)[1])+' °C');
@@ -193,7 +224,7 @@
     });
   }
   function profiles(s){
-    const labels=['Random normal noise','Pressure change','FlowC1','Temp1'];
+    const labels=['Random normal noise','Pressure change (bar)','FlowC1 (MSCFD)','Temp1 (°F)'];
     return options('Vary one model input',labels,(p,i)=>{
       const j=[3,0,1,2][i],[low,high]=s.domains[j];
       const traces=s.profiles.map((v,k)=>series(models[k],v[j].map((y,n)=>[low+(high-low)*n/(v[j].length-1),y]),'line',k===0?rust:green));
@@ -246,7 +277,7 @@
   }
   function recipe(s){
     switch(s.kind){
-      case 'triangle': return triangle();
+      case 'triangle': return exchanger();
       case 'forestScreen': return forest();
       case 'yieldTrend': return yieldTrend(s);
       case 'noiseCutoff': {
@@ -311,7 +342,8 @@
       case 'bayesSearch':return search(s);
       case 'bayesLengths':return options('Track the same search',['Length scales','Tested dummy input'],(p,i)=>{
         const traces=i?[series('X3',s.records.map(r=>[r[0],r[1]]))]:['X1','X2','X3 · dummy'].map((name,k)=>series(name,s.records.map(r=>[r[0],r[k+2]])));
-        plot(p,{series:traces,xLabel:'Trial number',yLabel:i?'Tested X3 setting':'Gaussian-process length scale',ticks:[1,25,50,75,100]});
+        plot(p,{series:traces,xLabel:'Trial number',yLabel:i?'Tested X3 setting':'Gaussian-process length scale (log scale)',
+          ticks:[1,25,50,75,100],logY:!i,yDomain:i?[-3,3]:[.1,10],yTicks:i?[-3,0,3]:[.1,1,10]});
       });
       default:throw new Error('Unsupported article figure '+s.kind);
     }

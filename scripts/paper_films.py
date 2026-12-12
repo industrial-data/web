@@ -57,7 +57,8 @@ def noise_story():
         scene('A reference signal for three engineering decisions', '1',
               'All you need is noise — from feature selection to explainable industrial AI. What can a fake sensor tell an engineer?',
               None, 'noiseCover', titleLines=['All you need is noise', '— from feature selection', 'to explainable industrial AI'],
-              authors=authors, coverLink=PAPER_LINKS['noise'], coverLinkLabel='DOI 10.1016/j.dche.2026.100290',
+              authors=authors, reference=[float(row[0]) for row in series('noise-tower',3,'')['points'][:48]],
+              coverLink=PAPER_LINKS['noise'], coverLinkLabel='DOI 10.1016/j.dche.2026.100290',
               description=', '.join(authors) + '. Digital Chemical Engineering (2026). DOI 10.1016/j.dche.2026.100290.',
               sources=['../papers/noise.pdf#page=1']),
         scene('Supervised learning · Which tags explain yield?', '2.1',
@@ -137,6 +138,13 @@ def batch_story():
     durations = [dict(name=f'Batch {batch}', points=[
         [phase, dict(series('duration', index, '')['points'])[batch]]
         for index, phase in enumerate(['Break-up','Heat','Cool'])]) for batch in (1,12)]
+    # Use the recorded phase changes instead of inferring them from temperature.
+    raw = json.loads((DATA/'align.json').read_text())['views']
+    clock = []
+    for i, batch in [(0, 1), (4, 12)]:
+        points = raw[i]['points']
+        boundaries = [x for j, (x, _, phase) in enumerate(points) if j and phase != points[j-1][2]]
+        clock.append(dict(**series('align', i, f'Batch {batch}'), transitions=boundaries))
     contributions = [['Heat · torque CV',14.20], ['Break-up · speed SD',4.83],
                      ['Break-up · mean torque',4.44], ['Break-up · noise range',1.58]]
     assays = json.loads((DATA/'quality.json').read_text())['views'][0]['points']
@@ -157,12 +165,12 @@ def batch_story():
         scene('A minute on the clock can mean different things', '2.2',
               'These dryer runs differ in duration by forty-nine minutes.',
               'At the same minute, one batch can be heating while another is cooling.',
-              'lines', 'Dryer temperature (°C)', [series('align', i, label) for i, label in [(0,'Batch 1'),(4,'Batch 12')]],
+              'lines', 'Dryer temperature (°C)', clock,
               xlabel='Elapsed minutes', sources=[source('align')]),
         scene('Compare equal progress within each phase', 'A.2.2',
               'Use the recorded phase changes to line up cake break-up, heating and cooling.',
               'Halfway through heating now means the same phase position in both runs.',
-              'lines', 'Dryer temperature (°C)', aligned, xlabel='Aligned phase index',
+              'lines', 'Dryer temperature (°C)', aligned, clock=clock, xlabel='Aligned phase index',
               boundaries=[2,3], phases=['Break up cake','Heat','Cool'], sources=[source('align')]),
         scene('Keep actual minutes alongside aligned progress', '2.2',
               'Alignment makes shapes comparable, but a long heating phase can still matter.',
@@ -200,14 +208,16 @@ def batch_story():
         scene('Trace a monitoring flag back to the batch', '3.2.2',
               'Tank level and temperature give batch thirty-four the largest combined score distance.',
               'Inspect its curves, then check its measured solvent content of four point three percent.',
-              'shapeMonitor', series_list=[
+              'shapeMonitor', assay=examples[-1][-1], series_list=[
                   series('batch-scores',0,'Combined score distance'),
                   series('align',1,'Batch 1'),series('align',9,'Batch 34')],
               sources=[source('batch-scores'),source('align')]),
         scene('Investigate a solvent result phase by phase', '3.1',
               'Use the assay to diagnose solvent variation and aligned curves to spot unusual runs.',
               'Read more in the chapter using the links below.',
-              'recap', steps=[['Quality measurement','Pair one final solvent assay with each run'],
+              'recap', examples=[[[int(label.split()[-1]), y] for _, y, label in assays],
+                                 series('torque-solvent',0,'')['points'], aligned[0]['points']],
+              steps=[['Quality measurement','Pair one final solvent assay with each run'],
                               ['Diagnosis','Investigate agitator torque during heating'],
                               ['Monitoring','Inspect the phase that produced a shape alert']],
               sources=['../papers/batch.pdf#page=14', source('batch-scores')]),
