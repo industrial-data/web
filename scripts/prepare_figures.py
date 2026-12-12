@@ -5,6 +5,7 @@ import math
 import subprocess
 import numpy as np
 
+from column_units import celsius, gas_flow
 from research_sources import DATA, ROOT, N, P, RL, OR, PINS, rows, url
 
 catalog = {}
@@ -25,8 +26,12 @@ tower='data/dist_tower_na.xlsx'
 noise_tower='01_supervised/distillation_tower_noise_paper.xlsx'
 for key,repo,path in [('tower',P,tower),('noise-tower',N,noise_tower)]:
     data=list(rows(repo,path))
+    for row in data:
+        for name, convert in [('Temp1', celsius), ('FlowC1', gas_flow)]:
+            if row[name] is not None:
+                row[name] = convert(row[name])
     tags=['Temp1','FlowC1','PressureC1']+(['Random Normal Noise'] if repo==N else [])
-    views=[view(tag,{'Temp1':'Temp1 (°F)','FlowC1':'FlowC1 (MSCFD)','PressureC1':'PressureC1 (bar)','Random Normal Noise':'Random normal input'}[tag],'Constructed yield (%)',
+    views=[view(tag,{'Temp1':'Temp1 (°C)','FlowC1':'FlowC1 (std m³/h)','PressureC1':'PressureC1 (bar)','Random Normal Noise':'Random normal input'}[tag],'Constructed yield (%)',
                 [(r[tag],r['yield'],str(r['Date'])[:10]) for r in data],'scatter') for tag in tags]
     save(key,'Inspect the distillation records','Each dot pairs one dated observation with its constructed yield. Rows missing either plotted value are omitted. Change the input to compare the pattern and its linear correlation with yield.',url(repo,path),views)
     if repo==P:
@@ -292,9 +297,10 @@ save('discrepancy','Fit a correction to a baseline','A Temp1-only baseline is fi
 for key in ['support','effect']:
     views=[]
     for col,name in [(1,'Temp1'),(2,'FlowC1')]:
+        unit = '°C' if col == 1 else 'std m³/h'
         bins=np.array_split(np.argsort(X[:,col]),8)
         for label,metric in [('Mean',np.mean),('Minimum',np.min),('Maximum',np.max)]:
-            views.append(view(f'{name} · {label.lower()} yield',f'Median {name} in bin','Constructed yield (%)',[(np.median(X[ix,col]),metric(y[ix]),f'{len(ix)} records; {name} range {X[ix,col].min():.2f}–{X[ix,col].max():.2f}') for ix in bins]))
+            views.append(view(f'{name} · {label.lower()} yield',f'Median {name} in bin ({unit})','Constructed yield (%)',[(np.median(X[ix,col]),metric(y[ix]),f'{len(ix)} records · {name} range {X[ix,col].min():.2f}–{X[ix,col].max():.2f} {unit}') for ix in bins]))
     save(key,'Inspect the observed operating window','Complete distillation records are divided into eight equal-count groups after sorting by the selected tag. Minima, maxima and means describe observed constructed yields. Other tags vary within each group. No economic optimum or causal effect is estimated.',url(P,tower),views)
 # Fit the next dryer temperature on separate runs, then compare free and one-step prediction.
 training=[]

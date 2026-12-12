@@ -19,11 +19,11 @@ TITLES = {"review": "Industrial data science review", "batch": "Industrial data 
 REPOS = {"noise": "all-you-need-is-noise", "batch": "JMP-MES-connector", "review": "predictor-explainer"}
 READING_ORDER = {
     'review': ('Process applications', 'Review', 'Industrial data science – a review',
-               'Follow 253 column records from sensor screening to yield prediction. Compare the tree’s operating regions with the measured flow and temperature pairs.'),
+               'At lower temperatures, yield peaks in the middle flow range. Explore how the review uncovers this nonlinear relationship in 253 column records.'),
     'batch': ('Batch manufacturing', 'Book chapter · preprint', 'Industrial Data Science for Batch Manufacturing Processes',
               'Compare dryer temperatures at the same stage of two batches. See what phase duration and agitator torque can tell you about residual solvent.'),
     'noise': ('Synthetic noise', 'Research article', 'All you need is noise',
-              'Hold the process inputs fixed and vary a random input. Compare two networks, then try the same idea in monitoring and experimental design.'),
+              'How much of a model’s signal could arise by chance? A synthetic noise filter gives sensor rankings a reference point. Try it with forests, neural networks and experimental designs.'),
 }
 
 
@@ -203,7 +203,7 @@ def build():
     home = replace_block(home_path.read_text(), 'publication-list', home_publications())
     for paper, index in [('review',2), ('batch',4), ('noise',4)]:
         home = replace_block(home, f'topic-{paper}', process_topic(paper,index))
-    home = replace_block(home, 'scene-scripts', article_scripts('./'))
+    home = replace_block(home, 'scene-scripts', article_scripts('./')+'<script defer src="./assets/process-history.js"></script>')
     home_path.write_text(home)
     header = re.search(r'<a class="skip".*?</header>',home,re.S)[0].replace('./index.html','../../index.html')
     footer = re.search(r'<footer>.*?</footer>',home,re.S)[0].replace('./index.html','../../index.html').replace('./credits.html','../../credits.html')

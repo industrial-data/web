@@ -1,4 +1,4 @@
-<svg viewBox="0 0 580 330" role="img" aria-labelledby="dryer-title" xmlns="http://www.w3.org/2000/svg" class="process">
+<svg viewBox="12 10 540 310" role="img" aria-labelledby="dryer-title" xmlns="http://www.w3.org/2000/svg" class="process">
   <title id="dryer-title">Agitated jacketed dryer with an external condenser. The level transmitter measures collected solvent. The lab tests the solids at the end of the run.</title>
   <defs>
     <linearGradient id="drum" x2="0" y2="100%"><stop stop-color="#335b6b"/><stop offset=".3" stop-color="#142d39"/><stop offset="1" stop-color="#477480"/></linearGradient>
@@ -31,10 +31,10 @@
     <circle cx="348" cy="197" r="16"/><circle cx="407" cy="197" r="16"/></g>
   <g class="tag-text"><text x="348" y="202">TT</text><text x="407" y="202">LT</text></g>
   <g class="engraving">
-    <text x="26" y="137">Drive</text><text x="92" y="31">Wet cake</text><text x="196" y="91">Jacket</text>
-    <text x="245" y="32" class="warm">Solvent vapour</text><text x="363" y="96">Condenser</text>
-    <text x="365" y="245" class="cool">Receiver</text><text x="28" y="281">Batch dryer</text>
-    <text x="300" y="289">Final solvent assay (%)</text>
-    <text x="300" y="311" class="dim">One result per batch</text>
+    <text x="26" y="137">Drive</text><text x="92" y="31">Wet cake</text><text x="194" y="91">Jacket</text>
+    <text x="245" y="33" class="warm">Solvent vapour</text><text x="350" y="96">Condenser</text>
+    <text x="346" y="245" class="cool">Receiver</text><text x="28" y="281">Batch dryer</text>
+    <text x="300" y="289">Final solvent (%)</text>
+    <text x="300" y="311" class="dim">Lab assay</text>
   </g>
 </svg>

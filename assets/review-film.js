@@ -10,52 +10,36 @@ function buildReviewScene(s, scene, {mesh, text, line, rect, networkDiagram, pen
     return mesh(parent,new THREE.CircleGeometry(r,20),new THREE.MeshBasicMaterial({color}),x,y,.25);
   }
 
-  function exchanger() {
-    heading('Countercurrent heat exchange');
-    label('Illustrative double-pipe exchanger',5.38,2.50,.33,sage,1);
-    // Hot stream in the tube, cold stream in the surrounding annulus.
-    const left=-5.32,right=-.50, width=right-left;
-    const tube=rect(scene,-2.91,.37,width,.38,0x85513c);
-    tube.position.z=.09;
-    rect(scene,-2.91,.37,4.0,1.44,0x145568);
-    for(const y of [-.35,1.09])rule(-4.91,y,-.91,y,0x83a6b0,.14);
-    for(const x of [-4.91,-.91])rule(x,-.35,x,1.09,0x83a6b0,.14);
-    for(const y of [.18,.56])rule(left,y,right,y,0xd3c5aa,.15);
-    const cold=[[-1.28,1.53,.17],[-1.28,.82,.17],[-4.54,.82,.17],[-4.54,1.53,.17]];
-    pen(scene,cold,mint);
-    label('Cold out',-4.54,1.79,.34,mint,.5);
-    label('Cold in',-1.28,1.79,.34,mint,.5);
-    label('Hot in',left,-.69,.34,amber);
-    label('Hot out',right,-.69,.34,amber,1);
-    label('Q = U A ΔTₗₘ',-2.91,-1.47,.54,pale,.5);
-    label('Steady state  ·  negligible heat loss',-2.91,-2.11,.31,sage,.5);
-    const paths=[
-      new THREE.LineCurve3(new THREE.Vector3(left,.37,.22),new THREE.Vector3(right,.37,.22)),
-      new THREE.CurvePath()
+  function engineering() {
+    const charts=[
+      ['Regression','Nu vs Re  ·  Pr = 5','Fit a correlation'],
+      ['Monitoring','Feed A  ·  ±3σ limits','Detect a shift'],
+      ['Active learning','Trials  ·  X1 and X2','Choose the next trial']
     ];
-    for(let i=1;i<cold.length;i++)paths[1].add(new THREE.LineCurve3(new THREE.Vector3(...cold[i-1]),new THREE.Vector3(...cold[i])));
-    const marks=paths.flatMap((path,j)=>Array.from({length:5},(_,i)=>{
-      const marker=dot(0,0,.074,j?mint:amber);
-      return p=>marker.position.copy(path.getPointAt((i/5+p*1.65)%1));
-    }));
-    const tasks=[
-      ['Regression','Estimate U from past runs.'],
-      ['Monitoring','Track changes in heat duty.'],
-      ['Active learning','Use the last result to choose a trial.']
-    ];
-    const markers=tasks.map(([task,detail],i)=>{
-      const y=1.42-1.42*i;
-      label(task,.46,y,.48);
-      label(detail,.46,y-.50,.335,sage);
-      return rect(scene,.20,y-.23,.063,.95,mint);
+    const accents=charts.map(([title,axis,question],i)=>{
+      const x=-3.8+3.8*i;
+      label(title,x,2.13,.42,pale,.5);
+      label(axis,x,1.56,.31,sage,.5);
+      rule(x-1.54,-1.23,x+1.54,-1.23);rule(x-1.54,-1.23,x-1.54,1.15);
+      label(question,x,-1.87,.33,sage,.5);
+      return rect(scene,x,-2.36,2.6,.045,mint);
     });
+    const curves=s.curves.map((pts,j)=>pen(scene,pts.map(([re,nu])=>
+      [-5.34+3.08*(re-200)/9800,-1.23+2.38*nu/160,.2]),j?amber:mint));
+    const y=z=>-1.23+2.38*(z+5)/30;
+    for(const z of [-3,0,3])rule(-1.54,y(z),1.54,y(z),z===0?grid:amber);
+    const signal=pen(scene,s.signal.map(([,z],k)=>[-1.54+3.08*k/(s.signal.length-1),y(z),.2]),mint);
+    const marks=s.trials.slice(0,32).map(([k,x,v])=>dot(3.8+x*.76,-1.23+2.38*(v+1)/4,.057,k<=9?sage:mint));
     return p=>{
-      marks.forEach(move=>move(p));
-      markers.forEach((m,i)=>{
-        const active=i===(p<.26?0:p<.50?1:2);
-        m.material.color.setHex(active?mint:grid);
-        m.scale.y=active?1:.55;
+      curves.forEach((c,j)=>c.show(1+Math.round((s.curves[j].length-1)*ramp(p,-.04+j*.04,.22+j*.04))));
+      signal.show(1+Math.round((s.signal.length-1)*ramp(p,.15,.49)));
+      const n=9+Math.round((marks.length-9)*ramp(p,.50,.96));
+      marks.forEach((m,k)=>{
+        m.visible=k<n;
+        m.material.color.setHex(k===n-1?amber:k<9?sage:mint);
+        m.scale.setScalar(k===n-1?1.8:1);
       });
+      accents.forEach((a,i)=>a.material.color.setHex(i===(p<.24?0:p<.5?1:2)?mint:grid));
     };
   }
   function yieldTrend() {
@@ -169,15 +153,15 @@ function buildReviewScene(s, scene, {mesh, text, line, rect, networkDiagram, pen
     label('Mean yield   /   records',5.40,2.47,.36,sage,1);
     const [temperature,low,high]=s.splits;
     const tests=[
-      'Temp1 ≥ '+temperature.toFixed(2)+' °F?',
-      'FlowC1 < '+low.toFixed(2)+' MSCFD?',
-      'FlowC1 < '+high.toFixed(2)+' MSCFD?'
+      'Temp1 ≥ '+temperature.toFixed(2)+' °C?',
+      'FlowC1 < '+low.toFixed(2)+' std m³/h?',
+      'FlowC1 < '+high.toFixed(2)+' std m³/h?'
     ];
     const steps=tests.map((test,i)=>{
       const g=new THREE.Group();scene.add(g);
       const y=1.66-i*1.15, x=-3.95+i*1.04;
       rect(g,x,y,i===0?2.99:3.34,.64,0x245061);
-      text(g,test,x,y,.35,pale);
+      text(g,test,x,y,i===0?.34:.29,pale);
       line(g,[[x+(i===0?1.50:1.67),y,.12],[2.46,y,.12]],0x789888);
       text(g,'Yes',1.80,y+.20,.32,mint);
       const leaf=s.leaves[i];text(g,leaf.value.toFixed(2)+'%   /   '+leaf.count,4.02,y,.45,mint);
@@ -205,7 +189,7 @@ function buildReviewScene(s, scene, {mesh, text, line, rect, networkDiagram, pen
   // Positions span a fixed physical domain. Hexagonal binning takes place in
   // this common plotting space, independent of the screen size or panel size.
   const mapWidth=8.24,mapHeight=3.35,radius=.32,root3=Math.sqrt(3);
-  const uFlow=f=>(f-150)/380*mapWidth, vTemp=t=>(t-103)/73*mapHeight;
+  const uFlow=f=>(f-175)/450*mapWidth, vTemp=t=>(t-40)/40*mapHeight;
   const stops=[0x7854a8,0x4266a7,0x238990,0x49ad81,0xa0ce66,0xfae65b];
   function yieldColor(y){
     const t=clamp((y-65)/9)*(stops.length-1), k=Math.min(stops.length-2,Math.floor(t));
@@ -229,11 +213,11 @@ function buildReviewScene(s, scene, {mesh, text, line, rect, networkDiagram, pen
   function mapAxes(left,bottom,w,h){
     const x=f=>left+w*uFlow(f)/mapWidth,y=t=>bottom+h*vTemp(t)/mapHeight;
     rule(left,bottom,left+w,bottom);rule(left,bottom,left,bottom+h);
-    for(const f of [200,300,400,500]){
+    for(const f of [200,300,400,500,600]){
       rule(x(f),bottom,x(f),bottom-.09);
       label(String(f),x(f),bottom-.28,.32,sage,.5);
     }
-    for(const t of [110,130,150,170]){
+    for(const t of [40,50,60,70,80]){
       rule(left-.08,y(t),left+w,y(t));label(String(t),left-.13,y(t),.32,sage,1);
     }
     return {x,y,left,bottom,w,h};
@@ -250,10 +234,10 @@ function buildReviewScene(s, scene, {mesh, text, line, rect, networkDiagram, pen
   }
   function columnMap() {
     const isTree=s.kind==='partitions';
-    heading('Temp1 (°F)');
+    heading('Temp1 (°C)');
     label(isTree?'Tree prediction for each record':'Average recorded yield per hexagon',5.40,2.50,.38,pale,1);
     const ax=mapAxes(-4.75,-1.51,mapWidth,mapHeight);
-    label('FlowC1 (MSCFD)',-.63,-2.37,.38,pale,.5);
+    label('FlowC1 (std m³/h)',-.63,-2.37,.38,pale,.5);
     // The compact legend sits outside the plotted domain.
     const hues=21, x=4.18, h=2.60;
     label('Yield (%)',4.56,1.89,.34,sage,.5);
@@ -297,10 +281,10 @@ function buildReviewScene(s, scene, {mesh, text, line, rect, networkDiagram, pen
   function curveFits() {
     heading('Constructed yield (%)');label('Cooler training records · flow only',5.41,2.50,.36,sage,1);
     const left=-4.70,bottom=-1.34,width=9.30,height=3.10;
-    const x=f=>left+(f-150)*width/380,y=v=>bottom+(v-65)*height/9;
+    const x=f=>left+(f-175)*width/450,y=v=>bottom+(v-65)*height/9;
     for(const v of [65,68,71,74]){rule(left,y(v),left+width,y(v));label(String(v),left-.14,y(v),.32,sage,1);}
-    for(const f of [200,300,400,500])label(String(f),x(f),bottom-.29,.32,sage,.5);
-    label('FlowC1 (MSCFD)',0,-1.95,.32,sage,.5);
+    for(const f of [200,300,400,500,600])label(String(f),x(f),bottom-.29,.32,sage,.5);
+    label('FlowC1 (std m³/h)',0,-1.95,.32,sage,.5);
     for(const [f,v] of s.samples)dot(x(f),y(v),.035,0x738a7b);
     const colors=[0xe8ecdf,0xe89c70,0x8cdfae];
     const curves=s.curves.map((values,i)=>{
@@ -376,6 +360,6 @@ function buildReviewScene(s, scene, {mesh, text, line, rect, networkDiagram, pen
     return p=>graphs.forEach(({stroke,n,row})=>stroke.show(Math.ceil(n*ramp(p,-.04+row*.12,.34+row*.12))));
   }
 
-  return {triangle:exchanger,yieldTrend,forestScreen,noiseCutoff:cutoff,tree,
+  return {engineering,yieldTrend,forestScreen,noiseCutoff:cutoff,tree,
     partitions:columnMap,yieldHex:columnMap,curveFits,noiseResponse,applications}[s.kind]();
 }

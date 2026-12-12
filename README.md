@@ -10,7 +10,15 @@ Publish the repository root from the main branch in Settings → Pages. The site
 
 ## Publications
 
-The PDFs are unchanged copies distributed for noncommercial research dissemination. See [publication credits and licenses](papers/README.md) for individual terms. The repository LICENSE applies to the site code. The noise article chart uses the archived JMP model-importance workbook (CC BY 4.0). The Francisco, Antonio and Imanol portraits were supplied for this site. The other four portraits come from the author biographies on pages 1471–1472 of the review (CC BY 4.0 in the supplied edition). The publication cards show the measured flow and temperature pairs, aligned dryer temperatures and neural network responses to a synthetic input. The plots use the same extracts as the films.
+The PDFs are unchanged copies distributed for noncommercial research dissemination. See [publication credits and licenses](papers/README.md) for individual terms. The repository LICENSE applies to the site code. The noise article chart uses the archived JMP model-importance workbook (CC BY 4.0). The Francisco, Antonio and Imanol portraits were supplied for this site. The other four portraits come from the author biographies on pages 1471–1472 of the review (CC BY 4.0 in the supplied edition). The publication cards show mean constructed yield in occupied flow–temperature bins, aligned dryer temperatures and a schematic audio subtraction analogy. In the actual noise study an independent feature provides a reference for model importance.
+
+## Homepage data
+
+The complete tower workbook in `all-you-need-is-noise` contains 253 dates and 23 process variables. The homepage, film, and heatmap use this version. Some review exercises intentionally use the incomplete `dist_tower_na.xlsx` workbook. The homepage reads the published bootstrap forest importances from the companion study, ranks just the 23 process variables and retains the original full-model percentages. The paired chart reports Pearson correlation on the same dates. A break in the line marks a gap over 30 days.
+
+The dryer reads 71 batches. Each point on the solvent chart represents a single laboratory assay. The phase chart interpolates 31 positions per recorded phase, and the clock view retains individual reading times. Batch 1 is the reference unless the reader selects batch 1, in which case batch 12 is the reference.
+
+Run `python3 -B scripts/prepare_home.py` with the research checkouts below to refresh the embedded data. Run `python3 -B scripts/build_lessons.py` after changes to the extracts, diagrams or interface. The browser code in `assets/process-history.js` needs no remote data or chart library.
 
 ## Process illustrations
 
@@ -22,7 +30,7 @@ The batch film uses the phase changes recorded in `align.json`. It shows elapsed
 
 The published site runs offline as plain HTML, CSS and JavaScript. Each section maps to a source-backed chart and an interpretation prompt in `scripts/sections/experiments.txt`. The chart data are stored in `scripts/figure_data` and embedded in the lesson HTML by `scripts/build_lessons.py`.
 
-To recompute the extracts, place checkouts of `industrial-data/predictor-explainer` and `industrial-data/all-you-need-is-noise` beside this repository, or set `RESEARCH_CHECKOUTS` to their parent directory. Use the revisions listed in `scripts/prepare_figures.py` (the Predictor Explainer data revision is on its v3 branch). Run that script with Python, NumPy and openpyxl, then run `python3 scripts/build_lessons.py`. The extraction checks each input file against the pinned Git object. The two-state and inventory calculations implement the documented equations or parameter subsets linked in their captions. See [Sources and reuse](credits.html) for the applicable notices.
+To recompute the extracts, place checkouts of `industrial-data/predictor-explainer` and `industrial-data/all-you-need-is-noise` beside this repository, or set `RESEARCH_CHECKOUTS` to their parent directory. Use the revisions listed in `scripts/research_sources.py` (the Predictor Explainer data revision is on its v3 branch). Run `python3 -B scripts/prepare_figures.py` with NumPy and openpyxl, then refresh the homepage and review network extracts and rebuild the pages. The extraction checks each input file against the pinned Git object. The two-state and inventory calculations implement the documented equations or parameter subsets linked in their captions. See [Sources and reuse](credits.html) for the applicable notices.
 
 ## Two-minute paper summaries
 

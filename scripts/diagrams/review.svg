@@ -1,57 +1,43 @@
-<svg viewBox="0 0 580 330" role="img" aria-labelledby="column-title" xmlns="http://www.w3.org/2000/svg" class="process">
-  <title id="column-title">Tray column with a total condenser. Condensate splits into reflux and distillate. A partial reboiler returns vapour to the sump and discharges bottoms.</title>
+<svg viewBox="0 0 320 350" role="img" aria-labelledby="column-title" xmlns="http://www.w3.org/2000/svg" class="process instrumented">
+  <title id="column-title">Tray column with overhead condenser, reflux drum and reboiler. The 23 workbook tags surround the tower. Instrument positions are illustrative.</title>
   <defs>
-    <linearGradient id="steel"><stop stop-color="#213f49"/><stop offset=".25" stop-color="#47717b"/><stop offset=".75" stop-color="#173c46"/><stop offset="1" stop-color="#38616c"/></linearGradient>
-    <linearGradient id="core" x2="0" y2="100%"><stop stop-color="#15565c"/><stop offset=".5" stop-color="#213c47"/><stop offset="1" stop-color="#70402e"/></linearGradient>
-    <g id="tray"><path d="M0 0H82V23" stroke="#bfd8dd" stroke-width="2" fill="none"/>
-      <g fill="#fcb372"><circle cx="32" cy="-7" r="2"/><circle cx="39" cy="-11" r="1.5"/><circle cx="54" cy="-8" r="2"/></g>
+    <linearGradient id="steel"><stop stop-color="#213f49"/><stop offset=".23" stop-color="#658a97"/><stop offset=".74" stop-color="#1b414f"/><stop offset="1" stop-color="#436976"/></linearGradient>
+    <linearGradient id="core" x2="0" y2="100%"><stop stop-color="#136866"/><stop offset=".5" stop-color="#163e4f"/><stop offset="1" stop-color="#824b31"/></linearGradient>
+    <g id="trays" stroke-width="1.5" fill="none">
+      <path d="M0 0H55V17M62 18H7V35" stroke="#bfd8dd"/>
     </g>
-    <g id="hx" stroke="#badddf" stroke-width="2"><circle r="21" fill="url(#steel)"/><path d="M-21 0h8l6-10L7 10l6-10h8" fill="none"/></g>
-    <path id="liquid-path" d="M446 40H477V84H425V95 M425 139V175H384 M350 175H324V77H248 M202 263V295H133 M91 295H23"/>
-    <path id="gas-path" d="M202 50V21H347V40H404 M112 274V238H156"/>
-    <path id="draw-path" d="M324 175V235H549"/>
+    <g id="hx" stroke="#bedbe5" stroke-width="1.6"><circle r="15" fill="url(#steel)"/><path d="M-15 0h6l4-8L5 8l4-8h6" fill="none"/></g>
+    <path id="overhead" d="M143 49V23H190M95 302V274H112"/>
+    <path id="reflux" d="M220 23H237V46 M213 76V97H196V66H174 M196 97V118H226 M143 287V317H110 M80 317H17"/>
   </defs>
-  <rect x="156" y="49" width="92" height="215" rx="38" fill="url(#steel)" stroke="#b2ccd3" stroke-width="2"/>
-  <rect x="161" y="72" width="82" height="165" rx="4" fill="url(#core)"/>
-  <path d="M161 247H243Q236 262 216 262H188Q168 262 161 247" fill="#40c9bc" opacity=".8"/>
-  <g transform="translate(156 0)">
-    <use href="#tray" transform="translate(92 92) scale(-1 1)"/><use href="#tray" y="117"/>
-    <use href="#tray" transform="translate(92 142) scale(-1 1)"/><use href="#tray" y="167"/>
-    <use href="#tray" transform="translate(92 192) scale(-1 1)"/><use href="#tray" y="217"/>
-    <!-- Keep the animated strokes outside SVG use shadow trees. -->
-    <path class="water stream" fill="none" d="M90 77V88H5V113H87V138H5V163H87V188H5V213H87V247"/>
-    <path class="gas stream" fill="none" d="M32 109V96M55 109V96 M32 134V121M55 134V121
-      M32 159V146M55 159V146 M32 184V171M55 184V171
-      M32 209V196M55 209V196 M32 234V221M55 234V221"/>
+  <g stroke="#c1dce4" stroke-width="1.7" fill="url(#steel)">
+    <rect x="112" y="46" width="62" height="242" rx="26"/>
+    <rect x="186" y="46" width="64" height="30" rx="14"/>
+    <path d="M108 68H178M108 260H178M108 159H178"/>
   </g>
-  <g fill="none" stroke="#b6d2d7" stroke-width="2"><path d="M151 72H253M151 237H253"/>
-    <path d="M141 81V232m-7-151V232" stroke-width="1"/><path d="M137 81V232" stroke-width="8" stroke-dasharray="1 9"/></g>
-  <rect x="374" y="95" width="102" height="44" rx="20" fill="url(#steel)" stroke="#b9d1d7" stroke-width="2"/>
-  <path d="M377 117h96q0 20-20 20h-56q-20 0-20-20" fill="#309e9e"/>
-  <path d="M378 117H472" stroke="#7cf9dd" stroke-width="2"/>
-  <use href="#hx" x="425" y="40"/><use href="#hx" x="112" y="295"/>
-  <g fill="none" stroke="#396573" stroke-width="4" stroke-linejoin="round">
-    <use href="#gas-path"/><use href="#liquid-path"/><use href="#draw-path"/><path d="M24 161H156"/>
+  <path d="M188 61h60q-1 13-14 13h-32q-14 0-14-13M114 269h58q-6 17-22 17h-14q-16 0-22-17" fill="#33b8ae"/>
+  <rect x="114" y="70" width="58" height="188" fill="url(#core)"/>
+  <g transform="translate(174 78) scale(-1 1)">
+    <use href="#trays"/><use href="#trays" y="36"/><use href="#trays" y="72"/>
+    <use href="#trays" y="108"/><use href="#trays" y="144"/>
+    <!-- tray streams -->
+    <path d="M7 177V191" class="stream water"/>
   </g>
-  <use href="#gas-path" class="stream gas"/><use href="#liquid-path" class="stream water"/><use href="#draw-path" class="stream water"/>
-  <path d="M24 161H156" class="stream feed"/>
-  <g fill="#7ef3db"><path d="M248 77l10-6v12zM548 235l-11-6v12zM22 295l11-6v12zM425 95l-6-10h12z"/><circle cx="324" cy="175" r="4"/></g>
-  <path fill="#ffb16d" d="M403 40l-10-6v12zM156 238l-10-6v12z"/>
-  <path fill="#eefaff" d="M156 161l-10-6v12z"/>
-  <path stroke="#b9d5d9" stroke-width="2" d="M351 195l16-20 16 20z" fill="#264653"/>
-  <circle cx="367" cy="175" r="17" stroke="#c3e1e4" stroke-width="2" fill="url(#steel)"/>
-  <path d="M357 175l17 9v-18z" fill="#71e1d3"/>
-  <g class="tags"><path d="M95 161V134M156 92H90M156 206H90"/>
-    <circle cx="95" cy="117" r="17"/><circle cx="73" cy="206" r="17"/>
+  <g fill="none" stroke="#638492" stroke-width="4" stroke-linejoin="round">
+    <use href="#overhead"/><use href="#reflux"/><path d="M53 169H112"/>
   </g>
-  <g class="tags"><path d="M90 92V68"/><circle cx="90" cy="51" r="17"/></g>
-  <g class="tag-text"><text x="90" y="56">TT</text><text x="95" y="122">FT</text><text x="73" y="211">PT</text></g>
-  <g class="engraving">
-    <text x="25" y="149">Feed · F</text><text x="252" y="47" class="warm">Vapour</text>
-    <text x="461" y="20">Condenser</text><text x="488" y="113">Reflux</text><text x="488" y="130">drum</text>
-    <text x="259" y="102" class="cool">Reflux</text><text x="398" y="201">Pump</text>
-    <text x="444" y="221" class="cool">Distillate · D</text><text x="9" y="278">Bottoms · B</text>
-    <text x="145" y="318">Reboiler</text><text x="26" y="241" class="warm">Boil-up</text>
-    <text x="275" y="284">F = D + B</text><text x="275" y="307" class="dim">Steady-state mass balance</text>
+  <use href="#reflux" class="stream water"/><use href="#overhead" class="stream gas"/>
+  <path class="stream feed" d="M53 169H112"/>
+  <path d="M112 169l-9-5v10z" fill="#eefaff"/>
+  <path d="M190 23l-9-5v10zM112 274l-9-5v10z" fill="#ffb16d"/>
+  <path d="M174 66l8-5v10zM226 118l-8-5v10zM16 317l8-5v10z" fill="#76e3d3"/>
+  <use href="#hx" x="205" y="23"/><use href="#hx" x="95" y="317"/>
+  <g fill="#a5c4d2" font-size="11.5" font-weight="600">
+    <text x="257" y="64">Reflux</text><text x="257" y="77">drum</text>
+    <text x="16" y="27">Tray column</text>
+    <text x="17" y="173" fill="#eefaff">Feed</text>
+    <text x="233" y="122">Distillate</text><text x="17" y="339">Bottoms</text>
+    <text x="255" y="27">Condenser</text>
   </g>
+  <!-- instruments -->
 </svg>
