@@ -9,7 +9,8 @@ const { pathToFileURL, fileURLToPath } = require('node:url');
 const { JSDOM } = require('jsdom');
 
 const root = path.resolve(__dirname, '..');
-const originals = ['index.html', 'credits.html', 'films/three-points/index.html', 'films/ten-high/index.html', ...fs.readdirSync(path.join(root, 'publications'), {recursive:true})
+const trilogy = ['three-points', 'ten-high', 'the-fourth-point'];
+const originals = ['index.html', 'credits.html', ...trilogy.map(slug=>'films/'+slug+'/index.html'), ...fs.readdirSync(path.join(root, 'publications'), {recursive:true})
   .filter(name => name.endsWith('.html')).map(name => 'publications/' + name)];
 const pages = [...originals, ...originals.map(name => 'es/' + name)];
 const base = process.argv[2];
@@ -96,15 +97,18 @@ function inspect(file, width, counts) {
         const filmPage = name => path.join(root,spanish?'es':'','films',name,'index.html');
         if (short) {
           assert.equal(fileURLToPath(one('.watch-link').href),filmPage('three-points'));
-          assert(!one('a[href*="films/ten-high/"]'));
+          for(const later of trilogy.slice(1)) assert(!one('a[href*="films/'+later+'/"]'));
         } else {
           assert.equal(one('.movie-meta a[download]').href,video.src);
           assert.equal(fileURLToPath(one('.movie-meta a:not([download])').href),
             path.join(root,'films',slug,'captions',spanish?'Guion-es.txt':'Recording-script.txt'));
-          if (slug==='three-points') {
-            assert.equal(fileURLToPath(one('.watch-link').href),filmPage('ten-high'));
-          } else {
-            assert.equal(fileURLToPath(one('.back').href),filmPage('three-points'));
+          const episode = trilogy.indexOf(slug);
+          if (episode < trilogy.length-1) {
+            assert.equal(fileURLToPath(one('.watch-link').href),filmPage(trilogy[episode+1]));
+            assert(one('link[href*="assets/movie.css"]'));
+          } else assert(!one('.watch-link'));
+          if (episode > 0) {
+            assert.equal(fileURLToPath(one('.back').href),filmPage(trilogy[episode-1]));
             assert.equal(fileURLToPath(video.poster),path.join(root,'films',slug,'watch',name+'.webp'));
             assert.equal(all('video track[srclang="es"]').length,spanish?0:1);
           }

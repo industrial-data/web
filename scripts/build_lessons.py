@@ -209,7 +209,7 @@ def build():
     header = re.search(r'<a class="skip".*?</header>',home,re.S)[0].replace('./index.html','../../index.html')
     footer = re.search(r'<footer>.*?</footer>',home,re.S)[0].replace('./index.html','../../index.html').replace('./credits.html','../../credits.html')
     paths = ['index.html', 'credits.html']
-    for film in ('three-points', 'ten-high'):
+    for film in ('three-points', 'ten-high', 'the-fourth-point'):
         path = f'films/{film}/index.html'
         movie = ROOT/path
         movie.write_text(replace_block(replace_block(movie.read_text(), 'site-header', header), 'site-footer', footer))

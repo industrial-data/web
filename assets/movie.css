@@ -1,0 +1,30 @@
+.movie-page .watch-link {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  column-gap:.27em;
+  justify-content:center;
+  width:fit-content;
+  max-width:100%;
+  min-height:60px;
+  margin:20px 0 24px;
+  padding:15px 26px;
+  border-radius:8px;
+  background:var(--teal);
+  color:#fff;
+  text-decoration:none;
+  font-size:clamp(18px,2vw,22px);
+  line-height:1.35;
+  text-align:center;
+  font-weight:550;
+}
+.movie-page .watch-link span { font-weight:720 }
+.movie-page .watch-link:hover,
+.movie-page .watch-link:focus-visible { background:#084f51 }
+@media (max-width:560px) {
+  .movie-page .watch-link { width:100%; padding-inline:14px }
+}
+@media (max-width:440px) {
+  .movie-page .watch-link { flex-direction:column; gap:3px; font-size:18px }
+  .movie-page .watch-link span { font-size:19px }
+}

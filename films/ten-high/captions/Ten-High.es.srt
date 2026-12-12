@@ -1,6 +1,6 @@
 1
 00:00:01,748 --> 00:00:04,332
-Maya: Papá, ya puedes soltar mi pase.
+Maya: Padre, ya puedes soltar mi pase.
 
 2
 00:00:04,730 --> 00:00:07,532
@@ -272,7 +272,7 @@ Tom: Siempre sale el par. Creo que deberíamos cambiar la velocidad.
 
 69
 00:03:42,754 --> 00:03:44,036
-Maya: ¿Papá?
+Maya: ¿Padre?
 
 70
 00:03:44,797 --> 00:03:46,079
@@ -415,8 +415,8 @@ Elena: Y en el material que no tendremos que tirar.
 Elena: Eso es lo que más importa.
 
 105
-00:05:31,588 --> 00:05:33,836
-Maya: Papá, apunté la primera regla.
+00:05:31,588 --> 00:05:33,870
+Maya: Padre, apunté la primera regla.
 
 106
 00:05:34,431 --> 00:05:35,941

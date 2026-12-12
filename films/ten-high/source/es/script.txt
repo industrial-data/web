@@ -1,4 +1,4 @@
-1.800|4.022|A|Papá, ya puedes soltar mi pase.
+1.800|4.022|A|Padre, ya puedes soltar mi pase.
 4.782|7.278|T|La semana pasada pensé que no llegarías a usarlo.
 7.998|9.978|A|¿Cuál es la primera regla del aprendiz?
 10.608|13.062|T|Si algo te parece raro, dilo en voz alta.
@@ -57,7 +57,7 @@
 208.311|212.599|E|Sí. Y el par medio durante el calentamiento, por sí solo, apenas nos dice nada.
 213.499|217.083|M|El conductor pide una respuesta. ¿Es el agitador?
 218.043|221.456|T|Siempre sale el par. Creo que deberíamos cambiar la velocidad.
-222.806|223.689|A|¿Papá?
+222.806|223.689|A|¿Padre?
 224.849|225.638|T|Dime.
 226.538|229.781|A|¿Y si al motor le cuesta más porque la torta venía más húmeda?
 231.431|233.372|T|¿Sabemos cuánto disolvente entró?
@@ -84,6 +84,6 @@
 321.117|322.530|A|¿Dinero en vapor?
 323.130|326.159|T|También. Pero piensa en el combustible que no quemamos.
 326.599|330.290|E|Y en el material que no tendremos que tirar. Eso es lo que más importa.
-331.640|333.593|A|Papá, apunté la primera regla.
+331.640|333.593|A|Padre, apunté la primera regla.
 334.483|335.848|T|Hiciste algo mejor.
 336.848|337.872|T|La aplicaste.

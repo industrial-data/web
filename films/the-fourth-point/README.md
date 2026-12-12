@@ -1,0 +1,78 @@
+# The Fourth Point
+
+East Quay III · English and Castilian Spanish · 6:32 · 24 fps · stereo
+
+| Film | Video | Transcript | Captions |
+| --- | --- | --- | --- |
+| [The Fourth Point](index.html) | [English MP4](watch/widescreen.mp4) | [Script](captions/Recording-script.txt) | [English SRT](captions/The-Fourth-Point.en.srt) · [Spanish WebVTT](captions/The-Fourth-Point.es.vtt) |
+| [El cuarto punto](../../es/films/the-fourth-point/index.html) | [MP4 en español](watch/widescreen-es.mp4) | [Guion](captions/Guion-es.txt) | [SRT en español](captions/The-Fourth-Point.es.srt) |
+
+Maya Ellis has until six to keep a year of work at East Quay. She has four pilot trials, a new product and no records. With Tom retiring, Leo Grant has to work out which of the things Tom is leaving him he really needs.
+
+The [story treatment](STORY.md) and [two storyboard triptychs](art/prompts.md) document the development of the finale. The [screenplay](source/story.txt) assigns each line to a speaker and gives the following pause in seconds. A is Maya, L is Leo, E is Elena, M is Ruth and T is Tom. The five characters use synthetic voices in both languages. The original plant and four returning performers come from [Three Points](../three-points/README.md) and [Ten High](../ten-high/README.md).
+
+The new sets include the archive, pilot station, coating tank, four-place sample rack and passenger ferry. [Three.js](source/sets.cjs) constructs the scenes. The [motion tracks](source/motion.cjs) animate the cast, gauges, archive drawer, sliding key and ferry. Speech energy drives the jaw movements. The production uses simplified facial animation. The artwork guided staging and lighting. All movie shots use animated 3D geometry with composited diagrams and captions. The [poster](watch/widescreen.webp) uses the quay shot.
+
+## Review guide
+
+| Time | Story beat |
+| --- | --- |
+| 00:00 | The archive key and Tom’s replacement |
+| 00:35 | What a failed production run would cost |
+| 01:02 | A new coating with no historical data |
+| 01:47 | A fourth trial left open |
+| 02:18 | Three samples and an uncertain map |
+| 02:51 | The fake sensor and repeated forest fits |
+| 03:36 | How a length scale can flag an uninformative input |
+| 04:13 | Leo checks the signed brief |
+| 04:35 | Three possible moves and one remaining trial |
+| 05:30 | A key changes hands and Tom takes the ferry |
+| 06:08 | Rosenbrock surface and research credits |
+
+## Which measurements are in the film?
+
+The paper is [All you need is noise — from feature selection to explainable industrial AI](../../papers/noise.pdf#page=10), Mattia Vallerio, Antonio del Rio Chanona and Francisco J. Navarro-Brull, *Digital Chemical Engineering* 18 (2026) 100290. [DOI](https://doi.org/10.1016/j.dche.2026.100290) · [Companion data and notebooks](https://github.com/industrial-data/all-you-need-is-noise/tree/0ec78fd4aa2c0cab0c202f1211190cb835c24a40) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The film adapts the examples, relabels the coded inputs and creates new plots. All people, deadlines, costs, document searches, coating tests and acceptance criteria are fictional.
+
+* The fixed plan uses the study’s 16-run I-optimal response-surface design. Nine locations appear in the X1–X2 projection. Runs with different third coordinates can share a location. The discussion of interactions is a question, and the animated bend is schematic. The classic design and the sequential search use different ranges and response scalings in the underlying source.
+* The 1,000 importance comparisons come from the archived forest fits on this design, each with a fresh random normal input. X2 outranks that input in 940 fits. The random input outranks X2 in 60. The film draws the signed differences in percentage points. Repeated fitting measures variation in the ranking. It creates no extra observations. The network and earlier sensor traces are explanatory illustrations.
+* The study uses nine initial points followed by 91 adaptive trials. The length-scale graphic shows runs 9–50 of one archived probability-of-improvement path, simulation 1, ξ = 0, no response noise, bounds 0.1–10. X3 is intentionally absent from the objective. X3 and the regenerated screening noise serve different roles. Neither a long length scale nor a ranking alone proves irrelevance.
+* The four-point story is a **new simulation**. Only the first three rows of that archived path seed the film’s fit. Flow and temperature stand for X1 and X2 in coded units. The three observations support a provisional ranking conditional on the assumptions below. The successful fourth result is one illustrative outcome, with no claim of a general saving, a global optimum or production readiness.
+
+| Pilot setting | Flow, X1 | Temperature, X2 | Score | Origin |
+| --- | ---: | ---: | ---: | --- |
+| 1 | −0.444444 | 1.888889 | 0.629324 | Archived seed |
+| 2 | −1.777778 | 2.333333 | 0.802667 | Archived seed |
+| 3 | 1.333333 | 0.111111 | 0.633969 | Archived seed |
+| 4 | −1.777778 | 2.833333 | 0.931599 | Film calculation |
+
+[analysis.py](source/analysis.py) fits a two-dimensional Gaussian process with sample-mean centring, a squared-exponential kernel, fixed length scale 1.5, unit variance and diagonal jitter of 10⁻⁸. Pale areas show larger posterior standard deviations in relative units. The model ranks single-coordinate half-steps around the highest observation. A step down in flow falls outside the benchmark domain. The other three forecasts are 0.809472 for higher temperature, 0.782118 for lower temperature and 0.749115 for higher flow. The highest mean selects the next point. The response function is evaluated only after selection in the pilot demonstration.
+
+The archived active-learning notebook computes the score as `1 / (1 + log10(1 + ((1 − x)² + 100(y − x²)²) / 100))`. The script checks this version against all 100 archived responses, including the scale factor used in the code. The underlying response appears only in the closing reveal. A score of 0.90 is the fictional threshold for further validation. The film keeps production on hold.
+
+## Rebuild
+
+Keep this directory next to the first two films and retain the [site data extract](../../scripts/figure_data/noise-film.json). The reference build uses Apple Silicon macOS, Xcode Command Line Tools, Python 3.12, Node.js 24 and the locked Node dependencies from the first film. See its [font setup](../three-points/source/es/fonts.cjs) and [Kokoro ONNX v1.0 file checksums](../three-points/README.md). Place the two model files in a separate folder. The working directory contains the large intermediate files and is ignored by Git.
+
+```sh
+python3.12 -m venv work/env
+source work/env/bin/activate
+python3 -m pip install -r requirements.txt
+export KOKORO_DIR=/path/to/model-folder
+bash build.sh all
+```
+
+The stages are `analysis`, `audio`, `cameras`, `stills`, `edit` and `verify`. Run `bash build.sh analysis --refresh` to recheck the workbooks and regenerate the paired importance differences from the pinned companion checkout beside this repository. The default build uses the included differences. To replace one performance use, for example, `bash build.sh cameras 91-key`, then repeat stills, edit and verification. Rebuild all cameras if dialogue timing changes and revise the fixed cues in [shots.py](source/shots.py) and [mix.py](source/mix.py) as needed.
+
+The edit produces a 1920 × 1080 master at `work/out/The-Fourth-Point.mp4` and a 1280 × 720 web copy at `watch/widescreen.mp4`. 3D footage renders at 1536 × 648 before scaling to the scope window and adding full-resolution graphics and the caption area. Both deliveries use H.264 and 48 kHz AAC stereo. Verification decodes each frame, checks every subtitle window, compares each shot to its proof and measures the agreement of all dialogue intervals with the mix.
+
+The character meshes derive from MakeHuman’s CC0 base and targets. [Three.js licence](../../licenses/three.txt). Music, effects and industrial ambience are synthesized by the included mixer.
+
+## El cuarto punto
+
+The Spanish version has its own performances, lip motion, [set textures](source/es/screens.json), [charts and titles](source/es/graphics.json), poster and subtitles. The optional upper captions in the English player use the English dialogue windows. The Spanish player has open captions timed to the dub.
+
+Run `bash build.sh spanish` with the same dependencies as the English build. The [dialogue recording](source/es/voices.flac) and [timings](source/es/lengths.json) are included. The stages are `audio cameras stills edit verify`. Verification delivers the Spanish master to `work/out/El-cuarto-punto.mp4`, the web edition to `watch/` and the transcript and captions to `captions/`. The stage in `work/spanish/` caches camera shots. Move affected clips out of `work/spanish/work/clips/` before re-rendering a changed performance or set.
+
+To record new lines, edit [the timed Spanish script](source/es/script.txt), install the [optional voice dependencies](../three-points/voice-es-requirements.txt) and set `PIPER_DIR` to the [first film’s Spanish voice models](../three-points/README.md#tres-puntos-menos). Run `python3 -B source/es/record.py` before rebuilding. The first two times on each line are the original in and out points in seconds. The recording process fits each new take to the cut.
+
+Tom uses [Davefx](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/davefx/medium/MODEL_CARD) (CC0 dataset). Ruth, Elena and Maya keep their [Sharvard](https://huggingface.co/rhasspy/piper-voices/raw/main/es/es_ES/sharvard/medium/MODEL_CARD) voices from *Diez seguidos*. Leo uses a fourth speaker blend. The [Sharvard_IJA](https://doi.org/10.7488/ds/75) corpus by Vincent Aubanel, Maria Luisa García Lecumberri and Martin Cooke, LISTA Consortium (2014), is licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).

@@ -1,0 +1,102 @@
+T|You’ll need this key.|0.52
+L|Which cabinet?|0.50
+T|All of them.|0.88
+L|The AI can search every file we scanned, Tom. I can find anything in there.|0.66
+T|Find me the page with the coffee stain.|1.55
+M|Maya, the review’s been brought forward. Six o’clock.|0.48
+A|Today?|0.66
+M|Today. If we miss it, the new coating goes to another site.|0.63
+E|That was a year’s work for the pilot team.|0.79
+M|I know. They’ve already asked me who we can transfer.|4.88
+A|See that tank? Forty thousand litres.|0.69
+A|One bad guess and we could be paying to dispose of the whole lot.|0.48
+M|You’re leading operations, Maya. What do you need?|0.62
+A|The pilot rig. Keep the big tank empty.|0.96
+M|You’ve got it. Leo, you’re taking over from Tom. Work with Elena.|0.64
+T|I’m still here till six.|0.44
+E|Then make yourself useful. How much material have we got?|0.78
+T|Enough for four small trials. That’s it.|1.22
+L|Can we train something on the plant history?|0.51
+E|On the distillation column we had years of readings.|0.40
+T|And seventy-one batches on the dryer.|0.45
+A|How many times have we made this coating?|0.71
+L|Zero.|1.0
+E|So we design the experiments. Here’s one way.|0.45
+E|Across the page, flow. Up the page, temperature.|0.51
+E|Pick the combinations in advance. Cover the edges and the middle.|0.48
+L|Why visit the same spot more than once?|0.45
+E|To check how much the result varies. And look at these corners.|0.53
+E|Does a little more heat help at low flow, but hurt at high flow?|0.47
+A|An interaction. And the middle tells us if the response bends.|0.52
+E|Exactly. This plan takes sixteen runs.|1.11
+T|We’re twelve short.|1.32
+A|What if we leave the fourth square blank?|0.83
+L|You want to do it in three?|0.44
+A|I want to choose the fourth after we see the first three.|0.83
+A|It’s called active learning. We start with three different set points.|0.42
+A|Fit a rough map. Ask where to try next. Measure it, then draw the map again.|0.66
+E|Good for finding a lead. I’d still want a wider study to understand the process.|0.57
+A|Agreed. This is development. Production stays on hold.|0.78
+M|The panel wants a score of point nine or better. You have until six.|1.92
+L|First sample. Point six three.|0.92
+E|Second. Point eight zero.|0.92
+L|Third. Point six three again.|1.22
+T|We’ve used three quarters of our material. We’re going backwards.|0.85
+A|Show me the map.|0.79
+A|Each pin is a measurement. The surface between them is a guess.|0.62
+L|And the pale areas?|0.42
+A|That’s where the Gaussian process is least certain.|0.66
+E|We could explore. Go somewhere we know very little about.|0.49
+A|Or exploit what we’ve learned. Try to beat sample two, close to where we took it.|0.70
+L|Hang on. How do we know it hasn’t just learned noise?|1.22
+T|We used to have a sensor for that.|0.64
+E|Worst one in the plant.|0.68
+T|We made it up. Random numbers, right alongside the real readings.|0.53
+A|We gave it to a random forest. You can give a neural network that same extra input.|0.47
+A|If its prediction swings when you change a made-up signal, that’s a warning.|0.61
+L|But with so few readings, couldn’t the fake one look useful by accident?|0.43
+E|It can. Look at this study. Same sixteen runs, a thousand forest fits.|0.45
+E|Fresh random numbers each time. Watch where they land.|0.58
+L|Sixty times, noise actually beat the second factor.|0.55
+A|And that’s with sixteen runs. With three, I wouldn’t rule either variable out.|0.80
+L|How do you check that as the map fills in?|0.42
+A|The model learns a length scale for each input. Put them on comparable scales first.|0.43
+E|A short length means the prediction can change fast in that direction.|0.42
+A|Look at the dummy input in this longer simulation. Its length shoots up and stays there.|0.53
+L|So we can move a long way along that axis and barely change the prediction.|0.46
+E|Exactly. If a real setting behaves like that, we’d investigate before spending more trials on it.|0.75
+T|How long did they spend getting that picture?|0.52
+A|They started with nine points. We’ve got three. We can rank a few moves, that’s all.|1.14
+M|Ten minutes. Can I send them your forecast?|0.66
+L|Wait. I found that page.|0.84
+L|The search picked up the old name for the coating. Cabinet four.|0.55
+T|Coffee stain?|0.65
+L|Right through the word “measured.” I checked the signed copy.|0.79
+L|They need a measured score by six. A forecast won’t count.|0.90
+M|Then we use the last of it. Where?|0.90
+A|Three moves near sample two. The model likes this one best.|0.46
+A|Same flow. Temperature up half a step on our scale.|0.57
+E|I’ve checked the pilot limits with the operator. All three moves are inside.|0.64
+L|It only predicts point eight one. That’s still short.|1.21
+A|It was never going to tell us how this ends.|0.82
+A|Elena, run the fourth point.|3.96
+M|Maya? They’re on the line.|1.48
+A|Give the lab a minute.|2.86
+L|Point nine three.|1.02
+E|Read it back to me.|0.62
+L|Sample four. Point nine three. Lab confirmed.|1.03
+M|We keep the project. I’ll call the team.|0.90
+T|And the big tank?|0.59
+A|Still empty. First we repeat it. Then we check what happens on either side.|0.53
+E|I’ll put the new result on the map for tomorrow.|1.40
+L|Tom? I’ll take that key.|1.18
+T|Thought you could find anything.|0.81
+L|I can. I’d still like to check.|2.29
+A|Thirty eight years. How does retirement feel?|1.06
+T|Funny. I thought I’d spend tonight wondering what I forgot to tell you.|0.80
+A|And now?|0.95
+T|Now I’m thinking about the ferry.|0.88
+T|Every night I’ve sat downstairs, by the door, so I could be first off.|1.10
+A|Where are you going to sit tonight, Tom?|1.23
+T|Up top.|1.39
+T|I’d like to see the river.|3.67

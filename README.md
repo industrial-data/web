@@ -6,7 +6,7 @@ The homepage and article navigation follow the review, the September 2022 chapte
 
 ## Spanish edition
 
-The [English homepage](index.html) and [Spanish homepage](es/index.html) link to parallel editions of the guides, lessons, credits and film page. The language switch keeps the current page and, with JavaScript enabled, the section anchor. Each edition has its own canonical URL and both appear in the sitemap.
+The [English homepage](index.html) and [Spanish homepage](es/index.html) link to parallel editions of the guides, lessons, credits and film pages. The language switch keeps the current page and, with JavaScript enabled, the section anchor. Each edition has its own canonical URL and both appear in the sitemap.
 
 Edit the English source and the matching entries in `scripts/es/*.json`, then run `python3 -B scripts/build_lessons.py` with Python 3.9 or later. The build generates the pages under `es/` and updates the dictionary inside `assets/spanish.js` from `scripts/es/terms.json`. The catalog uses the English text as the key. Unmatched text stays in English. Keep original paper titles in citations, dataset identifiers and model inputs unchanged.
 
@@ -26,6 +26,10 @@ The [film project](films/three-points/README.md) includes the editable scenes, s
 ## Ten High
 
 The [second East Quay film](films/ten-high/index.html) follows the crew from *Three Points* through a dryer investigation. Both full-length film pages link to the 6:12 sequel in the same language. Watch [Ten High in English](films/ten-high/index.html) or [Diez seguidos in Spanish](es/films/ten-high/index.html). Each edition includes its own dialogue, graphics, captions and transcript. The [film project](films/ten-high/README.md) includes the data analysis, 3D dryer, script and rebuild instructions.
+
+## The Fourth Point
+
+[The Fourth Point](films/the-fourth-point/index.html) and [El cuarto punto](es/films/the-fourth-point/index.html) close the East Quay trilogy. The 6:32 finale follows Maya’s team as they design trials for a new coating. Both versions have spoken dialogue, open captions, graphics, downloadable video and a transcript in the selected language. The [film project](films/the-fourth-point/README.md) explains the research, the new pilot simulation and the rendering workflow.
 
 ## GitHub Pages
 

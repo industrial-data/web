@@ -6,7 +6,7 @@ Tom Ellis     /    Ingeniero de procesos sénior
 Elena Marín   /    Ingeniera de procesos
 Ruth Shaw     /    Directora de planta
 
-00:00:01,80    Maya Ellis         Papá, ya puedes soltar mi pase.
+00:00:01,80    Maya Ellis         Padre, ya puedes soltar mi pase.
 00:00:04,78    Tom Ellis          La semana pasada pensé que no llegarías a usarlo.
 00:00:07,99    Maya Ellis         ¿Cuál es la primera regla del aprendiz?
 00:00:10,60    Tom Ellis          Si algo te parece raro, dilo en voz alta.
@@ -65,7 +65,7 @@ Ruth Shaw     /    Directora de planta
 00:03:28,31    Elena Marín        Sí. Y el par medio durante el calentamiento, por sí solo, apenas nos dice nada.
 00:03:33,49    Ruth Shaw          El conductor pide una respuesta. ¿Es el agitador?
 00:03:38,04    Tom Ellis          Siempre sale el par. Creo que deberíamos cambiar la velocidad.
-00:03:42,80    Maya Ellis         ¿Papá?
+00:03:42,80    Maya Ellis         ¿Padre?
 00:03:44,84    Tom Ellis          Dime.
 00:03:46,53    Maya Ellis         ¿Y si al motor le cuesta más porque la torta venía más húmeda?
 00:03:51,43    Tom Ellis          ¿Sabemos cuánto disolvente entró?
@@ -92,7 +92,7 @@ Ruth Shaw     /    Directora de planta
 00:05:21,11    Maya Ellis         ¿Dinero en vapor?
 00:05:23,13    Tom Ellis          También. Pero piensa en el combustible que no quemamos.
 00:05:26,59    Elena Marín        Y en el material que no tendremos que tirar. Eso es lo que más importa.
-00:05:31,64    Maya Ellis         Papá, apunté la primera regla.
+00:05:31,64    Maya Ellis         Padre, apunté la primera regla.
 00:05:34,48    Tom Ellis          Hiciste algo mejor.
 00:05:36,84    Tom Ellis          La aplicaste.
 

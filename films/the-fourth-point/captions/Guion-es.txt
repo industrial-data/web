@@ -1,0 +1,115 @@
+EL CUARTO PUNTO    /    EAST QUAY    /    TERCERA PELÍCULA
+IndustrialData.org   •   Español   •   06:32
+
+Maya Ellis    /    Responsable de operaciones
+Leo Grant     /    Nuevo ingeniero de procesos
+Elena Marín   /    Ingeniera sénior
+Ruth Shaw     /    Directora de planta
+Tom Ellis     /    Ingeniero a punto de jubilarse
+
+00:00:01,80    Tom Ellis          Necesitarás la llave.
+00:00:03,51    Leo Grant          ¿De qué archivador?
+00:00:05,10    Tom Ellis          De todos.
+00:00:06,94    Leo Grant          La IA busca en todo lo que escaneamos, Tom. Encuentro lo que sea.
+00:00:12,48    Tom Ellis          Búscame la hoja con la mancha de café.
+00:00:16,21    Ruth Shaw          Maya, adelantan la evaluación a las seis.
+00:00:19,63    Maya Ellis         ¿Hoy?
+00:00:21,25    Ruth Shaw          Hoy. Si no llegamos, el recubrimiento se va a otra planta.
+00:00:25,15    Elena Marín        Un año de trabajo del equipo de la planta piloto.
+00:00:27,92    Ruth Shaw          Lo sé. Ya me han preguntado a quién podemos trasladar.
+00:00:35,43    Maya Ellis         ¿Ves ese tanque? Cuarenta mil litros.
+00:00:38,38    Maya Ellis         Un error y nos puede tocar pagar por desecharlo todo.
+00:00:42,19    Ruth Shaw          Maya, tú diriges operaciones. ¿Qué necesitas?
+00:00:45,39    Maya Ellis         La planta piloto. Y el tanque grande, vacío.
+00:00:48,84    Ruth Shaw          De acuerdo. Leo, vas a sustituir a Tom. Trabaja con Elena.
+00:00:53,04    Tom Ellis          Mi turno acaba a las seis.
+00:00:54,98    Elena Marín        Pues échame una mano. ¿Cuánto material tenemos?
+00:00:58,83    Tom Ellis          Para cuatro ensayos pequeños. Nada más.
+00:01:02,57    Leo Grant          ¿Podemos usar los datos de la planta?
+00:01:05,32    Elena Marín        De la columna de destilación teníamos años de datos.
+00:01:08,73    Tom Ellis          Y del secador, setenta y un lotes.
+00:01:11,24    Maya Ellis         ¿Cuántas veces hemos hecho este recubrimiento?
+00:01:14,11    Leo Grant          Ninguna.
+00:01:15,92    Elena Marín        Pues diseñamos los experimentos. Mira.
+00:01:18,97    Elena Marín        En horizontal, el caudal. En vertical, la temperatura.
+00:01:22,49    Elena Marín        Elegimos de antemano las combinaciones. Cubrimos los bordes y el centro.
+00:01:26,70    Leo Grant          ¿Para qué repetir un punto?
+00:01:29,42    Elena Marín        Para ver cuánto varía el resultado. Y mira las esquinas.
+00:01:33,49    Elena Marín        ¿Y si al subir la temperatura mejoramos con poco caudal y empeoramos con mucho?
+00:01:37,26    Maya Ellis         Hay interacción. El centro indica si la respuesta se curva.
+00:01:41,18    Elena Marín        Exacto. Este diseño exige dieciséis ensayos.
+00:01:44,76    Tom Ellis          Nos faltan doce.
+00:01:47,23    Maya Ellis         ¿Y si dejamos la cuarta casilla en blanco?
+00:01:50,10    Leo Grant          ¿Quieres hacerlo en tres?
+00:01:51,97    Maya Ellis         Quiero elegir el cuarto después de ver los tres primeros.
+00:01:55,66    Maya Ellis         Es aprendizaje activo. Empezamos con tres puntos distintos.
+00:01:59,60    Maya Ellis         Trazamos un mapa. Elegimos dónde probar, medimos y lo actualizamos.
+00:02:04,37    Elena Marín        Para buscar una pista, vale. Para entender el proceso, ampliaría el estudio.
+00:02:09,57    Maya Ellis         De acuerdo. Estamos en desarrollo. Producción sigue en espera.
+00:02:13,58    Ruth Shaw          Nos piden un mínimo de 0,90. Tenéis hasta las seis.
+00:02:19,44    Leo Grant          Primera muestra. 0,63.
+00:02:22,28    Elena Marín        Segunda. 0,80.
+00:02:24,76    Leo Grant          Tercera. 0,63.
+00:02:27,65    Tom Ellis          Hemos gastado tres cuartas partes del material y vamos a peor.
+00:02:32,12    Maya Ellis         Enséñame el mapa.
+00:02:34,15    Maya Ellis         Medimos los puntos y estimamos la superficie entre ellos.
+00:02:38,13    Leo Grant          ¿Y las zonas claras?
+00:02:39,83    Maya Ellis         Ahí el proceso gaussiano tiene más incertidumbre.
+00:02:42,98    Elena Marín        Podemos explorar. Probar donde sabemos muy poco.
+00:02:46,35    Maya Ellis         O aprovechar lo aprendido. Cerca de la segunda muestra, intentar mejorarla.
+00:02:51,44    Leo Grant          Espera. ¿Y si solo ha aprendido ruido?
+00:02:55,41    Tom Ellis          Teníamos un sensor para eso.
+00:02:57,82    Elena Marín        El peor de la planta.
+00:02:59,72    Tom Ellis          Nos lo inventamos. Números al azar junto a las medidas reales.
+00:03:04,38    Maya Ellis         Los usamos en un bosque aleatorio. También se pueden añadir a una red neuronal.
+00:03:09,67    Maya Ellis         Si al variar una señal ficticia cambia mucho la predicción, mala señal.
+00:03:14,27    Leo Grant          ¿Con tan pocos datos, no podría parecer útil por casualidad?
+00:03:18,67    Elena Marín        Sí. Mira este estudio. Los mismos dieciséis ensayos y mil ajustes del bosque.
+00:03:23,64    Elena Marín        Cada vez, números al azar distintos. Fíjate en dónde caen.
+00:03:27,38    Leo Grant          Sesenta veces el ruido superó al segundo factor.
+00:03:31,06    Maya Ellis         Y eso con dieciséis ensayos. Con tres, no descartaría ninguna variable.
+00:03:36,17    Leo Grant          ¿Y cómo lo compruebas al ampliar el mapa?
+00:03:38,89    Maya Ellis         El modelo aprende una escala de longitud por variable. Antes hay que ponerlas en escalas comparables.
+00:03:44,08    Elena Marín        Si es corta, la predicción puede cambiar deprisa en esa dirección.
+00:03:48,14    Maya Ellis         Mira la variable ficticia en esta simulación más larga. Su escala se dispara y se mantiene alta.
+00:03:53,56    Leo Grant          Podemos recorrer ese eje casi sin que cambie la predicción.
+00:03:58,31    Elena Marín        Exacto. Si pasara con una variable real, lo investigaría antes de dedicarle más ensayos.
+00:04:04,88    Tom Ellis          ¿Cuánto tardaron en obtener esa gráfica?
+00:04:07,58    Maya Ellis         Partieron de nueve puntos. Con tres, apenas podemos ordenar unas pocas opciones.
+00:04:13,13    Ruth Shaw          Diez minutos. ¿Les mando la previsión?
+00:04:16,12    Leo Grant          Espera. He encontrado la hoja.
+00:04:18,45    Leo Grant          La IA encontró el antiguo nombre del recubrimiento. Archivador cuatro.
+00:04:22,59    Tom Ellis          ¿Y la mancha?
+00:04:24,22    Leo Grant          Justo sobre la palabra «medido». He comprobado la copia firmada.
+00:04:28,14    Leo Grant          Exigen un valor medido antes de las seis. Una previsión no vale.
+00:04:32,50    Ruth Shaw          Pues gastamos lo que queda. ¿Dónde?
+00:04:35,58    Maya Ellis         Tres opciones cerca del segundo punto. El modelo prefiere esta.
+00:04:39,54    Maya Ellis         Mismo caudal. Subimos medio paso la temperatura.
+00:04:42,92    Elena Marín        He revisado los límites con el operador. Las tres opciones los respetan.
+00:04:47,75    Leo Grant          Solo predice un 0,81. No llega.
+00:04:51,90    Maya Ellis         Nunca nos iba a decir cómo acaba esto.
+00:04:55,13    Maya Ellis         Elena, prueba el cuarto punto.
+00:05:00,91    Ruth Shaw          ¿Maya? Están al teléfono.
+00:05:03,99    Maya Ellis         Dale un minuto al laboratorio.
+00:05:08,34    Leo Grant          0,93.
+00:05:10,60    Elena Marín        Repítelo.
+00:05:12,34    Leo Grant          Muestra cuatro. 0,93. Confirmado.
+00:05:16,40    Ruth Shaw          Nos quedamos el proyecto. Llamo al equipo.
+00:05:19,58    Tom Ellis          ¿Y el tanque grande?
+00:05:21,32    Maya Ellis         Vacío. Primero repetimos. Luego vemos qué pasa a ambos lados.
+00:05:25,88    Elena Marín        Añado el resultado al mapa para mañana.
+00:05:29,71    Leo Grant          ¿Tom? Dame la llave.
+00:05:32,32    Tom Ellis          ¿No encontrabas lo que fuera?
+00:05:34,78    Leo Grant          Sí. Pero prefiero comprobarlo.
+00:05:38,75    Maya Ellis         Treinta y ocho años. ¿Qué tal la jubilación?
+00:05:42,31    Tom Ellis          Qué raro. Pensé que esta noche le daría vueltas a lo que se me olvidó contaros.
+00:05:46,74    Maya Ellis         ¿Y ahora?
+00:05:48,68    Tom Ellis          Ahora pienso en el ferri.
+00:05:51,35    Tom Ellis          Siempre me siento abajo, junto a la puerta, para salir el primero.
+00:05:56,48    Maya Ellis         ¿Dónde te vas a sentar hoy, Tom?
+00:05:59,78    Tom Ellis          Arriba.
+00:06:02,04    Tom Ellis          Quiero ver el río.
+
+El proyecto y los ensayos son ficticios. Los valores proceden de la función de Rosenbrock.
+El estudio parte de nueve puntos. El modelo con tres puntos y el cuarto ensayo se crearon para la película.
+Vallerio, del Rio Chanona y Navarro-Brull (2026) • doi.org/10.1016/j.dche.2026.100290
