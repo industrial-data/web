@@ -17,7 +17,10 @@
   </g>
   <path d="M148 111H282M148 238H282" stroke="#ed8853" stroke-width="8"/>
   <path d="M146 193l31 3 35-6 28 5 46-3v37H146z" fill="#c29458"/>
-  <g class="paddles"><use href="#blade" x="170" y="175"/><use href="#blade" x="216" y="175"/><use href="#blade" x="262" y="175"/></g>
+  <!-- Place the shaft at local y=0 so scaling a paddle never moves its axis. -->
+  <g class="paddles" transform="translate(0 175)">
+    <use href="#blade" x="170"/><use href="#blade" x="216"/><use href="#blade" x="262"/>
+  </g>
   <g fill="#f3c084" class="grain"><circle cx="160" cy="205" r="3"/><circle cx="184" cy="217" r="3"/><circle cx="240" cy="207" r="4"/><circle cx="278" cy="218" r="3"/></g>
   <g stroke="#42616d" stroke-width="4" fill="none"><use href="#vapours"/><use href="#condensate"/></g>
   <use href="#vapours" class="stream gas"/><use href="#condensate" class="stream water"/>
