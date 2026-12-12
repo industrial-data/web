@@ -78,6 +78,9 @@ def resource(url, path):
     # HTML links stay within /es/. Media, papers and other resources live at the root.
     if url.startswith(('https:', 'http:', '#')) or url.split('#')[0].endswith('.html'):
         return url
+    # Each dub gets the hash of its own files after translation.
+    if url.startswith(('watch/', 'captions/')):
+        url = url.split('?v=', 1)[0]
     target = normpath(join(dirname(path), url))
     if target.startswith('assets/film-stills/'):
         target = target.replace('film-stills/', 'film-stills/es-')

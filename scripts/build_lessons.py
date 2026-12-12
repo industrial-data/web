@@ -176,6 +176,9 @@ def render(paper, sections, index, header, footer):
 ASSET_URL = re.compile(r'((?:src|href)="[./]*assets/)([\w.-]+\.(?:js|css)|film-stills/[\w-]+\.webp)(?:\?v=[0-9a-f]+)?(?=")')
 
 
+FILM_URL = re.compile(r'((?:src|href|poster)=")((?:[./]+films/[\w-]+/)?(?:watch|captions)/[\w.-]+)(?:\?v=[0-9a-f]+)?(?=")')
+
+
 def version_assets(pages):
     """Keep styles, scripts and fallback scenes in sync for returning readers."""
     assets = ROOT / 'assets'
@@ -192,9 +195,23 @@ def version_assets(pages):
         prefix, name = match.groups()
         return f'{prefix}{name}?v={versions[name]}'
 
+    media_versions = {}
+    def stamp_film(match):
+        prefix, name = match.groups()
+        media = (page.parent / name).resolve()
+        if media not in media_versions:
+            digest = sha256()
+            with media.open('rb') as stream:
+                for block in iter(lambda: stream.read(1024 * 1024), b''):
+                    digest.update(block)
+            media_versions[media] = digest.hexdigest()[:12]
+        return f'{prefix}{name}?v={media_versions[media]}'
+
     for page in pages:
         html = page.read_text()
         updated = ASSET_URL.sub(stamp, html)
+        if page.parent.parent.name == 'films':
+            updated = FILM_URL.sub(stamp_film, updated)
         if html != updated:
             page.write_text(updated)
 

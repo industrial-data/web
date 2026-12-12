@@ -100,6 +100,12 @@ function inspect(file, width, counts) {
           for(const later of trilogy.slice(1)) assert(!one('a[href*="films/'+later+'/"]'));
         } else {
           assert.equal(one('.movie-meta a[download]').href,video.src);
+          for (const media of new Set([video.src,video.poster,one('.movie-meta a:not([download])').href,
+                                       ...all('video track').map(track=>track.src)])) {
+            const url = new URL(media);
+            const digest = createHash('sha256').update(fs.readFileSync(fileURLToPath(url))).digest('hex');
+            assert.equal(url.searchParams.get('v'),digest.slice(0,12),file+' stale media '+url.pathname);
+          }
           assert.equal(fileURLToPath(one('.movie-meta a:not([download])').href),
             path.join(root,'films',slug,'captions',spanish?'Guion-es.txt':'Recording-script.txt'));
           const episode = trilogy.indexOf(slug);
