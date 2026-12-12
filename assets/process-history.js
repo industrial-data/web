@@ -125,18 +125,14 @@
     selectTag();
     // Replay the archive without moving a selection made by the reader.
     for(const output of [sensor,value])output.setAttribute('aria-live','off');
-    let inspecting=false;
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+    const plots=one('.history-grid');
     setInterval(()=>{
-      if(!inspecting && !container.hidden && !document.hidden && !panel.matches('.paused,.offscreen')){
+      if(!reduce.matches && !container.hidden && !document.hidden && !panel.classList.contains('offscreen')
+          && !plots.matches(':focus-within, :hover')){
         selectDate((current+1)%dates.length);
       }
     },1000);
-    const plots=one('.history-grid');
-    for(const event of ['pointerdown','focusin','change']){
-      plots.addEventListener(event,()=>{inspecting=true;});
-    }
-    one('.history-plots').addEventListener('pointermove',()=>{inspecting=true;});
-    panel.querySelector('.motion').addEventListener('click',()=>{inspecting=false;});
   }
 
   // Match the chapter's 31-point interpolation within each recorded phase.

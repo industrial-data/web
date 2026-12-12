@@ -29,19 +29,7 @@ if (topicButtons) {
   });
 }
 
-const motion = document.querySelector('.motion');
-if (motion) {
-  const panel = motion.closest('.pathfinder');
-  const media = matchMedia('(prefers-reduced-motion: reduce)');
-  function setMotion(paused) {
-    panel.classList.toggle('paused', paused);
-    motion.textContent = paused ? 'Play motion' : 'Pause motion';
-  }
-  setMotion(media.matches);
-  media.addEventListener('change', () => setMotion(media.matches));
-  motion.addEventListener('click', () => setMotion(!panel.classList.contains('paused')));
-  motion.hidden = false;
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => panel.classList.toggle('offscreen', !entry.isIntersecting)).observe(panel);
-  }
+const hero = document.querySelector('.pathfinder');
+if (hero && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => hero.classList.toggle('offscreen', !entry.isIntersecting)).observe(hero);
 }
