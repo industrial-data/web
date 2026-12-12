@@ -41,6 +41,8 @@ To re-record after editing captions, install `kokoro-onnx==0.5.0` and `imageio-f
 
 ## Checking visual changes
 
+After changing CSS, JavaScript or film stills, run `python3 -B scripts/build_lessons.py` to refresh the content hashes in the asset URLs. Each film shares one version across all twelve stills. This prevents a returning browser from pairing a new diagram with a cached stylesheet or player.
+
 Run the following from the repository root with Node.js 24 and Git. The temporary installation is only for tests. Use the base branch or a known commit as the last argument to check that the recordings, transcripts and captions are unchanged.
 
 ```sh

@@ -6,6 +6,7 @@ from paper_films import render_film
 from visual_lessons import gallery, lesson_visuals, article_scripts
 from process_art import process_topic, thumbnail
 from html import escape
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -171,6 +172,32 @@ def render(paper, sections, index, header, footer):
 </main>{footer}<script src="../../assets/site.js" defer></script><script src="../../assets/lessons.js" defer></script>{scripts}<script src="../../assets/data-explorer.js" defer></script></body></html>
 '''
 
+ASSET_URL = re.compile(r'((?:src|href)="[./]*assets/)([\w.-]+\.(?:js|css)|film-stills/[\w-]+\.webp)(?:\?v=[0-9a-f]+)?(?=")')
+
+
+def version_assets():
+    """Keep styles, scripts and fallback scenes in sync for returning readers."""
+    assets = ROOT / 'assets'
+    versions = {file.name: sha256(file.read_bytes()).hexdigest()[:12]
+                for file in assets.iterdir() if file.suffix in {'.css', '.js'}}
+    # The player carries the first frame's version over to every scene in that film.
+    for paper in TITLES:
+        digest = sha256()
+        for frame in sorted((assets / 'film-stills').glob(f'{paper}-*.webp')):
+            digest.update(frame.read_bytes())
+        versions[f'film-stills/{paper}-1.webp'] = digest.hexdigest()[:12]
+
+    def stamp(match):
+        prefix, name = match.groups()
+        return f'{prefix}{name}?v={versions[name]}'
+
+    for page in [ROOT/'index.html', ROOT/'credits.html', *(ROOT/'publications').rglob('*.html')]:
+        html = page.read_text()
+        updated = ASSET_URL.sub(stamp, html)
+        if html != updated:
+            page.write_text(updated)
+
+
 def build():
     home_path = ROOT/'index.html'
     home = replace_block(home_path.read_text(), 'publication-list', home_publications())
@@ -198,13 +225,15 @@ def build():
             return f'<!-- study {key} {numbers} -->\n{block}\n<!-- /study -->'
         source = re.sub(r'<!-- study ([a-z-]+) ([\d,]+) -->.*?<!-- /study -->',place_visual,source,flags=re.S)
         explorer = '<script defer src="../assets/data-explorer.js"></script>'
-        source = source.replace(explorer, '').replace('</body>', explorer+'</body>')
+        source = re.sub(r'<script defer src="\.\./assets/data-explorer\.js(?:\?v=[0-9a-f]+)?"></script>', '', source)
+        source = source.replace('</body>', explorer+'</body>')
         source = replace_block(source, 'scene-scripts', article_scripts('../', film_paper=paper))
         hub.write_text(source)
         urls.append(BASE+f'publications/{paper}.html')
         for index,section in enumerate(sections):
             (dest/section.filename).write_text(render(paper,sections,index,header,footer))
             urls.append(BASE+f'publications/{paper}/{section.filename}')
+    version_assets()
     sitemap = ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for url in urls:
         ET.SubElement(ET.SubElement(sitemap,'url'),'loc').text=url
