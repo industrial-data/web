@@ -5,6 +5,7 @@
   if (!film) return;
   const scenes = JSON.parse(film.querySelector('script[type="application/json"]').textContent);
   const canvas = film.querySelector('canvas'), still = film.querySelector('.film-still');
+  const stillVersion = new URL(still.src).search;
   const controls = film.querySelector('.film-controls'), chapters = film.querySelector('.film-chapters');
   const play = controls.querySelector('button'), seek = controls.querySelector('input'), clock = controls.querySelector('time');
   const buttons = [...chapters.querySelectorAll('button')];
@@ -31,7 +32,7 @@
       coverLink.hidden=i!==0;
       still.alt=i===0?s.captions[0]+' '+s.description:'';
     }
-    still.src='../assets/film-stills/'+film.dataset.film+'-'+(i+1)+'.webp';
+    still.src='../assets/film-stills/'+film.dataset.film+'-'+(i+1)+'.webp'+stillVersion;
     buttons.forEach((b,j)=>b.setAttribute('aria-current',j===i?'step':'false'));
     if(!renderer)return;
     drawing?.dispose();

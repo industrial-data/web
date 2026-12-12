@@ -1,6 +1,7 @@
 // Dev-only smoke tests for the static pages. See README for the isolated jsdom setup.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { createHash } = require('node:crypto');
 const path = require('node:path');
 const vm = require('node:vm');
 const { execFileSync } = require('node:child_process');
@@ -37,6 +38,10 @@ function checkLinks(doc, filename) {
     if (url.protocol !== 'file:') continue;
     const target = fileURLToPath(url);
     assert(fs.existsSync(target), filename + ' links to missing ' + target);
+    if (path.dirname(target) === path.join(root, 'assets') && /\.(js|css)$/.test(target)) {
+      const version = createHash('sha256').update(fs.readFileSync(target)).digest('hex').slice(0, 12);
+      assert.equal(url.searchParams.get('v'), version, filename + ' stale ' + target);
+    }
     if (url.hash && target.endsWith('.html')) links.push([filename, target, decodeURIComponent(url.hash.slice(1))]);
   }
 }
@@ -80,6 +85,8 @@ function inspect(file, width, counts) {
       assert.equal(scenes.length, 12);
       if (base && width === 275) verifyNarration(file, html, film, scenes);
       const slider = one('input[type="range"]', film);
+      const stillVersion = new URL(one('.film-still', film).src).search;
+      assert.match(stillVersion, /^\?v=[0-9a-f]{12}$/);
       assert.equal(slider.max, '120');
       one('audio', film).pause = () => {};
       for (const [i, scene] of scenes.entries()) {
@@ -89,7 +96,7 @@ function inspect(file, width, counts) {
         slider.dispatchEvent(new w.Event('input'));
         assert.equal(one('.film-caption', film).textContent, scene.captions.at(-1));
         const still = one('.film-still', film);
-        assert.equal(still.getAttribute('src'), '../assets/film-stills/' + film.dataset.film + '-' + (i+1) + '.webp');
+        assert.equal(still.getAttribute('src'), '../assets/film-stills/' + film.dataset.film + '-' + (i+1) + '.webp' + stillVersion);
         assert.equal(fs.readFileSync(fileURLToPath(still.src)).toString('ascii', 8, 12), 'WEBP');
         counts.scenes++;
       }
