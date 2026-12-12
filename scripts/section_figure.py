@@ -66,7 +66,7 @@ def render_figure(paper,number,prefix):
 <h2>{h(data['title'])}</h2><p class="caption">{h(prompt)}</p>
 <div class="data-controls" hidden><div class="scenario-controls">{scenario_controls}</div>
 <div class="axis-caption"></div><div class="evidence-plot"></div>
-<p class="chart-legend"></p><p class="interpretation" role="status"></p></div>
+<p class="interpretation" role="status"></p></div>
 <p>{h(data['method'])}</p>
 <details><summary>Data preview · {h(first['name'])}</summary>
 <div class="data-scroll" tabindex="0" aria-label="Chart data"><table><thead><tr><th>{h(first['x'])}</th><th>{h(first['y'])}</th></tr></thead><tbody>{rows}</tbody></table></div></details>

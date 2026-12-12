@@ -1,0 +1,13 @@
+<svg viewBox="0 0 580 330" role="img" aria-labelledby="noise-title" xmlns="http://www.w3.org/2000/svg" class="process">
+  <title id="noise-title">Forest feature importance for constructed yield and shuffled yield. The original process tags outrank a synthetic reference only with the original pairing.</title>
+  <g class="engraving">
+    <text x="26" y="32">Forest importance (%)</text>
+    <text x="26" y="76">Temp1</text><text x="26" y="148">FlowC1</text><text x="26" y="220">Noise</text>
+    <text x="26" y="96" class="dim">°F</text><text x="26" y="168" class="dim">MSCFD</text><text x="26" y="240" class="dim">Synthetic</text>
+    <text x="249" y="305" class="cool">Original yield</text><text x="424" y="305" class="warm">Shuffled yield</text>
+    <path d="M216 299h23" stroke="#76e3d3" stroke-width="9"/><path d="M392 299h23" stroke="#ffb16d" stroke-width="9"/>
+  </g>
+  <g stroke="#3b5966"><path d="M140 47V253M262 47V253M384 47V253M506 47V253"/></g>
+  <g class="engraving dim" text-anchor="middle"><text x="140" y="273">0</text><text x="262" y="273">10</text><text x="384" y="273">20</text><text x="506" y="273">30</text></g>
+  <!-- contributions -->
+</svg>

@@ -1,0 +1,158 @@
+// Dev-only smoke tests for the static pages. See README for the isolated jsdom setup.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const { execFileSync } = require('node:child_process');
+const { pathToFileURL, fileURLToPath } = require('node:url');
+const { JSDOM } = require('jsdom');
+
+const root = path.resolve(__dirname, '..');
+const pages = ['index.html', 'credits.html', ...fs.readdirSync(path.join(root, 'publications'), {recursive:true})
+  .filter(name => name.endsWith('.html')).map(name => 'publications/' + name)];
+const base = process.argv[2];
+const ids = new Map(), links = [];
+
+function fromGit(file) {
+  return execFileSync('git', ['show', base + ':' + file], {cwd:root, maxBuffer:16 * 1024 * 1024});
+}
+
+function verifyNarration(file, html, film, scenes) {
+  const previous = fromGit(file).toString();
+  const transcript = source => source.match(/<details class="film-transcript">[\s\S]*?<\/details>/)?.[0];
+  assert(transcript(html), file);
+  assert.equal(transcript(html), transcript(previous), file + ' transcript changed');
+  const old = JSON.parse(previous.match(/<script type="application\/json">([\s\S]*?)<\/script>/)[1]);
+  const cues = data => data.map(s => [s.title, s.captions]);
+  assert.deepEqual(cues(scenes), cues(old), file + ' captions changed');
+  const recording = 'assets/narration/' + film.dataset.film + '.mp3';
+  assert.equal(film.querySelector('audio').getAttribute('src'), '../' + recording);
+  assert(fs.readFileSync(path.join(root, recording)).equals(fromGit(recording)), recording + ' changed');
+}
+
+function checkLinks(doc, filename) {
+  ids.set(filename, new Set([...doc.querySelectorAll('[id]')].map(e => e.id)));
+  for (const tag of doc.querySelectorAll('[href], [src]')) {
+    const url = new URL(tag.getAttribute('href') ?? tag.getAttribute('src'), doc.URL);
+    if (url.protocol !== 'file:') continue;
+    const target = fileURLToPath(url);
+    assert(fs.existsSync(target), filename + ' links to missing ' + target);
+    if (url.hash && target.endsWith('.html')) links.push([filename, target, decodeURIComponent(url.hash.slice(1))]);
+  }
+}
+
+function inspect(file, width, counts) {
+  const filename = path.resolve(root, file);
+  const html = fs.readFileSync(filename, 'utf8');
+  const dom = new JSDOM(html, {runScripts:'outside-only', pretendToBeVisual:true, url:pathToFileURL(filename).href});
+  const w = dom.window, d = w.document;
+  const one = (selector, parent=d) => parent.querySelector(selector);
+  const all = (selector, parent=d) => [...parent.querySelectorAll(selector)];
+  const errors = [];
+  let fallback = false;
+  w.console.warn = (message, error) => {
+    if (message === 'Using the illustrated summary fallback.' && error?.message === 'THREE is not defined') fallback = true;
+    else console.warn(message, error);
+  };
+  w.addEventListener('error', event => errors.push(event.error));
+  w.ResizeObserver = class { observe() {} };
+  w.matchMedia = () => ({matches:false, addEventListener() {}});
+  w.Element.prototype.getBoundingClientRect = () => ({width, height:245, left:0, top:0});
+  Object.defineProperty(w.Element.prototype, 'clientWidth', {get:() => width});
+
+  function check(element) {
+    assert(element?.textContent.trim(), file + ' empty visual or feedback');
+    const invalid = element.innerHTML.match(/.{0,30}(?:NaN|undefined|Infinity).{0,30}/);
+    assert(!invalid, file + ' invalid output ' + invalid?.[0]);
+  }
+  try {
+    if (width === 275) checkLinks(d, filename);
+    // Omit Three.js to exercise the still-image fallback in a DOM without WebGL.
+    for (const script of all('script[src]')) {
+      const src = fileURLToPath(script.src);
+      if (src.includes('/vendor/')) continue;
+      vm.runInContext(fs.readFileSync(src, 'utf8'), dom.getInternalVMContext(), {filename:src});
+    }
+    const film = one('[data-film]');
+    if (film) {
+      const scenes = JSON.parse(one('script[type="application/json"]', film).textContent);
+      assert(fallback && !one('.film-still', film).hidden, file + ' did not load the illustrated fallback');
+      assert.equal(scenes.length, 12);
+      if (base && width === 275) verifyNarration(file, html, film, scenes);
+      const slider = one('input[type="range"]', film);
+      assert.equal(slider.max, '120');
+      one('audio', film).pause = () => {};
+      for (const [i, scene] of scenes.entries()) {
+        one('[data-jump="' + i * 10 + '"]', film).click();
+        assert.equal(one('.film-caption', film).textContent, scene.captions[0]);
+        slider.value = i * 10 + 8;
+        slider.dispatchEvent(new w.Event('input'));
+        assert.equal(one('.film-caption', film).textContent, scene.captions.at(-1));
+        const still = one('.film-still', film);
+        assert.equal(still.getAttribute('src'), '../assets/film-stills/' + film.dataset.film + '-' + (i+1) + '.webp');
+        assert.equal(fs.readFileSync(fileURLToPath(still.src)).toString('ascii', 8, 12), 'WEBP');
+        counts.scenes++;
+      }
+    }
+    for (const button of all('[data-topic]')) {
+      button.click();
+      assert(!one('[data-topic-panel="' + button.dataset.topic + '"]').hidden);
+    }
+    for (const button of all('[data-filter]')) {
+      button.click();
+      const year = button.dataset.filter;
+      assert.equal(all('.card:not([hidden])').length, all('.card').filter(c => year === 'all' || c.dataset.year === year).length);
+    }
+    for (const figure of all('.article-graphic')) {
+      const plot = one('.article-plot', figure);
+      check(plot);
+      for (const button of all('button', figure)) {
+        button.click();
+        check(plot);
+        counts.switches++;
+      }
+      counts.figures++;
+    }
+    for (const explorer of all('[data-explorer]')) {
+      const data = JSON.parse(one('script', explorer).textContent), plot = one('.evidence-plot', explorer);
+      const names = explorer.dataset.explorer === 'design'
+        ? data[0].points.filter(p => p[0].startsWith('X')).map(p => p[0])
+        : data.map(v => v.name);
+      for (const name of names) {
+        const fields = all('fieldset', explorer);
+        for (const [i, choice] of name.split(' · ').entries()) {
+          const input = all('input', fields[i]).find(r => r.value === choice);
+          assert(input, file + ' missing ' + choice);
+          input.checked = true;
+        }
+        one('.scenario-controls', explorer).dispatchEvent(new w.Event('change', {bubbles:true}));
+        check(plot);
+        check(one('.interpretation', explorer));
+        const svg = one('svg', plot);
+        if (svg) {
+          svg.dispatchEvent(new w.KeyboardEvent('keydown', {key:'End'}));
+          svg.dispatchEvent(new w.MouseEvent('pointerdown', {clientX:80, clientY:100}));
+          check(one('output', plot));
+        }
+        counts.scenarios++;
+      }
+    }
+    for (const button of all('[data-answer]')) {
+      button.click();
+      check(one('.feedback'));
+      counts.answers++;
+    }
+    if (errors.length) throw errors[0];
+  } finally {
+    w.close();
+  }
+}
+
+for (const width of [275, 760]) {
+  const counts = {pages:pages.length, figures:0, switches:0, scenarios:0, scenes:0, answers:0};
+  for (const file of pages) inspect(file, width, counts);
+  console.log(width + 'px', counts);
+}
+for (const [from, to, fragment] of links) {
+  assert(ids.get(to)?.has(fragment), from + ' links to missing ' + to + '#' + fragment);
+}
