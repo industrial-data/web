@@ -1,0 +1,43 @@
+THREE POINTS    /    The credited Short
+
+ENGLISH RECORDING SCRIPT     •     01:57
+
+00:00.230   Elena Marín        Tom, our distillation yield just dropped three points.
+00:03.446   Tom Ellis          Did the lab check it?
+00:04.736   Elena Marín        Twice.
+00:05.819   Ruth Shaw          If we can’t hold seventy percent by Friday, they shut this plant down.
+00:10.191   Tom Ellis          My daughter starts her apprenticeship here on Monday.
+00:13.327   Elena Marín        Then we’d better get to work.
+00:15.126   Tom Ellis          Twenty-three sensors. Where do we start?
+00:17.611   Elena Marín        Try a linear regression.
+00:19.208   Tom Ellis          It misses the peak. More flow helps, then it hurts.
+00:22.340   Elena Marín        It’s nonlinear. Let’s try AI.
+00:24.541   Tom Ellis          What kind of AI?
+00:25.988   Elena Marín        Machine learning. A random forest can spot those patterns fast.
+00:30.014   Tom Ellis          But it ranked every sensor. Where do we stop?
+00:32.719   Elena Marín        Add one more sensor.
+00:34.150   Tom Ellis          Elena, it’s two in the morning.
+00:36.038   Elena Marín        Make one up. Just random noise.
+00:38.200   Tom Ellis          Run it again. What beats the noise?
+00:40.532   Elena Marín        Temperature and flow lead the pack.
+00:42.463   Tom Ellis          Great. How do I explain four hundred trees to the shift crew?
+00:46.320   Elena Marín        Give them one.
+00:47.528   Tom Ellis          Lower temperature, middle flow. There’s our sweet spot.
+00:50.815   Elena Marín        Wait. Same branch, nearly identical readings. Three points apart.
+00:55.143   Tom Ellis          Are we sure the column was at steady state?
+00:57.580   Elena Marín        Look at the pressure. On the bad run, it dropped eight percent.
+01:01.042   Tom Ellis          Add the size of that change to the neural network.
+01:04.050   Elena Marín        On the test data, the error fell by a third.
+01:06.744   Elena Marín        Predicted yield, seventy point seven percent.
+01:09.701   Ruth Shaw          Would you stake the plant on that number?
+01:12.020   Elena Marín        No. I’d stake one trial on it.
+01:14.658   Ruth Shaw          Three shifts. Seventy point four percent. On spec. Less steam per tonne.
+01:18.921   Tom Ellis          And the shutdown?
+01:20.700   Ruth Shaw          Cancelled. Tell your daughter I’ll see her Monday.
+01:23.938   Tom Ellis          You know, we were doing this long before anyone called it AI.
+01:27.798   Elena Marín        Fitting correlations to data? We did that in our first design course.
+01:31.954   Tom Ellis          Same idea. Now we can use industrial AI to optimize the whole process.
+01:37.419   Elena Marín        And it still takes a process engineer to ask what happened before the sample.
+
+01:41.500   Music and paper credits
+01:57.000   End of film

@@ -1,0 +1,36 @@
+E|Tom, our distillation yield just dropped three points.|.21
+T|Did the lab check it?|.13
+E|Twice.|.43
+M|If we can't hold seventy percent by Friday, they shut this plant down.|.49
+13|.49
+14|.37
+T|Twenty-three sensors. Where do we start?|.19
+E|Try a linear regression.|.28
+T|It misses the peak. More flow helps, then it hurts.|.21
+E|It's nonlinear. Let's try AI.|.18
+23|.23
+E|Machine learning. A random forest can spot those patterns fast.|.23
+T|But it ranked every sensor. Where do we stop?|.14
+29|.16
+30|.18
+E|Make one up. Just random noise.|.20
+T|Run it again. What beats the noise?|.22
+E|Temperature and flow lead the pack.|.16
+35|.23
+36|.28
+T|Lower temperature, middle flow. There's our sweet spot.|.22
+E|Wait. Same branch, nearly identical readings. Three points apart.|.30
+T|Are we sure the column was at steady state?|.25
+E|Look at the pressure. On the bad run, it dropped eight percent.|.24
+T|Add the size of that change to the neural network.|.26
+E|On the test data, the error fell by a third.|.22
+E|Predicted yield, seventy point seven percent.|.29
+55|.25
+56|.59
+M|Three shifts. Seventy point four percent. On spec. Less steam per tonne.|.38
+64|.65
+65|.70
+66|.19
+67|.21
+T|Same idea. Now we can use industrial AI to optimize the whole process.|.22
+E|And it still takes an engineer to ask what happened before the sample.|1.55

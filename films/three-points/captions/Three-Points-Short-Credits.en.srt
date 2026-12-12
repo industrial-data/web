@@ -1,0 +1,219 @@
+1
+00:00:00,175 --> 00:00:01,733
+Tom, our distillation yield
+
+2
+00:00:01,733 --> 00:00:03,373
+just dropped three points.
+
+3
+00:00:03,391 --> 00:00:04,663
+Did the lab check it?
+
+4
+00:00:04,681 --> 00:00:05,614
+Twice.
+
+5
+00:00:05,764 --> 00:00:07,993
+If we can’t hold 70% by Friday,
+
+6
+00:00:07,993 --> 00:00:09,926
+they shut this plant down.
+
+7
+00:00:10,136 --> 00:00:11,932
+My daughter starts her apprenticeship
+
+8
+00:00:11,932 --> 00:00:13,062
+here on Monday.
+
+9
+00:00:13,272 --> 00:00:14,981
+Then we’d better get to work.
+
+10
+00:00:15,071 --> 00:00:17,538
+23 sensors. Where do we start?
+
+11
+00:00:17,556 --> 00:00:19,135
+Try a linear regression.
+
+12
+00:00:19,153 --> 00:00:20,403
+It misses the peak.
+
+13
+00:00:20,403 --> 00:00:22,267
+More flow helps, then it hurts.
+
+14
+00:00:22,285 --> 00:00:24,468
+It’s nonlinear. Let’s try AI.
+
+15
+00:00:24,486 --> 00:00:25,915
+What kind of AI?
+
+16
+00:00:25,933 --> 00:00:27,146
+Machine learning.
+
+17
+00:00:27,146 --> 00:00:29,941
+A random forest can spot those patterns fast.
+
+18
+00:00:29,959 --> 00:00:31,486
+But it ranked every sensor.
+
+19
+00:00:31,486 --> 00:00:32,646
+Where do we stop?
+
+20
+00:00:32,664 --> 00:00:34,077
+Add one more sensor.
+
+21
+00:00:34,095 --> 00:00:35,965
+Elena, it’s two in the morning.
+
+22
+00:00:35,983 --> 00:00:38,127
+Make one up. Just random noise.
+
+23
+00:00:38,145 --> 00:00:40,459
+Run it again. What beats the noise?
+
+24
+00:00:40,477 --> 00:00:42,390
+Temperature and flow lead the pack.
+
+25
+00:00:42,408 --> 00:00:44,012
+Great. How do I explain
+
+26
+00:00:44,012 --> 00:00:46,247
+400 trees to the shift crew?
+
+27
+00:00:46,265 --> 00:00:47,455
+Give them one.
+
+28
+00:00:47,473 --> 00:00:49,350
+Lower temperature, middle flow.
+
+29
+00:00:49,350 --> 00:00:50,742
+There’s our sweet spot.
+
+30
+00:00:50,760 --> 00:00:52,140
+Wait. Same branch,
+
+31
+00:00:52,140 --> 00:00:53,506
+nearly identical readings.
+
+32
+00:00:53,506 --> 00:00:55,068
+Three points apart.
+
+33
+00:00:55,088 --> 00:00:57,507
+Are we sure the column was at steady state?
+
+34
+00:00:57,525 --> 00:00:58,824
+Look at the pressure.
+
+35
+00:00:58,824 --> 00:01:00,969
+On the bad run, it dropped 8%.
+
+36
+00:01:00,987 --> 00:01:02,443
+Add the size of that change
+
+37
+00:01:02,443 --> 00:01:03,977
+to the neural network.
+
+38
+00:01:03,995 --> 00:01:06,671
+On the test data, the error fell by a third.
+
+39
+00:01:06,689 --> 00:01:09,628
+Predicted yield, 70.7%.
+
+40
+00:01:09,646 --> 00:01:11,947
+Would you stake the plant on that number?
+
+41
+00:01:11,965 --> 00:01:14,293
+No. I’d stake one trial on it.
+
+42
+00:01:14,603 --> 00:01:15,671
+Three shifts.
+
+43
+00:01:15,671 --> 00:01:16,747
+70.4%.
+
+44
+00:01:16,747 --> 00:01:18,766
+On spec. Less steam per tonne.
+
+45
+00:01:18,866 --> 00:01:20,275
+And the shutdown?
+
+46
+00:01:20,645 --> 00:01:21,466
+Cancelled.
+
+47
+00:01:21,466 --> 00:01:23,463
+Tell your daughter I’ll see her Monday.
+
+48
+00:01:23,883 --> 00:01:25,516
+You know, we were doing this
+
+49
+00:01:25,516 --> 00:01:27,725
+long before anyone called it AI.
+
+50
+00:01:27,743 --> 00:01:29,522
+Fitting correlations to data?
+
+51
+00:01:29,522 --> 00:01:31,881
+We did that in our first design course.
+
+52
+00:01:31,899 --> 00:01:34,980
+Same idea. Now we can use industrial AI
+
+53
+00:01:34,980 --> 00:01:37,346
+to optimize the whole process.
+
+54
+00:01:37,364 --> 00:01:39,630
+And it still takes a process engineer to ask
+
+55
+00:01:39,630 --> 00:01:41,473
+what happened before the sample.

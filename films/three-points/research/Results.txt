@@ -1,0 +1,60 @@
+Previous and current date, temperature, flow, yield, pressure change (%)
+2017-03-10 2017-03-12 49.33528 358.48786 70.15348 -0.009282287155554236
+Previous and current date, temperature, flow, yield, pressure change (%)
+2016-12-02 2016-12-09 49.82228 356.19761 67.14412 -8.018582799509222
+Yield gap (points) 3.009360000000001
+Relative feature importance, percent
+Temp1 24.41
+FlowC1 19.05
+FlowC9 12.09
+TempC3 5.99
+Temp4 5.9
+PressureC1 4.26
+Temp11 3.64
+OC1 2.79
+TempC1 2.59
+FlowC3 2.31
+Temp7 2.29
+FlowC4 2.02
+FlowC2 1.99
+Temp2 1.94
+Temp8 1.71
+VapourPressure 1.52
+Temp9 1.3
+Temp10 0.88
+Temp5 0.86
+Temp6 0.71
+TempC2 0.7
+Temp3 0.53
+Temp12 0.52
+Relative feature importance, percent
+Temp1 25.18
+FlowC1 19.36
+FlowC9 11.9
+TempC3 5.76
+Temp4 4.95
+PressureC1 4.27
+Temp11 3.19
+OC1 2.7
+TempC1 2.49
+FlowC3 2.13
+Random Normal Noise 2.12
+FlowC2 2.04
+FlowC4 1.93
+Temp8 1.9
+Temp2 1.9
+Temp7 1.89
+VapourPressure 1.27
+Temp9 1.15
+Temp10 0.91
+Temp5 0.83
+TempC2 0.62
+Temp6 0.59
+Temp12 0.48
+Temp3 0.44
+Mean yields, warm / cool-low / cool-mid / cool-high [np.float64(67.37305), np.float64(69.03464591240875), np.float64(70.65082027777778), np.float64(69.42879625)]
+Illustrative kg of feed per tonne saved at fixed yield basis 33.136291637810245
+Train / test 176 76
+Test RMSE before / after pressure (yield points) [np.float64(0.9623379056391066), np.float64(0.6227108360575642)]
+Relative error reduction (%) 35.291872801787825
+Scenario forecast (%) 70.6846

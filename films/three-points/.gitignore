@@ -1,0 +1,9 @@
+/originals/
+/work/
+/.cache/
+/.venv/
+node_modules/
+__pycache__/
+*.pyc
+*.onnx
+*.bin

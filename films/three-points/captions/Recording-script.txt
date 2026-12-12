@@ -1,0 +1,77 @@
+THREE POINTS    /    The Friday decision
+
+ENGLISH RECORDING SCRIPT     •     04:40
+Elena Marín   /   Process engineer
+Tom Ellis   /   Senior process engineer
+Ruth Shaw   /   Plant manager
+
+00:00:01,50   Elena Marín        Tom? It’s Elena. I’m up at the column.
+00:00:04,93   Tom Ellis          Did the lab call?
+00:00:06,50   Elena Marín        They ran it twice.
+00:00:08,16   Tom Ellis          And?
+00:00:09,61   Elena Marín        Sixty-seven point one four.
+00:00:11,99   Tom Ellis          That’s three points down.
+00:00:14,47   Elena Marín        I know.
+00:00:20,08   Ruth Shaw          Elena. Tom. Shut the door, please.
+00:00:23,18   Ruth Shaw          For a week, the yield was all over the place. Now it’s settled.
+00:00:27,32   Elena Marín        At a level we can’t afford.
+00:00:29,47   Ruth Shaw          We need seventy percent to cover our costs. If we can’t hold that, they’re shutting this plant down.
+00:00:35,49   Tom Ellis          When do they decide?
+00:00:37,31   Ruth Shaw          Friday. I can get you one trial.
+00:00:40,58   Tom Ellis          My daughter starts her apprenticeship here on Monday.
+00:00:44,41   Elena Marín        Then we’d better get to work.
+00:00:47,84   Tom Ellis          Feed composition, steam, reflux. Where would you even start?
+00:00:52,13   Elena Marín        The plant historian. Let’s match every lab result to what the column was doing that day.
+00:00:58,22   Tom Ellis          Two hundred and fifty-three samples. Twenty-three signals.
+00:01:02,53   Elena Marín        Let’s start simple. Fit a linear regression.
+00:01:06,72   Tom Ellis          That line barely moves. The yield’s going up and down by several points.
+00:01:11,93   Elena Marín        Look at the flow. Up to here, more flow helps. Past here, it hurts.
+00:01:16,64   Tom Ellis          So a single slope averages the two effects away.
+00:01:20,20   Elena Marín        Exactly. It’s nonlinear. What if we used AI to look for combinations like that?
+00:01:26,10   Tom Ellis          What kind of AI?
+00:01:28,02   Elena Marín        Machine learning. There’s a data science method called a random forest.
+00:01:32,68   Elena Marín        It builds hundreds of little decision trees. Each one looks at a different sample of our data.
+00:01:38,40   Tom Ellis          So we can screen for straight lines, curves, even effects that depend on another sensor?
+00:01:44,09   Elena Marín        Right. And we can do it fast.
+00:01:47,13   Tom Ellis          Every single signal got a score. Where do we stop?
+00:01:51,10   Elena Marín        Add one more sensor.
+00:01:52,85   Tom Ellis          Elena, it’s two in the morning.
+00:01:55,13   Elena Marín        Make one up.
+00:01:56,92   Elena Marín        Just a column of random numbers. We know it can’t tell us anything about the plant.
+00:02:01,76   Tom Ellis          Run the forest again. See what beats the noise.
+00:02:05,96   Elena Marín        Temperature and flow. Look how far ahead they are.
+00:02:09,19   Tom Ellis          Great. How do I explain four hundred trees to the shift crew?
+00:02:13,36   Elena Marín        Give them one.
+00:02:15,09   Elena Marín        A simpler tree shows us where to look. First, split the data by temperature.
+00:02:20,15   Tom Ellis          Below sixty-six and a half degrees, the middle flow range wins.
+00:02:24,89   Elena Marín        Seventy point six five percent, on average.
+00:02:28,09   Tom Ellis          There’s our sweet spot. I’ll call the crew.
+00:02:31,68   Elena Marín        Tom. Wait.
+00:02:34,26   Elena Marín        These two samples went down the same branch.
+00:02:37,09   Tom Ellis          Half a degree apart. Flow’s almost identical.
+00:02:40,54   Elena Marín        And there’s our three-point gap.
+00:02:43,25   Tom Ellis          We’ve been treating every sample as if the column was at steady state.
+00:02:48,15   Tom Ellis          What was happening just before the lab took those samples?
+00:02:51,99   Elena Marín        Pull up the pressure history.
+00:02:54,44   Elena Marín        There. On the good run, it barely moved. On the other one, it dropped eight percent.
+00:03:00,11   Tom Ellis          So the reading alone misses the part that matters. How much did it change?
+00:03:04,92   Elena Marín        Let’s add the size of that change, up or down. Then fit a small neural network.
+00:03:10,56   Tom Ellis          Compare it with the same network using just temperature and flow.
+00:03:15,02   Elena Marín        I’ve kept the last seventy-six samples out of training. Let’s try those.
+00:03:20,79   Tom Ellis          The error dropped by more than a third.
+00:03:23,49   Elena Marín        With pressure steady, the model predicts seventy point seven percent in this window.
+00:03:28,71   Ruth Shaw          Would you stake the plant on that number?
+00:03:31,60   Elena Marín        No. I’d stake one trial on it.
+00:03:34,51   Tom Ellis          First we check the pressure swings with the operators. We stay inside the approved limits.
+00:03:40,55   Elena Marín        And we track purity, feed and steam. If we waste more energy, we’ve missed the point.
+00:03:47,42   Ruth Shaw          The trial’s approved.
+00:03:52,21   Tom Ellis          Elena? The lab’s on the line.
+00:03:55,10   Elena Marín        Go ahead.
+00:03:57,31   Ruth Shaw          Three shifts in a row. Average yield, seventy point four percent.
+00:04:01,80   Ruth Shaw          Purity’s on spec. Less feed and less steam per tonne.
+00:04:05,95   Tom Ellis          And the shutdown?
+00:04:08,88   Ruth Shaw          Cancelled. Tell your daughter I’ll see her Monday.
+00:04:13,77   Tom Ellis          You know, we were doing this long before anyone called it AI.
+00:04:18,02   Elena Marín        Fitting correlations to data? We did that in our first design course.
+00:04:22,39   Tom Ellis          Now we can look for those relationships across a whole plant.
+00:04:26,77   Elena Marín        And it still takes a process engineer to ask what happened before the sample.

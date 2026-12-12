@@ -4,6 +4,10 @@ Static research site for https://industrialdata.org/. The homepage links three p
 
 The homepage and article navigation follow the review, the September 2022 chapter preprint, and the 2026 noise paper. The guides and matching lessons use responsive HTML tables and inline SVG figures built from the same published data as the films. Readers can compare models, select operating conditions and inspect plotted measurements by touch, mouse or keyboard. The article figures run without WebGL. Three.js is loaded only on publication hubs for the video player. Edit the written captions in `scripts/sections/visuals.txt`, then rebuild the pages. The `study` comments in the article HTML place comparisons beside their written explanations.
 
+## Three Points
+
+[Watch or rebuild Three Points](films/three-points/README.md) in widescreen or as a credited YouTube Short. The project includes the editable scenes, scripts, captions, preview MP4s and a verified restore command for the original masters, voice takes, audio stems and 3D models. Keep the separate `three-points-media` branch available for future restores.
+
 ## GitHub Pages
 
 Publish the repository root from the main branch in Settings → Pages. The site needs no build or dependencies. For a local preview, open index.html or run `python3 -m http.server` from the repository root. Update canonical URLs, publication metadata and sitemap.xml if the public address changes.

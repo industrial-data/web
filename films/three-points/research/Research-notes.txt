@@ -1,0 +1,56 @@
+THREE POINTS    /    Engineering notes
+A production companion for the 3D edition
+
+WHAT IS FICTIONAL
+
+East Quay, its crew, Tom’s daughter and the closure decision are fictional. The week of production, the 70% break-even point, the Friday trial, its 70.40% mean yield, product quality and reductions in feed and steam are narrative choices. The footage is a new 3D interpretation of a process plant. Its instruments, interfaces and layouts are set dressing.
+
+The teaching workbook pairs plant readings from the OpenMV collection with a constructed yield. A model can reproduce a relationship built into a teaching target and still leave a real plant investigation open. The film makes no claim that a real facility achieved these savings.
+
+I    THE COST OF STANDING STILL    /    00:00
+
+The opening trend is fictional. The low yield of 67.14% comes from a teaching case with 253 dated samples and 23 measured variables. The first chart fits flow alone to the cooler training examples. The straight line has one slope, so it misses the yield peak in the middle flow band. The curved comparison is a teaching fit using two smooth transitions. A regression with suitable nonlinear terms could capture a bend too.
+
+II    THE SENSOR THAT MEASURES NOTHING    /    01:20
+
+Both random forests contain 400 trees. They use the full case to rank signals by impurity-based importance. The second forest includes the workbook’s independent synthetic noise column. Its 2.12% importance puts it in eleventh place. Ten sensors beat it. Temperature and flow lead at 25.18% and 19.36%, so the team studies them first. Noise provides a reference. A single random draw cannot determine statistical significance or rule out useful signals below it. Repeated noise draws, stability checks and process knowledge matter, especially for correlated sensors.
+
+The simplified decision tree summarises historical group means using the teaching split points converted to metric units. It is separate from the 400 trees. Below 66.47 °C, the three flow bands average 69.03%, 70.65% and 69.43% yield. The middle band spans approximately 372 to 507 standard m³/h. At or above the temperature split, the mean is 67.37%. These group means provide hypotheses for a trial.
+
+III    BEFORE THE SAMPLE    /    02:31
+
+Two records fall into the same cooler, lower-flow branch. Both are below the middle flow band. This is the exception that makes Tom question the steady-state assumption.
+
+12 March 2017       49.34 °C      358.5 std m³/h      70.15% yield
+09 December 2016    49.82 °C      356.2 std m³/h      67.14% yield
+
+The pressure changes are −0.01% and −8.02% relative to the preceding observations. The March samples were two days apart and the December samples seven days apart. The dashed lines connect observed endpoints. The intervening pressure trajectories are unknown. This feature measures change over time, distinct from a pressure difference across the column. In an operating plant, engineers would check higher-frequency histories, instrument reliability, residence times and operator records before drawing conclusions.
+
+The second neural network adds the absolute difference in the original pressure readings, |P(t) − P(previous)|. The first sample has no predecessor. Both networks use five hidden neurons with tanh activation. Scaling and model fitting use 176 earlier records. Evaluation uses the next 76. Root mean squared error falls from 0.9623 to 0.6227 yield points, a 35.29% relative decrease for these specific fits. The earlier discovery screen used the full teaching case, so this is a time-ordered comparison of two specified models. Independent validation of discovery and causation would require additional evidence.
+
+For the illustrated forecast, the three-input model receives 53 °C, 420 standard m³/h and a pressure-change magnitude of 0.13 in the workbook’s pressure units. Its prediction is 70.6846%, shown as 70.7%. That number motivates one monitored trial in the story. The 70.4% trial result is scripted. No operating recipe or actual savings are inferred.
+
+THE ENGINEERING POINT
+
+Process engineers learned to fit empirical and semi-empirical correlations to observations in design courses. Industrial AI extends that practice to more variables and interactions. Engineering judgment still guides the questions, the operating constraints, the trial design and the decision about whether a change is worthwhile. The crew checks quality, feed and steam per tonne alongside yield.
+
+REPRODUCING THE NUMBERS
+The included workbook comes from this pinned revision
+https://github.com/industrial-data/all-you-need-is-noise/blob/0ec78fd4aa2c0cab0c202f1211190cb835c24a40/01_supervised/distillation_tower_noise_paper.xlsx
+
+With the research folder as the current directory, run
+python check_case.py distillation_tower_noise_paper.xlsx
+
+Tested with Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, openpyxl 3.1.5 and scikit-learn 1.8.0. Floating-point libraries and solver versions can alter the last digits or fitted network.
+
+SOURCES AND CREDITS
+Mowbray, M., Vallerio, M., Perez-Galvan, C., Zhang, D., Del Rio Chanona, A. and Navarro-Brull, F. J. (2022). Industrial data science – a review of machine learning applications for chemical and process industries. Reaction Chemistry & Engineering 7, 1471–1509.
+https://doi.org/10.1039/D1RE00541C
+
+Vallerio, M., del Rio Chanona, A. and Navarro-Brull, F. J. (2026). All you need is noise – from feature selection to explainable industrial AI. Digital Chemical Engineering 18, 100290.
+https://doi.org/10.1016/j.dche.2026.100290
+
+The study workbook and supporting materials are credited to Mattia Vallerio, Ehecatl Antonio del Rio Chanona and Francisco J. Navarro-Brull. The original plant records come from Kevin Dunn's OpenMV collection. The film uses a new script, new fitted models, metric conversions and redrawn diagrams.
+Study materials and attribution information
+https://industrialdata.org/credits.html
+https://creativecommons.org/licenses/by/4.0/

@@ -1,0 +1,70 @@
+E|Tom? It's Elena. I'm up at the column.|1.00
+T|Did the lab call?|0.46
+E|They ran it twice.|0.55
+T|And?|0.85
+E|Sixty-seven point one four.|0.76
+T|That's three points down.|1.10
+E|I know.|4.9
+M|Elena. Tom. Shut the door, please.|0.9
+M|For a week, the yield was all over the place. Now it's settled.|0.64
+E|At a level we can't afford.|0.65
+M|We need seventy percent to cover our costs. If we can't hold that, they're shutting this plant down.|0.82
+T|When do they decide?|0.52
+M|Friday. I can get you one trial.|1.2
+T|My daughter starts her apprenticeship here on Monday.|1.18
+E|Then we'd better get to work.|2.0
+T|Feed composition, steam, reflux. Where would you even start?|0.52
+E|The plant historian. Let's match every lab result to what the column was doing that day.|0.93
+T|Two hundred and fifty-three samples. Twenty-three signals.|0.7
+E|Let's start simple. Fit a linear regression.|1.76
+T|That line barely moves. The yield's going up and down by several points.|0.6
+E|Look at the flow. Up to here, more flow helps. Past here, it hurts.|0.72
+T|So a single slope averages the two effects away.|0.6
+E|Exactly. It's nonlinear. What if we used A I to look for combinations like that?|0.48
+T|What kind of A I?|0.42
+E|Machine learning. There's a data science method called a random forest.|0.55
+E|It builds hundreds of little decision trees. Each one looks at a different sample of our data.|0.55
+T|So we can screen for straight lines, curves, even effects that depend on another sensor?|0.4
+E|Right. And we can do it fast.|1.4
+T|Every single signal got a score. Where do we stop?|0.75
+E|Add one more sensor.|0.48
+T|Elena, it's two in the morning.|0.57
+E|Make one up.|0.9
+E|Just a column of random numbers. We know it can't tell us anything about the plant.|0.4
+T|Run the forest again. See what beats the noise.|1.28
+E|Temperature and flow. Look how far ahead they are.|0.45
+T|Great. How do I explain four hundred trees to the shift crew?|0.55
+E|Give them one.|0.8
+E|A simpler tree shows us where to look. First, split the data by temperature.|0.45
+T|Below sixty-six and a half degrees, the middle flow range wins.|0.73
+E|Seventy point six five percent, on average.|0.62
+T|There's our sweet spot. I'll call the crew.|1.05
+E|Tom. Wait.|1.5
+E|These two samples went down the same branch.|0.55
+T|Half a degree apart. Flow's almost identical.|0.4
+E|And there's our three-point gap.|1.28
+T|We've been treating every sample as if the column was at steady state.|0.67
+T|What was happening just before the lab took those samples?|0.64
+E|Pull up the pressure history.|1.0
+E|There. On the good run, it barely moved. On the other one, it dropped eight percent.|0.92
+T|So the reading alone misses the part that matters. How much did it change?|0.33
+E|Let's add the size of that change, up or down. Then fit a small neural network.|0.75
+T|Compare it with the same network using just temperature and flow.|0.49
+E|I've kept the last seventy-six samples out of training. Let's try those.|1.63
+T|The error dropped by more than a third.|0.68
+E|With pressure steady, the model predicts seventy point seven percent in this window.|0.67
+M|Would you stake the plant on that number?|0.82
+E|No. I'd stake one trial on it.|0.87
+T|First we check the pressure swings with the operators. We stay inside the approved limits.|0.45
+E|And we track purity, feed and steam. If we waste more energy, we've missed the point.|2.0
+M|The trial's approved.|3.3
+T|Elena? The lab's on the line.|1.1
+E|Go ahead.|1.4
+M|Three shifts in a row. Average yield, seventy point four percent.|0.63
+M|Purity's on spec. Less feed and less steam per tonne.|1.1
+T|And the shutdown?|1.8
+M|Cancelled. Tell your daughter I'll see her Monday.|2.35
+T|You know, we were doing this long before anyone called it A I.|0.54
+E|Fitting correlations to data? We did that in our first design course.|0.42
+T|Now we can look for those relationships across a whole plant.|0.63
+E|And it still takes a process engineer to ask what happened before the sample.|4.6
