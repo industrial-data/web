@@ -21,7 +21,7 @@ Ruth Shaw  ·  Directora de planta
 00:00:40,58   Tom Ellis          El lunes, mi hija empieza aquí de aprendiz.
 00:00:44,41   Elena Marín        Pues habrá que ponerse a trabajar.
 00:00:47,84   Tom Ellis          Composición de la alimentación, vapor, reflujo… ¿Por dónde empezamos?
-00:00:52,13   Elena Marín        Por el histórico de planta. Crucemos cada análisis con los datos de la columna de ese día.
+00:00:52,13   Elena Marín        Por los datos históricos de la planta. Crucemos cada análisis con los datos de la columna de ese día.
 00:00:58,22   Tom Ellis          253 muestras. 23 señales.
 00:01:02,53   Elena Marín        Empecemos por lo más sencillo. Una regresión lineal.
 00:01:06,72   Tom Ellis          La recta apenas se mueve y el rendimiento sube y baja varios puntos.
@@ -38,7 +38,7 @@ Ruth Shaw  ·  Directora de planta
 00:01:52,85   Tom Ellis          Elena, son las dos de la mañana.
 00:01:55,13   Elena Marín        Invéntatelo.
 00:01:56,92   Elena Marín        Una columna de números al azar. Sabemos que no aporta información sobre la planta.
-00:02:01,76   Tom Ellis          Vuelve a entrenar el bosque. A ver qué supera al ruido.
+00:02:01,76   Tom Ellis          Entrena el bosque de nuevo. ¿Qué señales superan al ruido?
 00:02:05,96   Elena Marín        Temperatura y caudal. Mira qué diferencia.
 00:02:09,19   Tom Ellis          Genial. ¿Y cómo le explico 400 árboles al equipo de turno?
 00:02:13,36   Elena Marín        Enséñales uno.
@@ -52,7 +52,7 @@ Ruth Shaw  ·  Directora de planta
 00:02:40,54   Elena Marín        Y ahí están los tres puntos.
 00:02:43,25   Tom Ellis          Dábamos por hecho que la columna siempre estaba en régimen estacionario.
 00:02:48,15   Tom Ellis          ¿Qué pasaba justo antes de que tomaran esas muestras?
-00:02:51,99   Elena Marín        Abre el histórico de presión.
+00:02:51,99   Elena Marín        Abre los datos históricos de presión.
 00:02:54,44   Elena Marín        Ahí. En la primera apenas cambió. En la otra, la presión cayó un 8 %.
 00:03:00,11   Tom Ellis          El árbol nos da una foto fija. Pero la columna es un sistema dinámico.
 00:03:04,92   Elena Marín        Podemos usar una red neuronal. Añadamos la magnitud del cambio de presión.
@@ -62,7 +62,7 @@ Ruth Shaw  ·  Directora de planta
 00:03:23,49   Elena Marín        Con la presión estable, el modelo predice un 70,7 % en esta zona.
 00:03:28,71   Ruth Shaw          ¿Te jugarías la planta a esa cifra?
 00:03:31,60   Elena Marín        La planta, no. Una prueba, sí.
-00:03:34,51   Tom Ellis          Revisaremos las oscilaciones de presión con los operadores, sin salirnos de los límites autorizados.
+00:03:34,51   Tom Ellis          Revisaremos las oscilaciones de presión con los operadores. Siempre dentro de los límites autorizados.
 00:03:40,55   Elena Marín        Y vigilaremos la pureza, la alimentación y el vapor. Si gastamos más energía, de poco sirve.
 00:03:47,42   Ruth Shaw          Autorizo la prueba.
 00:03:52,21   Tom Ellis          ¿Elena? Llaman del laboratorio.

@@ -59,6 +59,8 @@ def resource(url, path):
     localized = {
         'films/three-points/watch/short.mp4': 'films/three-points/watch/short-es.mp4',
         'films/three-points/watch/widescreen.mp4': 'films/three-points/watch/widescreen-es.mp4',
+        'films/three-points/watch/short.webp': 'films/three-points/watch/short-es.webp',
+        'films/three-points/watch/widescreen.webp': 'films/three-points/watch/widescreen-es.webp',
         'films/three-points/captions/Recording-script.txt': 'films/three-points/captions/Guion-es.txt',
         'films/ten-high/watch/widescreen.mp4': 'films/ten-high/watch/widescreen-es.mp4',
         'films/ten-high/watch/widescreen.webp': 'films/ten-high/watch/widescreen-es.webp',

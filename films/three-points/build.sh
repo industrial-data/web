@@ -13,7 +13,10 @@ mkdir -p work
 cp -Rp source/. work/
 cd work
 mkdir -p art clips out scenes review vertical/{parts,clips,still,out}
-if [[ "$action" = voices || "${REVOICE:-0}" = 1 || "${LEGACY_AUDIO:-0}" = 1 ]]; then
+if [[ ! -f node_modules/three/package.json || package-lock.json -nt node_modules/.package-lock.json ]]; then
+  npm ci --no-audit --no-fund
+fi
+if [[ "$action" != scenes ]]; then
   if [[ ! -f .takes-ready ]]; then
     python3 ../restore.py takes
     python3 - <<'PY'
@@ -39,17 +42,10 @@ PY
   fi
   python3 mix.py
   (cd vertical && python3 score.py && python3 coda.py && python3 cc.py)
-elif [[ "$action" != scenes ]]; then
-  python3 ../soundtrack.py
-  cp ../captions/{Recording-script.txt,Three-Points-3D.en.srt} out/
-  cp ../captions/Three-Points-Short-Credits.en.srt vertical/out/
-fi
-if [[ "$action" = audio || "$action" = voices ]]; then
-  echo 'Finished the mixes in work/mix.wav and work/vertical/final-mix.wav.'
-  exit 0
-fi
-if [[ ! -f node_modules/three/package.json || package-lock.json -nt node_modules/.package-lock.json ]]; then
-  npm ci --no-audit --no-fund
+  if [[ "$action" = audio || "$action" = voices ]]; then
+    echo 'Finished the mixes in work/mix.wav and work/vertical/final-mix.wav.'
+    exit 0
+  fi
 fi
 if [[ "$action" != edit ]]; then
   node set.cjs yard

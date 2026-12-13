@@ -21,12 +21,12 @@ Ruth Shaw  ·  Directora de planta
 00:00:32,71   Elena Marín        Añade otro sensor.
 00:00:34,15   Tom Ellis          Elena, son las dos de la mañana.
 00:00:36,03   Elena Marín        Invéntatelo. Solo ruido.
-00:00:38,20   Tom Ellis          Repite la prueba. ¿Qué supera al ruido?
+00:00:38,20   Tom Ellis          Otra vez. ¿Qué señales superan al ruido?
 00:00:40,53   Elena Marín        Temperatura y caudal.
 00:00:42,46   Tom Ellis          Genial. ¿Cómo explico 400 árboles al equipo de turno?
 00:00:46,32   Elena Marín        Enséñales uno.
 00:00:47,52   Tom Ellis          Temperatura baja, caudal intermedio. Ahí está el óptimo.
-00:00:50,81   Elena Marín        Espera. Misma rama, datos casi idénticos. Tres puntos de diferencia.
+00:00:50,72   Elena Marín        Espera. Misma rama, datos casi idénticos. Tres puntos de diferencia.
 00:00:55,14   Tom Ellis          ¿Estaba la columna en régimen estacionario?
 00:00:57,58   Elena Marín        Mira la presión. En la segunda cayó un 8 %.
 00:01:01,04   Tom Ellis          Añade la magnitud del cambio a la red neuronal.
