@@ -21,7 +21,7 @@ Each production guide links to the MP4s, transcripts and captions for all eight 
 
 ### Three Points
 
-Elena and Tom have until Friday to recover three points of distillation yield. The [production guide](films/three-points/README.md) covers the widescreen film and the vertical Short. Keep the separate `three-points-media` branch available to restore the original English masters, takes, audio stems and 3D models. The posters use frames at 83.8 seconds in the Short and 257.8 seconds in the film. The players load the videos on demand.
+Elena and Tom have until Friday to recover three points of distillation yield. The [production guide](films/three-points/README.md) covers the widescreen film and the vertical Short. Both English cuts use ElevenLabs voices, music and sound effects. The [separate dialogue, music and effects tracks](films/three-points/README.md#english-soundtrack-and-dubbing) allow future dubs to replace just the dialogue. The seven current dubs retain their earlier soundtracks. Keep the separate `three-points-media` branch available to restore the original English masters, takes, audio stems and 3D models. The posters use frames at 83.8 seconds in the Short and 257.8 seconds in the film. The players load the videos on demand.
 
 ### Ten High
 
