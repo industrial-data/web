@@ -13,7 +13,7 @@ from shots import shots
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--short", action="store_true")
-parser.add_argument("mode", choices=["all", "test"])
+parser.add_argument("mode", choices=["all", "test", "maps"])
 parser.add_argument("names", nargs="*")
 args = parser.parse_args()
 size = (900, 1600) if args.short else (1536, 648)
@@ -61,11 +61,14 @@ def render(key):
         image.save(f"review/{key}.jpg", quality=96)
         return
     out = Path(f"clips/{key}.mp4")
-    if out.exists():
-        return
     length = max(round(timeline[j+1][0]*24) - round(t[0]*24) +
                  math.ceil((t[3] if len(t)==4 else 0)*24) + 2
                  for j, t in enumerate(timeline) if t[1] == key)
+    if args.mode == "maps":
+        from film_maps import project
+        return project(key, cmd, np.array(camera[:length], "f"))
+    if out.exists():
+        return
     print("Rendering", key, length, flush=True)
     with sp.Popen(cmd, stdin=sp.PIPE, stdout=sp.PIPE) as proc:
         enc = sp.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba",
@@ -80,7 +83,8 @@ def render(key):
     Path(str(out)+".tmp.mp4").replace(out)
 
 
-prepare()
+if args.mode != "maps":
+    prepare()
 keys = args.names or list(dict.fromkeys(t[1] for t in timeline[:-1]))
 with ThreadPoolExecutor(2) as pool:
     list(pool.map(render, keys))

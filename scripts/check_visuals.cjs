@@ -77,6 +77,45 @@ function checkFilmGuides(doc, code, slug, short) {
   }
 }
 
+// Exercise the real Three.js scene builders after the fallback-player test.
+// No GPU is needed to inspect the strings passed to the texture canvases.
+function checkSceneLabels(dom, film, scenes, file) {
+  const w = dom.window;
+  const vendor = w.document.querySelector('script[src*="/vendor/three-"]');
+  const gradient = () => ({addColorStop() {}});
+  const painted = [];
+  w.HTMLCanvasElement.prototype.getContext = () => ({
+    measureText: text => ({width:String(text).length*32}),
+    fillText: value => painted.push(value),
+    createLinearGradient:gradient, createRadialGradient:gradient, fillRect() {}
+  });
+  const warn = w.console.warn;
+  w.console.warn = () => {};
+  try {
+    vm.runInContext(fs.readFileSync(fileURLToPath(vendor.src),'utf8'),dom.getInternalVMContext());
+  } finally { w.console.warn = warn; }
+  const lookup = w.SiteLanguage.label;
+  const unchanged = /^(?:ID|F?PC\d|ΔₜP \(bar\)|\d+ min|VapourPressure|(?:TempC?|FlowC|ΔPressureC)\d+.*|DOI .+)$/;
+  w.SiteLanguage.label = value => {
+    const key = value.trim().replace(/\s+/g,' ');
+    const result = lookup(key);
+    // Names, citations, physical units and source tags survive translation.
+    if (result === key && /[a-z]{2}/i.test(key) && !unchanged.test(key) &&
+        !Object.hasOwn(w.SiteLabels,key) && !/(?:Imanol|Mattia|Perez-Galvan|Chanona|Navarro-Brull|Engineering \/ 20)/.test(key)) {
+      assert.fail(file+' missing Three.js translation for '+key);
+    }
+    return result;
+  };
+  for (const scene of scenes) {
+    const count = painted.length;
+    const drawing = w.createPaperScene(film.dataset.film,scene);
+    for (const t of [0,.5,.8,1]) drawing.animate(t);
+    drawing.dispose();
+    assert(painted.length>count,file+' empty scene '+scene.title);
+  }
+  w.SiteLanguage.label = lookup;
+}
+
 function inspect(file, width, counts) {
   const first = file.split('/')[0];
   const code = Object.hasOwn(editions, first) ? first : '';
@@ -147,6 +186,8 @@ function inspect(file, width, counts) {
         const target = selector => fileURLToPath(new URL(dialog.querySelector(selector).getAttribute(
           selector==='video'?'src':'href'),d.URL));
         assert.equal(target('video'),path.join(root,'films/three-points/watch','short'+suffix+'.mp4'));
+        const poster = new URL(dialog.querySelector('video').getAttribute('poster'),d.URL);
+        assert.equal(fileURLToPath(poster),path.join(root,'films/three-points/watch','short'+(extra?suffix:'')+'.webp'));
         checkSubtitles(one('video',dialog),'three-points','short');
         assert.equal(target('.watch-link'),path.join(root,code,'films/three-points/index.html'));
         assert(dialog.querySelector('button').getAttribute('aria-label'));
@@ -170,6 +211,8 @@ function inspect(file, width, counts) {
         checkSubtitles(video,slug,short?'short':'widescreen');
         assert.equal(fileURLToPath(video.src),path.join(root,'films',slug,'watch',name+'.mp4'));
         assert(fs.existsSync(fileURLToPath(video.poster)));
+        const poster = spanish && slug==='three-points' ? name.slice(0,-3) : name;
+        assert.equal(fileURLToPath(video.poster),path.join(root,'films',slug,'watch',poster+'.webp'));
         assert(video.controls && video.playsInline && !video.autoplay);
         assert.equal(video.preload,'none');
         const filmPage = name => path.join(root,code,'films',name,'index.html');
@@ -205,7 +248,6 @@ function inspect(file, width, counts) {
           } else assert(!one('.watch-link'));
           if (episode > 0) {
             assert.equal(fileURLToPath(one('.back').href),filmPage(trilogy[episode-1]));
-            assert.equal(fileURLToPath(video.poster),path.join(root,'films',slug,'watch',(extra?'widescreen':name)+'.webp'));
           }
         }
       }
@@ -258,6 +300,7 @@ function inspect(file, width, counts) {
         assert.equal(fs.readFileSync(fileURLToPath(still.src)).toString('ascii', 8, 12), 'WEBP');
         counts.scenes++;
       }
+      if (extra && width===275) checkSceneLabels(dom,film,scenes,file);
     }
     for (const button of all('[data-topic]')) {
       button.click();

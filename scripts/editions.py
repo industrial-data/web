@@ -69,8 +69,9 @@ class Edition:
         target = normpath(join(dirname(path), url.split('?v=',1)[0]))
         if target.startswith(('assets/film-stills/', 'assets/narration/')):
             target = join(dirname(target), self.code+'-'+Path(target).name)
-        if target.endswith('.mp4'):
-            target = target[:-4]+'-'+self.code+'.mp4'
+        if target.endswith('.mp4') or target.endswith(('/watch/widescreen.webp','/watch/short.webp')):
+            stem, ext = target.rsplit('.',1)
+            target = f'{stem}-{self.code}.{ext}'
         if target.endswith('captions/Recording-script.txt'):
             target = join(dirname(target),f'widescreen-{self.code}.txt')
         return relpath(target,join(self.code,dirname(path)))

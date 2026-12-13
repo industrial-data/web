@@ -3,6 +3,7 @@ const spanish=process.argv.includes('--es')
 if(spanish)require('../fonts.cjs')
 const font=spanish?'Fuerte':'DejaVu Sans'
 let canvas=createCanvas(768,768),c=canvas.getContext('2d')
+if(process.env.FILM_GRAPHICS)require(process.env.FILM_GRAPHICS).bindText(c,'screens')
 c.scale(1,768/432)
 c.fillStyle='#153740';c.fillRect(0,0,768,432);
 for(let i=0;i<2;i++){

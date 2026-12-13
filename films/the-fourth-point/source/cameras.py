@@ -37,6 +37,9 @@ def render(k):
     phase='early' if start<75.5 else 'plans' if start<144 else 'tests' if start<296 else 'last' if start<308 else 'done'
     cmd=['./render',scene,phase,str(sun),k+'.motion']
     target=Path(f'clips/{k}.mp4')
+    if sys.argv[1]=='maps':
+        from film_maps import project
+        return project(k, cmd, np.array(camera,'f'))
     if sys.argv[1]=='test':
         result=sp.check_output(cmd,input=np.array([camera[j] for j in (0,len(camera)//2,-1)],'f').tobytes(),stderr=sp.DEVNULL)
         frame=Image.frombytes('RGBA',(1536,648*3),result)

@@ -1,6 +1,7 @@
 const fs=require('fs'),{createCanvas}=require('@napi-rs/canvas')
 require('../work/fonts.cjs')
 const c=createCanvas(3072,3072),p=c.getContext('2d')
+if(process.env.FILM_GRAPHICS)require(process.env.FILM_GRAPHICS).bindText(p,'screens')
 function box(x,y,w,h,col){p.fillStyle=col;p.fillRect(x,y,w,h)}
 function text(s,x,y,size,color='#c4e7e8',face='Fuerte'){p.font=size+'px '+face;p.fillStyle=color;p.fillText(s,x,y)}
 const gold='#ffc575',mint='#70e1da',navy='#102c3c'

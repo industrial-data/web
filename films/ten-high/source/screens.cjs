@@ -2,6 +2,7 @@
 const fs=require('fs'),{createCanvas}=require('@napi-rs/canvas')
 require('../work/fonts.cjs')
 const {runs}=require('./data.json'), b=runs.at(-1), c=createCanvas(3072,3072),p=c.getContext('2d')
+if(process.env.FILM_GRAPHICS)require(process.env.FILM_GRAPHICS).bindText(p,'screens')
 function box(x,y,w,h,col){p.fillStyle=col;p.fillRect(x,y,w,h)}
 function text(s,x,y,size,color='#c4e7e8'){p.font=size+'px Fuerte';p.fillStyle=color;p.fillText(s,x,y)}
 function plot(vals,range,co){

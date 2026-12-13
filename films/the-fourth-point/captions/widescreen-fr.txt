@@ -104,5 +104,5 @@ Le quatrième point · Film complet
 06:02   Tom   J’aimerais voir le fleuve.
 06:07   L’étude part de neuf points. L’ajustement sur trois points et le quatrième essai ont été conçus pour le film.
 06:15   Le projet de revêtement et les essais pilotes sont fictifs. Les scores reposent sur la fonction de Rosenbrock.
-06:24   Les dialogues et la narration utilisent les voix de synthèse de Kokoro. Les éléments graphiques du film sont en anglais.
+06:24   Les dialogues et la narration utilisent les voix de synthèse de Kokoro.
 Vallerio, del Rio Chanona & Navarro-Brull (2026) • doi.org/10.1016/j.dche.2026.100290

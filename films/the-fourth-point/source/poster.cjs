@@ -2,6 +2,7 @@ const {createCanvas,ImageData}=require('@napi-rs/canvas'),fs=require('fs')
 require('../work/fonts.cjs')
 function poster(){
   const c=createCanvas(1920,1080),p=c.getContext('2d')
+if(process.env.FILM_GRAPHICS)require(process.env.FILM_GRAPHICS).bindText(p,'poster')
   const pic=createCanvas(1536,648)
   const pixels=new Uint8ClampedArray(fs.readFileSync(0))
   pic.getContext('2d').putImageData(new ImageData(pixels,1536,648),0,0)

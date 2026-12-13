@@ -104,5 +104,5 @@ Il quarto punto · Film completo
 06:02   Tom   Vorrei vedere il fiume.
 06:07   Lo studio parte da nove punti. Il modello su tre punti e la quarta prova sono esempi creati per il film.
 06:15   Il progetto di rivestimento e le prove pilota sono di fantasia. I punteggi usano la funzione di Rosenbrock.
-06:24   I dialoghi e la narrazione usano le voci sintetiche di Kokoro. La grafica originale del film è in inglese.
+06:24   I dialoghi e la narrazione usano le voci sintetiche di Kokoro.
 Vallerio, del Rio Chanona & Navarro-Brull (2026) • doi.org/10.1016/j.dche.2026.100290

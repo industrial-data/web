@@ -5,7 +5,7 @@ const {createCanvas,ImageData}=require('@napi-rs/canvas')
 require('../work/fonts.cjs')
 const data=require('./results.json'),timeline=require('./timeline.json')
 const {rsm,bayes}=require('../../../scripts/figure_data/noise-film.json')
-const cues=require('../work/cues.json'),W=1920,H=810,plate=createCanvas(W,1080),p=plate.getContext('2d')
+const cues=require('../work/cues.json'),W=1920,H=810,plate=require.main===module?createCanvas(W,1080):createCanvas(W/2,540),p=plate.getContext('2d')
 const backing=createCanvas(1536,648),bp=backing.getContext('2d')
 const ink='#f8f6ea', mint='#7fe7da', gold='#ffc275', dim='#b3cbd2', red='#ff8975', sky='#9bbdfc',grid='#436070',black='#05131f'
 const cap=(x)=>Math.min(1,Math.max(0,x)),lerp=(x,y,k)=>x+(y-x)*k
@@ -390,7 +390,7 @@ function sceneFrame(i,raw){
   p.drawImage(backing,0,0,W,H)
   overlay(mode,t,dt,len)
   p.restore()
-  caption(t)
+  if(require.main===module)caption(t)
   if(t<1||t>390.68)alpha(1-ease(t,0,.94)*ease(392-t,0,1.32),()=>rect(0,0,W,1080,'#000'))
 }
 function read(buffer){
@@ -414,4 +414,8 @@ function main(){
     }
   }
 }
-main()
+if(require.main===module)main()
+else {
+  p.scale(.5,.5)
+  module.exports={canvas:plate,context:p,timeline,draw:sceneFrame}
+}

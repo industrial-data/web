@@ -2,7 +2,8 @@ const fs=require('fs'),{createCanvas,ImageData}=require('@napi-rs/canvas'),{spaw
 const spanish=process.env.FILM_LANG==='es'
 const labels=spanish?require('./labels.json'):null
 if(spanish)require('../fonts.cjs')
-const W=1080,H=1920,F=24,cv=createCanvas(W,H),c=cv.getContext('2d'),cut=process.argv[2]==='frames'
+const px=require.main===module?1:.5
+const W=1080,H=1920,F=24,cv=createCanvas(W*px,H*px),c=cv.getContext('2d'),cut=process.argv[2]==='frames'
 const edl=require('./cuts.json'),cues=require('./cues.json'),data=require('../graph/res.json'),fit=require('../graph/fit.json'),series=require('../graph/series.json'),r0=require('../graph/rank0.json'),r1=require('../graph/rank1.json')
 const {round,floor,max,min,abs,cos,sin,PI,pow,exp,log,sqrt}=Math,sat=x=>min(1,max(0,x)),mix=(x,y,p)=>x+(y-x)*p,e=t=>sat(t)**2*(3-2*sat(t)),out=x=>1-(1-sat(x))**3,frac=x=>x-floor(x),rand=i=>frac(35719.217*sin(i*31.7+48.19))
 const white='#fbfaf3',gray='#bad3df',amber='#ffba69',ice='#70f3ec',red='#ff8863',slate='#6d9fac',bg0='#020912',cx=503
@@ -185,7 +186,7 @@ function draw(time,pic,j){
  ramp(1082,1620,'#00061100','#000811ec')
  ramp(100,491,'#0007115f','#00071100')
  scene(fx,x,L)
- caption()
+ if(require.main===module)caption()
  if(t>116.43)rect(0,0,W,H,'rgba(0,0,0,'+e((t-116.43)/.53)+')')
  back()
 }
@@ -365,4 +366,11 @@ async function run(){
  }
  if(enc){enc.stdin.end();let [code]=await once(enc,'exit');if(code!==0)throw new Error('ffmpeg failed '+code);console.log('done',code,round((Date.now()-st)/100)/10)}
 }
-run().catch(e=>{console.error(e);process.exit(1)})
+if(require.main===module)run().catch(e=>{console.error(e);process.exit(1)})
+else {
+ c.scale(px,px)
+ module.exports={canvas:cv,context:c,timeline:edl,draw(i,raw,j){
+   bgc.putImageData(new ImageData(raw,srcX,srcY),0,0)
+   draw(i/F,bg,j)
+ }}
+}

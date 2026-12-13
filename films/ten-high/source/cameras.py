@@ -35,6 +35,9 @@ def render(k):
     if k in performance:cmd.append(k+'.motion')
     clip=k+'-final' if scene=='dryer' and k not in plans else k
     target=Path(f'clips/{clip}.mp4')
+    if sys.argv[1]=='maps':
+        from film_maps import project
+        return project(clip, cmd, np.array(camera,'f'))
     if sys.argv[1]=='test':
         result=sp.check_output(cmd,input=np.array([camera[j] for j in (0,len(camera)//2,-1)],'f').tobytes())
         frame=Image.frombytes('RGBA',(1536,648*3),result)

@@ -46,6 +46,8 @@ def check_media(path, film, lang):
         if film in DURATIONS:
             video, = clip.streams.video
             assert video.frames == duration*24, path
+            assert video.average_rate == 24, path
+            assert video.metadata.get('language') == CODES[lang], path
             assert audio.metadata.get('language') == CODES[lang], path
             assert (video.codec_context.width,video.codec_context.height) == ((540,960) if film=='short' else (960,540)), path
         sound = np.concatenate([frame.to_ndarray().ravel() for frame in clip.decode(audio=0)])
@@ -57,8 +59,15 @@ def check_media(path, film, lang):
 
 
 if __name__ == '__main__':
+    graphics = json.loads((I18N/'film-graphics.json').read_text())
+    assert graphics['languages'] == list(CODES)
+    for key, values in graphics['labels'].items():
+        assert len(values)==len(CODES) and all(v.strip() for v in values), key
+        assert all(key.count('#')==v.count('#') for v in values), key
     for lang in sys.argv[1:] or CODES:
         terms = json.loads((I18N/f'{lang}.json').read_text())
+        for title in ('Three Points','Ten High','The Fourth Point'):
+            assert graphics['labels'][title.upper()][graphics['languages'].index(lang)] == terms[title]
         for film in TIMES:
             if film in DURATIONS:
                 folder = ROOT/'films'/('three-points' if film=='short' else film)

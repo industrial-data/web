@@ -8,18 +8,16 @@ import subprocess
 import tempfile
 import unicodedata
 
-import imageio_ffmpeg
+from render_editions import encode_film, FF, RATE, I18N, ROOT
 import numpy as np
 from kokoro_onnx import Kokoro
 from onnxruntime import InferenceSession, SessionOptions
 from scipy.io import wavfile
 
-ROOT = Path(__file__).resolve().parents[1]
-I18N = ROOT / 'scripts/i18n'
 TIMES = json.loads((I18N / 'timeline.json').read_text())
 CARDS = json.loads((I18N / 'cards.json').read_text())
 DURATIONS = {'short':117, 'three-points':280, 'ten-high':372, 'the-fourth-point':392}
-NAMES = dict(E='Elena', T='Tom', A='Maya', L='Leo', M='Ruth')
+
 # The last two columns control pitch and speed within a role, including languages
 # with fewer voice profiles than speakers. N is the research narrator.
 CAST = {
@@ -30,8 +28,6 @@ CAST = {
     'zh': ['zf_xiaobei','zm_yunjian','zf_xiaoyi','zm_yunxi','zf_xiaoxiao','zf_xiaobei'],
     'hi': ['hf_alpha','hm_omega','hf_beta','hm_psi','hf_alpha','hf_beta'],
 }
-RATE = 24000
-FF = imageio_ffmpeg.get_ffmpeg_exe()
 
 
 def phonemizer(lang, engine):
@@ -103,103 +99,6 @@ def fit(samples,pitch,seconds):
     return clip,tempo
 
 
-def stamp(seconds):
-    m,s=divmod(round(seconds*1000),60000)
-    return f'00:{m:02}:{s//1000:02}.{s%1000:03}'
-
-
-def write_captions(folder,lang,film,cues,work,terms):
-    short=film=='short'
-    kind='short' if short else 'widescreen'
-    font={'zh':'Hiragino Sans GB','ja':'Hiragino Sans','hi':'Kohinoor Devanagari'}.get(lang,'Arial')
-    w,h=(540,960) if short else (960,540)
-    size=31 if short else 24
-    # The picture has a separate caption band. Centre the speaker and dialogue
-    # there so readers can see both lines even in the downloaded MP4.
-    ass=f"""[Script Info]
-ScriptType: v4.00+
-PlayResX: {w}
-PlayResY: {h}
-WrapStyle: 0
-
-[V4+ Styles]
-Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Line,{font},{size},&H00FAFAFA,&H000000FF,&H00130F08,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,20,20,0,1
-
-[Events]
-Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-"""
-    vtt = 'WEBVTT\n\n'
-    title=terms[{'short':'Three Points','three-points':'Three Points','ten-high':'Ten High','the-fourth-point':'The Fourth Point'}[film]]
-    transcript = [title+' · '+terms['Short film' if short else 'Full film'],'']
-    for start,end,role,text in cues:
-        who=NAMES.get(role,'')
-        line=(who+' · ' if who else '')+text
-        # Optional translated subtitles sit above the English picture captions.
-        vtt+=f'{stamp(start)} --> {stamp(end)} line:3%\n{line}\n\n'
-        transcript.append(f'{stamp(start)[3:8]}   '+(who+'   ' if who else '')+text)
-        width=sum(1 if unicodedata.east_asian_width(c) in 'WF' else .54 for c in text)+4
-        limit=(4.5 if short else 1.92)*(w-50)
-        px=min(size,int(limit/width))
-        if short and not role:
-            px=min(24,int(3.9*(w-50)/width))
-        if lang in ('zh','ja'):
-            # libass normally wraps at spaces. Give unspaced text explicit
-            # lines and keep closing punctuation with the preceding word.
-            capacity = (19 if not role else 15) if short else 37
-            if len(text)+4 > capacity:
-                parts=[]
-                first=capacity-4
-                while len(text)>first:
-                    split=next((k for k in range(first,first//2,-1)
-                                if text[k-1] in '、。！？，,.？'),first)
-                    while split>1 and text[split] in '.,%！？、。！？，．％':
-                        split-=1
-                    parts.append(text[:split])
-                    text=text[split:]
-                    first=capacity
-                parts.append(text)
-                text=r'\N'.join(parts)
-                px=min(px,(178 if short else 54)//len(parts))
-        y=(711 if role else 845) if short else 506
-        tag=rf'{{\pos({w//2},{y})\fs{px}}}'
-        name=rf'{{\c&HCAECD4&\b1}}{who}{{\c&HFFFFFF&\b0}}'
-        line=(name+' · ' if who else '')+text
-        ass+=f'Dialogue: 0,{stamp(start)[:-1]},{stamp(end)[:-1]},Line,,0,0,0,,{tag}{line}\n'
-    if film in ('ten-high','the-fourth-point'):
-        for line in (folder/'captions/Recording-script.txt').read_text().split('\n\n')[-1].splitlines():
-            if 'IndustrialData.org/' in line:transcript.append('https://'+line.split()[-1])
-            if 'doi.org/' in line:transcript.append(line)
-    (folder/f'captions/{kind}-{lang}.vtt').write_text(vtt.rstrip('\n')+'\n')
-    (folder/f'captions/{kind}-{lang}.txt').write_text('\n'.join(transcript)+'\n')
-    (work/'captions.ass').write_text(ass)
-
-
-def encode_film(film,lang,terms,voice,cues,work):
-    short=film=='short'
-    folder=ROOT/'films'/('three-points' if short else film)
-    base='short' if short else 'widescreen'
-    stem=folder/'work'/('vertical/final-score-effects.wav' if short else 'score-effects.wav')
-    write_captions(folder,lang,film,cues,work,terms)
-    # The short carries the original dialogue over the lower third. In the
-    # widescreen cuts only the letterbox band contains the original dialogue.
-    overlay=('scale=540:960,drawbox=x=0:y=610:w=iw:h=206:color=0x07141e:t=fill:enable=lt(t\\,101.5)'
-             if short else 'scale=960:540,drawbox=x=0:y=472:w=iw:h=68:color=0x040608:t=fill')
-    dest=folder/f'watch/{base}-{lang}.mp4'
-    result=work/'video.mp4'
-    cmd=[FF,'-v','error','-y','-i',str(folder/f'watch/{base}.mp4'),'-i',str(stem),
-         '-f','f32le','-ar',str(RATE),'-ac','1','-i','-','-filter_complex',
-         '[1:a]volume=0.76[bg];[bg][2:a]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.94:latency=1[dub]',
-         '-map','0:v:0','-map','[dub]','-map_metadata','-1','-map_chapters','-1',
-         '-vf',overlay+',ass=captions.ass','-c:v','libx264','-preset','veryfast','-threads','5',
-         '-b:v','390k','-maxrate','850k','-bufsize','1700k','-pix_fmt','yuv420p',
-         '-c:a','aac','-ac','1','-ar','32000','-b:a','64k','-movflags','+faststart',
-         '-metadata:s:a:0','language='+dict(fr='fra',it='ita',ja='jpn',zh='zho',hi='hin',**{'pt-br':'por'})[lang],
-         str(result)]
-    subprocess.run(cmd,cwd=work,input=voice.tobytes(),check=True)
-    result.replace(dest)
-
-
 def record(lang,film,terms,convert,engine,cache,only):
     lines=TIMES[film]
     duration=DURATIONS.get(film,120)
@@ -226,7 +125,7 @@ def record(lang,film,terms,convert,engine,cache,only):
         cues.extend((begin,end,None,terms[text]) for begin,end,text in CARDS[film])
         if any(a[1]>b[0] for a,b in zip(cues,cues[1:])):
             raise ValueError(f'Caption overlap in {film} ({lang})')
-        with tempfile.TemporaryDirectory(dir=cache) as tmp:
+        with tempfile.TemporaryDirectory(dir=ROOT/'films') as tmp:
             encode_film(film,lang,terms,voice,cues,Path(tmp))
     else:
         dest=ROOT/f'assets/narration/{lang}-{film}.mp3'

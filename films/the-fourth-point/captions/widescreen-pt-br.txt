@@ -104,5 +104,5 @@ O quarto ponto · Filme completo
 06:02   Tom   Quero ver o rio.
 06:07   O estudo começa com nove pontos. O ajuste com três pontos e o quarto teste foram criados para o filme.
 06:15   O projeto de revestimento e os testes piloto são fictícios. As pontuações usam a função de Rosenbrock.
-06:24   Os diálogos e a narração usam vozes sintéticas do Kokoro. Os gráficos originais dos filmes estão em inglês.
+06:24   Os diálogos e a narração usam vozes sintéticas do Kokoro.
 Vallerio, del Rio Chanona & Navarro-Brull (2026) • doi.org/10.1016/j.dche.2026.100290

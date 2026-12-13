@@ -832,7 +832,7 @@
   "exceeds the random reference in",
   "X3 is absent from the benchmark equation. Any importance it receives illustrates the credit a fitted model can assign to an inert factor.",
   "The importance of an active factor depends on where the design samples the response.",
-  "The dialogue and narration use synthetic Kokoro voices. The original film graphics are in English.",
+  "The dialogue and narration use synthetic Kokoro voices.",
   "Audio and captions",
   "Full film",
   "Short film",
@@ -861,5 +861,9 @@
   "X2 beats noise in",
   "X3 stays at the upper bound from trial",
   "residual solvent",
-  "No"
+  "No",
+  "71 finished batches",
+  "147 vs 98 min",
+  "85 min",
+  "Nu vs Re · Pr = 5"
 ]

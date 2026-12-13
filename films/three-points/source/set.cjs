@@ -74,6 +74,7 @@ if(process.argv.includes('yard'))site();
 function texture(){
 if(process.argv.includes('--es'))return require('./screens.cjs')(rand,choose)
 const cv=createCanvas(3072,3072),p=cv.getContext('2d');
+if(process.env.FILM_GRAPHICS)require(process.env.FILM_GRAPHICS).bindText(p,'screens')
 for(let h=0;h<16;h++){
 p.save();p.translate(h%4*768,Math.floor(h/4)*768);p.scale(1,768/432);p.beginPath();p.rect(0,0,768,432);p.clip();
 function rect(x,y,w,d,c){p.fillStyle=c;p.fillRect(x,y,w,d)}
@@ -193,3 +194,5 @@ for(let j=0;j<5;j++)at(0,-15,0,0,()=>block(j*13-18,-43,12,10+rand()*6,13));
 for(let i=0;i<178;i++)light(rand()*68-31,rand()*7-5,(rand()>.21?-1:1)*(9+rand()*19),choose([ice,warm,hot]),.039+rand()*.125)
 save(end?'home':'deck')}
 if(process.argv.includes('deck')){deck(false);deck(true)}
+
+if(process.argv.includes('--displays-only'))texture()

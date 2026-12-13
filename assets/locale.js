@@ -11,6 +11,8 @@ window.SiteLanguage = (() => {
       const axes = key.slice(0,-instruction.length-2).split(' by ').map(label);
       return axes.join(' / ') + '. ' + label(instruction);
     }
+    const range = key.match(/^(-?\d+(?:\.\d+)?) to (-?\d+(?:\.\d+)?)$/);
+    if (range) return range[1]+' – '+range[2];
     const wins = key.match(/^X2 beats noise in (.+%) of refits$/);
     if (wins) return label('X2 beats noise in')+' '+wins[1];
     const solvent = key.match(/^([0-9.,]+%) residual solvent$/);

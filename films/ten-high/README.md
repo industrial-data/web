@@ -85,7 +85,7 @@ The local work directory is ignored by Git. It caches the bed, camera clips and 
 
 ## Rebuild the localizations
 
-French, Italian, Brazilian Portuguese, Japanese, Mandarin Chinese and Hindi use the English picture and a new voice mix. Follow the [shared dubbing instructions](../../README.md#dubbed-videos-and-summaries) with `--film ten-high`. Spanish has a separate picture render with translated graphics and its own voice recordings.
+French, Italian, Brazilian Portuguese, Japanese, Mandarin Chinese and Hindi use localized titles, diagrams, displays, credits and posters with their own voice mixes. The camera moves and performances follow the original edit. Follow the [shared dubbing instructions](../../README.md#dubbed-videos-and-summaries) with `--film ten-high`. Spanish has a separate picture render with translated graphics and its own voice recordings.
 
 ### Build the Spanish edition
 

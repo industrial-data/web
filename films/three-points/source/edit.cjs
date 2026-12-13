@@ -1,5 +1,5 @@
 const fs=require('fs'),{createCanvas,loadImage,ImageData}=require('@napi-rs/canvas'),{spawn}=require('child_process'),{once}=require('events')
-const W=1920,H=810,CX=960,CY=405,full=1080,F=24,dur=280,px=+(process.env.PX||1),cut=process.argv[2]==='frames'
+const W=1920,H=810,CX=960,CY=405,full=1080,F=24,dur=280,px=require.main===module?+(process.env.PX||1):.5,cut=process.argv[2]==='frames'
 const cv=createCanvas(W*px,1080*px),ctx=cv.getContext('2d');let c=ctx
 const cues=require('./cues.json'),data=require("./graph/res.json"),series=require("./graph/series.json"),fit=require("./graph/fit.json")
 const {round,floor,max,min,abs,cos,sin,PI,pow,exp,log,sqrt}=Math,sat=x=>min(1,max(0,x)),mix=(x,y,p)=>x+(y-x)*p,e=t=>sat(t)**2*(3-2*sat(t)),out=x=>1-(1-sat(x))**3,frac=x=>x-floor(x),rand=i=>frac(35719.217*sin(i*31.7+48.19))
@@ -130,7 +130,7 @@ function draw(time,pic,seg){
  scene(fx,x,L)
  if(t>278.65)rect(0,0,W,H,'rgba(0,0,0,'+e((t-278.65)/1.31)+')')
  });back()
- let cue=cues.find(([a,b])=>t>=a&&t<b)
+ let cue=require.main===module&&cues.find(([a,b])=>t>=a&&t<b)
  if(cue){let [a,b,s,msg]=cue;let co=({E:ice,T:gold,M:'#f4d0b6'})[s]
  let name=({E:'ELENA',T:'TOM',M:'RUTH'})[s];let sz=38;c.font='500 '+sz+'px "Inter"';c.letterSpacing='0px'
  let len=min(1590,c.measureText(msg).width)
@@ -359,4 +359,11 @@ async function run(){
  }
  if(enc){enc.stdin.end();let [code]=await once(enc,'exit');if(code!==0)throw new Error('ffmpeg failed '+code);console.log('done',code,round((Date.now()-st)/100)/10)}
 }
-run().catch(e=>{console.error(e);process.exit(1)})
+if(require.main===module)run().catch(e=>{console.error(e);process.exit(1)})
+else {
+ c.scale(px,px)
+ module.exports={canvas:cv,context:c,timeline:edl,draw(i,raw,j){
+   bgc.putImageData(new ImageData(raw,srcX,srcY),0,0)
+   draw(i/F,bg,j)
+ }}
+}
