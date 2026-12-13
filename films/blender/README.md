@@ -1,6 +1,8 @@
 # East Quay in Blender
 
-This branch holds an alternative English picture edit. **Three Points and its Short are finished.** Ten High and The Fourth Point have shot plans and tested inputs for their original graphics. Their Blender sets and performances still need to be built. Nothing in this folder changes the live players.
+This branch holds the English Blender editions of Three Points, its Short and Ten High. The Fourth Point has a shot plan and tested inputs for its original graphics. Nothing in this folder changes the live players.
+
+[Ten High widescreen](ten-high/Ten%20High%20-%20Blender.mp4) · [Blender project](ten-high/Ten%20High.blend) · [Separate audio tracks and dialogue replacement](ten-high/README.md#english-soundtrack)
 
 [Three Points widescreen](three-points/Three%20Points%20-%20Blender.mp4) · [Short](three-points/Three%20Points%20-%20Short.mp4) · [Blender project](three-points/Three%20Points.blend) · [Rebuild guide](three-points/README.md) · [Technical references](three-points/REFERENCES.md)
 
@@ -10,7 +12,7 @@ After checkout, open [compare.html](three-points/compare.html) locally to switch
 
 ## What to preserve
 
-The original English MP4 for each edit supplies the final audio. Keep dialogue, titles, data, charts, citations, credits, cut times and caption windows on their original clocks. The Short has a separate performance and edit. All four timelines run at 24 fps.
+The original English MP4 for each edit supplies the reference clock. Ten High uses its own English mix from five linked stems. Keep dialogue, titles, data, charts, citations, credits, cut times and caption windows on their original clocks. The Short has a separate performance and edit. All four timelines run at 24 fps.
 
 | Edit | Duration | Shots | Frames | English captions | Source |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -71,7 +73,7 @@ Blender opens native projects and Python scene builders. Three.js files supply t
 2. **Preserve real camera motion.** The earlier sparse-frame pass softened rails, stairs and hair during movement. Film I now renders every moving frame. Hard cuts use adjacent frame numbers. Keep Euler angles continuous inside each take. Small pushes on printed inserts can use one oversampled plate. Keep a locked background under a full-screen animated chart where appropriate. Avoid optical flow between take frames.
 3. **Make the industrial action readable.** Check the plant layout against the flow path, then verify spacing, access, supports, nozzles, wall thickness and sightlines from each camera. The [Film I references](three-points/REFERENCES.md) show how to record sources, assumptions and unresolved details. Keep source links and original work in Git. Illustrative geometry and motion have no engineering validation.
 4. **Drive related displays from one value.** The Film I needle and LCD share the same pressure curve. [Scene checks](three-points/check_scene.py) decode the visible digits and compare them with the mechanical angle on all 402 instrument frames. Test both endpoints and the moving interval on any new gauge.
-5. **Lock sound before posing.** Use staged `work/dialogue.json` for the speaker windows and the original decoded mix for approximate jaw energy. At 48 kHz and 24 fps there are 2,000 samples per channel per frame. Use staged `work/cues.json` for captions. Remux the original AAC stream into the delivery without re-encoding it.
+5. **Lock sound before posing.** Use staged `work/dialogue.json` for the speaker windows and the original decoded mix for approximate jaw energy. At 48 kHz and 24 fps there are 2,000 samples per channel per frame. Use staged `work/cues.json` for captions. For Ten High, run `bash build.sh audio --apply` in `ten-high/` to change the soundtrack without re-encoding the picture.
 
 ## Film II · Ten High
 
@@ -95,4 +97,4 @@ Keep the pilot inputs in coded units. The first three points are archived seeds.
 
 Both sequel editors have the same command-line frame interface. See [Ten High encode.py](../ten-high/source/encode.py) and [The Fourth Point encode.py](../the-fourth-point/source/encode.py). Run the staged copy inside `work/reference/films/<slug>/`. Pass Node `source/edit.cjs`, a JSON array of zero-based output frame numbers and the mode `render`. Feed each graded picture as **1536 × 648 RGBA bytes** on stdin and read **1920 × 1080 RGBA bytes** from stdout before feeding the next one. Use small batches. The CLI adds the 135-pixel mattes, charts, English captions and fades. Importing the module selects a smaller preview mode that omits captions.
 
-Before delivery, decode every frame at index `n` and check its timestamp against `n / 24`. Compare the first and last frame of each shot with the shot list, inspect every cut for repeats or a camera spin, and check displayed captions against the SRT at frame precision. Compare audio packet timestamps and payload hashes with the original movie. Verify chapter markers when present. Review the original and new films side by side with one soundtrack. Record the reference revision, render settings, checks and known limits in the new film’s README.
+Before delivery, decode every frame at index `n` and check its timestamp against `n / 24`. Compare the first and last frame of each shot with the shot list, inspect every cut for repeats or a camera spin, and check displayed captions against the SRT at frame precision. Compare audio packet timestamps and payload hashes with the approved mix for that edition. Verify chapter markers when present. Review the original and new films side by side with one soundtrack. Record the reference revision, render settings, checks and known limits in the new film’s README.

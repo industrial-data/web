@@ -1,0 +1,90 @@
+Line,Start (s),Target end (s),Character,Voice,Treatment,English dialogue
+1,1.800,4.022,Maya Ellis,Jessica,Room,Dad. You can let go of my pass now.
+2,4.782,7.278,Tom Ellis,Roger,Room,Last week I didn’t think you’d get to use it.
+3,7.998,9.978,Maya Ellis,Jessica,Room,First rule of the apprenticeship?
+4,10.608,13.062,Tom Ellis,Roger,Room,"If something looks wrong, you say it out loud."
+5,14.092,17.484,Ruth Shaw,Alice,Radio,"Tom, it’s Ruth. I need you and Elena in the control room."
+6,18.034,18.972,Tom Ellis,Roger,Room,What’s wrong?
+7,19.652,22.746,Ruth Shaw,Alice,Radio,The dryer’s just given us another high solvent result.
+8,23.356,24.569,Tom Ellis,Roger,Room,How many is that?
+9,25.569,26.913,Ruth Shaw,Alice,Radio,Ten. In a row.
+10,32.833,37.206,Elena Marín,Sarah,Room,Batch seventy-one. Five point two eight percent solvent left in the solids.
+11,37.706,41.183,Ruth Shaw,Alice,Room,"There’s a truck at the gate. If it leaves empty, we lose the order."
+12,42.023,44.583,Tom Ellis,Roger,Room,"And if the lab won’t clear it, it leaves empty."
+13,45.533,49.885,Ruth Shaw,Alice,Room,Agreed. But the next load’s waiting. Do we give every batch more time on heat?
+14,50.425,53.049,Elena Marín,Sarah,Room,"That’s a lot of steam, Ruth. Let us look first."
+15,54.489,55.769,Tom Ellis,Roger,Room,"Maya, induction done?"
+16,56.309,58.150,Maya Ellis,Jessica,Room,Yes. They said I could sit in.
+17,58.630,60.955,Elena Marín,Sarah,Room,Pull up a chair. You can help me with the clock.
+18,62.055,65.042,Elena Marín,Sarah,Room,We load wet cake. The agitator breaks up the lumps.
+19,65.502,69.342,Tom Ellis,Roger,Room,Solvent evaporates. We condense it and collect it in that tank.
+20,69.762,72.620,Elena Marín,Sarah,Room,"Then we heat the cake to its target, cool it and unload."
+21,73.190,74.937,Maya Ellis,Jessica,Room,And the lab sees what’s left?
+22,75.387,78.096,Elena Marín,Sarah,Room,One result per batch. Seventy-one results.
+23,78.686,83.763,Tom Ellis,Roger,Room,And ten signals recorded every minute. Put the temperatures on top of each other.
+24,84.913,86.546,Maya Ellis,Jessica,Room,How long does a batch take?
+25,86.996,92.137,Tom Ellis,Roger,Room,Twelve took an hour and thirty-eight minutes. Thirty-four took three hours and twenty.
+26,92.757,94.841,Maya Ellis,Jessica,Room,Wait. Stop it at seventy minutes.
+27,95.961,97.924,Maya Ellis,Jessica,Room,That one’s cooling. That one’s heating.
+28,98.454,100.758,Tom Ellis,Roger,Room,And thirty-four’s still breaking up the cake.
+29,101.448,103.662,Maya Ellis,Jessica,Room,So what’s the point of comparing them there?
+30,104.892,107.858,Elena Marín,Sarah,Room,There isn’t one. Show me where heating starts on each run.
+31,108.658,110.428,Tom Ellis,Roger,Room,Got it. And where cooling starts.
+32,110.928,114.427,Elena Marín,Sarah,Room,Line those switches up. Stretch each phase to the same width.
+33,115.147,118.880,Maya Ellis,Jessica,Room,Now halfway through heating means halfway through heating for everyone.
+34,119.440,122.726,Tom Ellis,Roger,Room,Keep the real times too. A delay might be the clue.
+35,123.756,128.044,Elena Marín,Sarah,Room,"Back to the original readings. Take every signal, one phase at a time."
+36,128.464,131.578,Tom Ellis,Roger,Room,Average. Minimum. Maximum. Standard deviation.
+37,132.058,135.365,Elena Marín,Sarah,Room,And the spread relative to the average. That’s five numbers.
+38,135.885,139.692,Maya Ellis,Jessica,Room,"For ten signals, in three phases. A hundred and fifty columns?"
+39,140.412,144.743,Elena Marín,Sarah,Room,"And only seventy-one rows. One for each batch, next to its lab result."
+40,145.413,149.999,Tom Ellis,Roger,Room,Run a random forest. See which columns help the trees predict solvent.
+41,150.829,153.439,Maya Ellis,Jessica,Room,They all get a score. How do you know where to stop?
+42,154.199,157.335,Tom Ellis,Roger,Room,Remember that terrible sensor we used on the column?
+43,157.995,159.126,Elena Marín,Sarah,Room,The one we made up?
+44,159.566,161.870,Tom Ellis,Roger,Room,Pure noise. Worst sensor in the plant.
+45,162.470,163.601,Maya Ellis,Jessica,Room,You kept it?
+46,164.351,168.959,Elena Marín,Sarah,Room,It’s useful. Give random numbers the same five statistics in every phase.
+47,169.499,173.851,Tom Ellis,Roger,Room,"Run it again. How much credit does the forest give them, just by chance?"
+48,174.541,177.386,Maya Ellis,Jessica,Room,So look for something well above the best of the fakes.
+49,178.206,179.721,Elena Marín,Sarah,Room,There. Agitator torque.
+50,180.811,183.158,Tom Ellis,Roger,Room,How hard the motor has to twist the shaft.
+51,183.688,188.381,Elena Marín,Sarah,Room,"During heating, it’s the variation in torque relative to its mean that stands out."
+52,188.941,192.440,Tom Ellis,Roger,Room,"And earlier, while we’re breaking up the cake, it’s the average torque."
+53,193.050,196.596,Maya Ellis,Jessica,Room,Can we see the actual curves? Colour them by what the lab found.
+54,197.616,202.843,Elena Marín,Sarah,Room,Look at thirty-four and sixty-nine. The higher solvent batch pulls harder in both phases.
+55,203.353,204.761,Tom Ellis,Roger,Room,Show all seventy-one.
+56,205.931,207.581,Maya Ellis,Jessica,Room,There’s a lot of overlap.
+57,208.311,212.599,Elena Marín,Sarah,Room,Yes. And the average torque during heating alone tells us almost nothing.
+58,213.499,217.083,Ruth Shaw,Alice,Radio,The driver’s asking for a decision. Is it the agitator?
+59,218.043,221.456,Tom Ellis,Roger,Room,The torque keeps coming up. I think we should change the speed.
+60,222.806,223.689,Maya Ellis,Jessica,Room,Dad?
+61,224.849,225.638,Tom Ellis,Roger,Room,Go on.
+62,226.538,229.781,Maya Ellis,Jessica,Room,What if the motor’s working harder because the cake came in wetter?
+63,231.431,233.372,Tom Ellis,Roger,Room,Do we know how much solvent went in?
+64,233.862,236.209,Elena Marín,Sarah,Room,We know the weight of the cake. We don’t know that.
+65,237.699,239.939,Tom Ellis,Roger,Room,She’s right. We could be looking at a symptom.
+66,240.749,245.677,Elena Marín,Sarah,Room,"Think about a temperature controller. The cake cools, so the controller calls for more heat."
+67,246.167,249.537,Maya Ellis,Jessica,Room,And in the log I’d see more heat going in when the cake’s colder.
+68,250.157,253.826,Tom Ellis,Roger,Room,"Exactly. With feedback, the response can look like the cause."
+69,254.346,257.823,Elena Marín,Sarah,Room,"And every cycle, the recipe changes several things together."
+70,258.383,262.548,Maya Ellis,Jessica,Room,So the AI finds the correlation. It can’t tell us which way it goes.
+71,263.278,266.840,Elena Marín,Sarah,Room,That’s where we need first principles. What sets the load on the shaft?
+72,267.300,272.676,Tom Ellis,Roger,Room,How the cake resists the paddles. And any extra solvent takes energy to evaporate.
+73,273.226,275.722,Elena Marín,Sarah,Room,So check what went in before we touch the drive.
+74,276.842,281.877,Elena Marín,Sarah,Room,"Ruth, hold the product. No change to speed. No extra heat across the board."
+75,283.577,285.028,Ruth Shaw,Alice,Radio,I’ll tell the driver.
+76,287.758,289.464,Ruth Shaw,Alice,Radio,What do I tell the next shift?
+77,290.084,294.287,Elena Marín,Sarah,Room,We’ve got a possible early warning. Put the torque trace on the shift display.
+78,294.757,300.474,Tom Ellis,Roger,Room,Check the drive and the incoming cake with the operators. Keep the lab in charge of release.
+79,301.054,307.006,Elena Marín,Sarah,Room,"One supervised trial, inside the approved limits. Track solvent, steam and waste per tonne."
+80,308.046,310.670,Ruth Shaw,Alice,Room,"Approved. Maya, put your question in the handover."
+81,312.100,314.272,Maya Ellis,Jessica,Room,I thought we were supposed to save the order.
+82,315.222,316.229,Tom Ellis,Roger,Room,So did I.
+83,317.279,320.437,Tom Ellis,Roger,Room,"You know what a process engineer can save, every shift?"
+84,321.117,322.530,Maya Ellis,Jessica,Room,Money on steam?
+85,323.130,326.159,Tom Ellis,Roger,Room,That too. But think about the fuel we don’t have to burn.
+86,326.599,330.290,Elena Marín,Sarah,Room,And the material we don’t have to throw away. That’s the bigger saving.
+87,331.640,333.593,Maya Ellis,Jessica,Room,Dad? I wrote down the first rule.
+88,334.483,335.848,Tom Ellis,Roger,Room,You did better than that.
+89,336.848,337.872,Tom Ellis,Roger,Room,You used it.
