@@ -12,6 +12,8 @@ Open `compare.html` in a browser from this checkout. Choose **Short** for the ve
 
 ## Motion review
 
+Use the linked MP4s above or `compare.html` to review the current transitions. The two comparison reels below document earlier camera passes.
+
 - [Short side by side](review/Short%20-%20Three.js%20and%20Blender.mp4) pairs the original Three.js Short on the left with the portrait Cycles edit on the right.
 - [Camera comparison](review/Widescreen%20-%20camera%20comparison.mp4) pairs the earlier Blender pass on the left with the revision on the right. Watch the tower at 00:17, service road at 00:32 and stair rails at 00:49. The earlier edit filled gaps using optical flow. Consecutive renders keep thin occluding edges intact in the revision.
 
@@ -78,7 +80,11 @@ Each MP4 carries the corresponding English AAC stream, source metadata and any o
 
 ## Camera motion and finishing
 
-The widescreen MP4 is 1920 × 1080. The Short is 1080 × 1920. Titles, charts and captions run at output resolution at 24 fps. Each cut starts directly on its first source frame. Neither export uses optical flow, frame blending or synthetic frames between takes.
+The widescreen MP4 is 1920 × 1080. The Short is 1080 × 1920. Titles, charts and captions run at output resolution at 24 fps.
+
+The [transition settings](transitions.cjs) use 12–28 frame dissolves. Dialogue reverses take half a second. Bright inserts and changes of location get more time. At each join the editor uses the last outgoing and first incoming camera exposures to extend the shots under the dissolve. The takes keep their original playback speed. A brief change of focus softens overlapping faces, the apprenticeship card and the lab readout. The trial result starts to appear at the original cue.
+
+The editor draws captions after the dissolve. A dark background stays under consecutive charts, and the Short keeps the sample points and axes visible when the forecast replaces the model comparison. To review, check the card around 00:40 and 04:06 in widescreen and the charts around 00:17, 01:04 and 01:07 in the Short. The English and Spanish edits share these settings.
 
 | Picture | Cycles camera area | Samples | Treatment |
 | --- | --- | ---: | --- |
@@ -142,6 +148,8 @@ bash build.sh verify-short
 ```
 
 The take check inspects each moving shot for repeated images, mismatched sizes and source frames that fall outside the selected take. It reports the largest local picture changes for review.
+
+The two verification commands check frame-to-frame brightness changes around all 58 widescreen and 34 portrait joins, excluding the captions. When a camera's first or last image changes, rebuild the adjacent shot that uses it as well. After changing transition settings, rebuild both sides of each affected join before assembling the MP4s.
 
 To render all 6,720 frames from the **saved project**, including hand edits, use the commands below. Allow extra time and disk space. Start with an empty `work/full` for a new revision. This route uses 32 samples and 1920 × 810 active pixels by default, with no optical flow. A single shot can be tested with `bash build.sh full 1` using the zero-based timeline index for Elena's opening.
 

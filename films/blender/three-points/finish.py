@@ -1,17 +1,19 @@
 """Conform consecutive Blender frames and high-resolution inserts to the original edit."""
 
 import argparse
-from functools import lru_cache
-from conform import action, plates, plate
 import hashlib
 import json
 import os
-from pathlib import Path
 import subprocess as sp
 import time
+from functools import lru_cache
+from pathlib import Path
+
 import cv2 as cv
 import imageio_ffmpeg
 import numpy as np
+
+from conform import action, plate, plates
 
 ROOT = Path(__file__).resolve().parent
 WORK = ROOT / "work"
@@ -110,10 +112,13 @@ def read(file, shot):
     return grade(image, shot)
 
 
-def pictures(i, keys, count):
+def pictures(i, keys, edge=None):
+    first, last = bounds(i)
+    count = last - first + 1
+    positions = range(count) if edge is None else [edge % count]
     if len(keys) == count:
-        for file in keys:
-            yield read(file, i)
+        for k in positions:
+            yield read(keys[k], i)
         return
     assert len(keys) == 1 and i not in action
     src = read(keys[0], i)
@@ -132,30 +137,44 @@ def pictures(i, keys, count):
             52: -0.087,
             58: -0.068,
         }[i]
-        for k in range(count):
+        for k in positions:
             yield travel(src, k / (count - 1), amt, output=(1920, 810))
     else:
         # Let the original animated graphics carry the movement over a fixed set.
-        for _ in range(count):
+        for _ in positions:
             yield src
 
 
-def encode(i, images, tmp, short=False):
+def neighbours(i, cuts):
+    """Take the last outgoing and first incoming exposures in pipe order."""
+    if i:
+        yield i - 1, -1
+    if i + 2 < len(cuts):
+        yield i + 1, 0
+
+
+def sources(i, cuts, files):
+    return files(i) + [files(j)[edge] for j, edge in neighbours(i, cuts)]
+
+
+def encode(i, tmp, cuts, files, frames, short=False):
+    # Send the actual neighbouring camera edges before the take. They may be
+    # different sizes. The editor scales each once, before graphics or captions.
+    edges = [next(frames(j, files(j), edge)) for j, edge in neighbours(i, cuts)]
+    images = frames(i, files(i))
     first = next(images)
-    h, w = first.shape[:2]
+    initial = [*edges, first]
+    sizes = [image.shape[1::-1] for image in initial]
     env = dict(os.environ, FFMPEG=FFMPEG, ORIGINAL=str(BASE), FILM_LANG="en")
-    args = [os.getenv("NODE", "node"), str(ROOT / "edit.cjs"), str(i), str(w), str(h), str(tmp)]
+    args = [os.getenv("NODE", "node"), str(ROOT / "edit.cjs"), str(i), json.dumps(sizes), str(tmp)]
     if short:
         args.append("--portrait")
     with sp.Popen(args, stdin=sp.PIPE, env=env) as proc:
-
-        def send(frame):
-            assert frame.shape == (h, w, 3)
-            proc.stdin.write(cv.cvtColor(frame, cv.COLOR_BGR2RGBA).data)
-
-        send(first)
+        for image in initial:
+            proc.stdin.write(cv.cvtColor(image, cv.COLOR_BGR2RGBA).data)
         for image in images:
-            send(image)
+            assert image.shape == first.shape
+            proc.stdin.write(cv.cvtColor(image, cv.COLOR_BGR2RGBA).data)
         proc.stdin.close()
         if proc.wait():
             raise RuntimeError(f"Picture editor failed on cut {i}")
@@ -163,15 +182,14 @@ def encode(i, images, tmp, short=False):
 
 def edit(i):
     first, last = bounds(i)
-    keys = inputs(i)
-    missing = [file for file in keys if not file.is_file()]
+    missing = [file for file in sources(i, EDL, inputs) if not file.is_file()]
     if missing:
         raise ValueError(f"Missing {len(missing)} frames for shot {i}, beginning at {missing[0]}")
     clip = CLIPS / f"{i:02d}.mp4"
     tmp = clip.with_suffix(".partial.mp4")
-    encode(i, pictures(i, keys, last - first + 1), tmp)
+    encode(i, tmp, EDL, inputs, pictures)
     tmp.replace(clip)
-    print("Cut", i, EDL[i][1], len(keys), "renders for", last - first + 1, "frames", flush=True)
+    print("Cut", i, EDL[i][1], last - first + 1, "frames", flush=True)
 
 
 def join():
@@ -239,7 +257,7 @@ if __name__ == "__main__":
             ready = [
                 i
                 for i in sorted(todo)
-                if all(p.exists() and p.stat().st_size > 0 for p in inputs(i))
+                if all(p.exists() and p.stat().st_size > 0 for p in sources(i, EDL, inputs))
             ]
             if not ready:
                 if options.watch:
@@ -249,7 +267,7 @@ if __name__ == "__main__":
             for i in ready:
                 clip = CLIPS / f"{i:02d}.mp4"
                 stale = not clip.exists() or any(
-                    p.stat().st_mtime > clip.stat().st_mtime for p in inputs(i)
+                    p.stat().st_mtime > clip.stat().st_mtime for p in sources(i, EDL, inputs)
                 )
                 if not options.watch or stale:
                     edit(i)

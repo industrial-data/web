@@ -4,6 +4,7 @@ const path = require('node:path')
 const { once } = require('node:events')
 const { spawn } = require('node:child_process')
 const { createCanvas, GlobalFonts, ImageData } = require('@napi-rs/canvas')
+const transitions = require('./transitions.cjs')
 const original = process.env.ORIGINAL || path.resolve(__dirname, '../../three-points')
 const portrait=process.argv.includes('--portrait')
 const outputSize=portrait?'1080x1920':'1920x1080'
@@ -20,6 +21,12 @@ let source = fs.readFileSync(path.join(src, spanishCredits ? 'es/edit.cjs' : 'ed
 if (captionFile && portrait) source = source.replace('   /   PLANT MANAGER', '   /   DIRECTORA DE PLANTA')
 const end = source.indexOf('const srcX=')
 if(end < 0) throw Error('Review the updated English editor before using this adapter')
+// Only change the outer envelope of each graphic. The data animation, cue
+// lookup and character performances keep using the original frame clock.
+const envelope = portrait ? 'ease' : 'ft'
+const declaration = 'const '+envelope+'='
+if (!source.includes(declaration)) throw Error('Missing graphics envelope: '+envelope)
+source = source.slice(0,end).replace(declaration,'const originalEnvelope=')
 for (const [file,alias] of [
   ['/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf','Barlow Condensed'],
   ['/Library/Fonts/Roboto-Regular.ttf','Inter'], ['/Library/Fonts/Roboto-Bold.ttf','Space Grotesk'],
@@ -28,23 +35,39 @@ for (const [file,alias] of [
 // Override only the model inserts, before either editor draws the original captions.
 const layout = portrait ? 'portrait:true, space:stage, display:disp, gold:amber' : 'space, header, display, gold'
 const inserts = `
+  ${portrait ? 'const ease = (x,L,d=.22) => originalEnvelope(x,L,Math.max(d,.4))'
+    : 'const ft = (x,a,b,d=.48) => originalEnvelope(x,a,b,Math.max(d,.5))'}
   const paint = makeCharts({${layout}, c, data, createCanvas, fade, mono, cap,
     rect, dot, line, path, glow, zone, ramp, mix, e, out, white, gray, ice, edl})
   const originalScene = scene
-  scene = (fx,x,L) => { if (!paint(t,fx)) originalScene(fx,x,L) }
+  scene = (fx,x,L) => {
+    if (paint(t,fx)) return
+    // These graphics have a hard edge or an unanimated background tint.
+    const opacity = fx === 'hook' ? e((L-x)/.4)
+      : ${portrait ? "fx === 'end' ? e(x/.5)" : "fx === 'title' || fx === 'tags' ? ft(x,0,L)"} : 1
+    fade(opacity, () => originalScene(fx,x,L))
+  }
 `
 const {cv, draw, edl} = new Function('require', 'makeCharts',
-  source.slice(0,end) + inserts + '\nreturn {cv,draw,edl}'
+  source + inserts + '\nreturn {cv,draw,edl}'
 )(resolve, require('./model-charts.cjs'))
 
 async function edit() {
   const shot = Number(process.argv[2])
-  const width = Number(process.argv[3]), height = Number(process.argv[4])
-  const file = process.argv[5]
+  const sizes = JSON.parse(process.argv[3])
+  const file = process.argv[4]
   const first = Math.round(edl[shot][0] * 24)
   const last = Math.round(edl[shot+1][0] * 24)
-  const plane = createCanvas(width,height), ctx = plane.getContext('2d')
-  const im = new ImageData(width,height)
+  const mixPicture = transitions(createCanvas,portrait,shot,first,last)
+  // The pipe starts with the adjacent edge frames, followed by this shot.
+  const plane = () => {
+    const [w,h] = sizes.shift()
+    return {canvas:createCanvas(w,h), image:new ImageData(w,h)}
+  }
+  const previous = shot > 0 ? plane() : null
+  const next = shot+2 < edl.length ? plane() : null
+  const current = plane()
+  const edges = [previous,next].filter(Boolean)
   const ff = spawn(process.env.FFMPEG || 'ffmpeg',[
     '-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',outputSize,'-r','24','-i','-',
     '-filter_threads','1','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
@@ -60,13 +83,15 @@ async function edit() {
   let frame=first, pos=0
   for await (const chunk of process.stdin) {
     for(let i=0; i<chunk.length;) {
+      const {canvas,image:im} = edges[0] || current
       const n=Math.min(im.data.length-pos,chunk.length-i)
       im.data.set(chunk.subarray(i,i+n),pos)
       pos+=n; i+=n
       if(pos===im.data.length) {
         pos=0
-        ctx.putImageData(im,0,0)
-        draw(frame/24,plane,shot)
+        canvas.getContext('2d').putImageData(im,0,0)
+        if (edges.length) { edges.shift(); continue }
+        draw(frame/24,mixPicture(frame,canvas,previous?.canvas,next?.canvas),shot)
         if (!ff.stdin.write(cv.data())) await once(ff.stdin,'drain')
         frame++
       }

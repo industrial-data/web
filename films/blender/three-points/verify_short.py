@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 
 from conform import cache, root, src, vertical
-from verify import audio, check_misses
+from verify import audio, check_misses, check_transitions
 
 reference = cache / "original/watch/short.mp4"
 film = root / "Three Points - Short.mp4"
@@ -36,6 +36,8 @@ def inspect(path):
     strip = Image.new("RGB", (5 * 274 - 4, 480), "#081018")
     sheet = Image.new("RGB", (7 * 218, 5 * 386), "#081018")
     errors = []
+    steps = [0]
+    previous = None
     with av.open(str(path)) as movie:
         stream = movie.streams.video[0]
         stream.cctx.thread_type = "AUTO"
@@ -67,6 +69,10 @@ def inspect(path):
                 else:
                     check_misses(red, radius=17)
             plane = np.frombuffer(f.planes[0], dtype=np.uint8).reshape(1920, -1)
+            picture = plane[140:1240:8, :1080:8].astype(np.int16)
+            if previous is not None:
+                steps.append(np.abs(picture - previous).mean())
+            previous = picture
             if 5 < n < 2790:
                 assert np.std(plane[140:1600:14, :1080:14]) > 3, ("Blank frame", n)
             visible = dialogue_bar(plane)
@@ -75,6 +81,7 @@ def inspect(path):
                 errors.append((n, expected))
         assert n + 1 == 2808 and len(mids) == 35
     assert not errors, ("Caption timing", len(errors), errors[:15])
+    check_transitions(steps, markers)
     return strip, sheet, charts
 
 

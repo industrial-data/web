@@ -397,13 +397,13 @@ module.exports = function makeCharts(editor) {
     mono('≥72%',1733,266,23,gray,'left',0)
   }
 
-  function yieldMap(net, reveal, pin = 0) {
+  function yieldMap(net, reveal, pin = 0, label = 1) {
     const p = portrait ? plot(211,728,704,390) : plot(938,323,856,346)
     const {x,y,w,h,X,Y} = p
     if (portrait) {
       const key = c.createLinearGradient(689,0,847,0)
       scale.forEach((rgb,i) => key.addColorStop(i/6,'rgb('+rgb.join(',')+')'))
-      cap(net===net2?'2 INPUTS':'3 INPUTS',88,668,27,net===net2?gold:ice,'left',1)
+      fade(label, () => cap(net===net2?'2 INPUTS':'3 INPUTS',88,668,27,net===net2?gold:ice,'left',1))
       dot(258,668,8,white)
       dot(258,668,5,paper)
       mono(samples.length+' samples',280,668,26,white,'left',0)

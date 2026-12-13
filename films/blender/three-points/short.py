@@ -5,20 +5,21 @@ import hashlib
 import time
 
 import cv2 as cv
+
 from conform import (
-    root,
     cache,
-    wide,
-    vertical,
     fixed,
+    length,
+    portrait_file,
+    root,
+    takes,
+    vertical,
     vertical_live,
     vertical_stills,
-    portrait_file,
-    takes,
-    length,
+    wide,
     widened_frame,
 )
-from finish import assemble, encode, read, travel
+from finish import assemble, encode, read, sources, travel
 
 reference = cache / "original/watch/short.mp4"
 film = root / "Three Points - Short.mp4"
@@ -58,8 +59,9 @@ def vertical_crop(frame, i):
     return cv.resize(frame[:, left : left + width], (576, 1024), interpolation=cv.INTER_CUBIC)
 
 
-def pictures(i, keys):
+def pictures(i, keys, edge=None):
     n = length(vertical, i)
+    positions = range(n) if edge is None else [edge % n]
     wide_shot = takes[i][0]
     if i in vertical_stills:
         src = read(keys[0], wide_shot)
@@ -73,30 +75,27 @@ def pictures(i, keys):
             32: -0.086,
             34: -0.055,
         }[i]
-        for k in range(n):
+        for k in positions:
             yield travel(src, k / (n - 1), amt)
     elif i in fixed:
         image = vertical_crop(read(keys[0], wide_shot), i)
-        for k in range(n):
+        for _ in positions:
             yield image
     else:
         assert len(keys) == n
-        for k, path in enumerate(keys):
-            image = read(path, wide_shot)
+        for k in positions:
+            image = read(keys[k], wide_shot)
             if i not in vertical_live:
                 image = vertical_crop(image, i)
             yield image
 
 
 def cut(i):
-    keys = files(i)
     dest = clips / f"{i:02d}.mp4"
     tmp = dest.with_suffix(".partial.mp4")
-    encode(i, pictures(i, keys), tmp, True)
+    encode(i, tmp, vertical, files, pictures, True)
     tmp.replace(dest)
-    print(
-        "Short", i, vertical[i][1], len(keys), "renders", length(vertical, i), "frames", flush=True
-    )
+    print("Short", i, vertical[i][1], length(vertical, i), "frames", flush=True)
 
 
 def join():
@@ -120,7 +119,9 @@ def main():
     todo = set(options.indices or range(len(vertical) - 1))
     while todo:
         ready = [
-            i for i in sorted(todo) if all(f.is_file() and f.stat().st_size > 0 for f in files(i))
+            i
+            for i in sorted(todo)
+            if all(f.is_file() and f.stat().st_size > 0 for f in sources(i, vertical, files))
         ]
         if not ready:
             if options.watch:
@@ -132,7 +133,9 @@ def main():
             if (
                 not options.watch
                 or not dest.exists()
-                or any(p.stat().st_mtime > dest.stat().st_mtime for p in files(i))
+                or any(
+                    p.stat().st_mtime > dest.stat().st_mtime for p in sources(i, vertical, files)
+                )
             ):
                 cut(i)
             todo.remove(i)

@@ -115,10 +115,10 @@ module.exports = function shortCharts(editor, models) {
 
   return (t,fx) => {
     if (fx==='tree' || fx==='pair') {
-      fade(e((t-edl[17][0])/.18)*e((edl[19][0]-t)/.18), () => treeStory(t))
+      fade(e((t-edl[17][0])/.42)*e((edl[19][0]-t)/.42), () => treeStory(t))
     } else if (fx==='nn') {
       const s = t-edl[21][0]
-      fade(e(s/.16)*e((edl[22][0]-t)/.16), () => {
+      fade(e(s/.42)*e((edl[22][0]-t)/.42), () => {
         space(.94)
         heading('NEURAL NETWORK','3 INPUTS')
         neurons(s)
@@ -126,11 +126,16 @@ module.exports = function shortCharts(editor, models) {
       })
     } else if (fx==='test' || fx==='predict') {
       const stable = fx==='predict'
-      fade(e((t-edl[22][0])/.17)*e((edl[24][0]-t)/.21), () => {
-        space(stable ? .83 : .94)
-        if (stable) forecast()
-        else test(t)
-        yieldMap(stable?net3:net2,e((t-64.08)/.59),e((t-66.99)/.48))
+      fade(e((t-edl[22][0])/.42)*e((edl[24][0]-t)/.42), () => {
+        const change = t-edl[23][0]
+        space(.94-.11*e(change/.42))
+        // Keep the axes and samples in place while the fitted surface changes.
+        const opacity = e(Math.abs(change)/.34)
+        fade(opacity, () => {
+          if (stable) forecast()
+          else test(t)
+        })
+        yieldMap(stable?net3:net2,opacity*e((t-64.08)/.59),e((t-66.99)/.48),opacity)
       })
     } else {
       return false

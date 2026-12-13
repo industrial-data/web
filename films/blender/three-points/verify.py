@@ -40,6 +40,19 @@ def audio(file, seconds=280):
     return digest.hexdigest(), stamps, chapters
 
 
+def check_transitions(steps, markers):
+    """Catch hard cuts and flashes anywhere in the 16-frame handles."""
+    peaks = []
+    for frame in markers[1:-1]:
+        window = steps[frame - 16 : frame + 17]
+        peak = int(np.argmax(window)) + frame - 16
+        peaks.append((round(float(steps[peak]), 2), peak))
+    # Mean absolute change on the 8-bit picture, excluding subtitle areas.
+    # The moving gauge and chart fades can reach 14. Most hard cuts exceed 25.
+    assert max(peaks)[0] < 17, ("Abrupt picture change", max(peaks))
+    print(len(peaks), "transitions checked. Largest luma change and frame", max(peaks))
+
+
 def thumbnails():
     scenes = [1.9, 6.15, 37.5, 113.2, 169.7, 172.32, 238.3, 264.4]
     with av.open(str(alt)) as movie:
@@ -88,6 +101,8 @@ def check():
     assert len(cues) == 89
     shots = set()
     samples = []
+    steps = [0]
+    previous = None
     sheet = Image.new("RGB", (5 * 352, 12 * 198), "#091016")
     with av.open(str(alt)) as movie:
         stream = movie.streams.video[0]
@@ -101,6 +116,10 @@ def check():
                 shots.add(j)
                 sheet.paste(f.to_image().resize((352, 198)), (j % 5 * 352, j // 5 * 198))
             pixels = np.frombuffer(f.planes[0], dtype=np.uint8).reshape(1080, -1)
+            picture = pixels[135:945:8, :1920:8].astype(np.int16)
+            if previous is not None:
+                steps.append(np.abs(picture - previous).mean())
+            previous = picture
             y = pixels[160:910:12, :1920:12]
             samples.append((np.mean(y), np.std(y)))
             # The lower matte contains only the original dialogue captions.
@@ -119,6 +138,7 @@ def check():
                     check_misses(red)
         assert n == 6719 and len(shots) == 59
         assert min(s for m, s in samples[18:-36]) > 4, "Blank interior video frame"
+    check_transitions(steps, cuts)
     work.mkdir(exist_ok=True)
     sheet.save(work / "all-shots.jpg", quality=93)
     print("Verified 6,720 decoded frames, 24 fps, 59 cuts and 89 caption timings")

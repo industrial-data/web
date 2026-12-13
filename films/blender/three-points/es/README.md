@@ -4,6 +4,8 @@
 
 Los dos MP4 incluyen el diálogo en español de España y los subtítulos españoles integrados en la imagen. Los rótulos, los gráficos y los créditos del Short conservan el inglés original. La película cierra con los créditos en español, incluida la referencia a los [datos de la columna de destilación de OpenMV.net](https://openmv.net/info/distillation-tower) y a Kevin Dunn. La animación de las bocas sigue la interpretación original.
 
+La película y el Short usan [fundidos encadenados](../transitions.cjs) de entre 12 y 28 fotogramas. Los vídeos sin subtítulos del canal 8 incluyen los mismos fundidos. Los subtítulos se añaden después de las transiciones y conservan sus tiempos originales.
+
 ## Subtítulos
 
 | Montaje | Texto editable | Vídeo para montaje, sin subtítulos ni audio |
