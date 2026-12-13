@@ -1,0 +1,23 @@
+Zehnmal zu hoch | Ist das Drehmoment des Rührwerks Ursache oder Symptom?
+
+Mayas erste Schicht. Zehn Chargen in Folge enthalten nach dem Trocknen zu viel Lösemittel. Ihr Vater will die Drehzahl des Rührwerks ändern. Maya stellt eine Frage, die ihn umdenken lässt.
+
+Die Messreihen und Laborwerte stammen aus 71 Trocknerchargen. Die Figuren und die Entscheidung über den wartenden Lkw sind fiktiv. Das Team vergleicht die Chargen nach Prozessphasen. Könnte das höhere Drehmoment ein Hinweis auf feuchteres Material sein?
+
+00:00 Zehn Chargen in Folge
+01:02 Im Trockner
+01:32 Was Minute 70 verdeckt
+02:03 150 Merkmale, 71 Chargen
+02:58 Was das Drehmoment verrät
+03:42 Maya hinterfragt die Ursache
+04:47 Die Schichtübergabe
+
+Forschung und Daten
+https://industrialdata.org/films/ten-high/
+https://industrialdata.org/publications/batch.html#illustrated-guide
+
+Arzac-Garmendia et al. (2022)  https://arxiv.org/abs/2209.09660
+García-Muñoz et al. (2003)  https://doi.org/10.1021/ie0300023
+
+Alle drei Filme und die Daten
+https://industrialdata.org/

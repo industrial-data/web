@@ -1,0 +1,23 @@
+Drei Prozentpunkte | Warum sinkt die Ausbeute der Destillationskolonne?
+
+Elena und Tom müssen die Ausbeute bis Freitag wieder auf 70 Prozent bringen. Sie haben 253 Laborwerte, 23 Prozesssignale und genau einen Versuch. Warum fügen sie eine Spalte mit Zufallszahlen hinzu?
+
+Die Geschichte von East Quay und das Versuchsergebnis sind fiktiv. Das Team wählt mit einem Random Forest die wichtigsten Signale aus. An 76 zurückgehaltenen Proben prüft es, ob Druckänderungen die Prognose verbessern.
+
+00:00 Ein Versuch bis Freitag
+00:47 253 Proben und 23 Signale
+01:47 Ein Sensor, der nichts misst
+02:31 Ähnliche Messwerte, unterschiedliche Ausbeute
+03:15 Test mit unbekannten Daten
+03:52 Das Labor ruft zurück
+
+Forschung und Daten
+https://industrialdata.org/films/three-points/
+https://industrialdata.org/publications/review.html#illustrated-guide
+
+Mowbray et al. (2022)  https://doi.org/10.1039/D1RE00541C
+Vallerio, del Rio Chanona & Navarro-Brull (2026)  https://doi.org/10.1016/j.dche.2026.100290
+Daten der Destillationskolonne · Kevin Dunn · OpenMV.net  https://openmv.net/info/distillation-tower
+
+Alle drei Filme und die Daten
+https://industrialdata.org/

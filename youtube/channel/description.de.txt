@@ -1,0 +1,7 @@
+Industrial Data richtet sich an alle, die sich für Datenanalyse und maschinelles Lernen in der Verfahrenstechnik interessieren.
+
+Drei Animationsfilme begleiten das Team im fiktiven Werk East Quay. Warum sinkt die Ausbeute einer Destillationskolonne? Warum bleibt in zehn Chargen zu viel Lösemittel? Welchen Versuch sollte das Team als Nächstes machen?
+
+Auf https://industrialdata.org/ finden Sie die Studien, Daten, interaktiven Grafiken und den Quellcode zu den Filmen.
+
+Die Filme dienen der Lehre. Für den Betrieb einer realen Anlage gelten die vor Ort freigegebenen Verfahren und Sicherheitsvorschriften.

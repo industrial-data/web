@@ -8,7 +8,7 @@ import numpy as np
 from prepare import MEDIA,FILMS,CUTS,LANGS,FF,signature
 
 RATE=48000
-CODES=dict(es="spa",fr="fra",it="ita",ja="jpn",zh="zho",hi="hin")
+CODES=dict(es="spa",fr="fra",it="ita",ja="jpn",zh="zho",hi="hin",de="deu")
 CODES["pt-br"]="por"
 
 

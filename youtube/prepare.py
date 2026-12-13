@@ -13,7 +13,7 @@ FILMS = HOME.parent / "films"
 MEDIA = HOME / "media"
 FF = os.environ.get("FFMPEG") or imageio_ffmpeg.get_ffmpeg_exe()
 CUTS = {"01-three-points":280, "02-ten-high":372, "03-the-fourth-point":392, "04-three-points-short":117}
-LANGS = ["es","fr","it","pt-br","ja","zh","hi"]
+LANGS = ["es","fr","it","pt-br","ja","zh","hi","de"]
 
 
 def ff(*args):

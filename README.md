@@ -36,7 +36,7 @@ The language menu keeps you on the same guide, lesson, film or credits page. Wit
 
 ## East Quay films
 
-Each production guide links to the Blender sources, artwork and film research. The [YouTube package](youtube/) holds all eight sets of titles, descriptions and captions.
+Each production guide links to the Blender sources, artwork and film research. The [YouTube package](youtube/) holds nine sets of titles, descriptions and captions, including German for YouTube.
 
 ### Three Points
 

@@ -44,7 +44,7 @@ def decode(file, duration, portrait):
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--video",action="store_true")
-    parser.add_argument("--complete",action="store_true",help="Require all 28 alternate mixes")
+    parser.add_argument("--complete",action="store_true",help="Require every alternate mix")
     args=parser.parse_args()
     assert len(list((MEDIA/"upload").glob("*.mp4")))==4
     for cut,duration in CUTS.items():
@@ -65,5 +65,5 @@ if __name__=="__main__":
             if track.exists():
                 signature(track,duration)
                 found.append(lang)
-        print(cut,"8 caption files and descriptions. Alternate mixes:",found)
-        if args.complete:assert len(found)==7
+        print(cut,len(LANGS)+1,"caption files and descriptions. Alternate mixes:",found)
+        if args.complete:assert found==LANGS

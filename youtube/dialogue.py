@@ -18,11 +18,42 @@ def cues(cut,lang):
         yield start,end,line.replace("\n"," ")
 
 
+def german_roles(cut, english):
+    """German subtitles share the English clock. Keep speaker labels out of the picture."""
+    if "three-points" in cut:
+        folder = FILMS/"three-points/source"
+        if cut.endswith("-short"):
+            folder /= "vertical"
+        cast = {"E":"Elena", "T":"Tom", "M":"Ruth"}
+        timing = json.loads((folder/"cues.json").read_text())
+        assert len(timing)==len(english)
+        for (start, end, actor, _), (a,b,_) in zip(timing,english):
+            assert abs(a-start)<.002 and abs(b-end)<.002
+            yield cast[actor]
+    else:
+        for _,_,text in english:
+            actor=text.split(": ",1)[0]
+            assert actor in CAST
+            yield actor
+
+
+def german_speech(line):
+    # Read every digit after the decimal comma, including trailing zeros.
+    digits = "null eins zwei drei vier fünf sechs sieben acht neun".split()
+    line = line.replace("40.000","vierzigtausend").replace("1.000","tausend").replace("60-mal","sechzigmal")
+    line = line.replace("Lkw","Lastwagen")
+    return re.sub(r"(\d+),(\d+)",lambda m:m[1]+" Komma "+" ".join(digits[int(c)] for c in m[2]),line)
+
+
 def script(cut,lang):
     english=list(cues(cut,"en"))
+    if lang=="de":
+        roles={(a,b):role for (a,b,_),role in zip(english,german_roles(cut,english))}
     rows=[]
     for a,b,line in cues(cut,lang):
-        if lang=="es" and cut.startswith("03"):
+        if lang=="de":
+            role=roles.pop((a,b))
+        elif lang=="es" and cut.startswith("03"):
             if a>=367.7:break
             matches=[(min(b,y)-max(a,x),text.split(": ")[0]) for x,y,text in english if y>a and x<b]
             assert matches and len(set(k for _,k in matches))==1,(a,b,matches)
@@ -38,6 +69,8 @@ def script(cut,lang):
             rows[-1]["line"]+=("" if lang in ("zh","ja") else " ")+line
         else:
             rows.append(dict(start=a,end=b,role=role,line=line,cut=cut))
+    if lang=="de":
+        assert not roles, f"Missing German cues in {cut}: {list(roles)}"
     return rows
 
 
@@ -53,6 +86,8 @@ def batches():
                 batch=rows[first:first+16]
                 key=f"{lang}-{role}-{first:03d}"
                 prompt=BREAK.join(r["line"] for r in batch)
+                if lang=="de":
+                    prompt=german_speech(prompt)
                 model="eleven_multilingual_v2"
                 if lang=="ja" and len(batch)>1:
                     model="eleven_v4"
