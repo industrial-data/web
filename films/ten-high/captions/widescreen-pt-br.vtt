@@ -1,0 +1,286 @@
+WEBVTT
+
+00:00:01.760 --> 00:00:04.172
+Maya · Pai, pode soltar meu crachá.
+
+00:00:04.742 --> 00:00:07.428
+Tom · Semana passada achei que nem ia usá-lo.
+
+00:00:07.958 --> 00:00:10.128
+Maya · Primeira regra de aprendiz?
+
+00:00:10.568 --> 00:00:13.339
+Tom · Se algo parecer errado, diga em voz alta.
+
+00:00:14.052 --> 00:00:17.634
+Ruth · Tom, é a Ruth. Venha com a Elena à sala de controle.
+
+00:00:17.994 --> 00:00:19.122
+Tom · O que foi?
+
+00:00:19.612 --> 00:00:22.896
+Ruth · De novo solvente alto na saída do secador.
+
+00:00:23.316 --> 00:00:24.719
+Tom · Quantos já são?
+
+00:00:25.529 --> 00:00:27.063
+Ruth · Dez seguidos.
+
+00:00:32.793 --> 00:00:37.656
+Elena · Lote 71. Restam 5,28% de solvente nos sólidos.
+
+00:00:37.666 --> 00:00:41.495
+Ruth · Tem um caminhão lá fora. Se sair vazio, perdemos o pedido.
+
+00:00:41.983 --> 00:00:44.733
+Tom · Sem aprovação do laboratório, sai vazio.
+
+00:00:45.493 --> 00:00:50.035
+Ruth · Certo. A próxima carga espera. Aquecemos todos os lotes por mais tempo?
+
+00:00:50.385 --> 00:00:53.199
+Elena · É muito vapor, Ruth. Vamos verificar.
+
+00:00:54.449 --> 00:00:56.212
+Tom · Maya, fez a integração?
+
+00:00:56.269 --> 00:00:58.300
+Maya · Sim, posso acompanhar.
+
+00:00:58.590 --> 00:01:01.105
+Elena · Sente aqui. Me ajude com o tempo.
+
+00:01:02.015 --> 00:01:05.452
+Elena · Carregamos a torta úmida. O agitador desfaz os grumos.
+
+00:01:05.462 --> 00:01:09.492
+Tom · O solvente evapora. Condensamos e coletamos nesse tanque.
+
+00:01:09.722 --> 00:01:12.814
+Elena · Aquecemos até a meta, resfriamos e descarregamos.
+
+00:01:13.150 --> 00:01:15.313
+Maya · O laboratório mede o que restou?
+
+00:01:15.347 --> 00:01:18.246
+Elena · Um por lote. 71 resultados.
+
+00:01:18.646 --> 00:01:23.913
+Tom · E dez sinais medidos a cada minuto. Sobreponha as curvas de temperatura.
+
+00:01:24.873 --> 00:01:26.696
+Maya · Quanto dura um lote?
+
+00:01:26.956 --> 00:01:32.287
+Tom · O 12 levou uma hora e 38. O 34, três horas e 20.
+
+00:01:32.717 --> 00:01:34.991
+Maya · Espere. Pare aos 70 minutos.
+
+00:01:35.921 --> 00:01:38.074
+Maya · Esse esfria. Aquele aquece.
+
+00:01:38.414 --> 00:01:41.122
+Tom · O 34 ainda desfaz os grumos.
+
+00:01:41.408 --> 00:01:43.812
+Maya · Por que comparar nesse instante?
+
+00:01:44.852 --> 00:01:48.022
+Elena · Nenhum. Mostre o início do aquecimento de cada lote.
+
+00:01:48.618 --> 00:01:50.673
+Tom · Aqui. E o início do resfriamento.
+
+00:01:50.888 --> 00:01:54.577
+Elena · Alinhe as transições. Dê a cada fase a mesma largura.
+
+00:01:55.107 --> 00:01:59.030
+Maya · Agora a metade do aquecimento coincide em todos os lotes.
+
+00:01:59.400 --> 00:02:03.236
+Tom · Guarde os tempos reais também. Um atraso pode dar uma pista.
+
+00:02:03.716 --> 00:02:08.194
+Elena · Voltemos às medições originais. Pegue cada sinal, fase por fase.
+
+00:02:08.424 --> 00:02:11.728
+Tom · Média, mínimo, máximo, desvio padrão.
+
+00:02:12.018 --> 00:02:15.515
+Elena · E a dispersão em relação à média. Cinco valores.
+
+00:02:15.845 --> 00:02:19.842
+Maya · Dez sinais, três fases. 150 colunas?
+
+00:02:20.372 --> 00:02:24.893
+Elena · E só 71 linhas. Uma por lote, com o resultado da análise.
+
+00:02:25.373 --> 00:02:30.149
+Tom · Rode uma floresta aleatória. Que colunas ajudam a prever o solvente?
+
+00:02:30.789 --> 00:02:33.589
+Maya · Todas têm nota. Onde parar?
+
+00:02:34.159 --> 00:02:37.485
+Tom · Lembra daquele sensor péssimo da coluna?
+
+00:02:37.955 --> 00:02:39.377
+Elena · O que inventamos?
+
+00:02:39.526 --> 00:02:42.020
+Tom · Só ruído. O pior da fábrica.
+
+00:02:42.430 --> 00:02:43.751
+Maya · Você guardou?
+
+00:02:44.311 --> 00:02:49.229
+Elena · É útil. Calcule as mesmas cinco estatísticas para números aleatórios em cada fase.
+
+00:02:49.459 --> 00:02:54.001
+Tom · Rode de novo. Que importância a floresta dá a eles por acaso?
+
+00:02:54.501 --> 00:02:57.536
+Maya · Procure bem acima do melhor sinal falso.
+
+00:02:58.166 --> 00:02:59.936
+Elena · Ali. O torque do agitador.
+
+00:03:00.771 --> 00:03:03.308
+Tom · O esforço do motor para girar o eixo.
+
+00:03:03.648 --> 00:03:08.531
+Elena · No aquecimento se destaca a variação do torque em relação à média.
+
+00:03:08.901 --> 00:03:12.590
+Tom · Antes, ao desfazer os grumos, é o torque médio.
+
+00:03:13.010 --> 00:03:16.746
+Maya · Podemos ver as curvas por cor, conforme a análise?
+
+00:03:17.576 --> 00:03:23.303
+Elena · Veja o 34 e o 69. O lote com mais solvente exige mais torque nas duas fases.
+
+00:03:23.313 --> 00:03:25.043
+Tom · Mostre os 71.
+
+00:03:25.891 --> 00:03:27.731
+Maya · Há muita sobreposição.
+
+00:03:28.271 --> 00:03:32.749
+Elena · Sim. No aquecimento, o torque médio sozinho diz muito pouco.
+
+00:03:33.459 --> 00:03:37.233
+Ruth · O motorista quer uma resposta. É o agitador?
+
+00:03:38.003 --> 00:03:41.733
+Tom · O torque sempre aparece. Acho que devemos mudar a rotação.
+
+00:03:42.766 --> 00:03:43.839
+Maya · Pai?
+
+00:03:44.809 --> 00:03:45.788
+Tom · Fale.
+
+00:03:46.498 --> 00:03:50.039
+Maya · E se o motor se esforça mais porque a torta chegou mais úmida?
+
+00:03:51.391 --> 00:03:53.522
+Tom · Quanto solvente entrou?
+
+00:03:53.822 --> 00:03:56.359
+Elena · Sabemos o peso, mas não o teor.
+
+00:03:57.659 --> 00:04:00.089
+Tom · Ela tem razão. Pode ser um sintoma.
+
+00:04:00.709 --> 00:04:05.827
+Elena · Pense no controle de temperatura. Se a torta esfria, o controlador pede mais calor.
+
+00:04:06.127 --> 00:04:09.687
+Maya · No registro, veria mais calor quando a torta está mais fria.
+
+00:04:10.117 --> 00:04:13.976
+Tom · Isso. Com realimentação, a resposta pode parecer a causa.
+
+00:04:14.306 --> 00:04:18.116
+Elena · E a cada ciclo a receita muda vários parâmetros ao mesmo tempo.
+
+00:04:18.343 --> 00:04:22.698
+Maya · A IA acha a correlação, mas não diz o que causa o quê.
+
+00:04:23.238 --> 00:04:26.990
+Elena · Voltemos à física. O que determina a carga no eixo?
+
+00:04:27.260 --> 00:04:32.826
+Tom · Da resistência da torta às pás. E evaporar o solvente extra exige energia.
+
+00:04:33.186 --> 00:04:35.872
+Elena · Verifique a carga antes de mexer no motor.
+
+00:04:36.802 --> 00:04:42.033
+Elena · Ruth, retenha o produto. Sem mudar a rotação nem aumentar o calor de todos os lotes.
+
+00:04:43.537 --> 00:04:45.205
+Ruth · Vou avisar o motorista.
+
+00:04:47.718 --> 00:04:49.614
+Ruth · E o próximo turno?
+
+00:04:50.044 --> 00:04:54.594
+Elena · O torque pode dar um alerta antecipado. Mostre a curva no painel do turno.
+
+00:04:54.717 --> 00:05:00.912
+Tom · Com os operadores, verifiquem o acionamento e a torta de entrada. A liberação fica com o laboratório.
+
+00:05:01.014 --> 00:05:07.503
+Elena · Um teste supervisionado dentro dos limites aprovados. Medir solvente, vapor e resíduos por tonelada.
+
+00:05:08.006 --> 00:05:11.435
+Ruth · Aprovado. Maya, anote a pergunta para o próximo turno.
+
+00:05:12.060 --> 00:05:14.422
+Maya · Achei que íamos salvar o pedido.
+
+00:05:15.182 --> 00:05:16.379
+Tom · Eu também.
+
+00:05:17.239 --> 00:05:20.587
+Tom · Sabe o que um engenheiro de processos poupa por turno?
+
+00:05:21.077 --> 00:05:22.680
+Maya · Gasto com vapor?
+
+00:05:23.090 --> 00:05:26.309
+Tom · Também. Pense no combustível que não queimamos.
+
+00:05:26.559 --> 00:05:30.440
+Elena · E o material que não jogamos fora. É a maior economia.
+
+00:05:31.600 --> 00:05:33.743
+Maya · Pai, anotei a primeira regra.
+
+00:05:34.443 --> 00:05:35.998
+Tom · Fez melhor que isso.
+
+00:05:36.808 --> 00:05:38.098
+Tom · Você a usou.
+
+00:05:40.320 --> 00:05:43.480
+A IA pode identificar uma correlação. É causa ou consequência?
+
+00:05:43.520 --> 00:05:46.700
+Os engenheiros usam as leis da física para decidir o que é seguro testar.
+
+00:05:46.760 --> 00:05:49.470
+Reduzir o desperdício economiza dinheiro e protege o meio ambiente.
+
+00:05:49.720 --> 00:05:54.600
+A equipe, a retenção da carga e a decisão de fazer o teste foram criadas para o filme.
+
+00:05:54.720 --> 00:05:59.820
+Os resultados das análises e as leituras dos sensores vêm de 71 lotes processados no secador.
+
+00:06:00.500 --> 00:06:05.500
+A vista em corte do secador e o exemplo de controle são ilustrativos.

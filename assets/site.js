@@ -35,9 +35,20 @@ if (hero && 'IntersectionObserver' in window) {
 }
 
 // Keep the same section when changing languages, including direct links into a guide.
-const language = document.querySelector('.language');
-if (language) {
-  const matchSection = () => { language.hash = location.hash; };
+const languages = document.querySelector('.languages');
+if (languages) {
+  const matchSection = () => {
+    languages.querySelectorAll('a').forEach(link => { link.hash = location.hash; });
+  };
+  document.addEventListener('click', event => {
+    if (!languages.contains(event.target)) languages.open = false;
+  });
+  languages.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      languages.open = false;
+      languages.querySelector('summary').focus();
+    }
+  });
   matchSection();
   window.addEventListener('hashchange', matchSection);
 }

@@ -1,0 +1,98 @@
+Dix lots de suite · Film complet
+
+00:01   Maya   Papa, tu peux lâcher mon badge.
+00:04   Tom   Je pensais que tu ne t’en servirais jamais.
+00:07   Maya   Première règle de l’apprentissage ?
+00:10   Tom   Si quelque chose cloche, dis-le.
+00:14   Ruth   Tom, c’est Ruth. Viens en salle de contrôle avec Elena.
+00:17   Tom   Un problème ?
+00:19   Ruth   Encore trop de solvant en sortie de séchoir.
+00:23   Tom   Ça fait combien ?
+00:25   Ruth   Dix de suite.
+00:32   Elena   Lot 71. Il reste 5,28 % de solvant dans les solides.
+00:37   Ruth   Un camion attend. S’il repart vide, on perd la commande.
+00:41   Tom   Sans l’accord du labo, il repart vide.
+00:45   Ruth   D’accord. La charge suivante attend. On chauffe tous les lots plus longtemps ?
+00:50   Elena   Ça coûte en vapeur. Vérifions d’abord.
+00:54   Tom   Maya, accueil terminé ?
+00:56   Maya   Oui, je peux rester.
+00:58   Elena   Assieds-toi. Aide-moi avec le temps.
+01:02   Elena   On charge le gâteau humide. L’agitateur brise les mottes.
+01:05   Tom   Le solvant s’évapore. On le condense et on le recueille dans cette cuve.
+01:09   Elena   On chauffe jusqu’à la consigne, on refroidit et on décharge.
+01:13   Maya   Le labo mesure le reste ?
+01:15   Elena   Un résultat par lot. 71 résultats.
+01:18   Tom   Et dix signaux chaque minute. Superpose les courbes de température.
+01:24   Maya   Un lot dure combien ?
+01:26   Tom   Le lot 12, une heure 38. Le 34, trois heures 20.
+01:32   Maya   Attends. Arrête à 70 minutes.
+01:35   Maya   Ici on refroidit, là on chauffe.
+01:38   Tom   Le 34 est encore au démottage.
+01:41   Maya   Pourquoi les comparer à cet instant ?
+01:44   Elena   Aucune raison. Montre le début du chauffage pour chaque lot.
+01:48   Tom   Voilà. Et le début du refroidissement.
+01:50   Elena   Aligne les transitions. Donne la même largeur à chaque phase.
+01:55   Maya   Maintenant, la moitié du chauffage coïncide pour tous les lots.
+01:59   Tom   Garde aussi les durées réelles. Un retard peut être un indice.
+02:03   Elena   Revenons aux mesures brutes. Prenons chaque signal, phase par phase.
+02:08   Tom   Moyenne, minimum, maximum, écart type.
+02:12   Elena   Et l’écart type rapporté à la moyenne. Cinq valeurs.
+02:15   Maya   Dix signaux, trois phases. 150 colonnes ?
+02:20   Elena   Et seulement 71 lignes. Une par lot, avec son résultat d’analyse.
+02:25   Tom   Lance une forêt aléatoire. Quelles colonnes aident à prédire le solvant ?
+02:30   Maya   Chaque colonne a une note. Où s’arrêter ?
+02:34   Tom   Tu te souviens du mauvais capteur de la colonne ?
+02:37   Elena   Notre capteur fictif ?
+02:39   Tom   Du bruit pur. Le pire de l’usine.
+02:42   Maya   Tu l’as gardé ?
+02:44   Elena   Il est utile. Calcule les cinq mêmes statistiques sur des nombres aléatoires à chaque phase.
+02:49   Tom   Relance le modèle. Quelle importance leur donne-t-il par hasard ?
+02:54   Maya   Cherchons bien au-dessus du meilleur faux signal.
+02:58   Elena   Là. Le couple de l’agitateur.
+03:00   Tom   L’effort du moteur pour tourner l’arbre.
+03:03   Elena   Pendant le chauffage, c’est la variation du couple par rapport à sa moyenne qui ressort.
+03:08   Tom   Avant, au démottage, c’est le couple moyen.
+03:13   Maya   On peut voir les courbes, colorées selon le résultat du labo ?
+03:17   Elena   Regarde les lots 34 et 69. Avec plus de solvant, le couple est plus élevé dans les deux phases.
+03:23   Tom   Montre les 71.
+03:25   Maya   Ça se chevauche beaucoup.
+03:28   Elena   Oui. Pendant le chauffage, le couple moyen seul ne dit presque rien.
+03:33   Ruth   Le chauffeur attend notre décision. C’est l’agitateur ?
+03:38   Tom   Le couple revient toujours. On devrait changer la vitesse.
+03:42   Maya   Papa ?
+03:44   Tom   Dis-moi.
+03:46   Maya   Et si le moteur forçait parce que la charge était plus humide ?
+03:51   Tom   On connaît la teneur initiale ?
+03:53   Elena   On connaît le poids, pas la teneur.
+03:57   Tom   Elle a raison. C’est peut-être un symptôme.
+04:00   Elena   Imagine un régulateur de température. Quand le gâteau refroidit, il demande plus de chaleur.
+04:06   Maya   Le relevé montre donc plus de chaleur quand le gâteau est froid.
+04:10   Tom   Oui. Avec la rétroaction, la réponse peut sembler être la cause.
+04:14   Elena   Et à chaque cycle, plusieurs réglages changent ensemble.
+04:18   Maya   L’IA repère la corrélation, sans dire ce qui cause quoi.
+04:23   Elena   Revenons à la physique. De quoi dépend la charge sur l’arbre ?
+04:27   Tom   De la résistance du gâteau aux pales. Et il faut de l’énergie pour évaporer le solvant en plus.
+04:33   Elena   Vérifions la charge avant de toucher au moteur.
+04:36   Elena   Ruth, bloque le produit. On ne change ni la vitesse ni le chauffage de tous les lots.
+04:43   Ruth   Je préviens le chauffeur.
+04:47   Ruth   Et pour la relève ?
+04:50   Elena   Le couple peut nous alerter tôt. Affichons sa courbe en salle de contrôle.
+04:54   Tom   Avec les opérateurs, vérifiez l’entraînement et la charge humide. Seul le labo autorise la sortie.
+05:01   Elena   Un essai encadré dans les limites autorisées. Suivons le solvant, la vapeur et les déchets par tonne.
+05:08   Ruth   D’accord. Maya, note ta question pour la relève.
+05:12   Maya   Je croyais qu’on devait sauver la commande.
+05:15   Tom   Moi aussi.
+05:17   Tom   Que peut économiser un ingénieur procédés à chaque poste ?
+05:21   Maya   Le coût de la vapeur ?
+05:23   Tom   Aussi. Mais pense au combustible qu’on ne brûle pas.
+05:26   Elena   Et la matière qu’on ne jette pas. C’est le plus gros gain.
+05:31   Maya   Papa, j’ai noté la première règle.
+05:34   Tom   Tu as fait mieux.
+05:36   Tom   Tu l’as suivie.
+05:40   L’IA peut détecter une corrélation. S’agit-il d’une cause ou d’une conséquence ?
+05:43   Les ingénieurs s’appuient sur les lois physiques pour choisir les essais sans danger.
+05:46   Réduire le gaspillage permet de faire des économies et de protéger l’environnement.
+05:49   L’équipe, le blocage de la livraison et la décision de lancer l’essai ont été inventés pour le film.
+05:54   Les résultats d’analyse et les relevés des capteurs proviennent de 71 lots passés au sécheur.
+06:00   La vue en coupe du sécheur et l’exemple de régulation servent d’illustrations.
+https://IndustrialData.org/films/ten-high/

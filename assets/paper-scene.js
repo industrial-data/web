@@ -29,7 +29,12 @@ function createPaperScene(paper, s) {
     parent.add(object);return object;
   }
   function text(parent, value, x, y, height=.32, color=pale, align=.5) {
-    if (window.Spanish) {
+    if (window.SiteLanguage) {
+      value = window.SiteLanguage.label(String(value));
+      if (!value.startsWith('DOI') && /^(fr|it|pt)/.test(document.documentElement.lang)) {
+        value = value.replace(/(\d)\.(\d)/g,'$1,$2');
+      }
+    } else if (window.Spanish) {
       value = window.Spanish.label(String(value));
       if (!value.startsWith('DOI')) value = value.replace(/(\d)\.(\d)/g,'$1,$2');
     }
@@ -40,7 +45,8 @@ function createPaperScene(paper, s) {
     ctx.fillText(value,4,43);
     const texture=new THREE.CanvasTexture(tile);texture.colorSpace=THREE.SRGBColorSpace;
     const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,depthTest:false}));
-    sprite.scale.set(height*tile.width/tile.height,height,1);
+    const size = window.SiteLanguage ? height * .88 : height;
+    sprite.scale.set(size*tile.width/tile.height,size,1);
     sprite.center.set(align,.5);sprite.position.set(x,y,2);sprite.renderOrder=10;parent.add(sprite);return sprite;
   }
   function rect(parent,x,y,w,h,color) {
@@ -391,7 +397,7 @@ function createPaperScene(paper, s) {
     const cols=[-4.60,-2.01,.92,3.98], rows=[];
     rect(scene,0,1.52,10.84,1.02,0x214251);
     s.columns.forEach((name,i)=>{
-      text(scene,name,cols[i],1.69,window.Spanish ? .35 : .40,pale);
+      text(scene,name,cols[i],1.69,(window.Spanish || window.SiteLanguage) ? .35 : .40,pale);
       text(scene,s.units[i],cols[i],1.32,.30,subdued);
     });
     s.rows.forEach((values,row)=>{

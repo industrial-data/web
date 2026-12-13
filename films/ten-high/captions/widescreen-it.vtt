@@ -1,0 +1,286 @@
+WEBVTT
+
+00:00:01.760 --> 00:00:04.172
+Maya · Papà, puoi lasciarmi il badge.
+
+00:00:04.742 --> 00:00:07.639
+Tom · La settimana scorsa non ci speravo più.
+
+00:00:07.958 --> 00:00:10.131
+Maya · Prima regola dell’apprendistato?
+
+00:00:10.568 --> 00:00:13.212
+Tom · Se qualcosa non va, dillo subito.
+
+00:00:14.052 --> 00:00:17.634
+Ruth · Tom, sono Ruth. Vi aspetto in sala controllo, tu ed Elena.
+
+00:00:17.994 --> 00:00:19.237
+Tom · Che succede?
+
+00:00:19.612 --> 00:00:22.896
+Ruth · Di nuovo troppo solvente dopo l’essiccazione.
+
+00:00:23.316 --> 00:00:24.719
+Tom · Quanti sono?
+
+00:00:25.529 --> 00:00:27.063
+Ruth · Dieci di fila.
+
+00:00:32.793 --> 00:00:37.656
+Elena · Lotto 71. Nei solidi resta il 5,28% di solvente.
+
+00:00:37.666 --> 00:00:41.333
+Ruth · C’è un camion fuori. Se parte vuoto, perdiamo l’ordine.
+
+00:00:41.983 --> 00:00:45.100
+Tom · Senza l’ok del laboratorio parte vuoto.
+
+00:00:45.493 --> 00:00:50.035
+Ruth · Va bene. La prossima carica aspetta. Scaldiamo tutti i lotti più a lungo?
+
+00:00:50.385 --> 00:00:53.207
+Elena · Servirebbe molto vapore. Prima controlliamo.
+
+00:00:54.449 --> 00:00:56.259
+Tom · Maya, finito il corso?
+
+00:00:56.269 --> 00:00:58.300
+Maya · Sì, posso assistere.
+
+00:00:58.590 --> 00:01:01.105
+Elena · Siediti. Aiutami con i tempi.
+
+00:01:02.015 --> 00:01:05.366
+Elena · Carichiamo il panello umido. L’agitatore rompe i grumi.
+
+00:01:05.462 --> 00:01:09.712
+Tom · Il solvente evapora. Lo condensiamo e lo raccogliamo nel serbatoio.
+
+00:01:09.722 --> 00:01:13.140
+Elena · Scaldiamo fino al valore previsto, raffreddiamo e scarichiamo.
+
+00:01:13.150 --> 00:01:15.337
+Maya · Il laboratorio misura il residuo?
+
+00:01:15.347 --> 00:01:18.246
+Elena · Un dato per lotto. 71 risultati.
+
+00:01:18.646 --> 00:01:23.913
+Tom · E dieci segnali al minuto. Sovrapponi le curve di temperatura.
+
+00:01:24.873 --> 00:01:26.696
+Maya · Quanto dura un lotto?
+
+00:01:26.956 --> 00:01:32.287
+Tom · Il 12, un’ora e 38 minuti. Il 34, tre ore e 20.
+
+00:01:32.717 --> 00:01:34.991
+Maya · Aspetta. Ferma a 70 minuti.
+
+00:01:35.921 --> 00:01:38.074
+Maya · Qui si raffredda, lì si scalda.
+
+00:01:38.414 --> 00:01:41.398
+Tom · Il 34 sta ancora rompendo i grumi.
+
+00:01:41.408 --> 00:01:43.812
+Maya · Che senso ha confrontarli qui?
+
+00:01:44.852 --> 00:01:48.498
+Elena · Nessuno. Mostrami quando inizia il riscaldamento di ogni lotto.
+
+00:01:48.618 --> 00:01:50.878
+Tom · Ecco. E l’inizio del raffreddamento.
+
+00:01:50.888 --> 00:01:54.577
+Elena · Allinea i passaggi. Porta ogni fase alla stessa larghezza.
+
+00:01:55.107 --> 00:01:59.030
+Maya · Ora la metà del riscaldamento coincide per tutti i lotti.
+
+00:01:59.400 --> 00:02:03.514
+Tom · Tieni anche i tempi reali. Un ritardo può essere un indizio.
+
+00:02:03.716 --> 00:02:08.194
+Elena · Torniamo ai dati originali. Prendiamo ogni segnale, fase per fase.
+
+00:02:08.424 --> 00:02:11.728
+Tom · Media, minimo, massimo, deviazione standard.
+
+00:02:12.018 --> 00:02:15.515
+Elena · E la dispersione rispetto alla media. Cinque valori.
+
+00:02:15.845 --> 00:02:19.842
+Maya · Dieci segnali, tre fasi. 150 colonne?
+
+00:02:20.372 --> 00:02:24.893
+Elena · E solo 71 righe. Una per lotto, con il risultato di laboratorio.
+
+00:02:25.373 --> 00:02:30.779
+Tom · Prova una foresta casuale. Quali colonne aiutano a prevedere il solvente residuo?
+
+00:02:30.789 --> 00:02:33.589
+Maya · Tutte hanno un punteggio. Dove ci fermiamo?
+
+00:02:34.159 --> 00:02:37.485
+Tom · Ricordi quel pessimo sensore della colonna?
+
+00:02:37.955 --> 00:02:39.430
+Elena · Quello inventato?
+
+00:02:39.526 --> 00:02:42.334
+Tom · Solo rumore. Il peggiore dell’impianto.
+
+00:02:42.430 --> 00:02:43.751
+Maya · L’hai tenuto?
+
+00:02:44.311 --> 00:02:49.109
+Elena · È utile. Calcola le stesse cinque statistiche sui numeri casuali in ogni fase.
+
+00:02:49.459 --> 00:02:54.242
+Tom · Ripeti la prova. Quanta importanza dà loro la foresta per puro caso?
+
+00:02:54.501 --> 00:02:57.536
+Maya · Cerchiamo ben oltre il migliore dei segnali finti.
+
+00:02:58.166 --> 00:03:00.329
+Elena · Ecco. La coppia dell’agitatore.
+
+00:03:00.771 --> 00:03:03.638
+Tom · Lo sforzo del motore per girare l’albero.
+
+00:03:03.648 --> 00:03:08.531
+Elena · Nel riscaldamento spicca la variazione della coppia rispetto alla media.
+
+00:03:08.901 --> 00:03:12.590
+Tom · Prima, quando rompiamo i grumi, è la coppia media.
+
+00:03:13.010 --> 00:03:16.746
+Maya · Vediamo le curve reali, colorate in base alle analisi?
+
+00:03:17.576 --> 00:03:23.303
+Elena · Guarda il 34 e il 69. Il lotto con più solvente richiede più coppia in entrambe le fasi.
+
+00:03:23.313 --> 00:03:25.634
+Tom · Mostra tutti i 71.
+
+00:03:25.891 --> 00:03:27.731
+Maya · Si sovrappongono molto.
+
+00:03:28.271 --> 00:03:32.749
+Elena · Sì. La sola coppia media durante il riscaldamento ci dice ben poco.
+
+00:03:33.459 --> 00:03:37.233
+Ruth · L’autista aspetta una decisione. È l’agitatore?
+
+00:03:38.003 --> 00:03:41.606
+Tom · La coppia ricompare sempre. Cambierei la velocità.
+
+00:03:42.766 --> 00:03:43.839
+Maya · Papà?
+
+00:03:44.809 --> 00:03:45.788
+Tom · Dimmi.
+
+00:03:46.498 --> 00:03:49.931
+Maya · E se il motore faticasse perché il panello era più umido?
+
+00:03:51.391 --> 00:03:53.763
+Tom · Quanto solvente è entrato?
+
+00:03:53.822 --> 00:03:56.660
+Elena · Sappiamo il peso, non la quantità di solvente.
+
+00:03:57.659 --> 00:04:00.176
+Tom · Ha ragione. Forse è un sintomo.
+
+00:04:00.709 --> 00:04:06.117
+Elena · Pensa al controllo della temperatura. Se il panello si raffredda, il regolatore chiede più calore.
+
+00:04:06.127 --> 00:04:09.687
+Maya · Nei dati vedrei più calore quando il panello è più freddo.
+
+00:04:10.117 --> 00:04:14.296
+Tom · Esatto. Con la retroazione, la risposta può sembrare la causa.
+
+00:04:14.306 --> 00:04:17.973
+Elena · E a ogni ciclo la ricetta cambia più parametri insieme.
+
+00:04:18.343 --> 00:04:22.698
+Maya · L’IA trova la correlazione, ma non dice quale sia la causa.
+
+00:04:23.238 --> 00:04:26.990
+Elena · Torniamo alla fisica. Cosa determina il carico sull’albero?
+
+00:04:27.260 --> 00:04:33.176
+Tom · Dalla resistenza del panello alle pale. E il solvente in più richiede energia per evaporare.
+
+00:04:33.186 --> 00:04:35.872
+Elena · Controlliamo la carica prima del motore.
+
+00:04:36.802 --> 00:04:42.027
+Elena · Ruth, blocca il prodotto. Nessun cambio di velocità, niente calore extra per tutti.
+
+00:04:43.537 --> 00:04:45.178
+Ruth · Avviso l’autista.
+
+00:04:47.718 --> 00:04:49.614
+Ruth · E al prossimo turno?
+
+00:04:50.044 --> 00:04:54.707
+Elena · La coppia può avvisarci in anticipo. Mostriamo la curva sullo schermo del turno.
+
+00:04:54.717 --> 00:05:01.004
+Tom · Verificate con gli operatori la trasmissione e il panello in ingresso. Il rilascio spetta al laboratorio.
+
+00:05:01.014 --> 00:05:07.156
+Elena · Una prova controllata nei limiti autorizzati. Misuriamo solvente, vapore e scarti per tonnellata.
+
+00:05:08.006 --> 00:05:10.916
+Ruth · Va bene. Maya, lascia la domanda al prossimo turno.
+
+00:05:12.060 --> 00:05:14.445
+Maya · Pensavo di dover salvare l’ordine.
+
+00:05:15.182 --> 00:05:16.379
+Tom · Anch’io.
+
+00:05:17.239 --> 00:05:20.812
+Tom · Sai cosa può risparmiare un ingegnere a ogni turno?
+
+00:05:21.077 --> 00:05:22.793
+Maya · Il costo del vapore?
+
+00:05:23.090 --> 00:05:26.402
+Tom · Anche. Ma pensa al combustibile che non bruciamo.
+
+00:05:26.559 --> 00:05:30.440
+Elena · E il materiale che non buttiamo. È il risparmio maggiore.
+
+00:05:31.600 --> 00:05:33.743
+Maya · Papà, ho scritto la prima regola.
+
+00:05:34.443 --> 00:05:36.125
+Tom · Hai fatto di meglio.
+
+00:05:36.808 --> 00:05:38.178
+Tom · L’hai applicata.
+
+00:05:40.320 --> 00:05:43.480
+L’IA può individuare una correlazione. È una causa o una conseguenza?
+
+00:05:43.520 --> 00:05:46.700
+Gli ingegneri usano i principi della fisica per decidere quali prove eseguire in sicurezza.
+
+00:05:46.760 --> 00:05:49.470
+Ridurre gli sprechi fa risparmiare e protegge l’ambiente.
+
+00:05:49.720 --> 00:05:54.600
+La squadra, il blocco della consegna e la decisione di eseguire la prova sono di fantasia.
+
+00:05:54.720 --> 00:05:59.820
+I risultati delle analisi e le letture dei sensori provengono da 71 lotti trattati nell’essiccatore.
+
+00:06:00.500 --> 00:06:05.500
+La sezione dell’essiccatore e l’esempio di regolazione hanno scopo illustrativo.

@@ -520,3 +520,33 @@ html:has(.short-screen[open]) { overflow:hidden }
 :lang(es) .instrumented text[x="257"] { font-size:10.5px }
 :lang(es) .dryer .engraving { font-size:17px }
 :lang(es) .noise-grid .engraving { font-size:15px }
+
+/* A native disclosure keeps all editions accessible without scripts. */
+.languages { position:relative; margin-left:20px; font-size:14px; color:var(--teal); z-index:5 }
+.languages summary { padding:8px 0 8px 14px; white-space:nowrap; border-left:1px solid var(--rule) }
+.languages > div {
+  position:absolute; top:calc(100% + 6px); right:0; width:190px;
+  padding:6px; background:var(--paper); border:1px solid var(--rule);
+  border-radius:9px; box-shadow:0 10px 24px #072e3521;
+}
+.languages .language { display:block; padding:9px 12px; margin:0; border:0; border-radius:5px; text-decoration:none }
+.languages .language:hover, .languages .language:focus-visible { background:#e2eeec }
+.short-transcript { display:block; font-size:14px; color:var(--teal); margin-top:10px }
+html:not(:lang(en),:lang(es)) .intro h1 { font-size:clamp(36px,4.55vw,70px); line-height:1.1 }
+html:is(:lang(ja),:lang(zh),:lang(hi)) :is(h1,h2,h3,small,.art span) { letter-spacing:normal; line-height:1.28 }
+html:lang(hi) .intro h1 { line-height:1.35 }
+html:not(:lang(en),:lang(es)) .instrumented text:not([data-tag] text) { font-size:10px }
+html:not(:lang(en),:lang(es)) .actions { flex-wrap:wrap }
+@media(max-width:1000px) {
+  nav { flex-wrap:wrap; gap:6px; padding-block:10px }
+  .navlinks { order:1; width:100%; justify-content:space-between; gap:8px; flex-wrap:wrap }
+  .languages { margin-left:auto }
+}
+@media(max-width:650px) {
+  .languages summary { border:0; padding-left:0 }
+  .languages { font-size:13px }
+  .languages:lang(pt-BR) summary { max-width:110px; white-space:normal; line-height:1.2 }
+  html:not(:lang(en),:lang(es)) .intro h1 { font-size:clamp(32px,9vw,54px) }
+  .short-transcript { font-size:13px }
+  footer>.wrap { flex-wrap:wrap; gap:12px }
+}

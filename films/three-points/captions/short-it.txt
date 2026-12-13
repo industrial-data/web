@@ -1,0 +1,40 @@
+Tre punti · Cortometraggio
+
+00:00   Elena   Tom, la resa di distillazione è scesa di tre punti.
+00:03   Tom   Verificato?
+00:04   Elena   Due volte.
+00:05   Ruth   Se venerdì non teniamo il 70%, chiudono lo stabilimento.
+00:10   Tom   Mia figlia inizia qui l’apprendistato lunedì.
+00:13   Elena   Allora mettiamoci al lavoro.
+00:15   Tom   23 sensori. Da dove partiamo?
+00:17   Elena   Prova la regressione lineare.
+00:19   Tom   Non vede il picco. Più portata prima aiuta, poi no.
+00:22   Elena   Non è lineare. Proviamo l’IA.
+00:24   Tom   Che tipo di IA?
+00:25   Elena   Apprendimento automatico. Una foresta casuale trova subito questi schemi.
+00:29   Tom   Li ha ordinati tutti. Dove ci fermiamo?
+00:32   Elena   Aggiungi un sensore.
+00:34   Tom   Elena, sono le due di notte.
+00:35   Elena   Inventalo. Solo rumore casuale.
+00:38   Tom   Riprova. Chi supera il rumore?
+00:40   Elena   Temperatura e portata in testa.
+00:42   Tom   Bene. Come spiego 400 alberi alla squadra di turno?
+00:46   Elena   Mostrane uno.
+00:47   Tom   Temperatura bassa, portata media. È la zona giusta.
+00:50   Elena   Aspetta. Stesso ramo, valori quasi identici. Tre punti di differenza.
+00:55   Tom   La colonna era in regime stazionario?
+00:57   Elena   Guarda la pressione. Nella prova peggiore è scesa dell’8%.
+01:01   Tom   Aggiungi l’entità del cambiamento alla rete neurale.
+01:04   Elena   Sui dati di test l’errore è sceso di un terzo.
+01:06   Elena   Resa prevista, 70,7%.
+01:09   Ruth   Ci scommetteresti lo stabilimento?
+01:11   Elena   No. Solo una prova.
+01:14   Ruth   Tre turni. 70,4%. In specifica. Meno vapore per tonnellata.
+01:18   Tom   E la chiusura?
+01:20   Ruth   Annullata. Di’ a tua figlia che ci vediamo lunedì.
+01:23   Tom   Lo facevamo già molto prima di chiamarla IA.
+01:27   Elena   Adattare correlazioni ai dati? Già al primo corso di progettazione.
+01:31   Tom   Stessa idea. Con l’IA industriale possiamo ottimizzare l’intero processo.
+01:37   Elena   Spetta sempre all’ingegnere di processo fare domande e decidere in sicurezza.
+01:41   Con l’IA industriale gli ingegneri individuano prima i problemi, proteggono le persone e riducono gli sprechi.
+01:47   Lo stabilimento e la squadra sono di fantasia. L’analisi degli ingegneri si basa su due studi.

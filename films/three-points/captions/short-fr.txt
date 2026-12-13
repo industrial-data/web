@@ -1,0 +1,40 @@
+Trois points · Court métrage
+
+00:00   Elena   Tom, le rendement a chuté de trois points.
+00:03   Tom   Le labo a vérifié ?
+00:04   Elena   Deux fois.
+00:05   Ruth   Sans 70 % d’ici vendredi, on ferme l’usine.
+00:10   Tom   Ma fille commence ici lundi comme apprentie.
+00:13   Elena   Alors, au travail.
+00:15   Tom   23 capteurs. Par où commencer ?
+00:17   Elena   Une régression linéaire.
+00:19   Tom   On rate le pic. Le débit aide, puis il nuit.
+00:22   Elena   C’est non linéaire. Essayons l’IA.
+00:24   Tom   Quel type d’IA ?
+00:25   Elena   L’apprentissage automatique. Une forêt aléatoire repère vite ces tendances.
+00:29   Tom   Il les classe tous. Où s’arrêter ?
+00:32   Elena   Ajoute un capteur.
+00:34   Tom   Elena, il est deux heures du matin.
+00:35   Elena   Inventes-en un. Du bruit aléatoire.
+00:38   Tom   Relance. Qui dépasse le bruit ?
+00:40   Elena   Température et débit en tête.
+00:42   Tom   Bien. Comment expliquer 400 arbres à l’équipe ?
+00:46   Elena   Montre-en un.
+00:47   Tom   Température basse, débit moyen. Voilà le bon réglage.
+00:50   Elena   Attends. Même branche, mesures presque identiques. Trois points d’écart.
+00:55   Tom   La colonne était bien en régime stable ?
+00:57   Elena   Regarde la pression. Elle a chuté de 8 % sur le mauvais essai.
+01:01   Tom   Ajoute l’amplitude de cette variation au réseau de neurones.
+01:04   Elena   Sur le test, l’erreur baisse d’un tiers.
+01:06   Elena   Rendement prévu, 70,7 %.
+01:09   Ruth   Tu jouerais l’usine là-dessus ?
+01:11   Elena   Non. Juste un essai.
+01:14   Ruth   Trois équipes. 70,4 %. Conforme. Moins de vapeur par tonne.
+01:18   Tom   Et la fermeture ?
+01:20   Ruth   Annulée. Dis à ta fille que je la vois lundi.
+01:23   Tom   On faisait déjà ça bien avant de parler d’IA.
+01:27   Elena   Ajuster des corrélations aux données ? Dès le premier cours de conception.
+01:31   Tom   Même principe. Avec l’IA industrielle, on peut optimiser tout le procédé.
+01:37   Elena   C’est toujours à l’ingénieur procédés de poser les questions et de décider en toute sécurité.
+01:41   L’IA industrielle aide les ingénieurs à repérer les problèmes plus vite, à protéger le personnel et à réduire le gaspillage.
+01:47   L’usine et son équipe sont fictives. L’analyse des ingénieurs s’appuie sur deux études.

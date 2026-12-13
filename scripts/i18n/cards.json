@@ -1,0 +1,75 @@
+{
+  "short": [
+    [
+      101.62,
+      107.38,
+      "Industrial AI helps engineers trace problems faster, protect people and reduce waste."
+    ],
+    [
+      107.9,
+      114.3,
+      "The plant and its crew are fictional. The engineers’ analysis draws on two studies."
+    ]
+  ],
+  "three-points": [
+    [
+      271.5,
+      276.62,
+      "Industrial AI helps engineers trace problems faster, protect people and reduce waste."
+    ],
+    [
+      276.66,
+      279.9,
+      "The plant and its crew are fictional. The engineers’ analysis draws on two studies."
+    ]
+  ],
+  "ten-high": [
+    [
+      340.32,
+      343.48,
+      "AI can identify a correlation. Is it a cause or a consequence?"
+    ],
+    [
+      343.52,
+      346.7,
+      "Engineers use physical principles to decide what is safe to test."
+    ],
+    [
+      346.76,
+      349.47,
+      "Reducing waste saves money and protects the environment."
+    ],
+    [
+      349.72,
+      354.6,
+      "A dramatization. The crew, the hold and the trial decision are fictional."
+    ],
+    [
+      354.72,
+      359.82,
+      "The assay results and sensor histories come from 71 recorded dryer batches."
+    ],
+    [
+      360.5,
+      365.5,
+      "The dryer cutaway and controller example are illustrative."
+    ]
+  ],
+  "the-fourth-point": [
+    [
+      367.8,
+      374.93,
+      "The paper starts with nine points. The three-point fit and fourth trial are a new illustration."
+    ],
+    [
+      375.35,
+      381.8,
+      "The coating project and pilot trials are fictional. Scores use the Rosenbrock benchmark."
+    ],
+    [
+      384.7,
+      391.7,
+      "The dialogue and narration use synthetic Kokoro voices. The original film graphics are in English."
+    ]
+  ]
+}

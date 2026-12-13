@@ -1,0 +1,98 @@
+Dez seguidos · Filme completo
+
+00:01   Maya   Pai, pode soltar meu crachá.
+00:04   Tom   Semana passada achei que nem ia usá-lo.
+00:07   Maya   Primeira regra de aprendiz?
+00:10   Tom   Se algo parecer errado, diga em voz alta.
+00:14   Ruth   Tom, é a Ruth. Venha com a Elena à sala de controle.
+00:17   Tom   O que foi?
+00:19   Ruth   De novo solvente alto na saída do secador.
+00:23   Tom   Quantos já são?
+00:25   Ruth   Dez seguidos.
+00:32   Elena   Lote 71. Restam 5,28% de solvente nos sólidos.
+00:37   Ruth   Tem um caminhão lá fora. Se sair vazio, perdemos o pedido.
+00:41   Tom   Sem aprovação do laboratório, sai vazio.
+00:45   Ruth   Certo. A próxima carga espera. Aquecemos todos os lotes por mais tempo?
+00:50   Elena   É muito vapor, Ruth. Vamos verificar.
+00:54   Tom   Maya, fez a integração?
+00:56   Maya   Sim, posso acompanhar.
+00:58   Elena   Sente aqui. Me ajude com o tempo.
+01:02   Elena   Carregamos a torta úmida. O agitador desfaz os grumos.
+01:05   Tom   O solvente evapora. Condensamos e coletamos nesse tanque.
+01:09   Elena   Aquecemos até a meta, resfriamos e descarregamos.
+01:13   Maya   O laboratório mede o que restou?
+01:15   Elena   Um por lote. 71 resultados.
+01:18   Tom   E dez sinais medidos a cada minuto. Sobreponha as curvas de temperatura.
+01:24   Maya   Quanto dura um lote?
+01:26   Tom   O 12 levou uma hora e 38. O 34, três horas e 20.
+01:32   Maya   Espere. Pare aos 70 minutos.
+01:35   Maya   Esse esfria. Aquele aquece.
+01:38   Tom   O 34 ainda desfaz os grumos.
+01:41   Maya   Por que comparar nesse instante?
+01:44   Elena   Nenhum. Mostre o início do aquecimento de cada lote.
+01:48   Tom   Aqui. E o início do resfriamento.
+01:50   Elena   Alinhe as transições. Dê a cada fase a mesma largura.
+01:55   Maya   Agora a metade do aquecimento coincide em todos os lotes.
+01:59   Tom   Guarde os tempos reais também. Um atraso pode dar uma pista.
+02:03   Elena   Voltemos às medições originais. Pegue cada sinal, fase por fase.
+02:08   Tom   Média, mínimo, máximo, desvio padrão.
+02:12   Elena   E a dispersão em relação à média. Cinco valores.
+02:15   Maya   Dez sinais, três fases. 150 colunas?
+02:20   Elena   E só 71 linhas. Uma por lote, com o resultado da análise.
+02:25   Tom   Rode uma floresta aleatória. Que colunas ajudam a prever o solvente?
+02:30   Maya   Todas têm nota. Onde parar?
+02:34   Tom   Lembra daquele sensor péssimo da coluna?
+02:37   Elena   O que inventamos?
+02:39   Tom   Só ruído. O pior da fábrica.
+02:42   Maya   Você guardou?
+02:44   Elena   É útil. Calcule as mesmas cinco estatísticas para números aleatórios em cada fase.
+02:49   Tom   Rode de novo. Que importância a floresta dá a eles por acaso?
+02:54   Maya   Procure bem acima do melhor sinal falso.
+02:58   Elena   Ali. O torque do agitador.
+03:00   Tom   O esforço do motor para girar o eixo.
+03:03   Elena   No aquecimento se destaca a variação do torque em relação à média.
+03:08   Tom   Antes, ao desfazer os grumos, é o torque médio.
+03:13   Maya   Podemos ver as curvas por cor, conforme a análise?
+03:17   Elena   Veja o 34 e o 69. O lote com mais solvente exige mais torque nas duas fases.
+03:23   Tom   Mostre os 71.
+03:25   Maya   Há muita sobreposição.
+03:28   Elena   Sim. No aquecimento, o torque médio sozinho diz muito pouco.
+03:33   Ruth   O motorista quer uma resposta. É o agitador?
+03:38   Tom   O torque sempre aparece. Acho que devemos mudar a rotação.
+03:42   Maya   Pai?
+03:44   Tom   Fale.
+03:46   Maya   E se o motor se esforça mais porque a torta chegou mais úmida?
+03:51   Tom   Quanto solvente entrou?
+03:53   Elena   Sabemos o peso, mas não o teor.
+03:57   Tom   Ela tem razão. Pode ser um sintoma.
+04:00   Elena   Pense no controle de temperatura. Se a torta esfria, o controlador pede mais calor.
+04:06   Maya   No registro, veria mais calor quando a torta está mais fria.
+04:10   Tom   Isso. Com realimentação, a resposta pode parecer a causa.
+04:14   Elena   E a cada ciclo a receita muda vários parâmetros ao mesmo tempo.
+04:18   Maya   A IA acha a correlação, mas não diz o que causa o quê.
+04:23   Elena   Voltemos à física. O que determina a carga no eixo?
+04:27   Tom   Da resistência da torta às pás. E evaporar o solvente extra exige energia.
+04:33   Elena   Verifique a carga antes de mexer no motor.
+04:36   Elena   Ruth, retenha o produto. Sem mudar a rotação nem aumentar o calor de todos os lotes.
+04:43   Ruth   Vou avisar o motorista.
+04:47   Ruth   E o próximo turno?
+04:50   Elena   O torque pode dar um alerta antecipado. Mostre a curva no painel do turno.
+04:54   Tom   Com os operadores, verifiquem o acionamento e a torta de entrada. A liberação fica com o laboratório.
+05:01   Elena   Um teste supervisionado dentro dos limites aprovados. Medir solvente, vapor e resíduos por tonelada.
+05:08   Ruth   Aprovado. Maya, anote a pergunta para o próximo turno.
+05:12   Maya   Achei que íamos salvar o pedido.
+05:15   Tom   Eu também.
+05:17   Tom   Sabe o que um engenheiro de processos poupa por turno?
+05:21   Maya   Gasto com vapor?
+05:23   Tom   Também. Pense no combustível que não queimamos.
+05:26   Elena   E o material que não jogamos fora. É a maior economia.
+05:31   Maya   Pai, anotei a primeira regra.
+05:34   Tom   Fez melhor que isso.
+05:36   Tom   Você a usou.
+05:40   A IA pode identificar uma correlação. É causa ou consequência?
+05:43   Os engenheiros usam as leis da física para decidir o que é seguro testar.
+05:46   Reduzir o desperdício economiza dinheiro e protege o meio ambiente.
+05:49   A equipe, a retenção da carga e a decisão de fazer o teste foram criadas para o filme.
+05:54   Os resultados das análises e as leituras dos sensores vêm de 71 lotes processados no secador.
+06:00   A vista em corte do secador e o exemplo de controle são ilustrativos.
+https://IndustrialData.org/films/ten-high/

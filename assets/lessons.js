@@ -8,7 +8,8 @@ document.querySelectorAll('[data-check]').forEach(check => {
     const reply = document.documentElement.lang === 'es'
       ? (correct ? 'Correcto. ' : 'Revisa tu respuesta. ')
       : correct ? 'Correct. ' : 'Reconsider that choice. ';
-    feedback.textContent = reply + feedback.dataset.explanation;
+    const result = window.SiteLanguage ? window.SiteLanguage.label(reply.trim())+' ' : reply;
+    feedback.textContent = result + feedback.dataset.explanation;
   });
   check.hidden = false;
 });

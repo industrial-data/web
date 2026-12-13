@@ -1,0 +1,74 @@
+Trois points · Film complet
+
+00:01   Elena   Tom ? C’est Elena. Je suis à la colonne.
+00:04   Tom   Le labo a appelé ?
+00:06   Elena   Deux analyses.
+00:08   Tom   Alors ?
+00:09   Elena   67,14.
+00:11   Tom   Trois points de moins.
+00:14   Elena   Je sais.
+00:20   Ruth   Elena, Tom, fermez la porte.
+00:23   Ruth   Après une semaine de fortes variations, le rendement s’est stabilisé.
+00:27   Elena   Bien trop bas.
+00:29   Ruth   Il faut 70 % pour couvrir les frais. En dessous, l’usine ferme.
+00:35   Tom   Décision quand ?
+00:37   Ruth   Vendredi. Je peux obtenir un essai.
+00:40   Tom   Ma fille commence ici lundi comme apprentie.
+00:44   Elena   Alors, au travail.
+00:47   Tom   Composition de la charge, vapeur, reflux… Par où commencer ?
+00:52   Elena   Dans les archives de l’usine. Relions chaque analyse aux conditions de la colonne ce jour-là.
+00:58   Tom   253 échantillons. 23 signaux.
+01:02   Elena   Commençons par une régression linéaire.
+01:06   Tom   La droite est presque plate. Le rendement varie de plusieurs points.
+01:11   Elena   Regarde le débit. Jusqu’ici, l’augmenter aide. Au-delà, c’est l’inverse.
+01:16   Tom   Avec une seule pente, les deux effets s’annulent.
+01:20   Elena   Voilà. C’est non linéaire. Et si on cherchait ces combinaisons avec l’IA ?
+01:26   Tom   Quel type d’IA ?
+01:27   Elena   L’apprentissage automatique. Une méthode appelée forêt aléatoire.
+01:32   Elena   Elle construit des centaines de petits arbres de décision, chacun sur un échantillon différent.
+01:38   Tom   On peut détecter des droites, des courbes, même des effets qui dépendent d’un autre capteur ?
+01:44   Elena   Oui. Et très vite.
+01:47   Tom   Chaque signal a une note. Où placer la limite ?
+01:51   Elena   Ajoute un capteur.
+01:52   Tom   Elena, il est deux heures du matin.
+01:55   Elena   Invente-le.
+01:56   Elena   Une colonne de nombres aléatoires. Elle ne nous dit rien sur l’usine.
+02:01   Tom   Relance la forêt. Qui dépasse le bruit ?
+02:05   Elena   Température et débit. Loin devant.
+02:09   Tom   Bien. Comment expliquer 400 arbres à l’équipe ?
+02:13   Elena   Montre-en un.
+02:15   Elena   Un arbre simple nous oriente. D’abord, séparons les données selon la température.
+02:20   Tom   Sous 66,5 degrés, le débit moyen l’emporte.
+02:24   Elena   70,65 % en moyenne.
+02:28   Tom   C’est la bonne zone. J’appelle l’équipe.
+02:31   Elena   Tom, attends.
+02:34   Elena   Ces deux échantillons suivent la même branche.
+02:37   Tom   Un demi-degré d’écart. Débits quasi identiques.
+02:40   Elena   Et trois points d’écart.
+02:43   Tom   On a supposé la colonne en régime permanent pour chaque prélèvement.
+02:48   Tom   Que se passait-il juste avant le prélèvement ?
+02:51   Elena   Affiche la pression passée.
+02:54   Elena   Là. Sur le bon essai, elle bouge à peine. Sur l’autre, elle chute de 8 %.
+03:00   Tom   La mesure seule ne suffit pas. C’est l’amplitude du changement qui compte.
+03:04   Elena   Ajoutons l’amplitude, dans les deux sens. Ajustons un petit réseau de neurones.
+03:10   Tom   Compare avec le même réseau limité à la température et au débit.
+03:14   Elena   J’ai réservé les 76 derniers échantillons pour le test.
+03:20   Tom   L’erreur baisse de plus d’un tiers.
+03:23   Elena   À pression stable, le modèle prévoit ici un rendement de 70,7 %.
+03:28   Ruth   Tu jouerais l’usine là-dessus ?
+03:31   Elena   Non. Juste un essai.
+03:34   Tom   Vérifions d’abord les variations de pression avec les opérateurs. Respectons les limites autorisées.
+03:40   Elena   Suivons la pureté, la charge et la vapeur. Pas question de gaspiller de l’énergie.
+03:47   Ruth   Essai approuvé.
+03:52   Tom   Elena ? C’est le labo.
+03:55   Elena   Vas-y.
+03:57   Ruth   Trois équipes de suite. Rendement moyen, 70,4 %.
+04:01   Ruth   Pureté conforme. Moins de charge et de vapeur par tonne.
+04:05   Tom   Et la fermeture ?
+04:08   Ruth   Annulée. Dis à ta fille que je la vois lundi.
+04:13   Tom   On faisait déjà ça bien avant de parler d’IA.
+04:17   Elena   Ajuster des corrélations aux données ? Dès le premier cours de conception.
+04:22   Tom   On peut maintenant chercher ces relations dans toute l’usine.
+04:26   Elena   C’est toujours à l’ingénieur procédés de poser les questions et de décider en toute sécurité.
+04:31   L’IA industrielle aide les ingénieurs à repérer les problèmes plus vite, à protéger le personnel et à réduire le gaspillage.
+04:36   L’usine et son équipe sont fictives. L’analyse des ingénieurs s’appuie sur deux études.

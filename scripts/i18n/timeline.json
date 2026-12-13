@@ -1,0 +1,2218 @@
+{
+  "short": [
+    [
+      0.23,
+      3.236,
+      "E",
+      "Tom, our distillation yield just dropped three points."
+    ],
+    [
+      3.446,
+      4.606,
+      "T",
+      "Did the lab check it?"
+    ],
+    [
+      4.736,
+      5.389,
+      "E",
+      "Twice."
+    ],
+    [
+      5.819,
+      9.701,
+      "M",
+      "If we can’t hold seventy percent by Friday, they shut this plant down."
+    ],
+    [
+      10.191,
+      12.837,
+      "T",
+      "My daughter starts her apprenticeship here on Monday."
+    ],
+    [
+      13.327,
+      14.756,
+      "E",
+      "Then we’d better get to work."
+    ],
+    [
+      15.126,
+      17.421,
+      "T",
+      "Twenty-three sensors. Where do we start?"
+    ],
+    [
+      17.611,
+      18.928,
+      "E",
+      "Try a linear regression."
+    ],
+    [
+      19.208,
+      22.13,
+      "T",
+      "It misses the peak. More flow helps, then it hurts."
+    ],
+    [
+      22.34,
+      24.361,
+      "E",
+      "It’s nonlinear. Let’s try AI."
+    ],
+    [
+      24.541,
+      25.758,
+      "T",
+      "What kind of AI?"
+    ],
+    [
+      25.988,
+      29.784,
+      "E",
+      "Machine learning. A random forest can spot those patterns fast."
+    ],
+    [
+      30.014,
+      32.579,
+      "T",
+      "But it ranked every sensor. Where do we stop?"
+    ],
+    [
+      32.719,
+      33.99,
+      "E",
+      "Add one more sensor."
+    ],
+    [
+      34.15,
+      35.858,
+      "T",
+      "Elena, it’s two in the morning."
+    ],
+    [
+      36.038,
+      38.0,
+      "E",
+      "Make one up. Just random noise."
+    ],
+    [
+      38.2,
+      40.312,
+      "T",
+      "Run it again. What beats the noise?"
+    ],
+    [
+      40.532,
+      42.303,
+      "E",
+      "Temperature and flow lead the pack."
+    ],
+    [
+      42.463,
+      46.09,
+      "T",
+      "Great. How do I explain four hundred trees to the shift crew?"
+    ],
+    [
+      46.32,
+      47.248,
+      "E",
+      "Give them one."
+    ],
+    [
+      47.528,
+      50.595,
+      "T",
+      "Lower temperature, middle flow. There’s our sweet spot."
+    ],
+    [
+      50.815,
+      54.843,
+      "E",
+      "Wait. Same branch, nearly identical readings. Three points apart."
+    ],
+    [
+      55.143,
+      57.33,
+      "T",
+      "Are we sure the column was at steady state?"
+    ],
+    [
+      57.58,
+      60.802,
+      "E",
+      "Look at the pressure. On the bad run, it dropped eight percent."
+    ],
+    [
+      61.042,
+      63.79,
+      "T",
+      "Add the size of that change to the neural network."
+    ],
+    [
+      64.05,
+      66.524,
+      "E",
+      "On the test data, the error fell by a third."
+    ],
+    [
+      66.744,
+      69.411,
+      "E",
+      "Predicted yield, seventy point seven percent."
+    ],
+    [
+      69.701,
+      71.77,
+      "M",
+      "Would you stake the plant on that number?"
+    ],
+    [
+      72.02,
+      74.068,
+      "E",
+      "No. I’d stake one trial on it."
+    ],
+    [
+      74.658,
+      78.541,
+      "M",
+      "Three shifts. Seventy point four percent. On spec. Less steam per tonne."
+    ],
+    [
+      78.921,
+      80.05,
+      "T",
+      "And the shutdown?"
+    ],
+    [
+      80.7,
+      83.238,
+      "M",
+      "Cancelled. Tell your daughter I’ll see her Monday."
+    ],
+    [
+      83.938,
+      87.608,
+      "T",
+      "You know, we were doing this long before anyone called it AI."
+    ],
+    [
+      87.798,
+      91.744,
+      "E",
+      "Fitting correlations to data? We did that in our first design course."
+    ],
+    [
+      91.954,
+      97.199,
+      "T",
+      "Same idea. Now we can use industrial AI to optimize the whole process."
+    ],
+    [
+      97.419,
+      101.483,
+      "E",
+      "And it’s always up to the process engineer to ask questions and make safe decisions."
+    ]
+  ],
+  "three-points": [
+    [
+      1.5,
+      3.932,
+      "E",
+      "Tom? It’s Elena. I’m up at the column."
+    ],
+    [
+      4.932,
+      6.043,
+      "T",
+      "Did the lab call?"
+    ],
+    [
+      6.503,
+      7.612,
+      "E",
+      "They ran it twice."
+    ],
+    [
+      8.162,
+      8.759,
+      "T",
+      "And?"
+    ],
+    [
+      9.61,
+      11.231,
+      "E",
+      "Sixty-seven point one four."
+    ],
+    [
+      11.991,
+      13.378,
+      "T",
+      "That’s three points down."
+    ],
+    [
+      14.478,
+      15.189,
+      "E",
+      "I know."
+    ],
+    [
+      20.088,
+      22.285,
+      "M",
+      "Elena. Tom. Shut the door, please."
+    ],
+    [
+      23.186,
+      26.685,
+      "M",
+      "For a week, the yield was all over the place. Now it’s settled."
+    ],
+    [
+      27.324,
+      28.821,
+      "E",
+      "At a level we can’t afford."
+    ],
+    [
+      29.471,
+      34.676,
+      "M",
+      "We need seventy percent to cover our costs. If we can’t hold that, they’re shutting this plant down."
+    ],
+    [
+      35.496,
+      36.796,
+      "T",
+      "When do they decide?"
+    ],
+    [
+      37.317,
+      39.386,
+      "M",
+      "Friday. I can get you one trial."
+    ],
+    [
+      40.586,
+      43.231,
+      "T",
+      "My daughter starts her apprenticeship here on Monday."
+    ],
+    [
+      44.411,
+      45.84,
+      "E",
+      "Then we’d better get to work."
+    ],
+    [
+      47.841,
+      51.617,
+      "T",
+      "Feed composition, steam, reflux. Where would you even start?"
+    ],
+    [
+      52.137,
+      57.3,
+      "E",
+      "The plant historian. Let’s match every lab result to what the column was doing that day."
+    ],
+    [
+      58.229,
+      61.834,
+      "T",
+      "Two hundred and fifty-three samples. Twenty-three signals."
+    ],
+    [
+      62.535,
+      64.967,
+      "E",
+      "Let’s start simple. Fit a linear regression."
+    ],
+    [
+      66.727,
+      71.335,
+      "T",
+      "That line barely moves. The yield’s going up and down by several points."
+    ],
+    [
+      71.935,
+      75.924,
+      "E",
+      "Look at the flow. Up to here, more flow helps. Past here, it hurts."
+    ],
+    [
+      76.644,
+      79.609,
+      "T",
+      "So a single slope averages the two effects away."
+    ],
+    [
+      80.209,
+      85.308,
+      "E",
+      "Exactly. It’s nonlinear. What if we used AI to look for combinations like that?"
+    ],
+    [
+      86.108,
+      87.324,
+      "T",
+      "What kind of AI?"
+    ],
+    [
+      88.021,
+      92.138,
+      "E",
+      "Machine learning. There’s a data science method called a random forest."
+    ],
+    [
+      92.689,
+      97.852,
+      "E",
+      "It builds hundreds of little decision trees. Each one looks at a different sample of our data."
+    ],
+    [
+      98.401,
+      103.692,
+      "T",
+      "So we can screen for straight lines, curves, even effects that depend on another sensor?"
+    ],
+    [
+      104.092,
+      105.735,
+      "E",
+      "Right. And we can do it fast."
+    ],
+    [
+      107.135,
+      110.356,
+      "T",
+      "Every single signal got a score. Where do we stop?"
+    ],
+    [
+      111.106,
+      112.378,
+      "E",
+      "Add one more sensor."
+    ],
+    [
+      112.858,
+      114.565,
+      "T",
+      "Elena, it’s two in the morning."
+    ],
+    [
+      115.135,
+      116.027,
+      "E",
+      "Make one up."
+    ],
+    [
+      116.927,
+      121.364,
+      "E",
+      "Just a column of random numbers. We know it can’t tell us anything about the plant."
+    ],
+    [
+      121.764,
+      124.687,
+      "T",
+      "Run the forest again. See what beats the noise."
+    ],
+    [
+      125.967,
+      128.74,
+      "E",
+      "Temperature and flow. Look how far ahead they are."
+    ],
+    [
+      129.19,
+      132.817,
+      "T",
+      "Great. How do I explain four hundred trees to the shift crew?"
+    ],
+    [
+      133.367,
+      134.296,
+      "E",
+      "Give them one."
+    ],
+    [
+      135.096,
+      139.704,
+      "E",
+      "A simpler tree shows us where to look. First, split the data by temperature."
+    ],
+    [
+      140.154,
+      144.165,
+      "T",
+      "Below sixty-six and a half degrees, the middle flow range wins."
+    ],
+    [
+      144.894,
+      147.475,
+      "E",
+      "Seventy point six five percent, on average."
+    ],
+    [
+      148.096,
+      150.632,
+      "T",
+      "There’s our sweet spot. I’ll call the crew."
+    ],
+    [
+      151.682,
+      152.764,
+      "E",
+      "Tom. Wait."
+    ],
+    [
+      154.264,
+      156.547,
+      "E",
+      "These two samples went down the same branch."
+    ],
+    [
+      157.096,
+      160.147,
+      "T",
+      "Half a degree apart. Flow’s almost identical."
+    ],
+    [
+      160.547,
+      161.976,
+      "E",
+      "And there’s our three-point gap."
+    ],
+    [
+      163.256,
+      167.48,
+      "T",
+      "We’ve been treating every sample as if the column was at steady state."
+    ],
+    [
+      168.15,
+      171.35,
+      "T",
+      "What was happening just before the lab took those samples?"
+    ],
+    [
+      171.99,
+      173.44,
+      "E",
+      "Pull up the pressure history."
+    ],
+    [
+      174.44,
+      179.197,
+      "E",
+      "There. On the good run, it barely moved. On the other one, it dropped eight percent."
+    ],
+    [
+      180.118,
+      184.598,
+      "T",
+      "So the reading alone misses the part that matters. How much did it change?"
+    ],
+    [
+      184.928,
+      189.813,
+      "E",
+      "Let’s add the size of that change, up or down. Then fit a small neural network."
+    ],
+    [
+      190.563,
+      194.531,
+      "T",
+      "Compare it with the same network using just temperature and flow."
+    ],
+    [
+      195.021,
+      199.16,
+      "E",
+      "I’ve kept the last seventy-six samples out of training. Let’s try those."
+    ],
+    [
+      200.79,
+      202.817,
+      "T",
+      "The error dropped by more than a third."
+    ],
+    [
+      203.496,
+      208.04,
+      "E",
+      "With pressure steady, the model predicts seventy point seven percent in this window."
+    ],
+    [
+      208.71,
+      210.779,
+      "M",
+      "Would you stake the plant on that number?"
+    ],
+    [
+      211.6,
+      213.648,
+      "E",
+      "No. I’d stake one trial on it."
+    ],
+    [
+      214.518,
+      220.107,
+      "T",
+      "First we check the pressure swings with the operators. We stay inside the approved limits."
+    ],
+    [
+      220.557,
+      225.421,
+      "E",
+      "And we track purity, feed and steam. If we waste more energy, we’ve missed the point."
+    ],
+    [
+      227.421,
+      228.914,
+      "M",
+      "The trial’s approved."
+    ],
+    [
+      232.214,
+      234.006,
+      "T",
+      "Elena? The lab’s on the line."
+    ],
+    [
+      235.106,
+      235.913,
+      "E",
+      "Go ahead."
+    ],
+    [
+      237.314,
+      241.175,
+      "M",
+      "Three shifts in a row. Average yield, seventy point four percent."
+    ],
+    [
+      241.805,
+      244.856,
+      "M",
+      "Purity’s on spec. Less feed and less steam per tonne."
+    ],
+    [
+      245.956,
+      247.085,
+      "T",
+      "And the shutdown?"
+    ],
+    [
+      248.884,
+      251.423,
+      "M",
+      "Cancelled. Tell your daughter I’ll see her Monday."
+    ],
+    [
+      253.773,
+      257.442,
+      "T",
+      "You know, we were doing this long before anyone called it AI."
+    ],
+    [
+      258.025,
+      261.972,
+      "E",
+      "Fitting correlations to data? We did that in our first design course."
+    ],
+    [
+      262.392,
+      266.147,
+      "T",
+      "Now we can look for those relationships across a whole plant."
+    ],
+    [
+      266.776,
+      270.84,
+      "E",
+      "And it’s always up to the process engineer to ask questions and make safe decisions."
+    ]
+  ],
+  "ten-high": [
+    [
+      1.8,
+      4.022,
+      "A",
+      "Dad. You can let go of my pass now."
+    ],
+    [
+      4.782,
+      7.278,
+      "T",
+      "Last week I didn’t think you’d get to use it."
+    ],
+    [
+      7.998,
+      9.978,
+      "A",
+      "First rule of the apprenticeship?"
+    ],
+    [
+      10.608,
+      13.062,
+      "T",
+      "If something looks wrong, you say it out loud."
+    ],
+    [
+      14.092,
+      17.484,
+      "M",
+      "Tom, it’s Ruth. I need you and Elena in the control room."
+    ],
+    [
+      18.034,
+      18.972,
+      "T",
+      "What’s wrong?"
+    ],
+    [
+      19.652,
+      22.746,
+      "M",
+      "The dryer’s just given us another high solvent result."
+    ],
+    [
+      23.356,
+      24.569,
+      "T",
+      "How many is that?"
+    ],
+    [
+      25.569,
+      26.913,
+      "M",
+      "Ten. In a row."
+    ],
+    [
+      32.833,
+      37.206,
+      "E",
+      "Batch seventy-one. Five point two eight percent solvent left in the solids."
+    ],
+    [
+      37.706,
+      41.183,
+      "M",
+      "There’s a truck at the gate. If it leaves empty, we lose the order."
+    ],
+    [
+      42.023,
+      44.583,
+      "T",
+      "And if the lab won’t clear it, it leaves empty."
+    ],
+    [
+      45.533,
+      49.885,
+      "M",
+      "Agreed. But the next load’s waiting. Do we give every batch more time on heat?"
+    ],
+    [
+      50.425,
+      53.049,
+      "E",
+      "That’s a lot of steam, Ruth. Let us look first."
+    ],
+    [
+      54.489,
+      55.769,
+      "T",
+      "Maya, induction done?"
+    ],
+    [
+      56.309,
+      58.15,
+      "A",
+      "Yes. They said I could sit in."
+    ],
+    [
+      58.63,
+      60.955,
+      "E",
+      "Pull up a chair. You can help me with the clock."
+    ],
+    [
+      62.055,
+      65.042,
+      "E",
+      "We load wet cake. The agitator breaks up the lumps."
+    ],
+    [
+      65.502,
+      69.342,
+      "T",
+      "Solvent evaporates. We condense it and collect it in that tank."
+    ],
+    [
+      69.762,
+      72.62,
+      "E",
+      "Then we heat the cake to its target, cool it and unload."
+    ],
+    [
+      73.19,
+      74.937,
+      "A",
+      "And the lab sees what’s left?"
+    ],
+    [
+      75.387,
+      78.096,
+      "E",
+      "One result per batch. Seventy-one results."
+    ],
+    [
+      78.686,
+      83.763,
+      "T",
+      "And ten signals recorded every minute. Put the temperatures on top of each other."
+    ],
+    [
+      84.913,
+      86.546,
+      "A",
+      "How long does a batch take?"
+    ],
+    [
+      86.996,
+      92.137,
+      "T",
+      "Twelve took an hour and thirty-eight minutes. Thirty-four took three hours and twenty."
+    ],
+    [
+      92.757,
+      94.841,
+      "A",
+      "Wait. Stop it at seventy minutes."
+    ],
+    [
+      95.961,
+      97.924,
+      "A",
+      "That one’s cooling. That one’s heating."
+    ],
+    [
+      98.454,
+      100.758,
+      "T",
+      "And thirty-four’s still breaking up the cake."
+    ],
+    [
+      101.448,
+      103.662,
+      "A",
+      "So what’s the point of comparing them there?"
+    ],
+    [
+      104.892,
+      107.858,
+      "E",
+      "There isn’t one. Show me where heating starts on each run."
+    ],
+    [
+      108.658,
+      110.428,
+      "T",
+      "Got it. And where cooling starts."
+    ],
+    [
+      110.928,
+      114.427,
+      "E",
+      "Line those switches up. Stretch each phase to the same width."
+    ],
+    [
+      115.147,
+      118.88,
+      "A",
+      "Now halfway through heating means halfway through heating for everyone."
+    ],
+    [
+      119.44,
+      122.726,
+      "T",
+      "Keep the real times too. A delay might be the clue."
+    ],
+    [
+      123.756,
+      128.044,
+      "E",
+      "Back to the original readings. Take every signal, one phase at a time."
+    ],
+    [
+      128.464,
+      131.578,
+      "T",
+      "Average. Minimum. Maximum. Standard deviation."
+    ],
+    [
+      132.058,
+      135.365,
+      "E",
+      "And the spread relative to the average. That’s five numbers."
+    ],
+    [
+      135.885,
+      139.692,
+      "A",
+      "For ten signals, in three phases. A hundred and fifty columns?"
+    ],
+    [
+      140.412,
+      144.743,
+      "E",
+      "And only seventy-one rows. One for each batch, next to its lab result."
+    ],
+    [
+      145.413,
+      149.999,
+      "T",
+      "Run a random forest. See which columns help the trees predict solvent."
+    ],
+    [
+      150.829,
+      153.439,
+      "A",
+      "They all get a score. How do you know where to stop?"
+    ],
+    [
+      154.199,
+      157.335,
+      "T",
+      "Remember that terrible sensor we used on the column?"
+    ],
+    [
+      157.995,
+      159.126,
+      "E",
+      "The one we made up?"
+    ],
+    [
+      159.566,
+      161.87,
+      "T",
+      "Pure noise. Worst sensor in the plant."
+    ],
+    [
+      162.47,
+      163.601,
+      "A",
+      "You kept it?"
+    ],
+    [
+      164.351,
+      168.959,
+      "E",
+      "It’s useful. Give random numbers the same five statistics in every phase."
+    ],
+    [
+      169.499,
+      173.851,
+      "T",
+      "Run it again. How much credit does the forest give them, just by chance?"
+    ],
+    [
+      174.541,
+      177.386,
+      "A",
+      "So look for something well above the best of the fakes."
+    ],
+    [
+      178.206,
+      179.721,
+      "E",
+      "There. Agitator torque."
+    ],
+    [
+      180.811,
+      183.158,
+      "T",
+      "How hard the motor has to twist the shaft."
+    ],
+    [
+      183.688,
+      188.381,
+      "E",
+      "During heating, it’s the variation in torque relative to its mean that stands out."
+    ],
+    [
+      188.941,
+      192.44,
+      "T",
+      "And earlier, while we’re breaking up the cake, it’s the average torque."
+    ],
+    [
+      193.05,
+      196.596,
+      "A",
+      "Can we see the actual curves? Colour them by what the lab found."
+    ],
+    [
+      197.616,
+      202.843,
+      "E",
+      "Look at thirty-four and sixty-nine. The higher solvent batch pulls harder in both phases."
+    ],
+    [
+      203.353,
+      204.761,
+      "T",
+      "Show all seventy-one."
+    ],
+    [
+      205.931,
+      207.581,
+      "A",
+      "There’s a lot of overlap."
+    ],
+    [
+      208.311,
+      212.599,
+      "E",
+      "Yes. And the average torque during heating alone tells us almost nothing."
+    ],
+    [
+      213.499,
+      217.083,
+      "M",
+      "The driver’s asking for a decision. Is it the agitator?"
+    ],
+    [
+      218.043,
+      221.456,
+      "T",
+      "The torque keeps coming up. I think we should change the speed."
+    ],
+    [
+      222.806,
+      223.689,
+      "A",
+      "Dad?"
+    ],
+    [
+      224.849,
+      225.638,
+      "T",
+      "Go on."
+    ],
+    [
+      226.538,
+      229.781,
+      "A",
+      "What if the motor’s working harder because the cake came in wetter?"
+    ],
+    [
+      231.431,
+      233.372,
+      "T",
+      "Do we know how much solvent went in?"
+    ],
+    [
+      233.862,
+      236.209,
+      "E",
+      "We know the weight of the cake. We don’t know that."
+    ],
+    [
+      237.699,
+      239.939,
+      "T",
+      "She’s right. We could be looking at a symptom."
+    ],
+    [
+      240.749,
+      245.677,
+      "E",
+      "Think about a temperature controller. The cake cools, so the controller calls for more heat."
+    ],
+    [
+      246.167,
+      249.537,
+      "A",
+      "And in the log I’d see more heat going in when the cake’s colder."
+    ],
+    [
+      250.157,
+      253.826,
+      "T",
+      "Exactly. With feedback, the response can look like the cause."
+    ],
+    [
+      254.346,
+      257.823,
+      "E",
+      "And every cycle, the recipe changes several things together."
+    ],
+    [
+      258.383,
+      262.548,
+      "A",
+      "So the AI finds the correlation. It can’t tell us which way it goes."
+    ],
+    [
+      263.278,
+      266.84,
+      "E",
+      "That’s where we need first principles. What sets the load on the shaft?"
+    ],
+    [
+      267.3,
+      272.676,
+      "T",
+      "How the cake resists the paddles. And any extra solvent takes energy to evaporate."
+    ],
+    [
+      273.226,
+      275.722,
+      "E",
+      "So check what went in before we touch the drive."
+    ],
+    [
+      276.842,
+      281.877,
+      "E",
+      "Ruth, hold the product. No change to speed. No extra heat across the board."
+    ],
+    [
+      283.577,
+      285.028,
+      "M",
+      "I’ll tell the driver."
+    ],
+    [
+      287.758,
+      289.464,
+      "M",
+      "What do I tell the next shift?"
+    ],
+    [
+      290.084,
+      294.287,
+      "E",
+      "We’ve got a possible early warning. Put the torque trace on the shift display."
+    ],
+    [
+      294.757,
+      300.474,
+      "T",
+      "Check the drive and the incoming cake with the operators. Keep the lab in charge of release."
+    ],
+    [
+      301.054,
+      307.006,
+      "E",
+      "One supervised trial, inside the approved limits. Track solvent, steam and waste per tonne."
+    ],
+    [
+      308.046,
+      310.67,
+      "M",
+      "Approved. Maya, put your question in the handover."
+    ],
+    [
+      312.1,
+      314.272,
+      "A",
+      "I thought we were supposed to save the order."
+    ],
+    [
+      315.222,
+      316.229,
+      "T",
+      "So did I."
+    ],
+    [
+      317.279,
+      320.437,
+      "T",
+      "You know what a process engineer can save, every shift?"
+    ],
+    [
+      321.117,
+      322.53,
+      "A",
+      "Money on steam?"
+    ],
+    [
+      323.13,
+      326.159,
+      "T",
+      "That too. But think about the fuel we don’t have to burn."
+    ],
+    [
+      326.599,
+      330.29,
+      "E",
+      "And the material we don’t have to throw away. That’s the bigger saving."
+    ],
+    [
+      331.64,
+      333.593,
+      "A",
+      "Dad? I wrote down the first rule."
+    ],
+    [
+      334.483,
+      335.848,
+      "T",
+      "You did better than that."
+    ],
+    [
+      336.848,
+      337.872,
+      "T",
+      "You used it."
+    ]
+  ],
+  "the-fourth-point": [
+    [
+      1.8,
+      2.995,
+      "T",
+      "You’ll need this key."
+    ],
+    [
+      3.515,
+      4.603,
+      "L",
+      "Which cabinet?"
+    ],
+    [
+      5.103,
+      6.063,
+      "T",
+      "All of them."
+    ],
+    [
+      6.943,
+      11.828,
+      "L",
+      "The AI can search every file we scanned, Tom. I can find anything in there."
+    ],
+    [
+      12.488,
+      14.664,
+      "T",
+      "Find me the page with the coffee stain."
+    ],
+    [
+      16.214,
+      19.158,
+      "M",
+      "Maya, the review’s been brought forward. Six o’clock."
+    ],
+    [
+      19.638,
+      20.598,
+      "A",
+      "Today?"
+    ],
+    [
+      21.258,
+      24.522,
+      "M",
+      "Today. If we miss it, the new coating goes to another site."
+    ],
+    [
+      25.152,
+      27.136,
+      "E",
+      "That was a year’s work for the pilot team."
+    ],
+    [
+      27.926,
+      30.55,
+      "M",
+      "I know. They’ve already asked me who we can transfer."
+    ],
+    [
+      35.43,
+      37.694,
+      "A",
+      "See that tank? Forty thousand litres."
+    ],
+    [
+      38.384,
+      41.712,
+      "A",
+      "One bad guess and we could be paying to dispose of the whole lot."
+    ],
+    [
+      42.192,
+      44.774,
+      "M",
+      "You’re leading operations, Maya. What do you need?"
+    ],
+    [
+      45.394,
+      47.887,
+      "A",
+      "The pilot rig. Keep the big tank empty."
+    ],
+    [
+      48.847,
+      52.409,
+      "M",
+      "You’ve got it. Leo, you’re taking over from Tom. Work with Elena."
+    ],
+    [
+      53.049,
+      54.543,
+      "T",
+      "I’m still here till six."
+    ],
+    [
+      54.983,
+      58.055,
+      "E",
+      "Then make yourself useful. How much material have we got?"
+    ],
+    [
+      58.835,
+      61.352,
+      "T",
+      "Enough for four small trials. That’s it."
+    ],
+    [
+      62.572,
+      64.812,
+      "L",
+      "Can we train something on the plant history?"
+    ],
+    [
+      65.322,
+      68.33,
+      "E",
+      "On the distillation column we had years of readings."
+    ],
+    [
+      68.73,
+      70.799,
+      "T",
+      "And seventy-one batches on the dryer."
+    ],
+    [
+      71.249,
+      73.404,
+      "A",
+      "How many times have we made this coating?"
+    ],
+    [
+      74.114,
+      74.924,
+      "L",
+      "Zero."
+    ],
+    [
+      75.924,
+      78.527,
+      "E",
+      "So we design the experiments. Here’s one way."
+    ],
+    [
+      78.977,
+      81.985,
+      "E",
+      "Across the page, flow. Up the page, temperature."
+    ],
+    [
+      82.495,
+      86.228,
+      "E",
+      "Pick the combinations in advance. Cover the edges and the middle."
+    ],
+    [
+      86.709,
+      88.97,
+      "L",
+      "Why visit the same spot more than once?"
+    ],
+    [
+      89.42,
+      92.961,
+      "E",
+      "To check how much the result varies. And look at these corners."
+    ],
+    [
+      93.491,
+      96.798,
+      "E",
+      "Does a little more heat help at low flow, but hurt at high flow?"
+    ],
+    [
+      97.268,
+      100.662,
+      "A",
+      "An interaction. And the middle tells us if the response bends."
+    ],
+    [
+      101.182,
+      103.657,
+      "E",
+      "Exactly. This plan takes sixteen runs."
+    ],
+    [
+      104.767,
+      105.919,
+      "T",
+      "We’re twelve short."
+    ],
+    [
+      107.239,
+      109.273,
+      "A",
+      "What if we leave the fourth square blank?"
+    ],
+    [
+      110.103,
+      111.532,
+      "L",
+      "You want to do it in three?"
+    ],
+    [
+      111.972,
+      114.836,
+      "A",
+      "I want to choose the fourth after we see the first three."
+    ],
+    [
+      115.666,
+      119.184,
+      "A",
+      "It’s called active learning. We start with three different set points."
+    ],
+    [
+      119.604,
+      123.715,
+      "A",
+      "Fit a rough map. Ask where to try next. Measure it, then draw the map again."
+    ],
+    [
+      124.375,
+      129.004,
+      "E",
+      "Good for finding a lead. I’d still want a wider study to understand the process."
+    ],
+    [
+      129.574,
+      132.801,
+      "A",
+      "Agreed. This is development. Production stays on hold."
+    ],
+    [
+      133.581,
+      137.527,
+      "M",
+      "The panel wants a score of point nine or better. You have until six."
+    ],
+    [
+      139.447,
+      141.367,
+      "L",
+      "First sample. Point six three."
+    ],
+    [
+      142.287,
+      143.848,
+      "E",
+      "Second. Point eight zero."
+    ],
+    [
+      144.768,
+      146.432,
+      "L",
+      "Third. Point six three again."
+    ],
+    [
+      147.652,
+      151.279,
+      "T",
+      "We’ve used three quarters of our material. We’re going backwards."
+    ],
+    [
+      152.129,
+      153.361,
+      "A",
+      "Show me the map."
+    ],
+    [
+      154.151,
+      157.516,
+      "A",
+      "Each pin is a measurement. The surface between them is a guess."
+    ],
+    [
+      158.136,
+      159.416,
+      "L",
+      "And the pale areas?"
+    ],
+    [
+      159.836,
+      162.328,
+      "A",
+      "That’s where the Gaussian process is least certain."
+    ],
+    [
+      162.988,
+      165.868,
+      "E",
+      "We could explore. Go somewhere we know very little about."
+    ],
+    [
+      166.358,
+      170.746,
+      "A",
+      "Or exploit what we’ve learned. Try to beat sample two, close to where we took it."
+    ],
+    [
+      171.446,
+      174.198,
+      "L",
+      "Hang on. How do we know it hasn’t just learned noise?"
+    ],
+    [
+      175.418,
+      177.184,
+      "T",
+      "We used to have a sensor for that."
+    ],
+    [
+      177.824,
+      179.04,
+      "E",
+      "Worst one in the plant."
+    ],
+    [
+      179.72,
+      183.859,
+      "T",
+      "We made it up. Random numbers, right alongside the real readings."
+    ],
+    [
+      184.389,
+      189.209,
+      "A",
+      "We gave it to a random forest. You can give a neural network that same extra input."
+    ],
+    [
+      189.679,
+      193.662,
+      "A",
+      "If its prediction swings when you change a made-up signal, that’s a warning."
+    ],
+    [
+      194.272,
+      198.24,
+      "L",
+      "But with so few readings, couldn’t the fake one look useful by accident?"
+    ],
+    [
+      198.67,
+      203.193,
+      "E",
+      "It can. Look at this study. Same sixteen runs, a thousand forest fits."
+    ],
+    [
+      203.643,
+      206.8,
+      "E",
+      "Fresh random numbers each time. Watch where they land."
+    ],
+    [
+      207.38,
+      210.516,
+      "L",
+      "Sixty times, noise actually beat the second factor."
+    ],
+    [
+      211.066,
+      215.37,
+      "A",
+      "And that’s with sixteen runs. With three, I wouldn’t rule either variable out."
+    ],
+    [
+      216.17,
+      218.474,
+      "L",
+      "How do you check that as the map fills in?"
+    ],
+    [
+      218.894,
+      223.651,
+      "A",
+      "The model learns a length scale for each input. Put them on comparable scales first."
+    ],
+    [
+      224.081,
+      227.729,
+      "E",
+      "A short length means the prediction can change fast in that direction."
+    ],
+    [
+      228.149,
+      233.035,
+      "A",
+      "Look at the dummy input in this longer simulation. Its length shoots up and stays there."
+    ],
+    [
+      233.565,
+      237.853,
+      "L",
+      "So we can move a long way along that axis and barely change the prediction."
+    ],
+    [
+      238.313,
+      244.137,
+      "E",
+      "Exactly. If a real setting behaves like that, we’d investigate before spending more trials on it."
+    ],
+    [
+      244.887,
+      247.063,
+      "T",
+      "How long did they spend getting that picture?"
+    ],
+    [
+      247.583,
+      251.998,
+      "A",
+      "They started with nine points. We’ve got three. We can rank a few moves, that’s all."
+    ],
+    [
+      253.138,
+      255.463,
+      "M",
+      "Ten minutes. Can I send them your forecast?"
+    ],
+    [
+      256.123,
+      257.617,
+      "L",
+      "Wait. I found that page."
+    ],
+    [
+      258.457,
+      262.041,
+      "L",
+      "The search picked up the old name for the coating. Cabinet four."
+    ],
+    [
+      262.591,
+      263.572,
+      "T",
+      "Coffee stain?"
+    ],
+    [
+      264.222,
+      267.358,
+      "L",
+      "Right through the word “measured.” I checked the signed copy."
+    ],
+    [
+      268.148,
+      271.604,
+      "L",
+      "They need a measured score by six. A forecast won’t count."
+    ],
+    [
+      272.504,
+      274.68,
+      "M",
+      "Then we use the last of it. Where?"
+    ],
+    [
+      275.58,
+      279.087,
+      "A",
+      "Three moves near sample two. The model likes this one best."
+    ],
+    [
+      279.547,
+      282.359,
+      "A",
+      "Same flow. Temperature up half a step on our scale."
+    ],
+    [
+      282.929,
+      287.11,
+      "E",
+      "I’ve checked the pilot limits with the operator. All three moves are inside."
+    ],
+    [
+      287.75,
+      290.694,
+      "L",
+      "It only predicts point eight one. That’s still short."
+    ],
+    [
+      291.904,
+      294.315,
+      "A",
+      "It was never going to tell us how this ends."
+    ],
+    [
+      295.135,
+      296.955,
+      "A",
+      "Elena, run the fourth point."
+    ],
+    [
+      300.915,
+      302.515,
+      "M",
+      "Maya? They’re on the line."
+    ],
+    [
+      303.995,
+      305.483,
+      "A",
+      "Give the lab a minute."
+    ],
+    [
+      308.343,
+      309.58,
+      "L",
+      "Point nine three."
+    ],
+    [
+      310.6,
+      311.725,
+      "E",
+      "Read it back to me."
+    ],
+    [
+      312.345,
+      315.374,
+      "L",
+      "Sample four. Point nine three. Lab confirmed."
+    ],
+    [
+      316.404,
+      318.687,
+      "M",
+      "We keep the project. I’ll call the team."
+    ],
+    [
+      319.587,
+      320.739,
+      "T",
+      "And the big tank?"
+    ],
+    [
+      321.329,
+      325.357,
+      "A",
+      "Still empty. First we repeat it. Then we check what happens on either side."
+    ],
+    [
+      325.887,
+      328.319,
+      "E",
+      "I’ll put the new result on the map for tomorrow."
+    ],
+    [
+      329.719,
+      331.148,
+      "L",
+      "Tom? I’ll take that key."
+    ],
+    [
+      332.328,
+      333.971,
+      "T",
+      "Thought you could find anything."
+    ],
+    [
+      334.781,
+      336.466,
+      "L",
+      "I can. I’d still like to check."
+    ],
+    [
+      338.756,
+      341.256,
+      "A",
+      "Thirty eight years. How does retirement feel?"
+    ],
+    [
+      342.316,
+      345.943,
+      "T",
+      "Funny. I thought I’d spend tonight wondering what I forgot to tell you."
+    ],
+    [
+      346.743,
+      347.732,
+      "A",
+      "And now?"
+    ],
+    [
+      348.682,
+      350.474,
+      "T",
+      "Now I’m thinking about the ferry."
+    ],
+    [
+      351.354,
+      355.386,
+      "T",
+      "Every night I’ve sat downstairs, by the door, so I could be first off."
+    ],
+    [
+      356.486,
+      358.551,
+      "A",
+      "Where are you going to sit tonight, Tom?"
+    ],
+    [
+      359.781,
+      360.655,
+      "T",
+      "Up top."
+    ],
+    [
+      362.045,
+      363.432,
+      "T",
+      "I’d like to see the river."
+    ]
+  ],
+  "batch": [
+    [
+      0.0,
+      5.0,
+      "N",
+      "Industrial Data Science for Batch Manufacturing Processes."
+    ],
+    [
+      5.0,
+      10.0,
+      "N",
+      "This chapter takes the review’s yield investigation into a dryer, where residual solvent matters."
+    ],
+    [
+      10.0,
+      15.0,
+      "N",
+      "Each dot is one finished batch. The lab measures how much solvent remains."
+    ],
+    [
+      15.0,
+      20.0,
+      "N",
+      "The engineer has many sensor readings, but only one solvent result per run."
+    ],
+    [
+      20.0,
+      25.0,
+      "N",
+      "These dryer runs differ in duration by forty-nine minutes."
+    ],
+    [
+      25.0,
+      30.0,
+      "N",
+      "At the same minute, one batch can be heating while another is cooling."
+    ],
+    [
+      30.0,
+      35.0,
+      "N",
+      "Use the recorded phase changes to line up cake break-up, heating and cooling."
+    ],
+    [
+      35.0,
+      40.0,
+      "N",
+      "Halfway through heating now means the same phase position in both runs."
+    ],
+    [
+      40.0,
+      45.0,
+      "N",
+      "Alignment makes shapes comparable, but a long heating phase can still matter."
+    ],
+    [
+      45.0,
+      50.0,
+      "N",
+      "Keep its duration as a separate variable when investigating residual solvent."
+    ],
+    [
+      50.0,
+      55.0,
+      "N",
+      "For each phase, calculate a sensor’s mean, spread or peak."
+    ],
+    [
+      55.0,
+      60.0,
+      "N",
+      "Pair those summaries with the solvent assay. Each row is one batch."
+    ],
+    [
+      60.0,
+      65.0,
+      "N",
+      "Train a random forest to explain residual solvent. Include a random noise tag."
+    ],
+    [
+      65.0,
+      70.0,
+      "N",
+      "Relative variation in agitator torque during heating leads the published ranking."
+    ],
+    [
+      70.0,
+      75.0,
+      "N",
+      "Plot heating torque variation against the solvent assay for each batch."
+    ],
+    [
+      75.0,
+      80.0,
+      "N",
+      "The spread matters. Inspect loading and agitation before changing the recipe."
+    ],
+    [
+      80.0,
+      85.0,
+      "N",
+      "We’ve investigated solvent content. Now we monitor batches for unusual behaviour."
+    ],
+    [
+      85.0,
+      90.0,
+      "N",
+      "Overlay aligned curves to see when heating or cooling begins to diverge."
+    ],
+    [
+      90.0,
+      95.0,
+      "N",
+      "Functional principal component analysis finds recurring shapes in those aligned curves."
+    ],
+    [
+      95.0,
+      100.0,
+      "N",
+      "One shape captures most tank-level variation. Dryer temperature takes more than one."
+    ],
+    [
+      100.0,
+      105.0,
+      "N",
+      "Tank level and temperature give batch thirty-four the largest combined score distance."
+    ],
+    [
+      105.0,
+      110.0,
+      "N",
+      "Inspect its curves, then check its measured solvent content of four point three percent."
+    ],
+    [
+      110.0,
+      115.0,
+      "N",
+      "Use the assay to diagnose solvent variation and aligned curves to spot unusual runs."
+    ],
+    [
+      115.0,
+      120.0,
+      "N",
+      "Read more in the chapter using the links below."
+    ]
+  ],
+  "noise": [
+    [
+      0.0,
+      10.0,
+      "N",
+      "All you need is noise — from feature selection to explainable industrial AI. What can a fake sensor tell an engineer?"
+    ],
+    [
+      10.0,
+      15.0,
+      "N",
+      "Add an independent random column beside the temperature and flow readings."
+    ],
+    [
+      15.0,
+      20.0,
+      "N",
+      "Fit a forest to constructed column yield. Both sensors outrank noise."
+    ],
+    [
+      20.0,
+      25.0,
+      "N",
+      "Shuffle yield across records. That breaks its link to the sensors."
+    ],
+    [
+      25.0,
+      30.0,
+      "N",
+      "Now noise outranks both. A ranking alone can send engineers chasing chance."
+    ],
+    [
+      30.0,
+      35.0,
+      "N",
+      "The full yield tree splits forty times. The twelfth split uses noise."
+    ],
+    [
+      35.0,
+      40.0,
+      "N",
+      "Stop just before it. The eleven remaining splits all use process measurements."
+    ],
+    [
+      40.0,
+      45.0,
+      "N",
+      "Both networks see three process signals and the same fake sensor."
+    ],
+    [
+      45.0,
+      50.0,
+      "N",
+      "Compare two hidden layers of five neurons with one layer of three."
+    ],
+    [
+      50.0,
+      55.0,
+      "N",
+      "Hold the sensors fixed. The larger network predicts lower yield as noise rises."
+    ],
+    [
+      55.0,
+      60.0,
+      "N",
+      "That slope reveals overfitting. The compact network barely responds to noise."
+    ],
+    [
+      60.0,
+      65.0,
+      "N",
+      "Moving on to monitoring, consider oil fraction and density in fifty-one samples."
+    ],
+    [
+      65.0,
+      70.0,
+      "N",
+      "Oil-rich samples tend to be less dense. Add an independent noise column."
+    ],
+    [
+      70.0,
+      75.0,
+      "N",
+      "The first principal component captures the link between oil fraction and density."
+    ],
+    [
+      75.0,
+      80.0,
+      "N",
+      "Noise dominates the second. Stop before it and keep one component here."
+    ],
+    [
+      80.0,
+      85.0,
+      "N",
+      "Lastly, for experimental design, where data are scarce, consider these sixteen trials."
+    ],
+    [
+      85.0,
+      90.0,
+      "N",
+      "With so little data, even an independent noise column can look important."
+    ],
+    [
+      90.0,
+      95.0,
+      "N",
+      "Keep the trials. Draw fresh noise and refit the forest a thousand times."
+    ],
+    [
+      95.0,
+      100.0,
+      "N",
+      "Factor two beats noise in ninety-four percent of fits. Factor one overlaps it."
+    ],
+    [
+      100.0,
+      105.0,
+      "N",
+      "This also applies to Bayesian optimization. Here we start with nine trials."
+    ],
+    [
+      105.0,
+      110.0,
+      "N",
+      "It tests the settings most likely to improve on the best response so far."
+    ],
+    [
+      110.0,
+      115.0,
+      "N",
+      "A long length scale means little effect. Consider fixing factors that behave like noise."
+    ],
+    [
+      115.0,
+      120.0,
+      "N",
+      "Read more in the paper using the links below."
+    ]
+  ],
+  "review": [
+    [
+      0.0,
+      10.0,
+      "N",
+      "Industrial data science – a review of machine learning applications for chemical and process industries. Which sensor readings explain changes in yield?"
+    ],
+    [
+      10.0,
+      15.0,
+      "N",
+      "Engineers have long fitted heat-transfer correlations and monitored control charts."
+    ],
+    [
+      15.0,
+      20.0,
+      "N",
+      "In active learning, the last result guides the next trial."
+    ],
+    [
+      20.0,
+      25.0,
+      "N",
+      "Each date pairs column readings with a constructed yield. Look at the variation."
+    ],
+    [
+      25.0,
+      30.0,
+      "N",
+      "Which of the plant’s hundreds of sensors best explain this yield variation?"
+    ],
+    [
+      30.0,
+      35.0,
+      "N",
+      "Each tree samples records and tries different sensors at each split."
+    ],
+    [
+      35.0,
+      40.0,
+      "N",
+      "Average the trees’ yield predictions. Rank sensors by their contributions across the forest."
+    ],
+    [
+      40.0,
+      45.0,
+      "N",
+      "Add an independent random signal. Its rank gives chance a reference level."
+    ],
+    [
+      45.0,
+      50.0,
+      "N",
+      "Flow ranks first here. Start with sensors above noise when investigating yield."
+    ],
+    [
+      50.0,
+      55.0,
+      "N",
+      "If temperature crosses about 152 degrees Fahrenheit, the tree predicts lower yield."
+    ],
+    [
+      55.0,
+      60.0,
+      "N",
+      "Otherwise, split on flow. The middle flow range has the highest average yield."
+    ],
+    [
+      60.0,
+      65.0,
+      "N",
+      "Move those rules onto two axes. Each dot is a column record."
+    ],
+    [
+      65.0,
+      70.0,
+      "N",
+      "At cooler temperatures, the middle flow band averages just over seventy percent yield."
+    ],
+    [
+      70.0,
+      75.0,
+      "N",
+      "Keep the axes. Now colour each hexagon by the average yield of its samples."
+    ],
+    [
+      75.0,
+      80.0,
+      "N",
+      "Yield rises and falls with flow in the cooler region. Empty cells have no samples."
+    ],
+    [
+      80.0,
+      85.0,
+      "N",
+      "To estimate yield between operating conditions, the review uses a neural network."
+    ],
+    [
+      85.0,
+      90.0,
+      "N",
+      "Flow, temperature and pressure change pass through hidden layers to one yield estimate."
+    ],
+    [
+      90.0,
+      95.0,
+      "N",
+      "Look at flow alone in the cooler records. A straight line misses the peak."
+    ],
+    [
+      95.0,
+      100.0,
+      "N",
+      "One curved unit can flatten. Two weighted units can rise and then fall."
+    ],
+    [
+      100.0,
+      105.0,
+      "N",
+      "Vary only the fake sensor. If predicted yield changes, suspect overfitting."
+    ],
+    [
+      105.0,
+      110.0,
+      "N",
+      "Fewer neurons reduce that response here. Check accuracy on fresh data."
+    ],
+    [
+      110.0,
+      115.0,
+      "N",
+      "Engineers also monitor drift, quantify uncertainty, and identify process dynamics."
+    ],
+    [
+      115.0,
+      120.0,
+      "N",
+      "Read more in the review using the links below."
+    ]
+  ]
+}

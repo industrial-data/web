@@ -1,7 +1,7 @@
 // Document-native charts. Geometry is measured in CSS pixels so labels keep their
 // reading size when an article reflows or a homepage topic becomes visible.
 const ArticlePlots = (() => {
-  const label = window.Spanish?.label ?? (value => value);
+  const label = window.SiteLanguage?.label ?? window.Spanish?.label ?? (value => value);
   const colors = ['#086c69','#b44b20','#315ca0','#79539a'];
   const format = new Intl.NumberFormat(document.documentElement.lang, {maximumSignificantDigits:4});
   const fmt = n => typeof n === 'number' ? format.format(n) : n;

@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:01.460 --> 00:00:04.082
+Elena · Tom? Sono Elena. Sono alla colonna.
+
+00:00:04.892 --> 00:00:06.453
+Tom · Ha chiamato il laboratorio?
+
+00:00:06.463 --> 00:00:07.807
+Elena · Due analisi.
+
+00:00:08.122 --> 00:00:09.235
+Tom · E allora?
+
+00:00:09.570 --> 00:00:11.941
+Elena · 67,14.
+
+00:00:11.951 --> 00:00:13.655
+Tom · Tre punti in meno.
+
+00:00:14.438 --> 00:00:15.362
+Elena · Lo so.
+
+00:00:20.048 --> 00:00:22.435
+Ruth · Elena, Tom, chiudete la porta.
+
+00:00:23.146 --> 00:00:26.835
+Ruth · Dopo una settimana di sbalzi, la resa si è stabilizzata.
+
+00:00:27.284 --> 00:00:28.971
+Elena · Troppo in basso.
+
+00:00:29.431 --> 00:00:34.826
+Ruth · Serve il 70% per coprire i costi. Se non lo manteniamo, chiudono l’impianto.
+
+00:00:35.456 --> 00:00:37.040
+Tom · Quando decidono?
+
+00:00:37.277 --> 00:00:39.536
+Ruth · Venerdì. Posso darvi una prova.
+
+00:00:40.546 --> 00:00:43.673
+Tom · Mia figlia inizia qui l’apprendistato lunedì.
+
+00:00:44.371 --> 00:00:46.444
+Elena · Allora mettiamoci al lavoro.
+
+00:00:47.801 --> 00:00:52.087
+Tom · Composizione della carica, vapore, riflusso. Da dove partiamo?
+
+00:00:52.097 --> 00:00:57.450
+Elena · Dallo storico. Associamo ogni analisi alle condizioni della colonna quel giorno.
+
+00:00:58.189 --> 00:01:02.050
+Tom · 253 campioni. 23 segnali.
+
+00:01:02.495 --> 00:01:05.117
+Elena · Partiamo da una regressione lineare.
+
+00:01:06.687 --> 00:01:11.485
+Tom · La retta è quasi piatta. La resa oscilla di diversi punti.
+
+00:01:11.895 --> 00:01:16.074
+Elena · Guarda la portata. Fin qui aumentarla aiuta. Oltre, peggiora la resa.
+
+00:01:16.604 --> 00:01:19.988
+Tom · Con una sola pendenza i due effetti si annullano.
+
+00:01:20.169 --> 00:01:25.458
+Elena · Esatto. Non è lineare. E se cercassimo queste combinazioni con l’IA?
+
+00:01:26.068 --> 00:01:27.640
+Tom · Che tipo di IA?
+
+00:01:27.981 --> 00:01:32.288
+Elena · Apprendimento automatico. Usiamo un metodo chiamato foresta casuale.
+
+00:01:32.649 --> 00:01:38.002
+Elena · Costruisce centinaia di alberi decisionali, ciascuno su un campione diverso dei dati.
+
+00:01:38.361 --> 00:01:43.842
+Tom · Possiamo rilevare rette, curve e perfino effetti che dipendono da un altro sensore?
+
+00:01:44.052 --> 00:01:45.885
+Elena · Sì. E in fretta.
+
+00:01:47.095 --> 00:01:50.506
+Tom · Ogni segnale ha un punteggio. Dove ci fermiamo?
+
+00:01:51.066 --> 00:01:52.780
+Elena · Aggiungi un sensore.
+
+00:01:52.818 --> 00:01:55.085
+Tom · Elena, sono le due di notte.
+
+00:01:55.095 --> 00:01:56.337
+Elena · Inventalo.
+
+00:01:56.887 --> 00:02:01.514
+Elena · Una colonna di numeri casuali. Non può dirci nulla sull’impianto.
+
+00:02:01.724 --> 00:02:04.850
+Tom · Riprova con la foresta. Chi supera il rumore?
+
+00:02:05.927 --> 00:02:08.890
+Elena · Temperatura e portata. Guarda che distacco.
+
+00:02:09.150 --> 00:02:13.141
+Tom · Bene. Come spiego 400 alberi alla squadra di turno?
+
+00:02:13.327 --> 00:02:14.654
+Elena · Mostrane uno.
+
+00:02:15.056 --> 00:02:19.854
+Elena · Un albero semplice ci orienta. Prima dividiamo i dati per temperatura.
+
+00:02:20.114 --> 00:02:24.844
+Tom · Sotto i 66,5 gradi vince la portata intermedia.
+
+00:02:24.854 --> 00:02:28.046
+Elena · In media il 70,65%.
+
+00:02:28.056 --> 00:02:30.782
+Tom · È la zona giusta. Chiamo la squadra.
+
+00:02:31.642 --> 00:02:33.011
+Elena · Tom, aspetta.
+
+00:02:34.224 --> 00:02:36.930
+Elena · Questi due campioni seguono lo stesso ramo.
+
+00:02:37.056 --> 00:02:40.497
+Tom · Mezzo grado di differenza. Portata quasi identica.
+
+00:02:40.507 --> 00:02:42.365
+Elena · E tre punti di scarto.
+
+00:02:43.216 --> 00:02:47.636
+Tom · Per ogni campione abbiamo supposto la colonna in regime stazionario.
+
+00:02:48.110 --> 00:02:51.500
+Tom · Cosa succedeva subito prima del prelievo?
+
+00:02:51.950 --> 00:02:54.117
+Elena · Apri lo storico della pressione.
+
+00:02:54.400 --> 00:02:59.347
+Elena · Ecco. Nella prova buona è quasi ferma. Nell’altra scende dell’8%.
+
+00:03:00.078 --> 00:03:04.748
+Tom · La lettura da sola non basta. Conta quanto è cambiata la pressione.
+
+00:03:04.888 --> 00:03:10.513
+Elena · Aggiungiamo l’entità della variazione, in entrambi i sensi. Addestriamo una piccola rete neurale.
+
+00:03:10.523 --> 00:03:14.971
+Tom · Confrontala con la stessa rete usando solo temperatura e portata.
+
+00:03:14.981 --> 00:03:19.310
+Elena · Ho escluso gli ultimi 76 campioni dall’addestramento. Proviamoli.
+
+00:03:20.750 --> 00:03:23.415
+Tom · L’errore scende di oltre un terzo.
+
+00:03:23.456 --> 00:03:28.465
+Elena · A pressione stabile, qui il modello prevede una resa del 70,7%.
+
+00:03:28.670 --> 00:03:31.006
+Ruth · Ci scommetteresti lo stabilimento?
+
+00:03:31.560 --> 00:03:33.798
+Elena · No. Solo una prova.
+
+00:03:34.478 --> 00:03:40.507
+Tom · Prima verifichiamo le oscillazioni di pressione con gli operatori. Restiamo nei limiti autorizzati.
+
+00:03:40.517 --> 00:03:45.900
+Elena · Controlliamo purezza, alimentazione e vapore. Se sprechiamo energia non serve a nulla.
+
+00:03:47.381 --> 00:03:49.064
+Ruth · Prova approvata.
+
+00:03:52.174 --> 00:03:54.272
+Tom · Elena? C’è il laboratorio.
+
+00:03:55.066 --> 00:03:56.063
+Elena · Dimmi.
+
+00:03:57.274 --> 00:04:01.325
+Ruth · Tre turni di fila. Resa media, 70,4%.
+
+00:04:01.765 --> 00:04:05.431
+Ruth · Purezza a norma. Meno materia prima e vapore per tonnellata.
+
+00:04:05.916 --> 00:04:07.280
+Tom · E la chiusura?
+
+00:04:08.844 --> 00:04:11.589
+Ruth · Annullata. Di’ a tua figlia che ci vediamo lunedì.
+
+00:04:13.733 --> 00:04:17.592
+Tom · Lo facevamo già molto prima di chiamarla IA.
+
+00:04:17.985 --> 00:04:22.232
+Elena · Adattare correlazioni ai dati? Già al primo corso di progettazione.
+
+00:04:22.352 --> 00:04:26.607
+Tom · Ora possiamo cercare queste relazioni in tutto lo stabilimento.
+
+00:04:26.736 --> 00:04:31.330
+Elena · Spetta sempre all’ingegnere di processo fare domande e decidere in sicurezza.
+
+00:04:31.500 --> 00:04:36.620
+Con l’IA industriale gli ingegneri individuano prima i problemi, proteggono le persone e riducono gli sprechi.
+
+00:04:36.660 --> 00:04:39.900
+Lo stabilimento e la squadra sono di fantasia. L’analisi degli ingegneri si basa su due studi.

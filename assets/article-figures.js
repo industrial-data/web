@@ -1,6 +1,6 @@
 // Controls change the engineering question, input or model being examined.
 (() => {
-  const {element,vector,plot,bars,legend,table,colors,fmt} = ArticlePlots;
+  const {element,vector,plot,bars,legend,table,colors,fmt,label} = ArticlePlots;
   const [green,rust,blue] = colors;
   const note=(parent,text)=>parent.append(element('p',text,'plot-note'));
   const series=(name,points,kind,color)=>({name,points,kind,color});
@@ -98,7 +98,9 @@
             xLabel:'Factor X1',yLabel:'Factor X2',xDomain:[-2,2],yDomain:[-3,3],
             selected:n-1,describe:([x,y,k,v])=>'Trial '+k+' · X1 '+fmt(x)+' · X2 '+fmt(y)+' · response '+fmt(v)});
           legend(chart,[['Initial design',blue],['Bayesian search',green],['Trial '+n,rust]]);
-          note(chart,window.Spanish
+          note(chart,window.SiteLanguage
+            ? label('Best response so far')+' '+fmt(best[4])+' · '+label('Trial')+' '+best[0]+'. '+label('After nine initial trials, a Bayesian model selects each new setting by its probability of improvement. Replay the simulated search from the noise study.')
+            : window.Spanish
             ? `La mejor respuesta hasta ahora es ${fmt(best[4])}, en el ensayo ${best[0]}. Tras nueve ensayos iniciales, un modelo bayesiano elige las condiciones con mayor probabilidad de mejora. Reproduce la búsqueda simulada del estudio de ruido.`
             : 'Best response so far is '+fmt(best[4])+' at trial '+best[0]+'. After nine initial trials, a Bayesian model selects each new setting by its probability of improvement. Replay the simulated search from the noise study.');
         }

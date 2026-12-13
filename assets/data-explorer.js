@@ -48,7 +48,11 @@
     }
   }
 
-  function interpretation(key, view, views) {
+  // Translations are keyed by the complete English observation, including its values.
+  // A changed dataset therefore cannot display an out-of-date numerical result.
+  const sourceFormat = new Intl.NumberFormat('en', { maximumSignificantDigits: 4 });
+  const sourceValue = value => typeof value === 'number' ? sourceFormat.format(value) : value;
+  function interpretation(key, view, views, fmt) {
     const p=view.points, start=p[0], end=last(p), peak=largest(p);
     const low=p.reduce((a,b)=>a[1]<=b[1]?a:b);
     const span=peak[1]-low[1];
@@ -141,7 +145,7 @@
       block.style.width=(100*(finish-start)/end)+'%';
       block.style.backgroundColor=colours[name];
       block.append(html('b',name),html('span',fmt(finish-start)+' min'));
-      block.setAttribute('aria-label',es ? `${label(name)} de ${start} a ${finish} minutos` : name+' from '+start+' to '+finish+' minutes');
+      block.setAttribute('aria-label',es ? `${label(name)} de ${start} a ${finish} minutos` : label(name)+' · '+start+'–'+finish+' min');
       axis.append(block);
       start=finish;
     }
@@ -231,7 +235,7 @@
       const name=factor.split(' ')[0];
       const result=above.length===3?'exceeds the random reference in all three designs.':
         above.length===0?'falls at or below the random reference in every design.':'exceeds the random reference in '+above.join(' and ')+'.';
-      takeaway.textContent=es ? es.design(name,above) : name+' '+result+' '+(name==='X3'?'X3 is absent from the benchmark equation. Any importance it receives illustrates the credit a fitted model can assign to an inert factor.':'The benchmark response depends on '+name+'. Its measured importance depends on where the design samples that response.');
+      takeaway.textContent=window.SiteLanguage ? window.SiteLanguage.design(name,above) : es ? es.design(name,above) : name+' '+result+' '+(name==='X3'?'X3 is absent from the benchmark equation. Any importance it receives illustrates the credit a fitted model can assign to an inert factor.':'The benchmark response depends on '+name+'. Its measured importance depends on where the design samples that response.');
       table={headers:['Design',factor+' (%)','Random reference (%)'],rows:comparisons};
       details.querySelector('summary').textContent=label('Compare exact contributions');
     }
@@ -243,7 +247,7 @@
       }else{
         const view=views.find(v=>v.name===settings.join(' · '));
         const reference=companion(key,view,views);
-        caption.textContent=es ? label(view.y)+' según '+label(view.x) : view.y+' by '+view.x;
+        caption.textContent=es ? label(view.y)+' según '+label(view.x) : window.SiteLanguage ? label(view.y)+' / '+label(view.x) : view.y+' by '+view.x;
         if(key==='schedule'){
           caption.textContent=label('Dryer occupancy and completion times (min)');
           schedule(plot,view);
@@ -254,11 +258,11 @@
           drawSeries(plot,view,views,reference,key);
           caption.textContent='';
         }
-        takeaway.textContent=interpretation(key,view,views);
+        takeaway.textContent=label(interpretation(key,view,views,window.SiteLanguage ? sourceValue : fmt));
         const headers=[view.x,view.y];
         if(view.points[0].length>2)headers.push('Record context');
         table={headers,rows:view.points};
-        details.querySelector('summary').textContent=es ? `Datos de ${label(view.name)} (${view.points.length} registros)` : 'Data for '+view.name+' ('+view.points.length+' records)';
+        details.querySelector('summary').textContent=es ? `Datos de ${label(view.name)} (${view.points.length} registros)` : window.SiteLanguage ? label(view.name)+' · '+view.points.length+' '+label('records') : 'Data for '+view.name+' ('+view.points.length+' records)';
       }
       populateTable();
     }

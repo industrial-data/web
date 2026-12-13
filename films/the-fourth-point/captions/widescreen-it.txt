@@ -1,0 +1,108 @@
+Il quarto punto · Film completo
+
+00:01   Tom   Ti serve la chiave.
+00:03   Leo   Quale armadio?
+00:05   Tom   Tutti.
+00:06   Leo   L’IA cerca in tutti i file digitalizzati, Tom. Posso trovare tutto.
+00:12   Tom   Trova la pagina macchiata di caffè.
+00:16   Ruth   Maya, la riunione è anticipata alle sei.
+00:19   Maya   Oggi?
+00:21   Ruth   Sì. Se tardiamo, il nuovo rivestimento va altrove.
+00:25   Elena   Un anno di lavoro dell’intera squadra.
+00:27   Ruth   Lo so. Chiedono già chi trasferire.
+00:35   Maya   Quel serbatoio? 40 mila litri.
+00:38   Maya   Un errore e paghiamo per smaltire tutto.
+00:42   Ruth   Maya, dirigi tu. Cosa ti serve?
+00:45   Maya   L’impianto pilota. Il serbatoio resta vuoto.
+00:48   Ruth   Va bene. Leo, subentri a Tom. Lavora con Elena.
+00:53   Tom   Resto fino alle sei.
+00:54   Elena   Allora aiutaci. Quanto materiale abbiamo?
+00:58   Tom   Per quattro piccole prove. Basta.
+01:02   Leo   Usiamo lo storico per il modello?
+01:05   Elena   Per la colonna avevamo anni di misure.
+01:08   Tom   E 71 lotti per l’essiccatore.
+01:11   Maya   Quante volte abbiamo fatto questo rivestimento?
+01:14   Leo   Zero.
+01:15   Elena   Allora progettiamo gli esperimenti. Ecco come.
+01:18   Elena   Portata in orizzontale, temperatura in verticale.
+01:22   Elena   Scegliamo prima le combinazioni, coprendo i bordi e il centro.
+01:26   Leo   Perché ripetere lo stesso punto?
+01:29   Elena   Per vedere quanto varia il risultato. Guarda gli angoli.
+01:33   Elena   Più calore aiuta a bassa portata ma nuoce ad alta portata?
+01:37   Maya   Un’interazione. Il centro mostra se la risposta si incurva.
+01:41   Elena   Sì. Questo piano richiede 16 prove.
+01:44   Tom   Ne mancano dodici.
+01:47   Maya   E se lasciassimo vuota la quarta casella?
+01:50   Leo   Solo tre prove?
+01:51   Maya   Scelgo la quarta dopo aver visto le prime tre.
+01:55   Maya   È apprendimento attivo. Partiamo da tre impostazioni diverse.
+01:59   Maya   Tracciamo una mappa, scegliamo il punto, misuriamo e aggiorniamo la mappa.
+02:04   Elena   Utile per un indizio. Per capire il processo vorrei uno studio più ampio.
+02:09   Maya   D’accordo. Siamo in sviluppo. La produzione aspetta.
+02:13   Ruth   La commissione chiede almeno 0,9. Avete tempo fino alle sei.
+02:19   Leo   Primo campione. 0,63.
+02:22   Elena   Secondo. 0,80.
+02:24   Leo   Terzo. Ancora 0,63.
+02:27   Tom   Usati tre quarti del materiale. Torniamo indietro.
+02:32   Maya   Fammi vedere la mappa.
+02:34   Maya   Ogni punto è una misura. La superficie tra i punti è una stima.
+02:38   Leo   E le zone chiare?
+02:39   Maya   Lì il processo gaussiano è più incerto.
+02:42   Elena   Potremmo esplorare una zona poco nota.
+02:46   Maya   Oppure sfruttiamo ciò che sappiamo. Proviamo a battere il secondo punto lì vicino.
+02:51   Leo   E se avesse imparato solo il rumore?
+02:55   Tom   Avevamo un sensore per questo.
+02:57   Elena   Il peggiore di tutti.
+02:59   Tom   L’abbiamo inventato. Numeri casuali accanto alle misure vere.
+03:04   Maya   L’abbiamo usato in una foresta casuale. Si può aggiungere anche a una rete neurale.
+03:09   Maya   Se cambi il segnale finto e la previsione oscilla, fai attenzione.
+03:14   Leo   Con così pochi dati, il falso segnale può sembrare utile per caso?
+03:18   Elena   Sì. In questo studio, mille foreste sugli stessi 16 esperimenti.
+03:23   Elena   Numeri casuali nuovi ogni volta. Guarda la posizione.
+03:27   Leo   Il rumore supera il secondo fattore 60 volte.
+03:31   Maya   E con 16 prove. Con tre non escluderei nessuna variabile.
+03:36   Leo   E quando la mappa si riempie?
+03:38   Maya   Rendiamo le scale confrontabili. Il modello stima una lunghezza caratteristica per ogni ingresso.
+03:44   Elena   Se è corta, la previsione può cambiare rapidamente in quella direzione.
+03:48   Maya   Guarda l’ingresso fittizio in questa simulazione più lunga. La sua scala sale e resta alta.
+03:53   Leo   Su quell’asse possiamo spostarci molto senza quasi cambiare la previsione.
+03:58   Elena   Esatto. Se succede con un parametro vero, indaghiamo prima di dedicargli altre prove.
+04:04   Tom   Quante prove per capirlo?
+04:07   Maya   Sono partiti da nove punti. Con tre possiamo solo ordinare poche opzioni.
+04:13   Ruth   Dieci minuti. Mando la previsione?
+04:16   Leo   Aspetta. Ho la pagina.
+04:18   Leo   La ricerca ha trovato il vecchio nome del rivestimento. Armadio quattro.
+04:22   Tom   La macchia?
+04:24   Leo   Sulla parola «misurato». Ho verificato la copia firmata.
+04:28   Leo   Serve una misura entro le sei. La previsione non vale.
+04:32   Ruth   Allora l’ultima prova. Dove?
+04:35   Maya   Tre opzioni vicino al secondo punto. Il modello preferisce questa.
+04:39   Maya   Stessa portata. Temperatura su di mezzo passo.
+04:42   Elena   Ho verificato con l’operatore. Tutte e tre rispettano i limiti del pilota.
+04:47   Leo   Prevede solo 0,81. Non basta.
+04:51   Maya   Non poteva dirci come finirà.
+04:55   Maya   Elena, prova il quarto punto.
+05:00   Ruth   Maya? Sono in linea.
+05:03   Maya   Un minuto al laboratorio.
+05:08   Leo   0,93.
+05:10   Elena   Ripetilo.
+05:12   Leo   Campione quattro, 0,93. Confermato.
+05:16   Ruth   Il progetto resta qui. Chiamo la squadra.
+05:19   Tom   E il serbatoio?
+05:21   Maya   Ancora vuoto. Prima ripetiamo la prova, poi verifichiamo da entrambi i lati.
+05:25   Elena   Aggiorno la mappa per domani.
+05:29   Leo   Tom, prendo la chiave.
+05:32   Tom   Non trovavi tutto?
+05:34   Leo   Sì. Ma voglio verificare.
+05:38   Maya   38 anni. Com’è la pensione?
+05:42   Tom   Strano. Pensavo di chiedermi tutta la sera cosa avessi scordato di dirti.
+05:46   Maya   E ora?
+05:48   Tom   Penso al traghetto.
+05:51   Tom   Ogni sera sedevo sotto, vicino alla porta, per scendere per primo.
+05:56   Maya   Dove ti siedi stasera, Tom?
+05:59   Tom   Di sopra.
+06:02   Tom   Vorrei vedere il fiume.
+06:07   Lo studio parte da nove punti. Il modello su tre punti e la quarta prova sono esempi creati per il film.
+06:15   Il progetto di rivestimento e le prove pilota sono di fantasia. I punteggi usano la funzione di Rosenbrock.
+06:24   I dialoghi e la narrazione usano le voci sintetiche di Kokoro. La grafica originale del film è in inglese.
+Vallerio, del Rio Chanona & Navarro-Brull (2026) • doi.org/10.1016/j.dche.2026.100290

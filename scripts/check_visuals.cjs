@@ -12,9 +12,10 @@ const root = path.resolve(__dirname, '..');
 const trilogy = ['three-points', 'ten-high', 'the-fourth-point'];
 const originals = ['index.html', 'credits.html', ...trilogy.map(slug=>'films/'+slug+'/index.html'), ...fs.readdirSync(path.join(root, 'publications'), {recursive:true})
   .filter(name => name.endsWith('.html')).map(name => 'publications/' + name)];
-const pages = [...originals, ...originals.map(name => 'es/' + name)];
+const editions = {'':'en', es:'es', fr:'fr', it:'it', 'pt-br':'pt-BR', ja:'ja', zh:'zh-Hans', hi:'hi'};
+const pages = Object.keys(editions).flatMap(code => originals.map(name => code ? code+'/'+name : name));
 const base = process.argv[2];
-const ids = new Map(), links = [];
+const ids = new Map(), links = [], observations = new Map();
 
 function fromGit(file) {
   return execFileSync('git', ['show', base + ':' + file], {cwd:root, maxBuffer:16 * 1024 * 1024});
@@ -29,7 +30,7 @@ function verifyNarration(file, html, film, scenes) {
   const cues = data => data.map(s => [s.title, s.captions]);
   assert.deepEqual(cues(scenes), cues(old), file + ' captions changed');
   const recording = 'assets/narration/' + film.dataset.film + '.mp3';
-  assert.equal(film.querySelector('audio').getAttribute('src'), '../' + recording);
+  assert.equal(fileURLToPath(film.querySelector('audio').src), path.join(root, recording));
   assert(fs.readFileSync(path.join(root, recording)).equals(fromGit(recording)), recording + ' changed');
 }
 
@@ -49,8 +50,12 @@ function checkLinks(doc, filename) {
 }
 
 function inspect(file, width, counts) {
-  const spanish = file.startsWith('es/');
-  const original = spanish ? file.slice(3) : file;
+  const first = file.split('/')[0];
+  const code = Object.hasOwn(editions, first) ? first : '';
+  const spanish = code === 'es', extra = !!code && !spanish;
+  const comma = ['es','fr','it','pt-br'].includes(code);
+  const original = code ? file.slice(code.length+1) : file;
+  const suffix = code ? '-'+code : '';
   const filename = path.resolve(root, file);
   const html = fs.readFileSync(filename, 'utf8');
   const dom = new JSDOM(html, {runScripts:'outside-only', pretendToBeVisual:true, url:pathToFileURL(filename).href});
@@ -77,39 +82,50 @@ function inspect(file, width, counts) {
   try {
     if (width === 275) {
       checkLinks(d, filename);
-      assert.equal(d.documentElement.lang, spanish ? 'es' : 'en');
-      const other = spanish ? original : 'es/' + original;
-      assert.equal(fileURLToPath(one('a.language').href), path.resolve(root, other));
+      assert.equal(d.documentElement.lang, editions[code]);
+      assert.equal(all('a.language').length, Object.keys(editions).length-1);
       const films = one('.navlinks .films');
-      assert.equal(films.textContent, spanish ? 'Películas' : 'Films');
+      check(films);
+      if (!extra) assert.equal(films.textContent, spanish ? 'Películas' : 'Films');
       assert.equal(films.previousElementSibling.hash, '#publications');
       assert.equal(films.nextElementSibling.hash, '#software');
       assert.equal(films.hash, '#short');
-      assert.equal(fileURLToPath(films.href), path.join(root,spanish?'es':'','index.html'));
+      assert.equal(fileURLToPath(films.href), path.join(root,code,'index.html'));
       if (original !== 'index.html') {
         const dialog = one('#short-player').content.querySelector('dialog.short-screen');
         const target = selector => fileURLToPath(new URL(dialog.querySelector(selector).getAttribute(
           selector==='video'?'src':'href'),d.URL));
-        assert.equal(target('video'),path.join(root,'films/three-points/watch',spanish?'short-es.mp4':'short.mp4'));
-        assert.equal(target('.watch-link'),path.join(root,spanish?'es':'','films/three-points/index.html'));
-        assert.equal(dialog.querySelector('button').getAttribute('aria-label'),spanish?'Cerrar vídeo':'Close video');
+        assert.equal(target('video'),path.join(root,'films/three-points/watch','short'+suffix+'.mp4'));
+        assert.equal(target('.watch-link'),path.join(root,code,'films/three-points/index.html'));
+        assert(dialog.querySelector('button').getAttribute('aria-label'));
+        if (!extra) assert.equal(dialog.querySelector('button').getAttribute('aria-label'),spanish?'Cerrar vídeo':'Close video');
       }
       assert.equal(one('link[rel=canonical]').href, 'https://industrialdata.org/'+file.replace(/index\.html$/, ''));
-      for (const language of ['en', 'es']) {
-        const alt = one('link[hreflang='+language+']');
-        assert.equal(alt.href, 'https://industrialdata.org/'+(language==='es'?'es/':'')+original.replace(/index\.html$/, ''));
+      for (const [dir,language] of Object.entries(editions)) {
+        const alt = one('link[hreflang="'+language+'"]');
+        assert.equal(alt.href, 'https://industrialdata.org/'+(dir ? dir+'/' : '')+original.replace(/index\.html$/, ''));
+        if (dir !== code) {
+          const link = one('a.language[hreflang="'+language+'"]');
+          assert.equal(fileURLToPath(link.href),path.join(root,dir,original));
+        }
       }
       if (original==='index.html' || original.startsWith('films/')) {
         const short = original==='index.html';
         const video = one('video');
         const slug = short ? 'three-points' : original.split('/')[1];
-        const name = (short?'short':'widescreen')+(spanish?'-es':'');
+        const name = (short?'short':'widescreen')+suffix;
         assert.equal(fileURLToPath(video.src),path.join(root,'films',slug,'watch',name+'.mp4'));
         assert(fs.existsSync(fileURLToPath(video.poster)));
         assert(video.controls && video.playsInline && !video.autoplay);
         assert.equal(video.preload,'none');
-        const filmPage = name => path.join(root,spanish?'es':'','films',name,'index.html');
+        const filmPage = name => path.join(root,code,'films',name,'index.html');
         if (short) {
+          if (extra) {
+            for (const ext of ['txt','vtt']) {
+              const link = one('.short-transcript a[href*=".'+ext+'"]');
+              assert.equal(fileURLToPath(link.href),path.join(root,'films',slug,'captions',name+'.'+ext));
+            }
+          }
           assert.equal(fileURLToPath(one('.watch-link').href),filmPage('three-points'));
           for(const later of trilogy.slice(1)) assert(!one('a[href*="films/'+later+'/"]'));
         } else {
@@ -121,7 +137,9 @@ function inspect(file, width, counts) {
             assert.equal(url.searchParams.get('v'),digest.slice(0,12),file+' stale media '+url.pathname);
           }
           assert.equal(fileURLToPath(one('.movie-meta a:not([download])').href),
-            path.join(root,'films',slug,'captions',spanish?'Guion-es.txt':'Recording-script.txt'));
+            path.join(root,'films',slug,'captions',extra?name+'.txt':spanish?'Guion-es.txt':'Recording-script.txt'));
+          if (extra) assert.equal(fileURLToPath(one('.movie-meta a[href*=".vtt"]').href),
+            path.join(root,'films',slug,'captions',name+'.vtt'));
           const episode = trilogy.indexOf(slug);
           if (episode < trilogy.length-1) {
             assert.equal(fileURLToPath(one('.watch-link').href),filmPage(trilogy[episode+1]));
@@ -129,19 +147,23 @@ function inspect(file, width, counts) {
           } else assert(!one('.watch-link'));
           if (episode > 0) {
             assert.equal(fileURLToPath(one('.back').href),filmPage(trilogy[episode-1]));
-            assert.equal(fileURLToPath(video.poster),path.join(root,'films',slug,'watch',name+'.webp'));
-            assert.equal(all('video track[srclang="es"]').length,spanish?0:1);
+            assert.equal(fileURLToPath(video.poster),path.join(root,'films',slug,'watch',(extra?'widescreen':name)+'.webp'));
+            assert.equal(all('video track[srclang="es"]').length,code?0:1);
           }
         }
       }
-      if (spanish) {
-        const source = fs.readFileSync(path.join(root,original),'utf8');
+      if (code) {
+        const source = fs.readFileSync(path.join(root, original),'utf8');
+        for (const script of all('[data-explorer] script')) {
+          assert(source.includes(script.textContent), file+' changed embedded scenario data');
+        }
         for (const tag of all('h1, .lesson > .lead, .evidence .caption, .film-transcript li p:first-of-type')) {
+          if (extra && tag.matches('h1')) continue; // Short titles may be cognates.
           assert(!source.includes('>'+tag.innerHTML+'<'), file+' missing translation of '+tag.textContent);
         }
         for (const link of all('a[href]')) {
           if (link.protocol!=='file:' || !link.pathname.endsWith('.html') || link.matches('.language')) continue;
-          assert(fileURLToPath(link.href).startsWith(path.join(root,'es') + path.sep), file+' leaves Spanish site at '+link.href);
+          assert(fileURLToPath(link.href).startsWith(path.join(root,code) + path.sep), file+' leaves edition at '+link.href);
         }
       }
     }
@@ -156,11 +178,13 @@ function inspect(file, width, counts) {
       const scenes = JSON.parse(one('script[type="application/json"]', film).textContent);
       assert(fallback && !one('.film-still', film).hidden, file + ' did not load the illustrated fallback');
       assert.equal(scenes.length, 12);
-      if (spanish) {
+      if (code) {
+        const recording = (extra ? code+'-' : '')+film.dataset.film+'.mp3';
+        assert.equal(fileURLToPath(one('audio',film).src),path.join(root,'assets/narration',recording));
         const transcript = all('.film-transcript li p:first-of-type', film);
         assert.deepEqual(transcript.map(p=>p.textContent), scenes.map(s=>s.captions.join(' ')), file+' transcript and subtitles differ');
       }
-      if (base && !spanish && width === 275) verifyNarration(file, html, film, scenes);
+      if (base && !code && width === 275) verifyNarration(file, html, film, scenes);
       const slider = one('input[type="range"]', film);
       const stillVersion = new URL(one('.film-still', film).src).search;
       assert.match(stillVersion, /^\?v=[0-9a-f]{12}$/);
@@ -173,7 +197,7 @@ function inspect(file, width, counts) {
         slider.dispatchEvent(new w.Event('input'));
         assert.equal(one('.film-caption', film).textContent, scene.captions.at(-1));
         const still = one('.film-still', film);
-        assert.equal(still.getAttribute('src'), (spanish?'../':'')+'../assets/film-stills/' + (spanish?'es-':'') + film.dataset.film + '-' + (i+1) + '.webp' + stillVersion);
+        assert.equal(still.getAttribute('src'), (code?'../':'')+'../assets/film-stills/' + (code?code+'-':'') + film.dataset.film + '-' + (i+1) + '.webp' + stillVersion);
         assert.equal(fs.readFileSync(fileURLToPath(still.src)).toString('ascii', 8, 12), 'WEBP');
         counts.scenes++;
       }
@@ -193,7 +217,7 @@ function inspect(file, width, counts) {
         select.value = option.value;
         select.dispatchEvent(new w.Event('change'));
         assert.equal(one('.probe.active', tower).dataset.tag, option.value);
-        const rank = one('[data-rank]', tower).textContent.match(spanish ? /Puesto (\d+) de 23/ : /Rank (\d+) of 23/);
+        const rank = one('[data-rank]', tower).textContent.match(extra ? /(\d+)\/23/ : spanish ? /Puesto (\d+) de 23/ : /Rank (\d+) of 23/);
         ranks.add(Number(rank[1]));
         check(one('[data-trend=sensor]', tower));
       }
@@ -201,12 +225,12 @@ function inspect(file, width, counts) {
       one('[data-tag=FlowC1]', tower).dispatchEvent(new w.MouseEvent('click', {bubbles:true}));
       one('[data-trend=sensor] svg', tower).dispatchEvent(new w.KeyboardEvent('keydown', {key:'Home'}));
       assert.equal(one('time', tower).dateTime, '2016-08-21');
-      assert.equal(one('[data-value=yield]', tower).textContent, spanish ? '69,40%' : '69.40%');
-      assert.equal(one('[data-value=sensor]', tower).textContent, spanish ? '509,78 std m³/h' : '509.78 std m³/h');
+      assert.equal(one('[data-value=yield]', tower).textContent, comma ? '69,40%' : '69.40%');
+      assert.equal(one('[data-value=sensor]', tower).textContent, comma ? '509,78 std m³/h' : '509.78 std m³/h');
       assert.equal(one('[data-trend=yield] svg', tower).getAttribute('aria-valuenow'), '1');
-      assert.equal(one('[data-value=solvent]', dryer).textContent, spanish ? '4,30%' : '4.30%');
+      assert.equal(one('[data-value=solvent]', dryer).textContent, comma ? '4,30%' : '4.30%');
       one('[data-trend=charge] svg', dryer).dispatchEvent(new w.KeyboardEvent('keydown', {key:'Home'}));
-      assert.equal(one('[data-value=solvent]', dryer).textContent, spanish ? '4,98%' : '4.98%');
+      assert.equal(one('[data-value=solvent]', dryer).textContent, comma ? '4,98%' : '4.98%');
       for (const button of all('.scale button', dryer)) {
         button.click();
         check(one('[data-trend=dryer]', dryer));
@@ -216,7 +240,7 @@ function inspect(file, width, counts) {
       const search = one('.article-plot input[type=range]', tower);
       search.value = search.max;
       search.dispatchEvent(new w.Event('input'));
-      assert.match(one('.article-plot', tower).textContent, spanish ? /Ensayo 100/ : /Trial 100/);
+      assert.match(one('.article-plot', tower).textContent, extra ? /100/ : spanish ? /Ensayo 100/ : /Trial 100/);
     }
     for (const button of all('[data-filter]')) {
       button.click();
@@ -247,7 +271,17 @@ function inspect(file, width, counts) {
         }
         one('.scenario-controls', explorer).dispatchEvent(new w.Event('change', {bubbles:true}));
         check(plot);
-        check(one('.interpretation', explorer));
+        const takeaway = one('.interpretation', explorer);
+        check(takeaway);
+        if (explorer.dataset.explorer !== 'design') {
+          const key = JSON.stringify([original, explorer.dataset.explorer, name]);
+          if (!code) observations.set(key,takeaway.textContent);
+          if (extra) {
+            const source = observations.get(key);
+            assert(source && Object.hasOwn(w.SiteLabels,source), file+' missing observation '+source);
+            assert.equal(takeaway.textContent,w.SiteLabels[source],file+' stale observation '+name);
+          }
+        }
         const svg = one('svg', plot);
         if (svg) {
           svg.dispatchEvent(new w.KeyboardEvent('keydown', {key:'End'}));

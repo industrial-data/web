@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:01.460 --> 00:00:04.082
+Elena · Tom? É a Elena. Estou na coluna.
+
+00:00:04.892 --> 00:00:06.453
+Tom · O laboratório ligou?
+
+00:00:06.463 --> 00:00:08.112
+Elena · Analisaram duas vezes.
+
+00:00:08.122 --> 00:00:08.938
+Tom · E aí?
+
+00:00:09.570 --> 00:00:11.815
+Elena · 67,14.
+
+00:00:11.951 --> 00:00:13.590
+Tom · Três pontos a menos.
+
+00:00:14.438 --> 00:00:15.339
+Elena · Eu sei.
+
+00:00:20.048 --> 00:00:22.435
+Ruth · Elena, Tom, fechem a porta.
+
+00:00:23.146 --> 00:00:26.835
+Ruth · Depois de uma semana oscilando, o rendimento estabilizou.
+
+00:00:27.284 --> 00:00:28.971
+Elena · Baixo demais.
+
+00:00:29.431 --> 00:00:34.826
+Ruth · Precisamos de 70% para cobrir os custos. Abaixo disso, fecham a fábrica.
+
+00:00:35.456 --> 00:00:36.946
+Tom · Quando decidem?
+
+00:00:37.277 --> 00:00:39.536
+Ruth · Sexta. Consigo um teste.
+
+00:00:40.546 --> 00:00:43.777
+Tom · Minha filha começa aqui como aprendiz na segunda.
+
+00:00:44.371 --> 00:00:46.068
+Elena · Então, vamos trabalhar.
+
+00:00:47.801 --> 00:00:51.767
+Tom · Composição da carga, vapor, refluxo. Por onde começar?
+
+00:00:52.097 --> 00:00:57.450
+Elena · Pelo histórico. Vamos ligar cada análise às condições da coluna naquele dia.
+
+00:00:58.189 --> 00:01:01.984
+Tom · 253 amostras. 23 sinais.
+
+00:01:02.495 --> 00:01:05.117
+Elena · Comecemos com regressão linear.
+
+00:01:06.687 --> 00:01:11.485
+Tom · A reta mal se mexe. O rendimento varia vários pontos.
+
+00:01:11.895 --> 00:01:16.074
+Elena · Veja a vazão. Até aqui, aumentar ajuda. Depois, atrapalha.
+
+00:01:16.604 --> 00:01:19.759
+Tom · Com uma só inclinação, os efeitos se anulam.
+
+00:01:20.169 --> 00:01:25.458
+Elena · Isso. É não linear. E se usarmos IA para achar essas combinações?
+
+00:01:26.068 --> 00:01:27.493
+Tom · Que tipo de IA?
+
+00:01:27.981 --> 00:01:32.288
+Elena · Aprendizado de máquina. Há um método chamado floresta aleatória.
+
+00:01:32.649 --> 00:01:38.002
+Elena · Cria centenas de árvores de decisão, cada uma com uma amostra diferente dos dados.
+
+00:01:38.361 --> 00:01:43.842
+Tom · Então detectamos retas, curvas e até efeitos que dependem de outro sensor?
+
+00:01:44.052 --> 00:01:45.885
+Elena · Sim. E bem rápido.
+
+00:01:47.095 --> 00:01:50.506
+Tom · Cada sinal tem uma nota. Onde paramos?
+
+00:01:51.066 --> 00:01:52.631
+Elena · Ponha mais um sensor.
+
+00:01:52.818 --> 00:01:54.715
+Tom · Elena, são duas da manhã.
+
+00:01:55.095 --> 00:01:56.177
+Elena · Invente um.
+
+00:01:56.887 --> 00:02:01.514
+Elena · Uma coluna de números aleatórios. Não diz nada sobre a fábrica.
+
+00:02:01.724 --> 00:02:04.837
+Tom · Rode a floresta de novo. Quem supera o ruído?
+
+00:02:05.927 --> 00:02:08.890
+Elena · Temperatura e vazão. Estão bem à frente.
+
+00:02:09.150 --> 00:02:12.967
+Tom · Ótimo. Como explico 400 árvores à equipe do turno?
+
+00:02:13.327 --> 00:02:14.446
+Elena · Mostre uma.
+
+00:02:15.056 --> 00:02:19.854
+Elena · Uma árvore simples nos guia. Primeiro, separe os dados por temperatura.
+
+00:02:20.114 --> 00:02:24.413
+Tom · Abaixo de 66,5 graus, a vazão média vence.
+
+00:02:24.854 --> 00:02:28.046
+Elena · Em média, 70,65%.
+
+00:02:28.056 --> 00:02:30.782
+Tom · É o ponto ideal. Vou ligar para a equipe.
+
+00:02:31.642 --> 00:02:32.914
+Elena · Tom, espere.
+
+00:02:34.224 --> 00:02:36.697
+Elena · As duas amostras seguem o mesmo ramo.
+
+00:02:37.056 --> 00:02:40.297
+Tom · Meio grau de diferença. Vazão quase igual.
+
+00:02:40.507 --> 00:02:42.608
+Elena · E três pontos de diferença.
+
+00:02:43.216 --> 00:02:47.630
+Tom · Supusemos a coluna em regime permanente em todas as coletas.
+
+00:02:48.110 --> 00:02:51.500
+Tom · O que aconteceu pouco antes da coleta?
+
+00:02:51.950 --> 00:02:53.735
+Elena · Abra o histórico de pressão.
+
+00:02:54.400 --> 00:02:59.347
+Elena · Ali. No teste bom, mal mudou. No outro, caiu 8%.
+
+00:03:00.078 --> 00:03:04.748
+Tom · A leitura sozinha não basta. Importa o tamanho da mudança.
+
+00:03:04.888 --> 00:03:09.963
+Elena · Vamos incluir a variação absoluta e treinar uma pequena rede neural.
+
+00:03:10.523 --> 00:03:14.681
+Tom · Compare com a mesma rede usando só temperatura e vazão.
+
+00:03:14.981 --> 00:03:19.383
+Elena · Separei as últimas 76 amostras do treinamento. Vamos testá-las.
+
+00:03:20.750 --> 00:03:22.967
+Tom · O erro caiu mais de um terço.
+
+00:03:23.456 --> 00:03:28.660
+Elena · Com pressão estável, o modelo prevê 70,7% de rendimento aqui.
+
+00:03:28.670 --> 00:03:31.034
+Ruth · Arriscaria a fábrica por esse número?
+
+00:03:31.560 --> 00:03:33.798
+Elena · Não. Só um teste.
+
+00:03:34.478 --> 00:03:40.453
+Tom · Primeiro, verificamos as oscilações de pressão com os operadores. Dentro dos limites aprovados.
+
+00:03:40.517 --> 00:03:45.571
+Elena · E medimos pureza, carga e vapor. Se desperdiçarmos energia, não adianta.
+
+00:03:47.381 --> 00:03:49.064
+Ruth · Teste aprovado.
+
+00:03:52.174 --> 00:03:54.156
+Tom · Elena? É o laboratório.
+
+00:03:55.066 --> 00:03:56.218
+Elena · Pode falar.
+
+00:03:57.274 --> 00:04:01.755
+Ruth · Três turnos seguidos. Rendimento médio de 70,4%.
+
+00:04:01.765 --> 00:04:05.521
+Ruth · Pureza dentro do padrão. Menos carga e vapor por tonelada.
+
+00:04:05.916 --> 00:04:07.291
+Tom · E o fechamento?
+
+00:04:08.844 --> 00:04:11.888
+Ruth · Cancelado. Diga à sua filha que a vejo na segunda.
+
+00:04:13.733 --> 00:04:17.592
+Tom · A gente já fazia isso bem antes de chamar de IA.
+
+00:04:17.985 --> 00:04:22.342
+Elena · Ajustar correlações aos dados? Fizemos isso no primeiro curso de projetos.
+
+00:04:22.352 --> 00:04:26.297
+Tom · Agora podemos procurar essas relações na fábrica inteira.
+
+00:04:26.736 --> 00:04:31.257
+Elena · Cabe ao engenheiro de processos fazer perguntas e tomar decisões seguras.
+
+00:04:31.500 --> 00:04:36.620
+Com a IA industrial, os engenheiros identificam problemas mais rápido, protegem as pessoas e reduzem o desperdício.
+
+00:04:36.660 --> 00:04:39.900
+A fábrica e a equipe são fictícias. A análise dos engenheiros se baseia em dois estudos.

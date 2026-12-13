@@ -1,0 +1,108 @@
+O quarto ponto · Filme completo
+
+00:01   Tom   Leve esta chave.
+00:03   Leo   Qual armário?
+00:05   Tom   Todos.
+00:06   Leo   A IA pesquisa todos os arquivos digitalizados, Tom. Posso achar qualquer coisa.
+00:12   Tom   Ache a página manchada de café.
+00:16   Ruth   Maya, anteciparam a avaliação para as seis.
+00:19   Maya   Hoje?
+00:21   Ruth   Hoje. Se atrasarmos, o novo revestimento vai para outra fábrica.
+00:25   Elena   Um ano de trabalho da equipe piloto.
+00:27   Ruth   Sei. Já perguntaram quem transferir.
+00:35   Maya   Vê o tanque? 40 mil litros.
+00:38   Maya   Um erro e pagamos para descartar tudo.
+00:42   Ruth   Você lidera a operação. O que precisa?
+00:45   Maya   A unidade piloto. Deixe o tanque grande vazio.
+00:48   Ruth   Certo. Leo, você assume o lugar do Tom. Trabalhe com a Elena.
+00:53   Tom   Fico até as seis.
+00:54   Elena   Então ajude. Quanto material temos?
+00:58   Tom   Para quatro testes pequenos. Só.
+01:02   Leo   Dá para treinar com o histórico?
+01:05   Elena   Na coluna, tínhamos anos de medições.
+01:08   Tom   E 71 lotes no secador.
+01:11   Maya   Quantas vezes fizemos esse revestimento?
+01:14   Leo   Zero.
+01:15   Elena   Então planejamos os testes. Veja uma opção.
+01:18   Elena   Vazão na horizontal, temperatura na vertical.
+01:22   Elena   Escolhemos as combinações antes, cobrindo bordas e centro.
+01:26   Leo   Por que repetir o mesmo ponto?
+01:29   Elena   Para ver quanto o resultado varia. Veja os cantos.
+01:33   Elena   Mais calor ajuda com vazão baixa, mas prejudica com vazão alta?
+01:37   Maya   Uma interação. O centro revela a curvatura da resposta.
+01:41   Elena   Isso. São 16 testes nesse plano.
+01:44   Tom   Faltam doze.
+01:47   Maya   E se deixarmos o quarto espaço vazio?
+01:50   Leo   Só três testes?
+01:51   Maya   Quero escolher o quarto depois de ver os três primeiros.
+01:55   Maya   É aprendizado ativo. Começamos com três ajustes diferentes.
+01:59   Maya   Traçamos um mapa, escolhemos o próximo ponto, medimos e atualizamos.
+02:04   Elena   Bom para achar uma pista. Para entender o processo, eu faria um estudo maior.
+02:09   Maya   Certo. É desenvolvimento. A produção continua suspensa.
+02:13   Ruth   A comissão exige pelo menos 0,9. Vocês têm até as seis.
+02:19   Leo   Primeira amostra. 0,63.
+02:22   Elena   Segunda. 0,80.
+02:24   Leo   Terceira. Outra vez 0,63.
+02:27   Tom   Usamos três quartos do material. Estamos regredindo.
+02:32   Maya   Mostre o mapa.
+02:34   Maya   Cada pino é uma medição. A superfície entre eles é uma estimativa.
+02:38   Leo   E as áreas claras?
+02:39   Maya   Ali o processo gaussiano tem mais incerteza.
+02:42   Elena   Podemos explorar uma área pouco conhecida.
+02:46   Maya   Ou usamos o que aprendemos. Tentamos superar a segunda amostra perto dela.
+02:51   Leo   E se aprendeu só o ruído?
+02:55   Tom   Tínhamos um sensor para isso.
+02:57   Elena   O pior da fábrica.
+02:59   Tom   Nós o inventamos. Números aleatórios ao lado das medições reais.
+03:04   Maya   Usamos numa floresta aleatória. Dá para incluir essa entrada numa rede neural também.
+03:09   Maya   Se mudar o sinal inventado altera a previsão, é um alerta.
+03:14   Leo   Com tão poucos dados, o sinal falso pode parecer útil por acaso?
+03:18   Elena   Sim. Neste estudo, ajustaram mil florestas aos mesmos 16 testes.
+03:23   Elena   Novos números aleatórios a cada vez. Veja a posição.
+03:27   Leo   O ruído superou o segundo fator 60 vezes.
+03:31   Maya   Isso com 16 testes. Com três, não descartaria nenhuma variável.
+03:36   Leo   E quando o mapa vai se preenchendo?
+03:38   Maya   Usamos escalas comparáveis. O modelo aprende uma escala de comprimento por entrada.
+03:44   Elena   Se for curta, a previsão pode mudar rápido nessa direção.
+03:48   Maya   Veja a entrada fictícia na simulação mais longa. A escala sobe e continua alta.
+03:53   Leo   Podemos avançar bastante nesse eixo e quase não mudar a previsão.
+03:58   Elena   Isso. Se um ajuste real agir assim, investigamos antes de gastar mais testes com ele.
+04:04   Tom   Quantos testes para chegar aí?
+04:07   Maya   Começaram com nove pontos. Com três, só dá para classificar algumas opções.
+04:13   Ruth   Dez minutos. Envio a previsão?
+04:16   Leo   Espere. Achei a página.
+04:18   Leo   A busca achou o nome antigo do revestimento. Armário quatro.
+04:22   Tom   A mancha?
+04:24   Leo   Bem na palavra “medido”. Conferi a cópia assinada.
+04:28   Leo   Precisam da medição até as seis. Previsão não vale.
+04:32   Ruth   Então é o último teste. Onde?
+04:35   Maya   Três opções perto da segunda amostra. O modelo prefere esta.
+04:39   Maya   Mesma vazão. Temperatura meio passo acima.
+04:42   Elena   Conferi com o operador. As três opções respeitam os limites da unidade piloto.
+04:47   Leo   Prevê só 0,81. Não basta.
+04:51   Maya   Não ia nos dizer como isso acaba.
+04:55   Maya   Elena, teste o quarto ponto.
+05:00   Ruth   Maya? Estão na linha.
+05:03   Maya   Um minuto para o laboratório.
+05:08   Leo   0,93.
+05:10   Elena   Repita.
+05:12   Leo   Amostra quatro, 0,93. Laboratório confirmou.
+05:16   Ruth   O projeto fica. Vou ligar para a equipe.
+05:19   Tom   E o tanque grande?
+05:21   Maya   Ainda vazio. Primeiro repetimos. Depois verificamos os dois lados.
+05:25   Elena   Vou atualizar o mapa para amanhã.
+05:29   Leo   Tom, aceito a chave.
+05:32   Tom   Não achava tudo?
+05:34   Leo   Sim. Mas prefiro conferir.
+05:38   Maya   38 anos. Como é se aposentar?
+05:42   Tom   Estranho. Achei que ia passar a noite pensando no que esqueci de dizer.
+05:46   Maya   E agora?
+05:48   Tom   Penso na balsa.
+05:51   Tom   Toda noite eu sentava embaixo, junto à porta, para descer primeiro.
+05:56   Maya   E hoje, Tom, vai sentar onde?
+05:59   Tom   Lá em cima.
+06:02   Tom   Quero ver o rio.
+06:07   O estudo começa com nove pontos. O ajuste com três pontos e o quarto teste foram criados para o filme.
+06:15   O projeto de revestimento e os testes piloto são fictícios. As pontuações usam a função de Rosenbrock.
+06:24   Os diálogos e a narração usam vozes sintéticas do Kokoro. Os gráficos originais dos filmes estão em inglês.
+Vallerio, del Rio Chanona & Navarro-Brull (2026) • doi.org/10.1016/j.dche.2026.100290

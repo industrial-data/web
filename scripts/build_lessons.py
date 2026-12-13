@@ -1,6 +1,6 @@
 """Render publication lessons as plain HTML for GitHub Pages. Run with Python 3."""
 from dataclasses import dataclass
-from spanish import bilingual
+from editions import LANGUAGES, build_editions
 from datetime import date
 from section_figure import render_figure
 from paper_films import render_film
@@ -176,7 +176,7 @@ def render(paper, sections, index, header, footer):
 ASSET_URL = re.compile(r'((?:src|href)="[./]*assets/)([\w.-]+\.(?:js|css)|film-stills/[\w-]+\.webp)(?:\?v=[0-9a-f]+)?(?=")')
 
 
-FILM_URL = re.compile(r'((?:src|href|poster)=")((?:[./]+films/[\w-]+/)?(?:watch|captions)/[\w.-]+)(?:\?v=[0-9a-f]+)?(?=")')
+FILM_URL = re.compile(r'((?:src|href|poster)=")((?:(?:[./]*films/[\w-]+/)?(?:watch|captions)|[./]*assets/narration)/[\w.-]+)(?:\?v=[0-9a-f]+)?(?=")')
 
 
 def version_assets(pages):
@@ -185,7 +185,7 @@ def version_assets(pages):
     versions = {file.name: sha256(file.read_bytes()).hexdigest()[:12]
                 for file in assets.iterdir() if file.suffix in {'.css', '.js'}}
     # The player carries the first frame's version over to every scene in that film.
-    for paper in [*TITLES, *(f'es-{key}' for key in TITLES)]:
+    for paper in [code+'-'+key if code else key for code in LANGUAGES for key in TITLES]:
         digest = sha256()
         for frame in sorted((assets / 'film-stills').glob(f'{paper}-*.webp')):
             digest.update(frame.read_bytes())
@@ -210,8 +210,7 @@ def version_assets(pages):
     for page in pages:
         html = page.read_text()
         updated = ASSET_URL.sub(stamp, html)
-        if page.parent.parent.name == 'films':
-            updated = FILM_URL.sub(stamp_film, updated)
+        updated = FILM_URL.sub(stamp_film, updated)
         if html != updated:
             page.write_text(updated)
 
@@ -271,8 +270,7 @@ def build():
         for index,section in enumerate(sections):
             (dest/section.filename).write_text(render(paper,sections,index,header,footer))
             paths.append(f'publications/{paper}/{section.filename}')
-    bilingual(ROOT, paths, BASE)
-    pages = [prefix + path for prefix in ('', 'es/') for path in paths]
+    pages = build_editions(ROOT, paths, BASE)
     version_assets(ROOT/path for path in pages)
     urls = [BASE + path.removesuffix('index.html') for path in pages]
     sitemap = ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')

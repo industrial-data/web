@@ -2,6 +2,7 @@
 // so playback also works when opening the site directly from a local checkout.
 (() => {
   const es = document.documentElement.lang === 'es';
+  const tr = window.SiteLanguage?.label ?? (text => text);
   const film = document.querySelector('[data-film]');
   if (!film) return;
   const scenes = JSON.parse(film.querySelector('script[type="application/json"]').textContent);
@@ -48,7 +49,7 @@
     const cues=scenes[i].captions;
     const caption=cues[Math.min(cues.length-1,Math.floor(local*cues.length))],node=film.querySelector('.film-caption');
     if(node.textContent!==caption)node.textContent=caption;
-    seek.value=time;seek.setAttribute('aria-valuetext',formatTime(time)+(es?' de ':' of ')+formatTime(duration));
+    seek.value=time;seek.setAttribute('aria-valuetext',formatTime(time)+(es?' de ':window.SiteLanguage?' / ':' of ')+formatTime(duration));
     clock.textContent=formatTime(time)+' / '+formatTime(duration);
     if(renderer){
       drawing.animate(reduce.matches ? .8 : local);
@@ -68,7 +69,7 @@
     narration.pause();
     cancelAnimationFrame(frame);paint();
     play.textContent=es ? (time>=duration?'Repetir resumen':time===0?'Reproducir resumen':'Continuar')
-      : time>=duration?'Replay summary':time===0?'Play summary':'Resume';
+      : tr(time>=duration?'Replay summary':time===0?'Play summary':'Resume');
   }
   function tick(now) {
     if(!playing)return;
@@ -110,7 +111,7 @@
     started = performance.now() - time*1000;
     sound.disabled = true;
     sound.setAttribute('aria-pressed', 'false');
-    sound.title = es ? 'Narración no disponible' : 'Narration unavailable';
+    sound.title = es ? 'Narración no disponible' : tr('Narration unavailable');
     sound.setAttribute('aria-label', sound.title);
   }
   narration.addEventListener('error', continueWithoutAudio);
@@ -122,12 +123,12 @@
   sound.addEventListener('click', () => {
     narration.muted = !narration.muted;
     sound.setAttribute('aria-pressed', String(!narration.muted));
-    sound.title = es ? (narration.muted ? 'Activar narración' : 'Silenciar narración') : narration.muted ? 'Unmute narration' : 'Mute narration';
+    sound.title = es ? (narration.muted ? 'Activar narración' : 'Silenciar narración') : tr(narration.muted ? 'Unmute narration' : 'Mute narration');
   });
   play.addEventListener('click',()=>{
     if(playing){pause();return;}
     if(time>=duration)time=0;
-    started=performance.now()-time*1000;playing=true;play.textContent=es?'Pausa':'Pause';
+    started=performance.now()-time*1000;playing=true;play.textContent=es?'Pausa':tr('Pause');
     if (audioAvailable) {
       const attempt = ++playAttempt;
       narration.currentTime = time;
@@ -147,7 +148,7 @@
   function setExpanded(active) {
     player.classList.toggle('is-expanded', active);
     document.body.classList.toggle('film-expanded', active);
-    expand.setAttribute('aria-label', es ? (active ? 'Salir de pantalla completa' : 'Pantalla completa') : active ? 'Exit fullscreen' : 'Enter fullscreen');
+    expand.setAttribute('aria-label', es ? (active ? 'Salir de pantalla completa' : 'Pantalla completa') : tr(active ? 'Exit fullscreen' : 'Enter fullscreen'));
     expand.title = expand.getAttribute('aria-label');
     expand.querySelector('path').setAttribute('d', active
       ? 'M9 3v6H3m12-6v6h6m-6 12v-6h6M9 21v-6H3'

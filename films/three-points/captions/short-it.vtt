@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.190 --> 00:00:03.386
+Elena · Tom, la resa di distillazione è scesa di tre punti.
+
+00:00:03.406 --> 00:00:04.686
+Tom · Verificato?
+
+00:00:04.696 --> 00:00:05.769
+Elena · Due volte.
+
+00:00:05.779 --> 00:00:09.851
+Ruth · Se venerdì non teniamo il 70%, chiudono lo stabilimento.
+
+00:00:10.151 --> 00:00:13.277
+Tom · Mia figlia inizia qui l’apprendistato lunedì.
+
+00:00:13.287 --> 00:00:15.076
+Elena · Allora mettiamoci al lavoro.
+
+00:00:15.086 --> 00:00:17.561
+Tom · 23 sensori. Da dove partiamo?
+
+00:00:17.571 --> 00:00:19.158
+Elena · Prova la regressione lineare.
+
+00:00:19.168 --> 00:00:22.290
+Tom · Non vede il picco. Più portata prima aiuta, poi no.
+
+00:00:22.300 --> 00:00:24.491
+Elena · Non è lineare. Proviamo l’IA.
+
+00:00:24.501 --> 00:00:25.938
+Tom · Che tipo di IA?
+
+00:00:25.948 --> 00:00:29.964
+Elena · Apprendimento automatico. Una foresta casuale trova subito questi schemi.
+
+00:00:29.974 --> 00:00:32.669
+Tom · Li ha ordinati tutti. Dove ci fermiamo?
+
+00:00:32.679 --> 00:00:34.100
+Elena · Aggiungi un sensore.
+
+00:00:34.110 --> 00:00:35.988
+Tom · Elena, sono le due di notte.
+
+00:00:35.998 --> 00:00:38.150
+Elena · Inventalo. Solo rumore casuale.
+
+00:00:38.160 --> 00:00:40.462
+Tom · Riprova. Chi supera il rumore?
+
+00:00:40.492 --> 00:00:42.413
+Elena · Temperatura e portata in testa.
+
+00:00:42.423 --> 00:00:46.270
+Tom · Bene. Come spiego 400 alberi alla squadra di turno?
+
+00:00:46.280 --> 00:00:47.478
+Elena · Mostrane uno.
+
+00:00:47.488 --> 00:00:50.765
+Tom · Temperatura bassa, portata media. È la zona giusta.
+
+00:00:50.775 --> 00:00:54.993
+Elena · Aspetta. Stesso ramo, valori quasi identici. Tre punti di differenza.
+
+00:00:55.103 --> 00:00:57.530
+Tom · La colonna era in regime stazionario?
+
+00:00:57.540 --> 00:01:00.992
+Elena · Guarda la pressione. Nella prova peggiore è scesa dell’8%.
+
+00:01:01.002 --> 00:01:04.000
+Tom · Aggiungi l’entità del cambiamento alla rete neurale.
+
+00:01:04.010 --> 00:01:06.694
+Elena · Sui dati di test l’errore è sceso di un terzo.
+
+00:01:06.704 --> 00:01:09.651
+Elena · Resa prevista, 70,7%.
+
+00:01:09.661 --> 00:01:11.970
+Ruth · Ci scommetteresti lo stabilimento?
+
+00:01:11.980 --> 00:01:14.218
+Elena · No. Solo una prova.
+
+00:01:14.618 --> 00:01:18.871
+Ruth · Tre turni. 70,4%. In specifica. Meno vapore per tonnellata.
+
+00:01:18.881 --> 00:01:20.245
+Tom · E la chiusura?
+
+00:01:20.660 --> 00:01:23.405
+Ruth · Annullata. Di’ a tua figlia che ci vediamo lunedì.
+
+00:01:23.898 --> 00:01:27.748
+Tom · Lo facevamo già molto prima di chiamarla IA.
+
+00:01:27.758 --> 00:01:31.904
+Elena · Adattare correlazioni ai dati? Già al primo corso di progettazione.
+
+00:01:31.914 --> 00:01:37.349
+Tom · Stessa idea. Con l’IA industriale possiamo ottimizzare l’intero processo.
+
+00:01:37.379 --> 00:01:41.450
+Elena · Spetta sempre all’ingegnere di processo fare domande e decidere in sicurezza.
+
+00:01:41.620 --> 00:01:47.380
+Con l’IA industriale gli ingegneri individuano prima i problemi, proteggono le persone e riducono gli sprechi.
+
+00:01:47.900 --> 00:01:54.300
+Lo stabilimento e la squadra sono di fantasia. L’analisi degli ingegneri si basa su due studi.

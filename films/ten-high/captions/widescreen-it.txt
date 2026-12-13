@@ -1,0 +1,98 @@
+Dieci di fila · Film completo
+
+00:01   Maya   Papà, puoi lasciarmi il badge.
+00:04   Tom   La settimana scorsa non ci speravo più.
+00:07   Maya   Prima regola dell’apprendistato?
+00:10   Tom   Se qualcosa non va, dillo subito.
+00:14   Ruth   Tom, sono Ruth. Vi aspetto in sala controllo, tu ed Elena.
+00:17   Tom   Che succede?
+00:19   Ruth   Di nuovo troppo solvente dopo l’essiccazione.
+00:23   Tom   Quanti sono?
+00:25   Ruth   Dieci di fila.
+00:32   Elena   Lotto 71. Nei solidi resta il 5,28% di solvente.
+00:37   Ruth   C’è un camion fuori. Se parte vuoto, perdiamo l’ordine.
+00:41   Tom   Senza l’ok del laboratorio parte vuoto.
+00:45   Ruth   Va bene. La prossima carica aspetta. Scaldiamo tutti i lotti più a lungo?
+00:50   Elena   Servirebbe molto vapore. Prima controlliamo.
+00:54   Tom   Maya, finito il corso?
+00:56   Maya   Sì, posso assistere.
+00:58   Elena   Siediti. Aiutami con i tempi.
+01:02   Elena   Carichiamo il panello umido. L’agitatore rompe i grumi.
+01:05   Tom   Il solvente evapora. Lo condensiamo e lo raccogliamo nel serbatoio.
+01:09   Elena   Scaldiamo fino al valore previsto, raffreddiamo e scarichiamo.
+01:13   Maya   Il laboratorio misura il residuo?
+01:15   Elena   Un dato per lotto. 71 risultati.
+01:18   Tom   E dieci segnali al minuto. Sovrapponi le curve di temperatura.
+01:24   Maya   Quanto dura un lotto?
+01:26   Tom   Il 12, un’ora e 38 minuti. Il 34, tre ore e 20.
+01:32   Maya   Aspetta. Ferma a 70 minuti.
+01:35   Maya   Qui si raffredda, lì si scalda.
+01:38   Tom   Il 34 sta ancora rompendo i grumi.
+01:41   Maya   Che senso ha confrontarli qui?
+01:44   Elena   Nessuno. Mostrami quando inizia il riscaldamento di ogni lotto.
+01:48   Tom   Ecco. E l’inizio del raffreddamento.
+01:50   Elena   Allinea i passaggi. Porta ogni fase alla stessa larghezza.
+01:55   Maya   Ora la metà del riscaldamento coincide per tutti i lotti.
+01:59   Tom   Tieni anche i tempi reali. Un ritardo può essere un indizio.
+02:03   Elena   Torniamo ai dati originali. Prendiamo ogni segnale, fase per fase.
+02:08   Tom   Media, minimo, massimo, deviazione standard.
+02:12   Elena   E la dispersione rispetto alla media. Cinque valori.
+02:15   Maya   Dieci segnali, tre fasi. 150 colonne?
+02:20   Elena   E solo 71 righe. Una per lotto, con il risultato di laboratorio.
+02:25   Tom   Prova una foresta casuale. Quali colonne aiutano a prevedere il solvente residuo?
+02:30   Maya   Tutte hanno un punteggio. Dove ci fermiamo?
+02:34   Tom   Ricordi quel pessimo sensore della colonna?
+02:37   Elena   Quello inventato?
+02:39   Tom   Solo rumore. Il peggiore dell’impianto.
+02:42   Maya   L’hai tenuto?
+02:44   Elena   È utile. Calcola le stesse cinque statistiche sui numeri casuali in ogni fase.
+02:49   Tom   Ripeti la prova. Quanta importanza dà loro la foresta per puro caso?
+02:54   Maya   Cerchiamo ben oltre il migliore dei segnali finti.
+02:58   Elena   Ecco. La coppia dell’agitatore.
+03:00   Tom   Lo sforzo del motore per girare l’albero.
+03:03   Elena   Nel riscaldamento spicca la variazione della coppia rispetto alla media.
+03:08   Tom   Prima, quando rompiamo i grumi, è la coppia media.
+03:13   Maya   Vediamo le curve reali, colorate in base alle analisi?
+03:17   Elena   Guarda il 34 e il 69. Il lotto con più solvente richiede più coppia in entrambe le fasi.
+03:23   Tom   Mostra tutti i 71.
+03:25   Maya   Si sovrappongono molto.
+03:28   Elena   Sì. La sola coppia media durante il riscaldamento ci dice ben poco.
+03:33   Ruth   L’autista aspetta una decisione. È l’agitatore?
+03:38   Tom   La coppia ricompare sempre. Cambierei la velocità.
+03:42   Maya   Papà?
+03:44   Tom   Dimmi.
+03:46   Maya   E se il motore faticasse perché il panello era più umido?
+03:51   Tom   Quanto solvente è entrato?
+03:53   Elena   Sappiamo il peso, non la quantità di solvente.
+03:57   Tom   Ha ragione. Forse è un sintomo.
+04:00   Elena   Pensa al controllo della temperatura. Se il panello si raffredda, il regolatore chiede più calore.
+04:06   Maya   Nei dati vedrei più calore quando il panello è più freddo.
+04:10   Tom   Esatto. Con la retroazione, la risposta può sembrare la causa.
+04:14   Elena   E a ogni ciclo la ricetta cambia più parametri insieme.
+04:18   Maya   L’IA trova la correlazione, ma non dice quale sia la causa.
+04:23   Elena   Torniamo alla fisica. Cosa determina il carico sull’albero?
+04:27   Tom   Dalla resistenza del panello alle pale. E il solvente in più richiede energia per evaporare.
+04:33   Elena   Controlliamo la carica prima del motore.
+04:36   Elena   Ruth, blocca il prodotto. Nessun cambio di velocità, niente calore extra per tutti.
+04:43   Ruth   Avviso l’autista.
+04:47   Ruth   E al prossimo turno?
+04:50   Elena   La coppia può avvisarci in anticipo. Mostriamo la curva sullo schermo del turno.
+04:54   Tom   Verificate con gli operatori la trasmissione e il panello in ingresso. Il rilascio spetta al laboratorio.
+05:01   Elena   Una prova controllata nei limiti autorizzati. Misuriamo solvente, vapore e scarti per tonnellata.
+05:08   Ruth   Va bene. Maya, lascia la domanda al prossimo turno.
+05:12   Maya   Pensavo di dover salvare l’ordine.
+05:15   Tom   Anch’io.
+05:17   Tom   Sai cosa può risparmiare un ingegnere a ogni turno?
+05:21   Maya   Il costo del vapore?
+05:23   Tom   Anche. Ma pensa al combustibile che non bruciamo.
+05:26   Elena   E il materiale che non buttiamo. È il risparmio maggiore.
+05:31   Maya   Papà, ho scritto la prima regola.
+05:34   Tom   Hai fatto di meglio.
+05:36   Tom   L’hai applicata.
+05:40   L’IA può individuare una correlazione. È una causa o una conseguenza?
+05:43   Gli ingegneri usano i principi della fisica per decidere quali prove eseguire in sicurezza.
+05:46   Ridurre gli sprechi fa risparmiare e protegge l’ambiente.
+05:49   La squadra, il blocco della consegna e la decisione di eseguire la prova sono di fantasia.
+05:54   I risultati delle analisi e le letture dei sensori provengono da 71 lotti trattati nell’essiccatore.
+06:00   La sezione dell’essiccatore e l’esempio di regolazione hanno scopo illustrativo.
+https://IndustrialData.org/films/ten-high/

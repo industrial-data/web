@@ -1,0 +1,74 @@
+Tre punti · Film completo
+
+00:01   Elena   Tom? Sono Elena. Sono alla colonna.
+00:04   Tom   Ha chiamato il laboratorio?
+00:06   Elena   Due analisi.
+00:08   Tom   E allora?
+00:09   Elena   67,14.
+00:11   Tom   Tre punti in meno.
+00:14   Elena   Lo so.
+00:20   Ruth   Elena, Tom, chiudete la porta.
+00:23   Ruth   Dopo una settimana di sbalzi, la resa si è stabilizzata.
+00:27   Elena   Troppo in basso.
+00:29   Ruth   Serve il 70% per coprire i costi. Se non lo manteniamo, chiudono l’impianto.
+00:35   Tom   Quando decidono?
+00:37   Ruth   Venerdì. Posso darvi una prova.
+00:40   Tom   Mia figlia inizia qui l’apprendistato lunedì.
+00:44   Elena   Allora mettiamoci al lavoro.
+00:47   Tom   Composizione della carica, vapore, riflusso. Da dove partiamo?
+00:52   Elena   Dallo storico. Associamo ogni analisi alle condizioni della colonna quel giorno.
+00:58   Tom   253 campioni. 23 segnali.
+01:02   Elena   Partiamo da una regressione lineare.
+01:06   Tom   La retta è quasi piatta. La resa oscilla di diversi punti.
+01:11   Elena   Guarda la portata. Fin qui aumentarla aiuta. Oltre, peggiora la resa.
+01:16   Tom   Con una sola pendenza i due effetti si annullano.
+01:20   Elena   Esatto. Non è lineare. E se cercassimo queste combinazioni con l’IA?
+01:26   Tom   Che tipo di IA?
+01:27   Elena   Apprendimento automatico. Usiamo un metodo chiamato foresta casuale.
+01:32   Elena   Costruisce centinaia di alberi decisionali, ciascuno su un campione diverso dei dati.
+01:38   Tom   Possiamo rilevare rette, curve e perfino effetti che dipendono da un altro sensore?
+01:44   Elena   Sì. E in fretta.
+01:47   Tom   Ogni segnale ha un punteggio. Dove ci fermiamo?
+01:51   Elena   Aggiungi un sensore.
+01:52   Tom   Elena, sono le due di notte.
+01:55   Elena   Inventalo.
+01:56   Elena   Una colonna di numeri casuali. Non può dirci nulla sull’impianto.
+02:01   Tom   Riprova con la foresta. Chi supera il rumore?
+02:05   Elena   Temperatura e portata. Guarda che distacco.
+02:09   Tom   Bene. Come spiego 400 alberi alla squadra di turno?
+02:13   Elena   Mostrane uno.
+02:15   Elena   Un albero semplice ci orienta. Prima dividiamo i dati per temperatura.
+02:20   Tom   Sotto i 66,5 gradi vince la portata intermedia.
+02:24   Elena   In media il 70,65%.
+02:28   Tom   È la zona giusta. Chiamo la squadra.
+02:31   Elena   Tom, aspetta.
+02:34   Elena   Questi due campioni seguono lo stesso ramo.
+02:37   Tom   Mezzo grado di differenza. Portata quasi identica.
+02:40   Elena   E tre punti di scarto.
+02:43   Tom   Per ogni campione abbiamo supposto la colonna in regime stazionario.
+02:48   Tom   Cosa succedeva subito prima del prelievo?
+02:51   Elena   Apri lo storico della pressione.
+02:54   Elena   Ecco. Nella prova buona è quasi ferma. Nell’altra scende dell’8%.
+03:00   Tom   La lettura da sola non basta. Conta quanto è cambiata la pressione.
+03:04   Elena   Aggiungiamo l’entità della variazione, in entrambi i sensi. Addestriamo una piccola rete neurale.
+03:10   Tom   Confrontala con la stessa rete usando solo temperatura e portata.
+03:14   Elena   Ho escluso gli ultimi 76 campioni dall’addestramento. Proviamoli.
+03:20   Tom   L’errore scende di oltre un terzo.
+03:23   Elena   A pressione stabile, qui il modello prevede una resa del 70,7%.
+03:28   Ruth   Ci scommetteresti lo stabilimento?
+03:31   Elena   No. Solo una prova.
+03:34   Tom   Prima verifichiamo le oscillazioni di pressione con gli operatori. Restiamo nei limiti autorizzati.
+03:40   Elena   Controlliamo purezza, alimentazione e vapore. Se sprechiamo energia non serve a nulla.
+03:47   Ruth   Prova approvata.
+03:52   Tom   Elena? C’è il laboratorio.
+03:55   Elena   Dimmi.
+03:57   Ruth   Tre turni di fila. Resa media, 70,4%.
+04:01   Ruth   Purezza a norma. Meno materia prima e vapore per tonnellata.
+04:05   Tom   E la chiusura?
+04:08   Ruth   Annullata. Di’ a tua figlia che ci vediamo lunedì.
+04:13   Tom   Lo facevamo già molto prima di chiamarla IA.
+04:17   Elena   Adattare correlazioni ai dati? Già al primo corso di progettazione.
+04:22   Tom   Ora possiamo cercare queste relazioni in tutto lo stabilimento.
+04:26   Elena   Spetta sempre all’ingegnere di processo fare domande e decidere in sicurezza.
+04:31   Con l’IA industriale gli ingegneri individuano prima i problemi, proteggono le persone e riducono gli sprechi.
+04:36   Lo stabilimento e la squadra sono di fantasia. L’analisi degli ingegneri si basa su due studi.
