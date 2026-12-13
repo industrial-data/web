@@ -1,15 +1,23 @@
 # The Fourth Point
 
-East Quay III · English and Castilian Spanish · 6:32 · 24 fps · stereo
-
-| Film | Video | Transcript | Captions |
-| --- | --- | --- | --- |
-| [The Fourth Point](index.html) | [English MP4](watch/widescreen.mp4) | [Script](captions/Recording-script.txt) | [English SRT](captions/The-Fourth-Point.en.srt) · [Spanish WebVTT](captions/The-Fourth-Point.es.vtt) |
-| [El cuarto punto](../../es/films/the-fourth-point/index.html) | [MP4 en español](watch/widescreen-es.mp4) | [Guion](captions/Guion-es.txt) | [SRT en español](captions/The-Fourth-Point.es.srt) |
+East Quay III · 6:32 · 24 fps
 
 Maya Ellis has until six to keep a year of work at East Quay. She has four pilot trials, a new product and no records. With Tom retiring, Leo Grant has to work out which of the things Tom is leaving him he really needs.
 
-The [story treatment](STORY.md) and [two storyboard triptychs](art/prompts.md) document the development of the finale. The [screenplay](source/story.txt) assigns each line to a speaker and gives the following pause in seconds. A is Maya, L is Leo, E is Elena, M is Ruth and T is Tom. The five characters use synthetic voices in both languages. The original plant and four returning performers come from [Three Points](../three-points/README.md) and [Ten High](../ten-high/README.md).
+## English original and localizations
+
+| Language | Watch film | Film files |
+| --- | --- | --- |
+| **English (original)** | [The Fourth Point](https://industrialdata.org/films/the-fourth-point/) | [MP4](watch/widescreen.mp4) · [Transcript](captions/Recording-script.txt) · [SRT](captions/The-Fourth-Point.en.srt) |
+| Español | [El cuarto punto](https://industrialdata.org/es/films/the-fourth-point/) | [MP4](watch/widescreen-es.mp4) · [Transcript](captions/Guion-es.txt) · [SRT](captions/The-Fourth-Point.es.srt) |
+| Français | [Le quatrième point](https://industrialdata.org/fr/films/the-fourth-point/) | [MP4](watch/widescreen-fr.mp4) · [Transcript](captions/widescreen-fr.txt) · [WebVTT](captions/widescreen-fr.vtt) |
+| Italiano | [Il quarto punto](https://industrialdata.org/it/films/the-fourth-point/) | [MP4](watch/widescreen-it.mp4) · [Transcript](captions/widescreen-it.txt) · [WebVTT](captions/widescreen-it.vtt) |
+| Português (Brasil) | [O quarto ponto](https://industrialdata.org/pt-br/films/the-fourth-point/) | [MP4](watch/widescreen-pt-br.mp4) · [Transcript](captions/widescreen-pt-br.txt) · [WebVTT](captions/widescreen-pt-br.vtt) |
+| 日本語 | [４つ目の点](https://industrialdata.org/ja/films/the-fourth-point/) | [MP4](watch/widescreen-ja.mp4) · [Transcript](captions/widescreen-ja.txt) · [WebVTT](captions/widescreen-ja.vtt) |
+| 简体中文 | [第四个点](https://industrialdata.org/zh/films/the-fourth-point/) | [MP4](watch/widescreen-zh.mp4) · [Transcript](captions/widescreen-zh.txt) · [WebVTT](captions/widescreen-zh.vtt) |
+| हिन्दी | [चौथा बिंदु](https://industrialdata.org/hi/films/the-fourth-point/) | [MP4](watch/widescreen-hi.mp4) · [Transcript](captions/widescreen-hi.txt) · [WebVTT](captions/widescreen-hi.vtt) |
+
+The [story treatment](STORY.md) and [two storyboard triptychs](art/prompts.md) document the development of the finale. The [screenplay](source/story.txt) assigns each line to a speaker and gives the following pause in seconds. A is Maya, L is Leo, E is Elena, M is Ruth and T is Tom. The five characters use synthetic voices in all eight languages. The original plant and four returning performers come from [Three Points](../three-points/README.md) and [Ten High](../ten-high/README.md).
 
 The new sets include the archive, pilot station, coating tank, four-place sample rack and passenger ferry. [Three.js](source/sets.cjs) constructs the scenes. The [motion tracks](source/motion.cjs) animate the cast, gauges, archive drawer, sliding key and ferry. Speech energy drives the jaw movements. The production uses simplified facial animation. The artwork guided staging and lighting. All movie shots use animated 3D geometry with composited diagrams and captions. The [poster](watch/widescreen.webp) uses the quay shot.
 
@@ -49,7 +57,7 @@ The paper is [All you need is noise — from feature selection to explainable in
 
 The archived active-learning notebook computes the score as `1 / (1 + log10(1 + ((1 − x)² + 100(y − x²)²) / 100))`. The script checks this version against all 100 archived responses, including the scale factor used in the code. The underlying response appears only in the closing reveal. A score of 0.90 is the fictional threshold for further validation. The film keeps production on hold.
 
-## Rebuild
+## Rebuild the English original
 
 Keep this directory next to the first two films and retain the [site data extract](../../scripts/figure_data/noise-film.json). The reference build uses Apple Silicon macOS, Xcode Command Line Tools, Python 3.12, Node.js 24 and the locked Node dependencies from the first film. See its [font setup](../three-points/source/es/fonts.cjs) and [Kokoro ONNX v1.0 file checksums](../three-points/README.md). Place the two model files in a separate folder. The working directory contains the large intermediate files and is ignored by Git.
 
@@ -67,9 +75,13 @@ The edit produces a 1920 × 1080 master at `work/out/The-Fourth-Point.mp4` and a
 
 The character meshes derive from MakeHuman’s CC0 base and targets. [Three.js licence](../../licenses/three.txt). Music, effects and industrial ambience are synthesized by the included mixer.
 
-## El cuarto punto
+## Rebuild the localizations
 
-The Spanish version has its own performances, lip motion, [set textures](source/es/screens.json), [charts and titles](source/es/graphics.json), poster and subtitles. The optional upper captions in the English player use the English dialogue windows. The Spanish player has open captions timed to the dub.
+French, Italian, Brazilian Portuguese, Japanese, Mandarin Chinese and Hindi use the English picture and a new voice mix. Follow the [shared dubbing instructions](../../README.md#dubbed-videos-and-summaries) with `--film the-fourth-point`. Spanish has a separate picture render with translated graphics and its own voice recordings.
+
+### El cuarto punto
+
+The Spanish version has its own performances, lip motion, [set textures](source/es/screens.json), [charts and titles](source/es/graphics.json), poster and subtitles. The [Spanish subtitle track](captions/The-Fourth-Point.es.vtt) follows the dialogue in the English original. The Spanish player has open captions timed to the dub.
 
 Run `bash build.sh spanish` with the same dependencies as the English build. The [dialogue recording](source/es/voices.flac) and [timings](source/es/lengths.json) are included. The stages are `audio cameras stills edit verify`. Verification delivers the Spanish master to `work/out/El-cuarto-punto.mp4`, the web edition to `watch/` and the transcript and captions to `captions/`. The stage in `work/spanish/` caches camera shots. Move affected clips out of `work/spanish/work/clips/` before re-rendering a changed performance or set.
 

@@ -1,22 +1,58 @@
 # Industrial Data
 
-Static research site for https://industrialdata.org/. The homepage links three publication pages and three software repositories. All article text and links are present in the HTML. Each numbered section and subsection has a static lesson URL linked from its article. JavaScript adds topic selection, the year filter and teaching exercises. Run `python3 scripts/build_lessons.py` after editing lesson text in `scripts/sections/` to regenerate the lessons, article contents and sitemap. In each paper’s text file the fields are section number, PDF page, title, question, explanation and interpretation, separated by vertical bars.
+**English is the original language** of the site, research guides and East Quay films. The seven localizations share the same page structure. Choose a language below to open the live site or go straight to a film.
+
+| Language | Site | Short · 1:57 | Film I · 4:40 | Film II · 6:12 | Film III · 6:32 |
+| --- | --- | --- | --- | --- | --- |
+| **English (original)** | [Home](https://industrialdata.org/) | [Short](https://industrialdata.org/#short) | [Three Points](https://industrialdata.org/films/three-points/) | [Ten High](https://industrialdata.org/films/ten-high/) | [The Fourth Point](https://industrialdata.org/films/the-fourth-point/) |
+| Español | [Home](https://industrialdata.org/es/) | [Short](https://industrialdata.org/es/#short) | [Tres puntos menos](https://industrialdata.org/es/films/three-points/) | [Diez seguidos](https://industrialdata.org/es/films/ten-high/) | [El cuarto punto](https://industrialdata.org/es/films/the-fourth-point/) |
+| Français | [Home](https://industrialdata.org/fr/) | [Short](https://industrialdata.org/fr/#short) | [Trois points](https://industrialdata.org/fr/films/three-points/) | [Dix lots de suite](https://industrialdata.org/fr/films/ten-high/) | [Le quatrième point](https://industrialdata.org/fr/films/the-fourth-point/) |
+| Italiano | [Home](https://industrialdata.org/it/) | [Short](https://industrialdata.org/it/#short) | [Tre punti](https://industrialdata.org/it/films/three-points/) | [Dieci di fila](https://industrialdata.org/it/films/ten-high/) | [Il quarto punto](https://industrialdata.org/it/films/the-fourth-point/) |
+| Português (Brasil) | [Home](https://industrialdata.org/pt-br/) | [Short](https://industrialdata.org/pt-br/#short) | [Três pontos](https://industrialdata.org/pt-br/films/three-points/) | [Dez seguidos](https://industrialdata.org/pt-br/films/ten-high/) | [O quarto ponto](https://industrialdata.org/pt-br/films/the-fourth-point/) |
+| 日本語 | [Home](https://industrialdata.org/ja/) | [Short](https://industrialdata.org/ja/#short) | [３ポイント](https://industrialdata.org/ja/films/three-points/) | [１０バッチ連続](https://industrialdata.org/ja/films/ten-high/) | [４つ目の点](https://industrialdata.org/ja/films/the-fourth-point/) |
+| 简体中文 | [Home](https://industrialdata.org/zh/) | [Short](https://industrialdata.org/zh/#short) | [三个百分点](https://industrialdata.org/zh/films/three-points/) | [连续十批超标](https://industrialdata.org/zh/films/ten-high/) | [第四个点](https://industrialdata.org/zh/films/the-fourth-point/) |
+| हिन्दी | [Home](https://industrialdata.org/hi/) | [Short](https://industrialdata.org/hi/#short) | [तीन अंक](https://industrialdata.org/hi/films/three-points/) | [लगातार दस बैच](https://industrialdata.org/hi/films/ten-high/) | [चौथा बिंदु](https://industrialdata.org/hi/films/the-fourth-point/) |
+
+The language menu keeps you on the same guide, lesson, film or credits page. With JavaScript enabled, it also keeps your place in the section. To hear a dub, switch the page language. To keep the original English soundtrack, choose a subtitle language in the video controls.
+
+## East Quay films
+
+Each production guide links to the MP4s, transcripts and captions for all eight languages, along with the original artwork, scripts and build instructions.
+
+### Three Points
+
+Elena and Tom have until Friday to recover three points of distillation yield. The [production guide](films/three-points/README.md) covers the widescreen film and the vertical Short. Keep the separate `three-points-media` branch available to restore the original English masters, takes, audio stems and 3D models. The posters use frames at 83.8 seconds in the Short and 257.8 seconds in the film. The players load the videos on demand.
+
+### Ten High
+
+On Maya’s first shift, ten dryer batches in a row have too much residual solvent. The [production guide](films/ten-high/README.md) includes the data analysis, 3D dryer and screenplay.
+
+### The Fourth Point
+
+Maya’s team designs trials for a new coating on Tom’s last day at the plant. The [production guide](films/the-fourth-point/README.md) explains the research, pilot simulation and rendering workflow.
+
+## Research site
+
+The [Industrial Data homepage](https://industrialdata.org/) links three publication pages and three software repositories. All article text and links are present in the HTML. Each numbered section and subsection has a static lesson URL linked from its article. JavaScript adds topic selection, the year filter and teaching exercises. Run `python3 scripts/build_lessons.py` after editing lesson text in `scripts/sections/` to regenerate the lessons, article contents and sitemap. In each paper’s text file the fields are section number, PDF page, title, question, explanation and interpretation, separated by vertical bars.
 
 The homepage and article navigation follow the review, the September 2022 chapter preprint, and the 2026 noise paper. The guides and matching lessons use responsive HTML tables and inline SVG figures built from the same published data as the films. Readers can compare models, select operating conditions and inspect plotted measurements by touch, mouse or keyboard. The article figures run without WebGL. Three.js is loaded only on publication hubs for the video player. Edit the written captions in `scripts/sections/visuals.txt`, then rebuild the pages. The `study` comments in the article HTML place comparisons beside their written explanations.
 
 ## Languages and translations
 
-Choose [English](index.html), [Español](es/index.html), [Français](fr/index.html), [Italiano](it/index.html), [Português do Brasil](pt-br/index.html), [日本語](ja/index.html), [简体中文](zh/index.html) or [हिन्दी](hi/index.html). The language menu links to the same guide, lesson, film or credits page. With JavaScript enabled it preserves the section anchor. Each edition has a canonical URL, alternate links and sitemap entries.
+English pages live at the root, with no language prefix. Localized pages mirror those paths under `es/`, `fr/`, `it/`, `pt-br/`, `ja/`, `zh/` and `hi/`. Each page has a canonical URL, alternate links and a sitemap entry. The original film files are `watch/widescreen.mp4` and `watch/short.mp4`. Localized videos add the directory code before the extension, as in `widescreen-fr.mp4`.
 
-Edit the English sources and the matching English keys in `scripts/es/*.json` and `scripts/i18n/{language}.json`. Run `python3 -B scripts/build_lessons.py` with Python 3.9 or later. This generates the localized pages, menu, client dictionaries and asset hashes. Keep the original papers, source identifiers, measurements and model inputs intact. The six new catalogs use machine-assisted translation with manual edits, including rewritten dialogue. Have a fluent subject specialist review them before publication.
+Edit the English sources first. Update the matching English keys in the [Spanish catalogs](scripts/es/) and the [other six catalogs](scripts/i18n/). Run `python3 -B scripts/build_lessons.py` with Python 3.9 or later to regenerate the localized pages, menus, client dictionaries and asset hashes. Keep the original papers, source identifiers, measurements and model inputs intact. The six catalogs under `scripts/i18n/` use machine-assisted translation with manual edits, including rewritten dialogue. Have a fluent subject specialist review new translations before publication.
 
 The keys in `scripts/i18n/runtime.json` cover interactive figures and exercises. For a new scenario, add the complete English observation with its computed values and translate it in each catalog. Unknown strings fall back to English. The visual tests check the results against the English data and observations.
 
 ### Dubbed videos and summaries
 
-The six new editions each include three narrated two-minute summaries, three widescreen films and a vertical short. Mandarin uses Simplified Chinese text. The dubs retain the original music, effects and images, including English graphics. Each MP4 has open captions, a matching WebVTT file and a text transcript. The Spanish research summaries retain the English narration.
+All seven localizations have dubbed films, a dubbed Short, open captions and transcripts. The English players use WebVTT tracks at the top of the picture so the original captions remain visible. The page build converts the Spanish SRTs for *Three Points* and its Short to WebVTT. The two sequels have separate Spanish tracks timed to the English performances.
 
-For the dubs, install `kokoro-onnx==0.5.0`, `onnxruntime==1.22.1`, `imageio-ffmpeg==0.8.2`, `numpy`, `scipy` and `misaki[ja,zh]==0.9.4` in a Python 3.12 environment. Install a UniDic dictionary for Japanese. Put `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) in a separate directory. The film builds supply the original effects and music at `films/{film}/work/score-effects.wav` and `films/three-points/work/vertical/final-score-effects.wav`. Rendering needs FFmpeg with libass and fonts covering the target script. The supplied font choices are for macOS.
+- **Spanish** uses separately rendered graphics and Piper dialogue. Follow the localization instructions for [Three Points and the Short](films/three-points/README.md#tres-puntos-menos), [Ten High](films/ten-high/README.md#build-the-spanish-edition) and [The Fourth Point](films/the-fourth-point/README.md#el-cuarto-punto). The three Spanish paper summaries have translated captions with English narration.
+- **French, Italian, Brazilian Portuguese, Japanese, Mandarin Chinese and Hindi** use the English picture, music and effects with Kokoro dialogue, translated captions and three localized two-minute narrations. Mandarin uses Simplified Chinese text. Each dub has a WebVTT file. Use the commands below for these six languages.
+
+Install `kokoro-onnx==0.5.0`, `onnxruntime==1.22.1`, `imageio-ffmpeg==0.8.2`, `numpy`, `scipy` and `misaki[ja,zh]==0.9.4` in a Python 3.12 environment. Install a UniDic dictionary for Japanese. Put `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) in a separate directory. The film builds supply the original effects and music at `films/{film}/work/score-effects.wav` and `films/three-points/work/vertical/final-score-effects.wav`. Rendering needs FFmpeg with libass and fonts covering the target script. The supplied font choices are for macOS.
 
 Edit dialogue timing in `scripts/i18n/timeline.json`, closing captions in `scripts/i18n/cards.json` and translations in the catalogs. Omit the language and film flags to render all six editions. Use `--audition` to cache the voice takes and inspect timings before encoding. The media checks use PyAV and NumPy.
 
@@ -27,25 +63,6 @@ python3 -B scripts/build_lessons.py
 ```
 
 For browsers without WebGL, refresh the stills after changes to scene labels. With Playwright and Google Chrome available, run `node scripts/capture_stills.cjs` after building the pages. Pass language directories as arguments to render a subset. Run the page build again to update the hashes.
-
-## Three Points
-
-The homepage plays the 1:57 vertical edit. The [full film](films/three-points/index.html) and [película completa](es/films/three-points/index.html) pages play the 4:40 widescreen edit and link to the corresponding transcript. Both editions have captions in the picture. The WebP posters in `films/three-points/watch/` come from frames at 83.8 seconds in the short and 257.8 seconds in the film. The players request the video on demand.
-
-| Language | Film · 4:40 | Vertical Short · 1:57 |
-| --- | --- | --- |
-| English | [Three Points](films/three-points/watch/widescreen.mp4) | [Watch the Short](films/three-points/watch/short.mp4) |
-| Español de España | [Tres puntos menos](films/three-points/watch/widescreen-es.mp4) | [Ver el corto](films/three-points/watch/short-es.mp4) |
-
-The [film project](films/three-points/README.md) includes the editable scenes, scripts, captions and rebuild instructions. Keep the separate `three-points-media` branch available for restoring the original English masters, takes, audio stems and 3D models.
-
-## Ten High
-
-The [second East Quay film](films/ten-high/index.html) follows the crew from *Three Points* through a dryer investigation. Both full-length film pages link to the 6:12 sequel in the same language. Watch [Ten High in English](films/ten-high/index.html) or [Diez seguidos in Spanish](es/films/ten-high/index.html). The English and Spanish cuts each include their own dialogue, graphics, captions and transcript. The [film project](films/ten-high/README.md) includes the data analysis, 3D dryer, script and rebuild instructions.
-
-## The Fourth Point
-
-[The Fourth Point](films/the-fourth-point/index.html) and [El cuarto punto](es/films/the-fourth-point/index.html) close the East Quay trilogy. The 6:32 finale follows Maya’s team as they design trials for a new coating. Both versions have spoken dialogue, open captions, graphics, downloadable video and a transcript in the selected language. The [film project](films/the-fourth-point/README.md) explains the research, the new pilot simulation and the rendering workflow.
 
 ## GitHub Pages
 
@@ -102,4 +119,4 @@ npm install --prefix "$test_dir" jsdom@31.2.0
 NODE_PATH="$test_dir/node_modules" node scripts/check_visuals.cjs main
 ```
 
-The check exercises all eight languages, charts, scenario controls, chapter seeking and fallback images at two simulated widths. It also checks language links, film paths, local links and fragments. Inspect video playback, the rendered WebGL scenes and responsive layout separately in a browser.
+The check exercises all eight languages, charts, scenario controls, chapter seeking and fallback images at two simulated widths. It checks language links, subtitle tracks, local links and fragments. It also compares the language tables in this README and the three production guides with the film pages, videos, transcripts and captions. Inspect video playback, the rendered WebGL scenes and responsive layout separately in a browser.

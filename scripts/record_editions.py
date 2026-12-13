@@ -135,7 +135,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     for start,end,role,text in cues:
         who=NAMES.get(role,'')
         line=(who+' · ' if who else '')+text
-        vtt+=f'{stamp(start)} --> {stamp(end)}\n{line}\n\n'
+        # Optional translated subtitles sit above the English picture captions.
+        vtt+=f'{stamp(start)} --> {stamp(end)} line:3%\n{line}\n\n'
         transcript.append(f'{stamp(start)[3:8]}   '+(who+'   ' if who else '')+text)
         width=sum(1 if unicodedata.east_asian_width(c) in 'WF' else .54 for c in text)+4
         limit=(4.5 if short else 1.92)*(w-50)

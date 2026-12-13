@@ -127,9 +127,6 @@ class TranslatedPage(HTMLParser):
     def handle_starttag(self, tag, attrs):
         source = self.get_starttag_text()
         attributes = dict(attrs)
-        # The dubbed files already have open captions.
-        if tag == 'track' and self.path in ('films/ten-high/index.html', 'films/the-fourth-point/index.html') and attributes.get('srclang') == 'es':
-            return
         if tag == 'script':
             self.script = attributes.get('type') in ('application/json', 'application/ld+json')
         def attribute(match):
@@ -195,8 +192,51 @@ def menu(code, path):
             + '<div>'+''.join(links)+'</div></details>')
 
 
+def original_player(match, path):
+    """Offer the seven translations above the English picture captions, including in the Short dialog."""
+    video, folder, kind = match.groups()
+    tracks = []
+    for code, (tag, label) in LANGUAGES.items():
+        if not code:
+            continue
+        filename = f'{kind}-{code}.vtt'
+        if code == 'es' and kind == 'widescreen' and path != 'films/three-points/index.html':
+            # The sequels have dedicated Spanish tracks timed to the English performances.
+            filename = Path(path).parent.name.title()+'.es.vtt'
+        tracks.append(f'<track kind="subtitles" src="{folder}captions/{filename}" srclang="{tag}" label="{label}">')
+    return video + ''.join(tracks)
+
+
+def caption_downloads(html, path, code, edition):
+    """Keep the original SRT files for the English and Spanish cuts."""
+    if path == 'index.html':
+        folder = '../films/three-points/captions/' if code else 'films/three-points/captions/'
+        script, subtitle = {
+            '': ('Short-recording-script.txt', 'Three-Points-Short-Credits.en.srt'),
+            'es': ('Guion-Short-es.txt', 'Tres-puntos-menos-Short.es.srt'),
+        }.get(code, (f'short-{code}.txt', f'short-{code}.vtt'))
+        label = edition.translate('Read the transcript') if code else 'Read the transcript'
+        link = f'<span class="short-transcript"><a href="{folder}{script}">{label}</a> · '
+        target = r'<a class="watch-link".*?</a>'
+        end = '</span>'
+    elif path.startswith('films/'):
+        slug = path.split('/')[1]
+        folder = f'../../../films/{slug}/captions/' if code else 'captions/'
+        original = 'Three-Points-3D' if slug == 'three-points' else slug.title()
+        spanish_title = 'Tres-puntos-menos' if slug == 'three-points' else slug.title()
+        subtitle = {'': original+'.en.srt', 'es': spanish_title+'.es.srt'}.get(code, f'widescreen-{code}.vtt')
+        link = end = ''
+        target = r'<a href="[^"]+\.mp4[^"]*" download>.*?</a>'
+    else:
+        return html
+    title = 'SRT' if subtitle.endswith('.srt') else 'WebVTT'
+    link += f'<a href="{folder}{subtitle}" download>{title}</a>' + end
+    return re.sub(target, lambda m: m[0] + link, html, count=1)
+
+
 def build_editions(root, paths, base):
     spanish.write_labels(root)
+    spanish.write_subtitles(root)
     editions = {code:Edition(code) for code in LANGUAGES if code}
     runtime = json.loads((CATALOG/'runtime.json').read_text())
     for code,edition in editions.items():
@@ -210,7 +250,9 @@ def build_editions(root, paths, base):
         source = (root/path).read_text()
         # The homepage and article hubs are also input templates for the next build.
         clean = re.sub(r'<details class="languages">.*?</details>|<a class="language"[^>]*>.*?</a>'
-                       r'|<link rel="alternate" hreflang="[^"]+"[^>]*>', '', source, flags=re.S)
+                       r'|<link rel="alternate" hreflang="[^"]+"[^>]*>'
+                       r'|<track kind="subtitles"[^>]*>|<span class="short-transcript">.*?</span>'
+                       r'|<a href="captions/[^"]+\.en\.srt[^"]*" download>SRT</a>', '', source, flags=re.S)
         depth = '../' * len(Path(path).parent.parts)
         urls = {key:base + join(key,path).removesuffix('index.html') for key in LANGUAGES}
         links = ''.join(f'<link rel="alternate" hreflang="{LANGUAGES[key][0]}" href="{url}">'
@@ -218,8 +260,8 @@ def build_editions(root, paths, base):
         film = re.search(r'data-film="[^"]+".*?<script type="application/json">(.*?)</script>',clean,re.S)
         for code in LANGUAGES:
             html = clean
+            edition = editions.get(code)
             if code:
-                edition = editions[code]
                 if film:
                     edition.prepare_film(json.loads(film[1]))
                 parser = TranslatedPage(base,path,edition)
@@ -231,16 +273,10 @@ def build_editions(root, paths, base):
                     assets = ['spanish'] if code=='es' else ['labels-'+code, 'locale']
                     scripts = ''.join(f'<script defer src="../{depth}assets/{name}.js"></script>' for name in assets)
                     html = html.replace('</head>',scripts+'</head>')
-                if code!='es' and path.startswith('films/'):
-                    subtitle = f'../../../films/{path.split("/")[1]}/captions/widescreen-{code}.vtt'
-                    html = html.replace('download>'+edition.translate('Download MP4')+'</a>',
-                        'download>'+edition.translate('Download MP4')+'</a>'+f'<a href="{subtitle}" download>WebVTT</a>')
-                if code!='es' and path=='index.html':
-                    link = f'../films/three-points/captions/short-{code}.txt'
-                    watch = re.search(r'<a class="watch-link".*?</a>',html,re.S)[0]
-                    html = html.replace(watch, watch +
-                        f'<span class="short-transcript"><a href="{link}">{edition.translate("Read the transcript")}</a>'
-                        f' · <a href="{link[:-4]}.vtt" download>WebVTT</a></span>',1)
+            else:
+                html = re.sub(r'(<video [^>]*src="([^"]*?)watch/(short|widescreen)\.mp4[^"]*"[^>]*>)',
+                              lambda match: original_player(match, path), html)
+            html = caption_downloads(html, path, code, edition)
             html = html.replace('</head>',links+'</head>').replace('</nav>', menu(code,path)+'</nav>')
             dest = root/code/path
             dest.parent.mkdir(parents=True,exist_ok=True)

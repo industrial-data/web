@@ -1,217 +1,217 @@
 WEBVTT
 
-00:00:01.460 --> 00:00:04.082
+00:00:01.460 --> 00:00:04.082 line:3%
 Elena · Tom ? C’est Elena. Je suis à la colonne.
 
-00:00:04.892 --> 00:00:06.193
+00:00:04.892 --> 00:00:06.193 line:3%
 Tom · Le labo a appelé ?
 
-00:00:06.463 --> 00:00:07.762
+00:00:06.463 --> 00:00:07.762 line:3%
 Elena · Deux analyses.
 
-00:00:08.122 --> 00:00:08.976
+00:00:08.122 --> 00:00:08.976 line:3%
 Tom · Alors ?
 
-00:00:09.570 --> 00:00:11.535
+00:00:09.570 --> 00:00:11.535 line:3%
 Elena · 67,14.
 
-00:00:11.951 --> 00:00:13.528
+00:00:11.951 --> 00:00:13.528 line:3%
 Tom · Trois points de moins.
 
-00:00:14.438 --> 00:00:15.339
+00:00:14.438 --> 00:00:15.339 line:3%
 Elena · Je sais.
 
-00:00:20.048 --> 00:00:22.435
+00:00:20.048 --> 00:00:22.435 line:3%
 Ruth · Elena, Tom, fermez la porte.
 
-00:00:23.146 --> 00:00:26.951
+00:00:23.146 --> 00:00:26.951 line:3%
 Ruth · Après une semaine de fortes variations, le rendement s’est stabilisé.
 
-00:00:27.284 --> 00:00:28.971
+00:00:27.284 --> 00:00:28.971 line:3%
 Elena · Bien trop bas.
 
-00:00:29.431 --> 00:00:34.826
+00:00:29.431 --> 00:00:34.826 line:3%
 Ruth · Il faut 70 % pour couvrir les frais. En dessous, l’usine ferme.
 
-00:00:35.456 --> 00:00:36.946
+00:00:35.456 --> 00:00:36.946 line:3%
 Tom · Décision quand ?
 
-00:00:37.277 --> 00:00:39.536
+00:00:37.277 --> 00:00:39.536 line:3%
 Ruth · Vendredi. Je peux obtenir un essai.
 
-00:00:40.546 --> 00:00:43.381
+00:00:40.546 --> 00:00:43.381 line:3%
 Tom · Ma fille commence ici lundi comme apprentie.
 
-00:00:44.371 --> 00:00:45.990
+00:00:44.371 --> 00:00:45.990 line:3%
 Elena · Alors, au travail.
 
-00:00:47.801 --> 00:00:51.767
+00:00:47.801 --> 00:00:51.767 line:3%
 Tom · Composition de la charge, vapeur, reflux… Par où commencer ?
 
-00:00:52.097 --> 00:00:57.450
+00:00:52.097 --> 00:00:57.450 line:3%
 Elena · Dans les archives de l’usine. Relions chaque analyse aux conditions de la colonne ce jour-là.
 
-00:00:58.189 --> 00:01:01.984
+00:00:58.189 --> 00:01:01.984 line:3%
 Tom · 253 échantillons. 23 signaux.
 
-00:01:02.495 --> 00:01:05.117
+00:01:02.495 --> 00:01:05.117 line:3%
 Elena · Commençons par une régression linéaire.
 
-00:01:06.687 --> 00:01:11.485
+00:01:06.687 --> 00:01:11.485 line:3%
 Tom · La droite est presque plate. Le rendement varie de plusieurs points.
 
-00:01:11.895 --> 00:01:16.074
+00:01:11.895 --> 00:01:16.074 line:3%
 Elena · Regarde le débit. Jusqu’ici, l’augmenter aide. Au-delà, c’est l’inverse.
 
-00:01:16.604 --> 00:01:19.759
+00:01:16.604 --> 00:01:19.759 line:3%
 Tom · Avec une seule pente, les deux effets s’annulent.
 
-00:01:20.169 --> 00:01:25.458
+00:01:20.169 --> 00:01:25.458 line:3%
 Elena · Voilà. C’est non linéaire. Et si on cherchait ces combinaisons avec l’IA ?
 
-00:01:26.068 --> 00:01:27.474
+00:01:26.068 --> 00:01:27.474 line:3%
 Tom · Quel type d’IA ?
 
-00:01:27.981 --> 00:01:32.288
+00:01:27.981 --> 00:01:32.288 line:3%
 Elena · L’apprentissage automatique. Une méthode appelée forêt aléatoire.
 
-00:01:32.649 --> 00:01:38.002
+00:01:32.649 --> 00:01:38.002 line:3%
 Elena · Elle construit des centaines de petits arbres de décision, chacun sur un échantillon différent.
 
-00:01:38.361 --> 00:01:43.842
+00:01:38.361 --> 00:01:43.842 line:3%
 Tom · On peut détecter des droites, des courbes, même des effets qui dépendent d’un autre capteur ?
 
-00:01:44.052 --> 00:01:45.885
+00:01:44.052 --> 00:01:45.885 line:3%
 Elena · Oui. Et très vite.
 
-00:01:47.095 --> 00:01:50.506
+00:01:47.095 --> 00:01:50.506 line:3%
 Tom · Chaque signal a une note. Où placer la limite ?
 
-00:01:51.066 --> 00:01:52.528
+00:01:51.066 --> 00:01:52.528 line:3%
 Elena · Ajoute un capteur.
 
-00:01:52.818 --> 00:01:54.715
+00:01:52.818 --> 00:01:54.715 line:3%
 Tom · Elena, il est deux heures du matin.
 
-00:01:55.095 --> 00:01:56.177
+00:01:55.095 --> 00:01:56.177 line:3%
 Elena · Invente-le.
 
-00:01:56.887 --> 00:02:01.514
+00:01:56.887 --> 00:02:01.514 line:3%
 Elena · Une colonne de nombres aléatoires. Elle ne nous dit rien sur l’usine.
 
-00:02:01.724 --> 00:02:04.837
+00:02:01.724 --> 00:02:04.837 line:3%
 Tom · Relance la forêt. Qui dépasse le bruit ?
 
-00:02:05.927 --> 00:02:08.890
+00:02:05.927 --> 00:02:08.890 line:3%
 Elena · Température et débit. Loin devant.
 
-00:02:09.150 --> 00:02:12.967
+00:02:09.150 --> 00:02:12.967 line:3%
 Tom · Bien. Comment expliquer 400 arbres à l’équipe ?
 
-00:02:13.327 --> 00:02:14.446
+00:02:13.327 --> 00:02:14.446 line:3%
 Elena · Montre-en un.
 
-00:02:15.056 --> 00:02:19.876
+00:02:15.056 --> 00:02:19.876 line:3%
 Elena · Un arbre simple nous oriente. D’abord, séparons les données selon la température.
 
-00:02:20.114 --> 00:02:24.315
+00:02:20.114 --> 00:02:24.315 line:3%
 Tom · Sous 66,5 degrés, le débit moyen l’emporte.
 
-00:02:24.854 --> 00:02:27.935
+00:02:24.854 --> 00:02:27.935 line:3%
 Elena · 70,65 % en moyenne.
 
-00:02:28.056 --> 00:02:30.782
+00:02:28.056 --> 00:02:30.782 line:3%
 Tom · C’est la bonne zone. J’appelle l’équipe.
 
-00:02:31.642 --> 00:02:32.914
+00:02:31.642 --> 00:02:32.914 line:3%
 Elena · Tom, attends.
 
-00:02:34.224 --> 00:02:36.697
+00:02:34.224 --> 00:02:36.697 line:3%
 Elena · Ces deux échantillons suivent la même branche.
 
-00:02:37.056 --> 00:02:40.297
+00:02:37.056 --> 00:02:40.297 line:3%
 Tom · Un demi-degré d’écart. Débits quasi identiques.
 
-00:02:40.507 --> 00:02:42.126
+00:02:40.507 --> 00:02:42.126 line:3%
 Elena · Et trois points d’écart.
 
-00:02:43.216 --> 00:02:47.630
+00:02:43.216 --> 00:02:47.630 line:3%
 Tom · On a supposé la colonne en régime permanent pour chaque prélèvement.
 
-00:02:48.110 --> 00:02:51.500
+00:02:48.110 --> 00:02:51.500 line:3%
 Tom · Que se passait-il juste avant le prélèvement ?
 
-00:02:51.950 --> 00:02:53.590
+00:02:51.950 --> 00:02:53.590 line:3%
 Elena · Affiche la pression passée.
 
-00:02:54.400 --> 00:02:59.347
+00:02:54.400 --> 00:02:59.347 line:3%
 Elena · Là. Sur le bon essai, elle bouge à peine. Sur l’autre, elle chute de 8 %.
 
-00:03:00.078 --> 00:03:04.748
+00:03:00.078 --> 00:03:04.748 line:3%
 Tom · La mesure seule ne suffit pas. C’est l’amplitude du changement qui compte.
 
-00:03:04.888 --> 00:03:09.963
+00:03:04.888 --> 00:03:09.963 line:3%
 Elena · Ajoutons l’amplitude, dans les deux sens. Ajustons un petit réseau de neurones.
 
-00:03:10.523 --> 00:03:14.681
+00:03:10.523 --> 00:03:14.681 line:3%
 Tom · Compare avec le même réseau limité à la température et au débit.
 
-00:03:14.981 --> 00:03:19.310
+00:03:14.981 --> 00:03:19.310 line:3%
 Elena · J’ai réservé les 76 derniers échantillons pour le test.
 
-00:03:20.750 --> 00:03:22.967
+00:03:20.750 --> 00:03:22.967 line:3%
 Tom · L’erreur baisse de plus d’un tiers.
 
-00:03:23.456 --> 00:03:28.634
+00:03:23.456 --> 00:03:28.634 line:3%
 Elena · À pression stable, le modèle prévoit ici un rendement de 70,7 %.
 
-00:03:28.670 --> 00:03:30.929
+00:03:28.670 --> 00:03:30.929 line:3%
 Ruth · Tu jouerais l’usine là-dessus ?
 
-00:03:31.560 --> 00:03:33.798
+00:03:31.560 --> 00:03:33.798 line:3%
 Elena · Non. Juste un essai.
 
-00:03:34.478 --> 00:03:40.346
+00:03:34.478 --> 00:03:40.346 line:3%
 Tom · Vérifions d’abord les variations de pression avec les opérateurs. Respectons les limites autorisées.
 
-00:03:40.517 --> 00:03:45.571
+00:03:40.517 --> 00:03:45.571 line:3%
 Elena · Suivons la pureté, la charge et la vapeur. Pas question de gaspiller de l’énergie.
 
-00:03:47.381 --> 00:03:49.064
+00:03:47.381 --> 00:03:49.064 line:3%
 Ruth · Essai approuvé.
 
-00:03:52.174 --> 00:03:54.156
+00:03:52.174 --> 00:03:54.156 line:3%
 Tom · Elena ? C’est le labo.
 
-00:03:55.066 --> 00:03:56.171
+00:03:55.066 --> 00:03:56.171 line:3%
 Elena · Vas-y.
 
-00:03:57.274 --> 00:04:01.629
+00:03:57.274 --> 00:04:01.629 line:3%
 Ruth · Trois équipes de suite. Rendement moyen, 70,4 %.
 
-00:04:01.765 --> 00:04:05.006
+00:04:01.765 --> 00:04:05.006 line:3%
 Ruth · Pureté conforme. Moins de charge et de vapeur par tonne.
 
-00:04:05.916 --> 00:04:07.235
+00:04:05.916 --> 00:04:07.235 line:3%
 Tom · Et la fermeture ?
 
-00:04:08.844 --> 00:04:11.573
+00:04:08.844 --> 00:04:11.573 line:3%
 Ruth · Annulée. Dis à ta fille que je la vois lundi.
 
-00:04:13.733 --> 00:04:17.592
+00:04:13.733 --> 00:04:17.592 line:3%
 Tom · On faisait déjà ça bien avant de parler d’IA.
 
-00:04:17.985 --> 00:04:22.122
+00:04:17.985 --> 00:04:22.122 line:3%
 Elena · Ajuster des corrélations aux données ? Dès le premier cours de conception.
 
-00:04:22.352 --> 00:04:26.297
+00:04:22.352 --> 00:04:26.297 line:3%
 Tom · On peut maintenant chercher ces relations dans toute l’usine.
 
-00:04:26.736 --> 00:04:31.330
+00:04:26.736 --> 00:04:31.330 line:3%
 Elena · C’est toujours à l’ingénieur procédés de poser les questions et de décider en toute sécurité.
 
-00:04:31.500 --> 00:04:36.620
+00:04:31.500 --> 00:04:36.620 line:3%
 L’IA industrielle aide les ingénieurs à repérer les problèmes plus vite, à protéger le personnel et à réduire le gaspillage.
 
-00:04:36.660 --> 00:04:39.900
+00:04:36.660 --> 00:04:39.900 line:3%
 L’usine et son équipe sont fictives. L’analyse des ingénieurs s’appuie sur deux études.

@@ -1,115 +1,115 @@
 WEBVTT
 
-00:00:00.190 --> 00:00:03.395
+00:00:00.190 --> 00:00:03.395 line:3%
 Elena · Tom, o rendimento da destilação caiu três pontos.
 
-00:00:03.406 --> 00:00:04.686
+00:00:03.406 --> 00:00:04.686 line:3%
 Tom · O laboratório conferiu?
 
-00:00:04.696 --> 00:00:05.769
+00:00:04.696 --> 00:00:05.769 line:3%
 Elena · Duas vezes.
 
-00:00:05.779 --> 00:00:09.851
+00:00:05.779 --> 00:00:09.851 line:3%
 Ruth · Sem manter 70% até sexta, a fábrica fecha.
 
-00:00:10.151 --> 00:00:13.277
+00:00:10.151 --> 00:00:13.277 line:3%
 Tom · Minha filha começa aqui como aprendiz na segunda.
 
-00:00:13.287 --> 00:00:14.984
+00:00:13.287 --> 00:00:14.984 line:3%
 Elena · Então, vamos trabalhar.
 
-00:00:15.086 --> 00:00:17.561
+00:00:15.086 --> 00:00:17.561 line:3%
 Tom · 23 sensores. Por onde começar?
 
-00:00:17.571 --> 00:00:19.158
+00:00:17.571 --> 00:00:19.158 line:3%
 Elena · Tente a regressão linear.
 
-00:00:19.168 --> 00:00:22.290
+00:00:19.168 --> 00:00:22.290 line:3%
 Tom · Não pega o pico. A vazão ajuda, depois atrapalha.
 
-00:00:22.300 --> 00:00:24.491
+00:00:22.300 --> 00:00:24.491 line:3%
 Elena · É não linear. Vamos usar IA.
 
-00:00:24.501 --> 00:00:25.926
+00:00:24.501 --> 00:00:25.926 line:3%
 Tom · Que tipo de IA?
 
-00:00:25.948 --> 00:00:29.964
+00:00:25.948 --> 00:00:29.964 line:3%
 Elena · Aprendizado de máquina. Uma floresta aleatória acha esses padrões rápido.
 
-00:00:29.974 --> 00:00:32.669
+00:00:29.974 --> 00:00:32.669 line:3%
 Tom · Classificou todos. Onde paramos?
 
-00:00:32.679 --> 00:00:34.100
+00:00:32.679 --> 00:00:34.100 line:3%
 Elena · Ponha mais um sensor.
 
-00:00:34.110 --> 00:00:35.988
+00:00:34.110 --> 00:00:35.988 line:3%
 Tom · Elena, são duas da manhã.
 
-00:00:35.998 --> 00:00:38.150
+00:00:35.998 --> 00:00:38.150 line:3%
 Elena · Invente um. Só ruído aleatório.
 
-00:00:38.160 --> 00:00:40.482
+00:00:38.160 --> 00:00:40.482 line:3%
 Tom · Rode de novo. Quem supera o ruído?
 
-00:00:40.492 --> 00:00:42.413
+00:00:40.492 --> 00:00:42.413 line:3%
 Elena · Temperatura e vazão lideram.
 
-00:00:42.423 --> 00:00:46.240
+00:00:42.423 --> 00:00:46.240 line:3%
 Tom · Ótimo. Como explico 400 árvores à equipe do turno?
 
-00:00:46.280 --> 00:00:47.398
+00:00:46.280 --> 00:00:47.398 line:3%
 Elena · Mostre uma.
 
-00:00:47.488 --> 00:00:50.753
+00:00:47.488 --> 00:00:50.753 line:3%
 Tom · Temperatura baixa, vazão média. É o ponto ideal.
 
-00:00:50.775 --> 00:00:54.993
+00:00:50.775 --> 00:00:54.993 line:3%
 Elena · Espere. Mesmo ramo, leituras quase iguais. Três pontos de diferença.
 
-00:00:55.103 --> 00:00:57.530
+00:00:55.103 --> 00:00:57.530 line:3%
 Tom · A coluna estava em regime permanente?
 
-00:00:57.540 --> 00:01:00.952
+00:00:57.540 --> 00:01:00.952 line:3%
 Elena · Veja a pressão. No pior teste, caiu 8%.
 
-00:01:01.002 --> 00:01:04.000
+00:01:01.002 --> 00:01:04.000 line:3%
 Tom · Inclua o tamanho dessa variação na rede neural.
 
-00:01:04.010 --> 00:01:06.694
+00:01:04.010 --> 00:01:06.694 line:3%
 Elena · Nos dados de teste, o erro caiu um terço.
 
-00:01:06.704 --> 00:01:09.651
+00:01:06.704 --> 00:01:09.651 line:3%
 Elena · Rendimento previsto, 70,7%.
 
-00:01:09.661 --> 00:01:11.970
+00:01:09.661 --> 00:01:11.970 line:3%
 Ruth · Arriscaria a fábrica por esse número?
 
-00:01:11.980 --> 00:01:14.218
+00:01:11.980 --> 00:01:14.218 line:3%
 Elena · Não. Só um teste.
 
-00:01:14.618 --> 00:01:18.871
+00:01:14.618 --> 00:01:18.871 line:3%
 Ruth · Três turnos. 70,4%. Dentro do padrão. Menos vapor por tonelada.
 
-00:01:18.881 --> 00:01:20.256
+00:01:18.881 --> 00:01:20.256 line:3%
 Tom · E o fechamento?
 
-00:01:20.660 --> 00:01:23.704
+00:01:20.660 --> 00:01:23.704 line:3%
 Ruth · Cancelado. Diga à sua filha que a vejo na segunda.
 
-00:01:23.898 --> 00:01:27.748
+00:01:23.898 --> 00:01:27.748 line:3%
 Tom · A gente já fazia isso bem antes de chamar de IA.
 
-00:01:27.758 --> 00:01:31.904
+00:01:27.758 --> 00:01:31.904 line:3%
 Elena · Ajustar correlações aos dados? Fizemos isso no primeiro curso de projetos.
 
-00:01:31.914 --> 00:01:37.349
+00:01:31.914 --> 00:01:37.349 line:3%
 Tom · Mesma ideia. Hoje a IA industrial otimiza o processo inteiro.
 
-00:01:37.379 --> 00:01:41.450
+00:01:37.379 --> 00:01:41.450 line:3%
 Elena · Cabe ao engenheiro de processos fazer perguntas e tomar decisões seguras.
 
-00:01:41.620 --> 00:01:47.380
+00:01:41.620 --> 00:01:47.380 line:3%
 Com a IA industrial, os engenheiros identificam problemas mais rápido, protegem as pessoas e reduzem o desperdício.
 
-00:01:47.900 --> 00:01:54.300
+00:01:47.900 --> 00:01:54.300 line:3%
 A fábrica e a equipe são fictícias. A análise dos engenheiros se baseia em dois estudos.

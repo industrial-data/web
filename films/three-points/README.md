@@ -1,65 +1,25 @@
 # Three Points
 
+East Quay I · 4:40 film · 1:57 Short · 24 fps
+
 Elena and Tom have until Friday to recover three points of distillation yield. On Monday, Tom’s daughter is supposed to start her apprenticeship at the plant.
 
 The [five original storyboards](art/), [image prompts](art/prompts.md#original-image-prompts) and [ChatGPT film brief](art/prompts.md#original-chatgpt-film-brief) document the first cinematic cut. The 3D film and Short build independently of the artwork.
 
-| Final edit | Duration | Master at 24 fps | Compact MP4 | Captions | Voice script |
-| --- | ---: | --- | --- | --- | --- |
-| Widescreen · English | 4:40 | 1920 × 1080 | [Preview](watch/widescreen.mp4) | [SRT](captions/Three-Points-3D.en.srt) | [Script](captions/Recording-script.txt) |
-| Tres puntos menos · Español de España | 4:40 | 1920 × 1080 | [Ver película](watch/widescreen-es.mp4) | [SRT](captions/Tres-puntos-menos.es.srt) | [Guion](captions/Guion-es.txt) |
-| YouTube Short with paper credits · English | 1:57 | 1080 × 1920 | [Preview](watch/short.mp4) | [SRT](captions/Three-Points-Short-Credits.en.srt) | [Script](captions/Short-recording-script.txt) |
-| Tres puntos menos · Español de España | 1:57 | 1080 × 1920 | [Ver corto](watch/short-es.mp4) | [SRT](captions/Tres-puntos-menos-Short.es.srt) | [Guion](captions/Guion-Short-es.txt) |
+## English original and localizations
 
-All four MP4s in `watch/` include IndustrialData.org on the title cards and the closing line about the process engineer’s responsibility to ask questions and make safe decisions. Both Shorts include the two research references. Use the current stereo masters under `work/` for distribution.
+| Language | Watch film | Film files | Short · 1:57 |
+| --- | --- | --- | --- |
+| **English (original)** | [Three Points](https://industrialdata.org/films/three-points/) | [MP4](watch/widescreen.mp4) · [Transcript](captions/Recording-script.txt) · [SRT](captions/Three-Points-3D.en.srt) | [MP4](watch/short.mp4) · [Transcript](captions/Short-recording-script.txt) · [SRT](captions/Three-Points-Short-Credits.en.srt) |
+| Español | [Tres puntos menos](https://industrialdata.org/es/films/three-points/) | [MP4](watch/widescreen-es.mp4) · [Transcript](captions/Guion-es.txt) · [SRT](captions/Tres-puntos-menos.es.srt) | [MP4](watch/short-es.mp4) · [Transcript](captions/Guion-Short-es.txt) · [SRT](captions/Tres-puntos-menos-Short.es.srt) |
+| Français | [Trois points](https://industrialdata.org/fr/films/three-points/) | [MP4](watch/widescreen-fr.mp4) · [Transcript](captions/widescreen-fr.txt) · [WebVTT](captions/widescreen-fr.vtt) | [MP4](watch/short-fr.mp4) · [Transcript](captions/short-fr.txt) · [WebVTT](captions/short-fr.vtt) |
+| Italiano | [Tre punti](https://industrialdata.org/it/films/three-points/) | [MP4](watch/widescreen-it.mp4) · [Transcript](captions/widescreen-it.txt) · [WebVTT](captions/widescreen-it.vtt) | [MP4](watch/short-it.mp4) · [Transcript](captions/short-it.txt) · [WebVTT](captions/short-it.vtt) |
+| Português (Brasil) | [Três pontos](https://industrialdata.org/pt-br/films/three-points/) | [MP4](watch/widescreen-pt-br.mp4) · [Transcript](captions/widescreen-pt-br.txt) · [WebVTT](captions/widescreen-pt-br.vtt) | [MP4](watch/short-pt-br.mp4) · [Transcript](captions/short-pt-br.txt) · [WebVTT](captions/short-pt-br.vtt) |
+| 日本語 | [３ポイント](https://industrialdata.org/ja/films/three-points/) | [MP4](watch/widescreen-ja.mp4) · [Transcript](captions/widescreen-ja.txt) · [WebVTT](captions/widescreen-ja.vtt) | [MP4](watch/short-ja.mp4) · [Transcript](captions/short-ja.txt) · [WebVTT](captions/short-ja.vtt) |
+| 简体中文 | [三个百分点](https://industrialdata.org/zh/films/three-points/) | [MP4](watch/widescreen-zh.mp4) · [Transcript](captions/widescreen-zh.txt) · [WebVTT](captions/widescreen-zh.vtt) | [MP4](watch/short-zh.mp4) · [Transcript](captions/short-zh.txt) · [WebVTT](captions/short-zh.vtt) |
+| हिन्दी | [तीन अंक](https://industrialdata.org/hi/films/three-points/) | [MP4](watch/widescreen-hi.mp4) · [Transcript](captions/widescreen-hi.txt) · [WebVTT](captions/widescreen-hi.vtt) | [MP4](watch/short-hi.mp4) · [Transcript](captions/short-hi.txt) · [WebVTT](captions/short-hi.vtt) |
 
-| Current master | Local path after building |
-| --- | --- |
-| English film | `work/out/Three-Points-3D.mp4` |
-| English Short | `work/vertical/out/Three-Points-Short-Credits.mp4` |
-| Spanish film | `work/spanish/out/Tres-puntos-menos.mp4` |
-| Spanish Short | `work/spanish/short/out/Tres-puntos-menos-Short.mp4` |
-
-## Tres puntos menos
-
-La [película](watch/widescreen-es.mp4) tiene 94 subtítulos. En la primera conversación por radio, Elena responde «Ya lo veo». El [corto vertical](watch/short-es.mp4) tiene un guion adaptado a su propio montaje, 54 subtítulos y gráficos en español. Los títulos de los artículos científicos aparecen en su idioma original.
-
-Elena, Tom y Ruth tienen voces sintéticas en español de España. Elena habla con una voz más aguda y expresiva. Ruth tiene un registro más grave y pausado. Ambas versiones conservan la música y los efectos de su montaje. Las pistas de voz sin efectos de la [película](source/es/voices.flac) y del [corto](source/es/short/voices.flac) contienen 70 y 36 intervenciones, respectivamente, en mono a 24 kHz desde el segundo cero.
-
-### Build the Spanish editions
-
-Run these commands from `films/three-points/`. The mixer needs Python 3.10+, NumPy, SciPy, Git and FFmpeg. It restores the matching score and effects stem and reads the included voices. The film builds in `work/spanish/` and the Short in `work/spanish/short/`. Put `short` before any action to select the vertical edit.
-
-| Command | Result |
-| --- | --- |
-| `bash build-es.sh audio` | Individual WAVs in `takes/`, stereo `dialogue-es.wav` with radio and room effects, `mix.wav`, and the script and SRT in `out/` |
-| `bash build-es.sh short audio` | The same files for the Short, using its own timing and score |
-| `bash build-es.sh dub /path/to/spanish-picture.mp4` | Replace the soundtrack on a matching 4:40 Spanish cut. The supplied picture must already include the current titles and captions. |
-| `bash build-es.sh check` | Test the audio, render sample shots and compose the title frame in `review/18.jpg` |
-| `bash build-es.sh short check` | Test the Short mix and compose the pressure replay in `still/60.jpg` |
-| `bash build-es.sh all` | Render the full Spanish master from source in `out/Tres-puntos-menos.mp4` |
-| `bash build-es.sh short all` | Render the vertical master in `out/Tres-puntos-menos-Short.mp4` |
-| `bash previews.sh es` | Encode the Spanish master and its stereo mix into `work/previews/widescreen-es.mp4` |
-| `bash previews.sh short-es` | Encode the vertical master and its stereo mix into `work/previews/short-es.mp4` |
-
-The Spanish picture renderer in [source/es](source/es) uses macOS on Apple Silicon, Xcode Command Line Tools, Node.js 24 with npm, Pillow and FFmpeg with libx264. [fonts.cjs](source/es/fonts.cjs) looks for Roboto Regular and Bold, Arial Bold and Courier New Bold in `work/spanish/fonts/` or the macOS font folders. Move the relevant `clips/` folder aside after changing cameras or screens. Run `bash build-es.sh edit` or `bash build-es.sh short edit` to reuse clips after changing overlays or subtitles. Copy reviewed previews into `watch/` and updated scripts and SRTs into `captions/`.
-
-### Edit the Spanish dialogue
-
-The film uses [cues.json](source/es/cues.json) and the [widescreen timing](source/lock.json). The Short uses [cc.txt](source/es/short/cc.txt) with one row per [vertical performance](source/vertical/dialog.json). A vertical bar starts a new caption and a slash starts a new line. Adjust split times in [dialogue.py](source/es/dialogue.py) and chart text in [labels.json](source/es/short/labels.json).
-
-Only new speech needs Piper. Download the `.onnx` and matching `.onnx.json` files from both [Davefx](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/davefx/medium) and [Sharvard](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/sharvard/medium) to the same folder. Use a separate Python 3.12 environment for synthesis.
-
-```sh
-python3 -m pip install -r voice-es-requirements.txt
-export PIPER_DIR=/absolute/path/to/model-folder
-bash build-es.sh voices
-bash build-es.sh short voices
-```
-
-[voice.py](source/es/voice.py) controls the cast, pronunciation and pace. Review each new `voices.flac` in the corresponding working directory. Copy approved performances back to `source/es/` or `source/es/short/` before rebuilding. Each build refreshes its working copy from source.
-
-Tom uses [Davefx](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/davefx/medium/MODEL_CARD) (CC0 dataset). Elena and Ruth use two blends of the [Sharvard](https://huggingface.co/rhasspy/piper-voices/raw/main/es/es_ES/sharvard/medium/MODEL_CARD) speakers with adjusted question intonation. The training corpus is [Sharvard_IJA](https://doi.org/10.7488/ds/75) by Vincent Aubanel, Maria Luisa García Lecumberri and Martin Cooke, LISTA Consortium (2014), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+The original English masters are 1920 × 1080 for the film and 1080 × 1920 for the Short. The Short includes the research references in its closing credits. For distribution, use the current stereo masters at `work/out/Three-Points-3D.mp4` and `work/vertical/out/Three-Points-Short-Credits.mp4`.
 
 ## Get the original English files
 
@@ -151,6 +111,53 @@ Unchanged lines use cached WAVs. To resynthesize a particular take with a differ
 | --- | --- |
 | `kokoro-v1.0.onnx` | `7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5` |
 | `voices-v1.0.bin` | `bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d` |
+
+## Rebuild the localizations
+
+French, Italian, Brazilian Portuguese, Japanese, Mandarin Chinese and Hindi use the English picture and a new voice mix. Follow the [shared dubbing instructions](../../README.md#dubbed-videos-and-summaries) with `--film three-points` or `--film short`. Spanish has a separate picture render with translated graphics and its own voice recordings.
+
+### Tres puntos menos
+
+The [Spanish film](watch/widescreen-es.mp4) has 94 captions. Elena answers «Ya lo veo» in the opening radio exchange. The [Spanish Short](watch/short-es.mp4) has its own script, 54 captions and localized graphics. The research titles stay in their original language. The site build converts the two Spanish SRT files to WebVTT for the original [film](captions/widescreen-es.vtt) and [Short](captions/short-es.vtt).
+
+Elena, Tom and Ruth speak Castilian Spanish. Elena’s voice is higher and more expressive, while Ruth speaks in a lower register at a steadier pace. The dry recordings for the [film](source/es/voices.flac) and [Short](source/es/short/voices.flac) contain 70 and 36 lines respectively, in mono at 24 kHz from picture start. Both cuts keep the music and effects of their English originals.
+
+The stereo masters are `work/spanish/out/Tres-puntos-menos.mp4` and `work/spanish/short/out/Tres-puntos-menos-Short.mp4`.
+
+#### Build the Spanish editions
+
+Run these commands from `films/three-points/`. The mixer needs Python 3.10+, NumPy, SciPy, Git and FFmpeg. It restores the matching score and effects stem and reads the included voices. The film builds in `work/spanish/` and the Short in `work/spanish/short/`. Put `short` before any action to select the vertical edit.
+
+| Command | Result |
+| --- | --- |
+| `bash build-es.sh audio` | Individual WAVs in `takes/`, stereo `dialogue-es.wav` with radio and room effects, `mix.wav`, and the script and SRT in `out/` |
+| `bash build-es.sh short audio` | The same files for the Short, using its own timing and score |
+| `bash build-es.sh dub /path/to/spanish-picture.mp4` | Replace the soundtrack on a matching 4:40 Spanish cut. The supplied picture must already include the current titles and captions. |
+| `bash build-es.sh check` | Test the audio, render sample shots and compose the title frame in `review/18.jpg` |
+| `bash build-es.sh short check` | Test the Short mix and compose the pressure replay in `still/60.jpg` |
+| `bash build-es.sh all` | Render the full Spanish master from source in `out/Tres-puntos-menos.mp4` |
+| `bash build-es.sh short all` | Render the vertical master in `out/Tres-puntos-menos-Short.mp4` |
+| `bash previews.sh es` | Encode the Spanish master and its stereo mix into `work/previews/widescreen-es.mp4` |
+| `bash previews.sh short-es` | Encode the vertical master and its stereo mix into `work/previews/short-es.mp4` |
+
+The Spanish picture renderer in [source/es](source/es) uses macOS on Apple Silicon, Xcode Command Line Tools, Node.js 24 with npm, Pillow and FFmpeg with libx264. [fonts.cjs](source/es/fonts.cjs) looks for Roboto Regular and Bold, Arial Bold and Courier New Bold in `work/spanish/fonts/` or the macOS font folders. Move the relevant `clips/` folder aside after changing cameras or screens. Run `bash build-es.sh edit` or `bash build-es.sh short edit` to reuse clips after changing overlays or subtitles. Copy reviewed previews into `watch/` and updated scripts and SRTs into `captions/`.
+
+#### Edit the Spanish dialogue
+
+The film uses [cues.json](source/es/cues.json) and the [widescreen timing](source/lock.json). The Short uses [cc.txt](source/es/short/cc.txt) with one row per [vertical performance](source/vertical/dialog.json). A vertical bar starts a new caption and a slash starts a new line. Adjust split times in [dialogue.py](source/es/dialogue.py) and chart text in [labels.json](source/es/short/labels.json).
+
+Only new speech needs Piper. Download the `.onnx` and matching `.onnx.json` files from both [Davefx](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/davefx/medium) and [Sharvard](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/sharvard/medium) to the same folder. Use a separate Python 3.12 environment for synthesis.
+
+```sh
+python3 -m pip install -r voice-es-requirements.txt
+export PIPER_DIR=/absolute/path/to/model-folder
+bash build-es.sh voices
+bash build-es.sh short voices
+```
+
+[voice.py](source/es/voice.py) controls the cast, pronunciation and pace. Review each new `voices.flac` in the corresponding working directory. Copy approved performances back to `source/es/` or `source/es/short/` before rebuilding. Each build refreshes its working copy from source.
+
+Tom uses [Davefx](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/davefx/medium/MODEL_CARD) (CC0 dataset). Elena and Ruth use two blends of the [Sharvard](https://huggingface.co/rhasspy/piper-voices/raw/main/es/es_ES/sharvard/medium/MODEL_CARD) speakers with adjusted question intonation. The training corpus is [Sharvard_IJA](https://doi.org/10.7488/ds/75) by Vincent Aubanel, Maria Luisa García Lecumberri and Martin Cooke, LISTA Consortium (2014), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 ## Research and credits
 

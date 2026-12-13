@@ -1,27 +1,29 @@
 # Ten High
 
-East Quay, film two · 6:12 · 24 fps · English and Spanish · stereo
-
-| Edition | Watch | Transcript | Captions |
-| --- | --- | --- | --- |
-| [Ten High](index.html) | [English MP4](watch/widescreen.mp4) | [Script](captions/Recording-script.txt) | [English SRT](captions/Ten-High.en.srt) · [Spanish WebVTT](captions/Ten-High.es.vtt) |
-| [Diez seguidos](../../es/films/ten-high/index.html) | [MP4 en español](watch/widescreen-es.mp4) | [Guion](captions/Guion-es.txt) | [Español SRT](captions/Ten-High.es.srt) |
+East Quay II · 6:12 · 24 fps
 
 On her first morning at East Quay, Maya Ellis makes a promise to her father. If something seems wrong, she will say it out loud. A truck is waiting and the last ten batches all have high residual solvent. When the evidence points to the agitator, keeping that promise means questioning Tom himself.
+
+## English original and localizations
+
+| Language | Watch film | Film files |
+| --- | --- | --- |
+| **English (original)** | [Ten High](https://industrialdata.org/films/ten-high/) | [MP4](watch/widescreen.mp4) · [Transcript](captions/Recording-script.txt) · [SRT](captions/Ten-High.en.srt) |
+| Español | [Diez seguidos](https://industrialdata.org/es/films/ten-high/) | [MP4](watch/widescreen-es.mp4) · [Transcript](captions/Guion-es.txt) · [SRT](captions/Ten-High.es.srt) |
+| Français | [Dix lots de suite](https://industrialdata.org/fr/films/ten-high/) | [MP4](watch/widescreen-fr.mp4) · [Transcript](captions/widescreen-fr.txt) · [WebVTT](captions/widescreen-fr.vtt) |
+| Italiano | [Dieci di fila](https://industrialdata.org/it/films/ten-high/) | [MP4](watch/widescreen-it.mp4) · [Transcript](captions/widescreen-it.txt) · [WebVTT](captions/widescreen-it.vtt) |
+| Português (Brasil) | [Dez seguidos](https://industrialdata.org/pt-br/films/ten-high/) | [MP4](watch/widescreen-pt-br.mp4) · [Transcript](captions/widescreen-pt-br.txt) · [WebVTT](captions/widescreen-pt-br.vtt) |
+| 日本語 | [１０バッチ連続](https://industrialdata.org/ja/films/ten-high/) | [MP4](watch/widescreen-ja.mp4) · [Transcript](captions/widescreen-ja.txt) · [WebVTT](captions/widescreen-ja.vtt) |
+| 简体中文 | [连续十批超标](https://industrialdata.org/zh/films/ten-high/) | [MP4](watch/widescreen-zh.mp4) · [Transcript](captions/widescreen-zh.txt) · [WebVTT](captions/widescreen-zh.vtt) |
+| हिन्दी | [लगातार दस बैच](https://industrialdata.org/hi/films/ten-high/) | [MP4](watch/widescreen-hi.mp4) · [Transcript](captions/widescreen-hi.txt) · [WebVTT](captions/widescreen-hi.vtt) |
 
 ## The Three.js edition
 
 All 74 shots use animated Three.js scenes. The gate, truck, sample vials, covered dryer, shift notebook and final conversation at the quay are modeled in [scenes.cjs](source/scenes.cjs). The [first film](../three-points/README.md) supplies the plant, control room, suits and MakeHuman-derived CC0 characters. Maya has an amber helmet stripe, an auburn bun and a blue uniform. Ruth has a red helmet stripe and uses a radio. Tom and Elena retain their models from the original film.
 
-[Camera plans](source/takes.py) and [Three.js animation](source/motion.cjs) control the performances, gaze changes, breathing, blinks and the truck departure. The dialogue envelope drives a small jaw motion. The renderer uses the same offline rasterizer as the Spanish edition of *Three Points*. The wet bed uses a separate particle solver. The compositor draws text and analytical overlays with Canvas. The poster uses a frame of the opening conversation. Both editions use the same score, plant ambience and effects. Each performance has its own dialogue mix and caption timings.
+[Camera plans](source/takes.py) and [Three.js animation](source/motion.cjs) control the performances, gaze changes, breathing, blinks and the truck departure. The dialogue envelope drives a small jaw motion. The renderer uses the same offline rasterizer as the Spanish edition of *Three Points*. The wet bed uses a separate particle solver. The compositor draws text and analytical overlays with Canvas. The poster uses a frame of the opening conversation. The localizations share the original score, plant ambience and effects. Each has its own dialogue mix and caption timings.
 
 The [14 original concept images](art/) and [generation prompts](art/prompts.md) remain available for future sequels. The film and poster build independently of that directory.
-
-## Diez seguidos
-
-El segundo episodio continúa la historia de [Tres puntos menos](../../es/films/three-points/index.html). Tom, Elena y Ruth conservan sus voces en español de España. Maya tiene una voz propia. Las 89 intervenciones y los 107 subtítulos se han ajustado al montaje de 6:12. Los rótulos de la planta, las pantallas, los gráficos y los créditos se han adaptado al español. Los títulos de las publicaciones se conservan en su idioma original.
-
-The [Spanish dialogue](source/es/voices.flac) is a 24 kHz mono track from picture start. [The recording script](source/es/record.py) reuses the [first film’s voice settings](../three-points/source/es/voice.py). Tom uses [Davefx](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/davefx/medium/MODEL_CARD) (CC0 dataset). Elena and Ruth use their original [Sharvard](https://huggingface.co/rhasspy/piper-voices/raw/main/es/es_ES/sharvard/medium/MODEL_CARD) speaker blends and vocal settings. Maya uses a third blend with a higher register. The [Sharvard_IJA](https://doi.org/10.7488/ds/75) training corpus by Vincent Aubanel, Maria Luisa García Lecumberri and Martin Cooke, LISTA Consortium (2014), is licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 ## What the records establish
 
@@ -54,7 +56,7 @@ The first cutaway starts at 1:02. The drive returns at 3:00. At 4:23 the camera 
 
 The scene uses a recorded initial speed of 8.01 rpm as a visual reference. The vessel geometry, parcel sizes, cohesion and moisture appearance are illustrative. The simulation makes no engineering prediction of torque, solvent removal or particle size distribution.
 
-## Build and review
+## Build and review the English original
 
 Run from this directory. The reference build uses Apple Silicon macOS, Xcode Command Line Tools, Node.js 24 with npm, Python 3.12 and eSpeak NG. Keep the sibling Three Points source. The build reuses its locked Node dependencies or installs them in the local work directory. Use Roboto Regular and Bold, Arial Bold and Courier New Bold in the locations listed in [fonts.cjs](../three-points/source/es/fonts.cjs), or place those files in `work/fonts/`.
 
@@ -79,10 +81,18 @@ The included [data extract](source/data.json) is sufficient to render the film. 
 | `bash build.sh edit` | 1080p master in `work/out/Ten-High.mp4` and 720p player copy in `watch/widescreen.mp4` |
 | `bash build.sh verify` | Decodes both cuts, compares each shot with the review frames and checks timestamps, captions and the dialogue mix |
 
+The local work directory is ignored by Git. It caches the bed, camera clips and 12-second edit segments. After changing sets, motion or simulation, move the work directory aside for a fresh build. To update a few shots, move their clips aside and rerun cameras, stills, edit and verify. The edit fingerprints the source clips and graphics to refresh their segments. Keep any masters you want to retain. Rebuild the website from the repository root with `python3 -B scripts/build_lessons.py` after editing the English page or any translation.
+
+## Rebuild the localizations
+
+French, Italian, Brazilian Portuguese, Japanese, Mandarin Chinese and Hindi use the English picture and a new voice mix. Follow the [shared dubbing instructions](../../README.md#dubbed-videos-and-summaries) with `--film ten-high`. Spanish has a separate picture render with translated graphics and its own voice recordings.
+
 ### Build the Spanish edition
+
+*Diez seguidos* continues [Tres puntos menos](https://industrialdata.org/es/films/three-points/). Tom, Elena and Ruth keep their Castilian Spanish voices. Maya joins the cast. The dub has 89 lines and 107 captions timed to the 6:12 cut. The [Spanish subtitle track](captions/Ten-High.es.vtt) follows the dialogue in the English original. The plant signs, screens, charts and credits are in Spanish. The publication titles keep their original wording.
+
+The [Spanish dialogue](source/es/voices.flac) is a 24 kHz mono track from picture start. [The recording script](source/es/record.py) reuses the [first film’s voice settings](../three-points/source/es/voice.py). Tom uses [Davefx](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/davefx/medium/MODEL_CARD) (CC0 dataset). Elena and Ruth use their original [Sharvard](https://huggingface.co/rhasspy/piper-voices/raw/main/es/es_ES/sharvard/medium/MODEL_CARD) speaker blends and vocal settings. Maya uses a third blend with a higher register. The [Sharvard_IJA](https://doi.org/10.7488/ds/75) training corpus by Vincent Aubanel, Maria Luisa García Lecumberri and Martin Cooke, LISTA Consortium (2014), is licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 Run `bash build.sh spanish` with the same Python and Node dependencies. The included FLAC and [timing file](source/es/lengths.json) supply the dialogue, so this build needs no speech model. It uses `work/spanish/` for the separate mix, Spanish display textures, animated performances and graphics. The [screen labels](source/es/screens.json) and [chart labels](source/es/graphics.json) share the English timeline and measurements. The build verifies both Spanish encodes before copying the master to `work/out/Diez-seguidos.mp4`, the site copy and poster to `watch/`, and the transcript and SRT to `captions/`. To run individual stages, append any of `audio cameras stills edit verify` in order.
 
 To record new Spanish lines, edit [script.txt](source/es/script.txt), install the [optional voice dependencies](../three-points/voice-es-requirements.txt) and set `PIPER_DIR` to the [first film’s Spanish models](../three-points/README.md#tres-puntos-menos). Run `python3 -B source/es/record.py` from this directory. This updates the source FLAC and timing file. Move affected character clips out of `work/spanish/work/clips/` before rebuilding the Spanish edition to refresh jaw motion.
-
-The local work directory is ignored by Git. It caches the bed, camera clips and 12-second edit segments. After changing sets, motion or simulation, move the work directory aside for a fresh build. To update a few shots, move their clips aside and rerun cameras, stills, edit and verify. The edit fingerprints the source clips and graphics to refresh their segments. Keep any masters you want to retain. Rebuild the website from the repository root with `python3 -B scripts/build_lessons.py` after editing the English page or its Spanish translations.

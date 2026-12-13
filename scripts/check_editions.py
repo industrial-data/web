@@ -1,4 +1,4 @@
-"""Verify caption text, media timing, language tags and audio for the six new editions."""
+"""Verify caption text, media timing, language tags and audio for the Kokoro dubs."""
 import json
 from pathlib import Path
 import sys
@@ -28,7 +28,8 @@ def check_script(base, film, terms):
     last = 0
     for i, (row, cue) in enumerate(zip(rows,cues)):
         timing, line = cue.splitlines()
-        start, end = map(seconds, timing.split(' --> '))
+        assert timing.endswith(' line:3%'), (base, i, timing)
+        start, end = map(seconds, timing.removesuffix(' line:3%').split(' --> '))
         expected = terms[row[-1]]
         assert last <= start < end <= DURATIONS[film], (base, i, timing)
         assert abs(start-row[0])<.05, (base, i, timing)
