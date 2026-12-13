@@ -70,8 +70,11 @@ function buildIndustrialEquipment(scene, paper, inputs, {mesh}) {
     item.quaternion.setFromUnitVectors(up, delta.normalize());
     return item;
   }
+  const rings=new Map();
   function ring(g, material, x,y,z, r, thickness) {
-    const shape = new THREE.TorusGeometry(r, thickness, 7, 48);
+    const key=r+':'+thickness;
+    if(!rings.has(key))rings.set(key,new THREE.TorusGeometry(r, thickness, 7, 48));
+    const shape = rings.get(key);
     const item = mesh(g, shape, material, x,y,z);
     item.rotation.x = Math.PI / 2;
     return item;
@@ -144,58 +147,126 @@ function buildIndustrialEquipment(scene, paper, inputs, {mesh}) {
     }
     return part;
   }
-  function tower(g,x,z,h=4.05,r=.43,cutaway=false) {
-    const t=group(g,x,0,z), base=.60, top=h-.16;
+  // The cutaway faces the camera throughout the small orbit. Dark steel inside
+  // keeps rising bubbles distinct from the liquid and the polished outer skin.
+  function trayColumn(g,x,z) {
+    const t=group(g,x,0,z), r=.665, base=.60, top=4.72, low=1.38, high=3.96;
+    const steel=enamel(0x688594,58);
+    const lining=new THREE.MeshLambertMaterial({color:0x102632,side:THREE.DoubleSide});
+    const edge=enamel(0xa6c8cf,48), grating=enamel(0x344c58);
+    const water=new THREE.MeshPhongMaterial({color:0x10615e,specular:0x317979,shininess:45});
+    const rail=enamel(0xdc9126);
     barrel(t,frame,0,.33,0,r*.98,.66);
-    barrel(t,seams,0,.06,0,r*1.17,.09);
-    if (cutaway) {
-      const low=1.48, high=3.12;
-      for (const [a,b] of [[base,low],[high,top]]) barrel(t,shell,0,(a+b)/2,0,r,b-a);
-      for (const y of [base,top]) oval(t,shell,0,y,0,r,r*.48,r);
-      mesh(t,new THREE.CylinderGeometry(r,r,high-low,48,1,true,1.21,tau-2.40),shell,0,(low+high)/2,0);
-      // Alternate the downcomer gap between adjacent trays in the exposed window.
-      const trayRadius=r*.96, angle=.68;
-      const shape=new THREE.Shape();
-      shape.absarc(0,0,trayRadius,angle,tau-angle,false);
-      shape.closePath();
-      const plate=new THREE.ExtrudeGeometry(shape,{depth:.027,bevelEnabled:false,curveSegments:26});
-      plate.rotateX(-Math.PI/2);
-      for (let i=0;i<5;i++) {
-        const tray=group(t,0,low+.20+i*.32,0);
-        tray.rotation.y=i%2*Math.PI;
-        mesh(tray,plate,teal);
-        box(tray,seams,trayRadius*Math.cos(angle),-.105,0,.026,.30,2*trayRadius*Math.sin(angle));
-        // A liquid layer crosses each tray, spilling on alternating sides.
-        mesh(tray,plate,pipes.liquid,0,.032,0);
-        const drop=oval(tray,pipes.liquid,.40,0,0,.046,.066,.046);
-        const bubbles=[-.19,.015,.19].map(x=>oval(tray,pipes.gas,x,0,.09,.032,.032,.032));
-        motion.push(t=>{
-          drop.position.y=.045-.29*((t*.91+.5*i)%1);
-          bubbles.forEach((b,j)=>b.position.y=.08+.21*((t*1.32+j/3+i*.33)%1));
-        });
+    barrel(t,seams,0,.06,0,r*1.14,.095);
+    for(let i=0;i<16;i++){
+      const a=i*tau/16, xx=Math.cos(a), zz=Math.sin(a);
+      barrel(t,dark,xx*r*1.06,.132,zz*r*1.06,.031,.067);
+      if(i%2===0)box(t,steel,xx*r,.22,zz*r,.07,.29,.12).rotation.y=Math.PI/2-a;
+    }
+    for (const [a,b] of [[base,low],[high,top]]) barrel(t,steel,0,(a+b)/2,0,r,b-a);
+    for (const y of [base,top]) oval(t,steel,0,y,0,r,r*.49,r);
+    for (const y of [base,low,high,top]) {
+      ring(t,frame,0,y,0,r+.01,.029);
+      ring(t,edge,0,y+.024,0,r+.025,.011);
+    }
+    const opening=1.45;
+    mesh(t,new THREE.CylinderGeometry(r,r,high-low,64,1,true,opening,tau-2*opening),
+      lining,0,(low+high)/2,0);
+    for(const sign of [-1,1]) {
+      const xx=sign*Math.sin(opening)*r, zz=Math.cos(opening)*r;
+      box(t,steel,xx,(low+high)/2,zz,.059,high-low,.085);
+      box(t,edge,xx,(low+high)/2,zz+.05,.025,high-low,.016);
+    }
+
+    // Liquid crosses each perforated deck, overflows a weir and drains to
+    // the next tray on alternating sides. The top tray receives reflux at right.
+    const stages=6, pitch=.401, first=1.565, trayRadius=r-.045, angle=.78;
+    const weir=trayRadius*Math.cos(angle), span=2*trayRadius*Math.sin(angle);
+    const profile=new THREE.Shape();
+    profile.absarc(0,0,trayRadius,angle,tau-angle,false);
+    profile.closePath();
+    const plate=new THREE.ExtrudeGeometry(profile,{depth:.032,bevelEnabled:false,curveSegments:20});
+    plate.rotateX(-Math.PI/2);
+    const moving=new THREE.Object3D();
+    function particles(count,color) {
+      const batch=new THREE.InstancedMesh(new THREE.SphereGeometry(1,10,7),
+        new THREE.MeshBasicMaterial({color}),count);
+      batch.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      batch.frustumCulled=false;
+      t.add(batch);
+      return batch;
+    }
+    function marker(batch,i,x,y,z,w,h,d) {
+      moving.position.set(x,y,z);
+      moving.scale.set(w,h,d);
+      moving.updateMatrix();
+      batch.setMatrixAt(i,moving.matrix);
+    }
+    const bubbles=particles(stages*9,vapourColour), current=particles(stages*4,liquidColour);
+    for(let i=0;i<stages;i++){
+      const y=first+i*pitch, side=i%2?-1:1;
+      const tray=group(t,0,y,0);
+      tray.rotation.y=i%2*Math.PI;
+      mesh(tray,plate,steel);
+      mesh(tray,plate,water,0,.034,0);
+      box(tray,edge,weir,-.111,0,.03,.36,span*.74);
+      box(tray,water,weir+.064,-.096,0,.084,.324,span*.57);
+      rod(tray,edge,[weir,.068,-span/2],[weir,.068,span/2],.013);
+      // The hole pattern is visible at the front of the liquid surface.
+      for(let j=-2;j<=2;j++){
+        barrel(t,lining,j*.145,y+.067,.36,.043,.005);
+        barrel(t,lining,j*.145,y+.067,-.12,.043,.005);
       }
-    } else {
-      vessel(t,0,(base+top)/2,0,r,top-base);
+      box(t,steel,-side*.54,y-.036,.07,.17,.052,.25);
     }
-    for(let y=base+.38; y<top-.12;y+=.38) {
-      if (!cutaway || y<1.48 || y>3.12) ring(t,seams,0,y,0,r+.002,.011);
+    motion.push(seconds=>{
+      for(let i=0;i<stages;i++){
+        const side=i%2?-1:1, level=first+i*pitch;
+        for(let j=0;j<9;j++){
+          const u=(seconds*(.89+.08*(j%4))+j*.38197+i*.27)%1;
+          const radius=(.023+.012*(j%3))*Math.min(1,u*7,(1-u)*7);
+          const x=((j%5)-2)*.145+.028*Math.sin(6*u+j);
+          marker(bubbles,i*9+j,x,level+.072+u*(pitch-.075),j<5?.31:-.1,radius,radius*1.17,radius);
+        }
+        // Downward speed increases after the liquid clears the lip.
+        for(let j=0;j<4;j++){
+          const u=(seconds*.51+j*.25+i*.12)%1, fall=Math.max(0,(u-.72)/.28);
+          const xx=side*(u<.72 ? -.49+.93*u/.72 : .44+.095*Math.sin(fall*Math.PI/2));
+          marker(current,i*4+j,xx,level+.087-pitch*fall*fall,.263,
+            .071-.039*fall,.021+.043*fall,.032);
+        }
+      }
+      bubbles.instanceMatrix.needsUpdate=true;
+      current.instanceMatrix.needsUpdate=true;
+    });
+
+    // Recessed access covers, service platforms and the ladder cage stay
+    // outside the exposed tray section.
+    for(const y of [.803,4.418]){
+      rod(t,steel,[0,y,r-.06],[0,y,r+.09],.165);
+      flange(t,0,y,r+.1,.194);
+      rod(t,dark,[0,y,r+.135],[0,y,r+.15],.121);
+      rod(t,steel,[0,y,r+.15],[0,y,r+.162],.092);
     }
-    for(const height of [base+.36, cutaway ? top-.45 : top-.92]) {
-      rod(t,shell,[0,height,0],[0,height,r+.12],.16);
-      flange(t,0,height,r+.13,.20);
-    }
-    for(const height of [top*.29,top*.84]) {
-      // Annular maintenance walkways leave the tower shell visible in the centre.
-      const walk=mesh(t,new THREE.RingGeometry(r,r+.22,48),deck,0,height,0);
+    const outer=r+.24;
+    for(const height of [.979,4.017]){
+      const walk=mesh(t,new THREE.RingGeometry(r,outer,56),grating,0,height,0);
       walk.rotation.x=-Math.PI/2;
-      for(const lift of [0,.16,.31])ring(t,lift===0?frame:gold,0,height+lift,0,r+.22,.018);
-      for(let i=0;i<10;i++) {
-        const a=tau*i/10, xx=(r+.22)*Math.cos(a), zz=(r+.22)*Math.sin(a);
-        rod(t,gold,[xx,height,zz],[xx,height+.31,zz],.015);
+      for(const lift of [0,.16,.32])ring(t,lift===0?frame:rail,0,height+lift,0,outer,lift===0?.032:.014);
+      for(let i=0;i<14;i++){
+        const a=tau*i/14, xx=Math.cos(a), zz=Math.sin(a);
+        rod(t,rail,[xx*outer,height,zz*outer],[xx*outer,height+.32,zz*outer],.012);
+        if(i%2===0)rod(t,frame,[xx*r,height-.18,zz*r],[xx*outer,height,zz*outer],.022);
       }
     }
-    ladder(t,-r-.10,.25,.06,top*.84+.30);
-    return t;
+    const lx=-outer-.032;
+    ladder(t,lx,.04,.06,4.18);
+    for(let i=0;i<6;i++) {
+      const y=1.47+.465*i;
+      ring(t,seams,lx,y,.04,.17,.012);
+      rod(t,frame,[lx,y,.04],[-r,y,.04],.019);
+    }
+    for(const offset of [-.17,.17])rod(t,seams,[lx,1.47,.04+offset],[lx,3.80,.04+offset],.011);
   }
   function exchanger(g,x,y,z,length=1.35,r=.22) {
     const body=vessel(g,x,y,z,r,length,true);
@@ -238,33 +309,79 @@ function buildIndustrialEquipment(scene, paper, inputs, {mesh}) {
     o.rotation.x=-Math.PI/2;
   }
   function distillation() {
-    foundation(model,7.9,2.25);
-    shadow(model,-1.2,.1,.76,.62); shadow(model,1.55,0,1.18,.52);
-    tower(model,-1.1,0,4.05,.48,true);
-    supports(model,1.62,0,1.47,.85,2.69);
-    exchanger(model,1.62,2.98,0,1.40,.23);
-    vessel(model,1.63,1.62,0,.30,1.24,true);
-    for(const xx of [1.17,2.1])box(model,frame,xx,1.18,0,.10,.55,.42);
-    box(model,frame,1.63,.93,0,1.60,.11,.60);
+    foundation(model,7.85,2.25);
+    shadow(model,-1.05,.1,1.04,.84); shadow(model,1.75,0,1.18,.52);
+    trayColumn(model,-1.05,0);
+
+    // Keep the front of the receiver clear. The braces sit behind its level glass.
+    const rack=group(model,1.76,0,0);
+    for(const x of [-.89,.89]){
+      for(const z of [-.5,.5]){
+        box(rack,frame,x,1.74,z,.077,3.48,.085);
+        box(rack,seams,x,.046,z,.21,.092,.21);
+      }
+      rod(rack,frame,[x,.14,-.5],[x,1.14,.5],.028);
+      rod(rack,frame,[x,2.46,.5],[x,3.39,-.5],.028);
+    }
+    for(const h of [1.14,3.43]) {
+      box(rack,frame,0,h,0,1.97,.108,1.12);
+      box(rack,seams,0,h+.062,0,2.01,.026,1.16);
+      for(const sign of [-1,1])rod(rack,frame,[sign*.89,h-.34,.5],[sign*.57,h,.5],.029);
+    }
+    for(const sign of [-1,1]) {
+      rod(rack,seams,[sign*.89,1.19,-.5],[-sign*.89,3.39,-.5],.027);
+      box(rack,frame,sign*.50,1.43,0,.115,.45,.6);
+      box(rack,frame,sign*.50,3.58,0,.115,.18,.38);
+    }
+    exchanger(rack,0,3.89,0,1.5,.273);
+    const drum=vessel(rack,0,1.92,0,.372,1.34,true);
+    for(const sign of [-1,1])barrel(drum,seams,0,sign*.50,0,.388,.046);
+    box(rack,frame,.26,1.92,.379,.135,.58,.055);
+    box(rack,shell,.26,1.92,.41,.062,.5,.018);
+    box(rack,pipes.liquid,.26,1.81,.427,.068,.28,.015);
+    for(let i=0;i<5;i++)box(rack,seams,.37,1.74+.09*i,.406,.055,.015,.022);
     pump(model,1.60,.26,.18);
-    supports(model,-2.83,.19,.72,.44,.62);
-    exchanger(model,-2.83,.88,.19,.99,.22);
+    supports(model,-2.93,.19,.72,.44,.62);
+    exchanger(model,-2.93,.92,.19,1.05,.23);
+
     // Overhead vapour → total condenser → drum → pump → reflux / distillate.
-    stream(pipe(model,[[-1.10,4.0,0],[-1.10,4.53,0],[.60,4.53,0],[.60,2.98,0],[.91,2.98,0]],.064,pipes.gas),true,1.35,.094);
-    stream(pipe(model,[[2.34,2.98,0],[2.65,2.98,0],[2.65,2.16,0],[1.68,2.16,0],[1.68,1.91,0]],.05,pipes.liquid));
-    stream(pipe(model,[[1.65,1.34,0],[1.65,.83,0],[1.28,.83,0],[1.28,.26,.18],[1.60,.26,.18]],.05,pipes.liquid));
-    pipe(model,[[1.60,.42,.18],[1.60,.59,.65]],.05,pipes.liquid);
-    stream(pipe(model,[[1.60,.59,.65],[.03,.59,.65],[.03,3.22,.65],[-1.10,3.22,.65],[-1.10,3.22,.33]],.05,pipes.liquid));
-    stream(pipe(model,[[1.60,.59,.65],[3.85,.59,.65]],.049,pipes.liquid));
-    stream(pipe(model,[[-3.97,1.90,0],[-1.50,1.90,0]],.058,seams),false,.90,.079,0xeaf8ff);
+    const gas=pipes.gas, liquid=pipes.liquid;
+    stream(pipe(model,[[-1.05,4.98,0],[-1.05,5.35,0],[.46,5.35,0],[.46,3.89,0],[1.02,3.89,0]],.069,gas),true,1.35,.098);
+    stream(pipe(model,[[2.50,3.89,0],[3.1,3.89,0],[3.1,2.74,0],[1.78,2.74,0],[1.78,2.26,0]],.054,liquid));
+    stream(pipe(model,[[1.76,1.55,0],[1.76,.83,0],[1.21,.83,0],[1.21,.26,.18],[1.60,.26,.18]],.05,liquid));
+    pipe(model,[[1.60,.42,.18],[1.60,.61,.65]],.05,liquid);
+    stream(pipe(model,[[1.60,.61,.65],[.24,.61,.65],[.24,3.82,.65],[.24,3.82,0],[-.44,3.82,0]],.05,liquid));
+    stream(pipe(model,[[1.60,.61,.65],[3.83,.61,.65]],.049,liquid));
+    stream(pipe(model,[[-3.9,2.54,0],[-1.64,2.54,0]],.061,seams),false,.90,.082,0xeaf8ff);
+
     // Sump draw to a partial reboiler. Bottoms leave on the liquid side.
-    stream(pipe(model,[[-1.1,.49,0],[-1.1,.31,0],[-2.08,.31,0],[-2.08,.88,.19],[-2.32,.88,.19]],.05,pipes.liquid));
-    stream(pipe(model,[[-2.83,1.09,.19],[-2.83,1.37,.19],[-1.48,1.37,.19]],.056,pipes.gas),true);
-    stream(pipe(model,[[-3.30,.88,.19],[-3.57,.88,.19],[-3.57,.31,0],[-3.93,.31,0]],.05,pipes.liquid));
-    instrument(model,-3.18,1.95,0);
-    for(const h of [2.77,3.54]){
-      rod(model,seams,[-1.10,h,0],[-1.68,h,0],.042);
-      instrument(model,-1.68,h,0);
+    stream(pipe(model,[[-1.05,.49,0],[-1.05,.31,0],[-2.2,.31,0],[-2.2,.92,.19],[-2.4,.92,.19]],.05,liquid));
+    stream(pipe(model,[[-2.93,1.14,.19],[-2.93,1.46,.19],[-1.64,1.46,.19]],.058,gas),true);
+    stream(pipe(model,[[-3.45,.92,.19],[-3.71,.92,.19],[-3.71,.31,0],[-3.9,.31,0]],.05,liquid));
+
+    // Couplings, gauges and valve stems use the same local pipe axes as the lines.
+    for(const [x,y,z,axis] of [[-1.05,5.11,0,'y'],[.46,4.47,0,'y'],[.8,3.89,0,'x'],
+      [2.78,3.89,0,'x'],[3.1,3.16,0,'y'],[1.78,2.45,0,'y'],[-.18,3.82,0,'x'],
+      [-2.4,2.54,0,'x'],[-2.4,1.46,.19,'x'],[3.6,.61,.65,'x']]){
+      flange(model,x,y,z,.105,axis);
+    }
+    for(const [x,y,z] of [[-3.23,2.54,0],[3.17,.61,.65],[.24,1.76,.65]]){
+      const valve=group(model,x,y,z);
+      if(x===.24)valve.rotation.z=-Math.PI/2;
+      for(const sign of [-1,1]){
+        const cone=mesh(valve,new THREE.CylinderGeometry(.113,.049,.135,16),seams,sign*.067,0,0);
+        cone.rotation.z=-sign*Math.PI/2;
+      }
+      barrel(valve,frame,0,.154,0,.027,.26);
+      barrel(valve,blue,0,.115,0,.07,.07);
+      ring(valve,copper,0,.285,0,.141,.024);
+      for(const [a,b] of [[.14,0],[0,.14]])rod(valve,copper,[-a,.285,-b],[a,.285,b],.013);
+    }
+    instrument(model,-2.76,2.54,0);
+    instrument(rack,-.2,2.25,0);
+    for(const h of [1.86,3.43,4.52]){
+      rod(model,seams,[-1.66,h,0],[-2.36,h,0],.035);
+      instrument(model,-2.36,h,0);
     }
   }
   function dryer() {
@@ -353,27 +470,37 @@ function buildIndustrialEquipment(scene, paper, inputs, {mesh}) {
     });
   }
   function instrument(g,x,y,z) {
-    rod(g,seams,[x,y,z],[x,y+.22,z],.032);
-    rod(g,teal,[x,y+.26,z-.07],[x,y+.26,z+.04],.097);
-    rod(g,shell,[x,y+.26,z+.037],[x,y+.26,z+.05],.067);
+    const dial=group(g,x,y+.267,z);
+    barrel(dial,seams,0,-.17,0,.031,.20);
+    rod(dial,teal,[0,0,-.076],[0,0,.057],.133);
+    rod(dial,frame,[0,0,.055],[0,0,.073],.116);
+    rod(dial,shell,[0,0,.071],[0,0,.079],.098);
+    rod(dial,dark,[0,-.024,.083],[.051,.055,.083],.014);
   }
   if(paper==='batch')dryer();
   else distillation();
-  // Batch repeated rigid parts (rails, motors, legs and bolts) into instanced draws.
-  // Animated parts are single meshes or children of the moving paddle shaft.
-  const fixed=[];
-  model.traverse(o=>{if(o.isMesh && o.geometry===unitCylinder && o.parent!==model && o.material!==cake)fixed.push(o);});
-  const byParent=new Map();
-  for(const item of fixed) {
-    if(!byParent.has(item.parent))byParent.set(item.parent,new Map());
-    const materials=byParent.get(item.parent);
-    if(!materials.has(item.material))materials.set(item.material,[]);
-    materials.get(item.material).push(item);
-  }
-  for(const [parent,materials] of byParent) for(const [material,items] of materials){
+  // The column turns as one rigid assembly, so its repeated fittings share
+  // draws across subgroups. The dryer shaft still rotates independently.
+  const batches=new Map();
+  model.traverse(item=>{
+    if(!item.isMesh || item.isInstancedMesh || item.geometry===unitBall)return;
+    const dryer=paper==='batch';
+    if(dryer && (item.geometry!==unitCylinder || item.parent===model))return;
+    const parent=dryer ? item.parent : model;
+    const key=[parent.id,item.geometry.id,item.material.id].join('/');
+    if(!batches.has(key))batches.set(key,{parent,items:[]});
+    batches.get(key).items.push(item);
+  });
+  model.updateMatrixWorld(true);
+  for(const {parent,items} of batches.values()){
     if(items.length<4)continue;
-    const instances=new THREE.InstancedMesh(unitCylinder,material,items.length);
-    items.forEach((item,i)=>{item.updateMatrix();instances.setMatrixAt(i,item.matrix);parent.remove(item);});
+    const instances=new THREE.InstancedMesh(items[0].geometry,items[0].material,items.length);
+    const inverse=parent.matrixWorld.clone().invert();
+    const local=new THREE.Matrix4();
+    items.forEach((item,i)=>{
+      instances.setMatrixAt(i,item.parent===parent?item.matrix:local.multiplyMatrices(inverse,item.matrixWorld));
+      item.removeFromParent();
+    });
     parent.add(instances);
   }
   return progress=>{
