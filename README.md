@@ -44,7 +44,7 @@ Elena and Tom have until Friday to recover three points of distillation yield. T
 
 ### Ten High
 
-On Maya’s first shift, ten dryer batches in a row have too much residual solvent. The [production guide](films/ten-high/README.md) includes the data analysis, 3D dryer and screenplay.
+On Maya’s first shift, ten dryer batches in a row have too much residual solvent. The [production guide](films/ten-high/README.md) includes the data analysis, 3D dryer and screenplay. The English web and Blender editions share an ElevenLabs soundtrack with [separate dialogue, music and effects tracks](films/ten-high/README.md#english-soundtrack-and-dubbing).
 
 ### The Fourth Point
 

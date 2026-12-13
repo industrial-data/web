@@ -17,11 +17,17 @@ On her first morning at East Quay, Maya Ellis makes a promise to her father. If 
 | 简体中文 | [连续十批超标](https://industrialdata.org/zh/films/ten-high/) | [MP4](watch/widescreen-zh.mp4) · [Transcript](captions/widescreen-zh.txt) · [WebVTT](captions/widescreen-zh.vtt) |
 | हिन्दी | [लगातार दस बैच](https://industrialdata.org/hi/films/ten-high/) | [MP4](watch/widescreen-hi.mp4) · [Transcript](captions/widescreen-hi.txt) · [WebVTT](captions/widescreen-hi.vtt) |
 
+## English soundtrack and dubbing
+
+The English web and [Blender editions](https://github.com/industrial-data/web/tree/ec5d9db19d88646f1fec6873ae5154311ae24d4bff6d4a1b08e580a1adaba59b/films/blender/ten-high) share the same 6:12 mix. ElevenLabs supplied the four voices, instrumental score and new sound effects. The web edition keeps its original Three.js picture, captions and seven subtitle options. The seven dubbed versions retain their earlier soundtracks.
+
+The [production guide](https://github.com/industrial-data/web/tree/ec5d9db19d88646f1fec6873ae5154311ae24d4bff6d4a1b08e580a1adaba59b/films/blender/ten-high#english-soundtrack) links the [five separate 48 kHz stereo tracks](https://github.com/industrial-data/web/tree/ec5d9db19d88646f1fec6873ae5154311ae24d4bff6d4a1b08e580a1adaba59b/films/blender/ten-high/soundtrack), cue sheet and mixer. To change the performance, replace only the dialogue. Keep the score, plant and radio ambience, scene effects and suspense cues. The production branch retains the original web film as the timing reference.
+
 ## The Three.js edition
 
 All 74 shots use animated Three.js scenes. The gate, truck, sample vials, covered dryer, shift notebook and final conversation at the quay are modeled in [scenes.cjs](source/scenes.cjs). The [first film](../three-points/README.md) supplies the plant, control room, suits and MakeHuman-derived CC0 characters. Maya has an amber helmet stripe, an auburn bun and a blue uniform. Ruth has a red helmet stripe and uses a radio. Tom and Elena retain their models from the original film.
 
-[Camera plans](source/takes.py) and [Three.js animation](source/motion.cjs) control the performances, gaze changes, breathing, blinks and the truck departure. The dialogue envelope drives a small jaw motion. The renderer uses the same offline rasterizer as the Spanish edition of *Three Points*. The wet bed uses a separate particle solver. The compositor draws text and analytical overlays with Canvas. The poster uses a frame of the opening conversation. The localizations share the original score, plant ambience and effects. Each has its own dialogue mix and caption timings.
+[Camera plans](source/takes.py) and [Three.js animation](source/motion.cjs) control the performances, gaze changes, breathing, blinks and the truck departure. The dialogue envelope drives a small jaw motion. The renderer uses the same offline rasterizer as the Spanish edition of *Three Points*. The wet bed uses a separate particle solver. The compositor draws text and analytical overlays with Canvas. The poster uses a frame of the opening conversation. The localizations share the earlier score, plant ambience and effects. Each has its own dialogue mix and caption timings.
 
 The [14 original concept images](art/) and [generation prompts](art/prompts.md) remain available for future sequels. The film and poster build independently of that directory.
 
@@ -57,6 +63,8 @@ The first cutaway starts at 1:02. The drive returns at 3:00. At 4:23 the camera 
 The scene uses a recorded initial speed of 8.01 rpm as a visual reference. The vessel geometry, parcel sizes, cohesion and moisture appearance are illustrative. The simulation makes no engineering prediction of torque, solvent removal or particle size distribution.
 
 ## Build and review the English original
+
+The following commands rebuild the original Three.js production with its earlier Kokoro mix. To restore the current English audio, copy the audio stream from the [finished Blender film](https://github.com/industrial-data/web/blob/ec5d9db19d88646f1fec6873ae5154311ae24d4bff6d4a1b08e580a1adaba59b/films/blender/ten-high/Ten%20High%20-%20Blender.mp4) onto the 6:12 web picture with FFmpeg using the web film as the first input, the Blender film as the second, and `-map 0:v:0 -map 1:a:0 -c copy -movflags +faststart`. Write to a new MP4 and check it before replacing the player copy.
 
 Run from this directory. The reference build uses Apple Silicon macOS, Xcode Command Line Tools, Node.js 24 with npm, Python 3.12 and eSpeak NG. Keep the sibling Three Points source. The build reuses its locked Node dependencies or installs them in the local work directory. Use Roboto Regular and Bold, Arial Bold and Courier New Bold in the locations listed in [fonts.cjs](../three-points/source/es/fonts.cjs), or place those files in `work/fonts/`.
 
