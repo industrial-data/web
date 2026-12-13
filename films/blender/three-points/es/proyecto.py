@@ -2,12 +2,15 @@
 
 import csv
 import json
-import textwrap
+import sys
 from pathlib import Path
 
 import bpy
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from subtitulos import read_cues
+
 ORIGINAL = HERE.parent / "Three Points.blend"
 OUTPUT = HERE / "Tres puntos menos.blend"
 BED = HERE.parents[2] / "three-points" / "soundtrack"
@@ -32,14 +35,14 @@ def document(name, path):
     block.use_fake_user = True
 
 
-def add_tracks(scene, cut, cast, movie=None):
+def add_tracks(scene, cut, cast, movie=False):
     rows = script(cut)
     editor = scene.sequence_editor_create()
     strips = editor.strips
     scene.sync_mode = "AUDIO_SYNC"
     scene["edition"] = "Doblaje es-ES • East Quay I"
     scene["editor"] = "Guion separado • pistas 1–3 voces, 4–7 música y efectos"
-    scene.render.use_sequencer = movie is not None
+    scene.render.use_sequencer = movie
     scene.use_fake_user = True
 
     for channel, key in enumerate(ROLES, 1):
@@ -76,24 +79,23 @@ def add_tracks(scene, cut, cast, movie=None):
             audio.sound.pack()
 
     if movie:
-        editor.channels[8].name = "Imagen original"
-        editor.channels[9].name = "Guion ES • oculto"
-        video = strips.new_movie("Imagen sin audio", str(HERE / movie), 8, 1)
+        scene["editor"] += ", 8 imagen limpia, 9 subtítulos ES"
+        editor.channels[8].name = "Imagen limpia"
+        editor.channels[9].name = "Subtítulos ES"
+        video = strips.new_movie(
+            "Imagen sin subtítulos", str(HERE / cut / "imagen.mp4"), 8, 1
+        )
         assert video.content_duration == scene.frame_end
-        for row in rows:
-            start = round(float(row["Entrada (s)"]) * 24)
-            end = round(float(row["Salida (s)"]) * 24)
-            title = f"{row['Toma']} • {row['Personaje']}"
+        for i, (start, end, speaker, lines) in enumerate(read_cues(cut), 1):
+            title = f"{i:03d} • {cast[speaker]['character']}"
             caption = strips.new_effect(title, "TEXT", 9, start + 1, length=end - start)
-            caption.text = textwrap.fill(
-                row["Texto"], width=34 if cut == "short" else 56
-            )
-            caption.location = (0.5, 0.82)
-            caption.font_size = 45 if cut == "short" else 42
-            caption.use_box = True
+            caption.text = "\n".join(lines)
+            caption.location = (0.5, 0.27 if cut == "short" else 0.0648)
+            caption.font_size = 54 if cut == "short" else 40
+            caption.use_box = cut == "short"
             caption.box_color = (0.012, 0.012, 0.016, 0.84)
-        editor.channels[9].mute = True
-        scene.frame_set(1)
+        editor.channels[9].mute = False
+        scene.frame_set(45 if cut == "widescreen" else 25)
     for strip in strips:
         strip.select = False
 
@@ -133,11 +135,13 @@ def build():
     wide.name = "Tres puntos menos • Película"
     short.name = "Tres puntos menos • Short"
     add_tracks(camera, "widescreen", cast)
-    add_tracks(wide, "widescreen", cast, "Tres puntos menos - Blender.mp4")
-    add_tracks(short, "short", cast, "Tres puntos menos - Short.mp4")
+    add_tracks(wide, "widescreen", cast, movie=True)
+    add_tracks(short, "short", cast, movie=True)
     document("Reparto ES.json", CAST)
     document("Guion • Película.csv", HERE / "widescreen/guion.csv")
     document("Guion • Short.csv", HERE / "short/guion.csv")
+    document("Subtítulos • Película.srt", HERE / "widescreen/subtitulos.es.srt")
+    document("Subtítulos • Short.srt", HERE / "short/subtitulos.es.srt")
     bpy.context.window.scene = wide
     editing_workspace()
     for scene in (wide, short, camera):

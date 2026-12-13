@@ -4,6 +4,8 @@
 
 [Watch the Short · 1:57](Three%20Points%20-%20Short.mp4) · [Watch widescreen · 4:40](Three%20Points%20-%20Blender.mp4)
 
+**Doblaje y subtítulos en español de España** · [Película](es/Tres%20puntos%20menos%20-%20Blender.mp4) · [Short](es/Tres%20puntos%20menos%20-%20Short.mp4) · [Proyecto, guiones y pistas separadas](es/README.md) · [Reparto de la serie](../reparto-es/README.md)
+
 [Open the comparison](compare.html) · [Visual references and engineering checks](REFERENCES.md) · [Open the editable project](Three%20Points.blend) · [Inspect a 32-sample Cycles still](assets/elena-cycles.jpg)
 
 Open `compare.html` in a browser from this checkout. Choose **Short** for the vertical edit or **Widescreen** for the full film. The default view plays the [original](../../three-points/watch/widescreen.mp4) and the alternate film together, with one soundtrack. Press Space to play or pause and the left and right arrows to step one frame. In widescreen, select **Art + Blender** to see a related panel from the [five original storyboards](../../three-points/art/README.md). Select the artwork to inspect the whole board.

@@ -93,8 +93,9 @@ def encode(samples, *options):
 
 
 def build(cut, label, seconds):
-    source = HERE.parent / f"Three Points - {label}.mp4"
     dest = HERE / f"Tres puntos menos - {label}.mp4"
+    # Keep the Spanish captions already present on the delivery picture.
+    original = picture(dest, seconds, "spa")
     temp = HERE.parent / "work" / "es" / dest.name
     temp.parent.mkdir(exist_ok=True, parents=True)
     folder = HERE / cut
@@ -108,7 +109,7 @@ def build(cut, label, seconds):
     encode(
         dialogue,
         "-i",
-        source,
+        dest,
         "-map",
         "1:v:0",
         "-map",
@@ -129,7 +130,6 @@ def build(cut, label, seconds):
         "+faststart",
         temp,
     )
-    original = picture(source, seconds, "eng")
     if picture(temp, seconds, "spa") != original:
         raise ValueError(f"Picture or chapters changed in {temp}")
     temp.replace(dest)

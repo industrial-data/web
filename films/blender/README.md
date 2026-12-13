@@ -1,6 +1,8 @@
 # East Quay in Blender
 
-This branch holds the English Blender editions of Three Points, its Short and Ten High. The Fourth Point has a shot plan and tested inputs for its original graphics. Nothing in this folder changes the live players.
+This branch holds the English Blender editions of Three Points, its Short and Ten High, plus Spanish dubs with Spanish subtitles for Three Points and its Short. The Fourth Point has a shot plan and tested inputs for its original graphics. Nothing in this folder changes the live players.
+
+**Español de España** · [Película y Short doblados y subtitulados](three-points/es/README.md) · [Reparto, muestras y criterios para los próximos vídeos](reparto-es/README.md)
 
 [Ten High widescreen](ten-high/Ten%20High%20-%20Blender.mp4) · [Blender project](ten-high/Ten%20High.blend) · [Separate audio tracks and dialogue replacement](ten-high/README.md#english-soundtrack)
 

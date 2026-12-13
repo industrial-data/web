@@ -8,8 +8,13 @@ const original = process.env.ORIGINAL || path.resolve(__dirname, '../../three-po
 const portrait=process.argv.includes('--portrait')
 const outputSize=portrait?'1080x1920':'1920x1080'
 const src = path.join(original, 'source',portrait?'vertical':'')
-const resolve = id => id.startsWith('.') ? require(path.join(src, id)) : require(id)
-const source = fs.readFileSync(path.join(src, 'edit.cjs'), 'utf8')
+// The Spanish dub keeps the chart artwork and changes just the dialogue captions.
+const captionFile = process.env.THREE_POINTS_ES_CUES
+const resolve = id => id === './cues.json' && captionFile
+  ? require(captionFile)
+  : id.startsWith('.') ? require(path.join(src, id)) : require(id)
+let source = fs.readFileSync(path.join(src, 'edit.cjs'), 'utf8')
+if (captionFile && portrait) source = source.replace('   /   PLANT MANAGER', '   /   DIRECTORA DE PLANTA')
 const end = source.indexOf('const srcX=')
 if(end < 0) throw Error('Review the updated English editor before using this adapter')
 for (const [file,alias] of [
@@ -43,7 +48,10 @@ async function edit() {
     '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-an',
     // Keep MP4 edit-list durations exact even when the last picture is a B-frame.
     '-movie_timescale','24000',
-    '-c:v','libx264','-preset','veryfast','-threads','3','-crf',process.env.CRF || (portrait?'17':'18'),'-g','48','-frames:v',String(last-first),file
+    '-c:v','libx264','-preset',captionFile && !portrait ? 'fast' : 'veryfast','-threads','3',
+    '-crf',process.env.CRF || (portrait?'17':captionFile?'19':'18'),
+    ...(captionFile && !portrait ? ['-maxrate','2350k','-bufsize','3200k'] : []),
+    '-g','48','-frames:v',String(last-first),file
   ],{stdio:['pipe','ignore','inherit']})
   const done=once(ff,'close')
   let frame=first, pos=0
