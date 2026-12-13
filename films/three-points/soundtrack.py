@@ -1,4 +1,4 @@
-"""Rebuild the English mixes or audition a replacement dialogue stem on a localized picture."""
+"""Rebuild the English mixes or audition a replacement dialogue stem on the Blender picture."""
 import argparse
 import os
 from pathlib import Path
@@ -55,13 +55,12 @@ def mix(cut, dialogue=None):
 
 
 def dub(cut, language, dialogue):
-    suffix = "" if language == "en" else "-" + language
-    source = ROOT / "watch" / f"{cut}{suffix}.mp4"
+    label = "Short" if cut == "short" else "Blender"
+    source = ROOT.parent / "blender/three-points" / f"Three Points - {label}.mp4"
     folder = ROOT / "work" / "dubs" / language
     soundtrack = folder / f"{cut}.wav"
     write(soundtrack, mix(cut, dialogue))
     movie = folder / source.name
-    # Preserve the localized picture, burned captions and original stream language.
     subprocess.run([
         FF, "-v", "error", "-y", "-i", str(source), "-i", str(soundtrack),
         "-map", "0:v:0", "-map", "1:a:0", "-map_metadata", "0", "-map_chapters", "0",
@@ -74,7 +73,7 @@ def dub(cut, language, dialogue):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cut", choices=DURATION)
-    parser.add_argument("--language", choices=["en", "es", "fr", "it", "pt-br", "ja", "zh", "hi"])
+    parser.add_argument("--language", choices=["en", "es", "fr", "it", "pt-br", "ja", "zh", "hi", "de"])
     parser.add_argument("--dialogue", type=Path, help="Timed, full-length dialogue without music or effects")
     args = parser.parse_args()
     if args.dialogue or args.language:

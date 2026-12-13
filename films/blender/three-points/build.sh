@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run from this directory. Nothing writes into the Three.js production tree.
+# Run from this directory. Stage the compositor and locked reference tracks locally.
 set -euo pipefail
 cd "$(dirname "$0")"
 export LC_ALL=en_US.UTF-8
@@ -13,7 +13,7 @@ else
 fi
 BLENDER="${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}"
 python=work/env/bin/python
-baseline=e009ad6b9cf9d0c2c28fdce7289f8eee5bbb61f60608c811aa669627d497d20e
+baseline=d6b26d9075c80d5b58d8cd5ec86dac7a9241427b4edc7b261a17cbd751502465
 bridge=7bb410676253997ff174edc08a460f7e49baeeea
 batch=("$BLENDER" -b --factory-startup --python-exit-code 1)
 action="${1:-help}"
@@ -21,21 +21,15 @@ if [[ $# -gt 0 ]]; then shift; fi
 case "$action" in
   setup)
     mkdir -p "$ORIGINAL/watch"
-    git -C ../../.. archive "$baseline" films/three-points/source |
-        tar -xf - -C "$ORIGINAL" --strip-components=2
-    # Keep the widescreen dialogue and closing credits in sync with the current film.
-    cp ../../three-points/source/{edit.cjs,cues.json,dialog.json,lock.json,story.txt} "$ORIGINAL/source/"
-    cp ../../three-points/source/es/{edit.cjs,fonts.cjs} "$ORIGINAL/source/es/"
-    cp ../../three-points/watch/{widescreen,short}.mp4 "$ORIGINAL/watch/"
+    cp -R ../../three-points/source "$ORIGINAL/"
+    for cut in widescreen short; do
+      git -C ../../.. show "$baseline:films/three-points/watch/$cut.mp4" > "$ORIGINAL/watch/$cut.mp4"
+    done
     if [[ ! -x "$python" ]]; then "${PYTHON:-python3}" -m venv work/env; fi
     "$python" -m pip install -r requirements.txt
     if [[ ! -d work/node_modules/@napi-rs ]]; then
-      if [[ -d ../../three-points/work/node_modules/@napi-rs ]]; then
-        cp -R ../../three-points/work/node_modules work/
-      else
-        cp "$ORIGINAL"/source/package*.json work/
-        npm ci --prefix work
-      fi
+      cp "$ORIGINAL"/source/package*.json work/
+      npm ci --prefix work
     fi
     ;;
   mcp-setup)
@@ -75,9 +69,7 @@ case "$action" in
   edit) "$python" finish.py "$@" ;;
   short) "$python" short.py "$@" ;;
   verify-short) "$python" verify_short.py ;;
-  pair-short) "$python" pair.py --portrait ;;
   release) "$python" release.py ;;
   verify) "$python" verify.py ;;
-  pair) "$python" pair.py ;;
-  *) echo "Use setup, mcp-setup, connect, check, build, stop, project, check-scene, check-takes, render, plates, portrait, full, edit, short, release, verify, verify-short, pair or pair-short." ;;
+  *) echo "Use setup, mcp-setup, connect, check, build, stop, project, check-scene, check-takes, render, plates, portrait, full, edit, short, release, verify, or verify-short." ;;
 esac

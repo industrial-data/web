@@ -2,8 +2,7 @@ const fs=require('fs'),{createCanvas,ImageData}=require('@napi-rs/canvas'),{spaw
 const spanish=process.env.FILM_LANG==='es'
 const labels=spanish?require('./labels.json'):null
 if(spanish)require('../fonts.cjs')
-const px=require.main===module?1:.5
-const W=1080,H=1920,F=24,cv=createCanvas(W*px,H*px),c=cv.getContext('2d'),cut=process.argv[2]==='frames'
+const W=1080,H=1920,F=24,cv=createCanvas(W,H),c=cv.getContext('2d'),cut=process.argv[2]==='frames'
 const edl=require('./cuts.json'),cues=require('./cues.json'),data=require('../graph/res.json'),fit=require('../graph/fit.json'),series=require('../graph/series.json'),r0=require('../graph/rank0.json'),r1=require('../graph/rank1.json')
 const {round,floor,max,min,abs,cos,sin,PI,pow,exp,log,sqrt}=Math,sat=x=>min(1,max(0,x)),mix=(x,y,p)=>x+(y-x)*p,e=t=>sat(t)**2*(3-2*sat(t)),out=x=>1-(1-sat(x))**3,frac=x=>x-floor(x),rand=i=>frac(35719.217*sin(i*31.7+48.19))
 const white='#fbfaf3',gray='#bad3df',amber='#ffba69',ice='#70f3ec',red='#ff8863',slate='#6d9fac',bg0='#020912',cx=503
@@ -186,7 +185,7 @@ function draw(time,pic,j){
  ramp(1082,1620,'#00061100','#000811ec')
  ramp(100,491,'#0007115f','#00071100')
  scene(fx,x,L)
- if(require.main===module)caption()
+ caption()
  if(t>116.43)rect(0,0,W,H,'rgba(0,0,0,'+e((t-116.43)/.53)+')')
  back()
 }
@@ -337,40 +336,4 @@ function ending(x,L){
  ['All you need is noise — from','feature selection to explainable','industrial AI'],
  'Digital Chemical Engineering  18, 100290','10.1016/j.dche.2026.100290')
  })
-}
-const srcX=900,srcY=1600,bytes=srcX*srcY*4
-const bg=createCanvas(srcX,srcY),bgc=bg.getContext('2d')
-async function run(){
- const st=Date.now(),a=Number(process.argv[2]||0),b1=Number(process.argv[3]||edl.length-1)
- const enc=cut?null:spawn('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','24','-i','-','-filter_threads','1','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','veryfast','-threads','3','-crf','16','-g','48','-an','parts/p'+a+'.mp4'],{stdio:['pipe','ignore','inherit']})
- let places=cut?process.argv.slice(3).map(Number):Array.from({length:b1-a},(_,j)=>j+a)
- let pixels=new Uint8ClampedArray(bytes),arr=new ImageData(pixels,srcX,srcY)
- for(let v of places){
- let j=cut?edl.findLastIndex(([u])=>v>=u):v
- let [start,name,fx,off=0]=edl[j],k0=cut?round(v*F):round(start*F),end=cut?k0+1:round(edl[j+1][0]*F)
- let k=k0,idx=0
- let cmd=['-nostats','-loglevel','error','-threads','1','-ss',String(off+(cut?v-start:0)),'-i','clips/'+name+'.mp4','-frames:v',String(end-k0),'-filter_threads','1','-threads','1','-pix_fmt','rgba','-f','rawvideo','pipe:1']
- let dec=spawn('ffmpeg',cmd,{stdio:['ignore','pipe','inherit']})
- for await(let block of dec.stdout){let i=0
- while(i<block.length){
- let n=min(bytes-idx,block.length-i)
- arr.data.set(block.subarray(i,i+n),idx);i+=n;idx+=n;
- if(idx===bytes){idx=0;bgc.putImageData(arr,0,0);draw(k/F,bg,j)
- if(cut)fs.writeFileSync('still/'+v+'.jpg',cv.toBuffer('image/jpeg',96))
- else{let buff=cv.data();if(!enc.stdin.write(buff))await once(enc.stdin,'drain')}
- k++
- }
- }}
- if(k!=end)throw new Error('incomplete '+[j,name,k,end])
- if(!cut)console.log('cut',j,name,k,round((Date.now()-st)/1000))
- }
- if(enc){enc.stdin.end();let [code]=await once(enc,'exit');if(code!==0)throw new Error('ffmpeg failed '+code);console.log('done',code,round((Date.now()-st)/100)/10)}
-}
-if(require.main===module)run().catch(e=>{console.error(e);process.exit(1)})
-else {
- c.scale(px,px)
- module.exports={canvas:cv,context:c,timeline:edl,draw(i,raw,j){
-   bgc.putImageData(new ImageData(raw,srcX,srcY),0,0)
-   draw(i/F,bg,j)
- }}
 }

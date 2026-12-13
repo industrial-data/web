@@ -6,16 +6,7 @@
 
 **Doblaje y subtítulos en español de España** · [Película](es/Tres%20puntos%20menos%20-%20Blender.mp4) · [Short](es/Tres%20puntos%20menos%20-%20Short.mp4) · [Proyecto, guiones y pistas separadas](es/README.md) · [Reparto de la serie](../reparto-es/README.md)
 
-[Open the comparison](compare.html) · [Visual references and engineering checks](REFERENCES.md) · [Open the editable project](Three%20Points.blend) · [Inspect a 32-sample Cycles still](assets/elena-cycles.jpg)
-
-Open `compare.html` in a browser from this checkout. Choose **Short** for the vertical edit or **Widescreen** for the full film. The default view plays the [original](../../three-points/watch/widescreen.mp4) and the alternate film together, with one soundtrack. Press Space to play or pause and the left and right arrows to step one frame. In widescreen, select **Art + Blender** to see a related panel from the [five original storyboards](../../three-points/art/README.md). Select the artwork to inspect the whole board.
-
-## Motion review
-
-Use the linked MP4s above or `compare.html` to review the current transitions. The two comparison reels below document earlier camera passes.
-
-- [Short side by side](review/Short%20-%20Three.js%20and%20Blender.mp4) pairs the original Three.js Short on the left with the portrait Cycles edit on the right.
-- [Camera comparison](review/Widescreen%20-%20camera%20comparison.mp4) pairs the earlier Blender pass on the left with the revision on the right. Watch the tower at 00:17, service road at 00:32 and stair rails at 00:49. The earlier edit filled gaps using optical flow. Consecutive renders keep thin occluding edges intact in the revision.
+[Visual references and engineering checks](REFERENCES.md) · [Open the editable project](Three%20Points.blend) · [Inspect a 32-sample Cycles still](assets/elena-cycles.jpg)
 
 ## Short
 
@@ -47,8 +38,6 @@ In Blender choose **Three Points • Short review** and use **Render Image** or 
 | 04:15–04:31 | Elena and Tom on the gallery, then the full column and sunrise at 04:24 |
 | 04:31–04:40 | The closing card credits the two papers and Kevin Dunn for the [OpenMV.net distillation column data](https://openmv.net/info/distillation-tower). |
 
-[![The Three.js and Blender renders of Elena at the same time in the English film](assets/comparison.jpg)](compare.html)
-
 [![Tom, Elena, the sight glass and the morning gallery](assets/review.jpg)](REFERENCES.md)
 
 ### Model graphics
@@ -65,7 +54,7 @@ The model file is included. To reproduce it, run `python -B fit_models.py` in an
 
 ## What stayed fixed
 
-The English [film and script](../../three-points/README.md) at repository revision `e009ad6` define the picture edit. The [English soundtrack](../../three-points/README.md#english-soundtrack-and-dubbing) uses ElevenLabs for the three voices, instrumental score, scene effects and bass hit after “Wait.” Both cuts retain the existing jaw animation and camera moves. The widescreen build uses the current dialogue, caption timings and closing card for shots 38, 39 and 58. The original boards cover an earlier 2:59 cut, so they guide framing, wardrobe, materials and light. The 4:40 film determines the shot order and timing. All animated sets and people are 3D geometry. The reference panels appear only in the comparison player.
+The English [film and script](../../three-points/README.md) at repository revision `e009ad6` define the picture edit. The [English soundtrack](../../three-points/README.md#english-soundtrack-and-dubbing) uses ElevenLabs for the three voices, instrumental score, scene effects and bass hit after “Wait.” Both cuts retain the existing jaw animation and camera moves. The widescreen build uses the current dialogue, caption timings and closing card for shots 38, 39 and 58. The original boards cover an earlier 2:59 cut, so they guide framing, wardrobe, materials and light. The 4:40 film determines the shot order and timing. All animated sets and people are 3D geometry.
 
 Elena and Tom have until Friday to recover three points of yield. The [engineering notes](../../three-points/research/Research-notes.txt) explain why the noise signal gives them a comparison for 23 measured signals across 253 samples, and why two similar samples send them back to the pressure history. The teaching case uses a constructed yield. The sparse pressure observations leave gaps. The model forecasts 70.7% and the scripted trial returns 70.4%. Instrument motion illustrates the story and does not reconstruct the missing plant history.
 
@@ -101,7 +90,7 @@ The Short keeps its own voice timing. Elena’s two new lines and Tom’s longer
 
 ## Rebuild locally
 
-The film plays without setup. To rebuild, run these commands from this folder. The reference machine uses Blender 5.3.1 with Metal, Python 3.12 and Node.js with native canvas support. Use `BLENDER`, `PYTHON` and `NODE` to select other executables. Setup needs Git access to the pinned revision and npm if the sibling production dependencies are absent. It stages the pinned picture source, the current English MP4s from `../../three-points/watch/`, the isolated Python environment and caches under ignored `work/`. The scene builder reads the [five source stems](../../three-points/soundtrack/widescreen/) directly.
+The film plays without setup. To rebuild, run these commands from this folder. The reference machine uses Blender 5.3.1 with Metal, Python 3.12 and Node.js with native canvas support. Use `BLENDER`, `PYTHON` and `NODE` to select other executables. Setup needs Git access to the pinned revision and npm if the sibling production dependencies are absent. It stages the pinned picture source, the original timing references from Git history, the isolated Python environment and caches under ignored `work/`. The scene builder reads the [five source stems](../../three-points/soundtrack/widescreen/) directly.
 
 ```sh
 bash build.sh setup
@@ -129,7 +118,7 @@ bash build.sh build
 bash build.sh stop
 ```
 
-For unattended assembly, `bash build.sh project` invokes the same scene builder in a new background process. The original JavaScript film is read by the editing tools. Blender opens the native project.
+For unattended assembly, `bash build.sh project` invokes the same scene builder in a new background process. The editor reads the timing reference from the local cache. Blender opens the native project.
 
 ### Render and finish
 

@@ -1,33 +1,31 @@
 # The Fourth Point · East Quay III
 
-[Watch in English](The%20Fourth%20Point%20-%20Blender.mp4) · [Compare editions](compare.html) · [Open the Blender project](The%20Fourth%20Point.blend) · [Engineering review](REFERENCES.md)
+[Watch in English](The%20Fourth%20Point%20-%20Blender.mp4) · [Open the Blender project](The%20Fourth%20Point.blend) · [Engineering review](REFERENCES.md)
 
-[![Leo, the archive key, the pilot trial and the last ferry at East Quay](assets/review.jpg)](compare.html?art#9.3)
+[![Leo, the archive key, the pilot trial and the last ferry at East Quay](assets/review.jpg)](The%20Fourth%20Point%20-%20Blender.mp4#t=9.3)
 
 The local export folder includes previews of the [opening shot](work/The%20Fourth%20Point%20-%20opening.mp4) and [the last ferry](work/The%20Fourth%20Point%20-%20ferry.mp4).
 
-The English cut runs **6:32 at 24 fps**. The [original](../../the-fourth-point/watch/widescreen.mp4) supplies the clock for 103 editorial segments. The revision groups these into 78 camera setups. The English edit changes 26 lines and adds Tom’s final thought over the ferry. The [103 lines](soundtrack/dialogue-en.csv) have [123 captions](soundtrack/The-Fourth-Point.en.srt). Tom’s answer about the handover and Maya’s follow-up use three retimed captions. The last two captions carry his reply over the ferry shot. The [trial table](assets/pilot.csv) gives all three forecasts and the measured result in the simulation.
+The English cut runs **6:32 at 24 fps**. The [original](https://github.com/industrial-data/web/blob/baeb05b/films/the-fourth-point/watch/widescreen.mp4) supplies the clock for 103 editorial segments. The revision groups these into 78 camera setups. The English edit changes 26 lines and adds Tom’s final thought over the ferry. The [103 lines](soundtrack/dialogue-en.csv) have [123 captions](soundtrack/The-Fourth-Point.en.srt). Tom’s answer about the handover and Maya’s follow-up use three retimed captions. The last two captions carry his reply over the ferry shot. The [trial table](assets/pilot.csv) gives all three forecasts and the measured result in the simulation.
 
 | Time | Change |
 | --- | --- |
-| [00:00](compare.html#0) and [05:37](compare.html#337.74) | The camera moves over a settled key and split ring. The key moves and clinks when Leo pulls the tag. |
-| [01:19](compare.html#79) to [01:47](compare.html#105.3) | The 12-run plan includes four centre runs. [Keeping one to check curvature](work/The%20Fourth%20Point%20-%20curvature.mp4) leaves nine runs, five over budget. |
-| [01:55](compare.html#115.7) and [02:46](compare.html#166.4) | A [wide triangle](assets/triangle.jpg), uncertainty and a [proposed fourth trial](assets/choice.jpg) inside it |
-| [02:30](compare.html#150.25) | Tom speaks over the three samples and the unoccupied fourth slot |
-| [03:08](compare.html#188.15) | Network and four conditional profiles share the screen |
-| [03:14](compare.html#194.5) to [03:36](compare.html#216) | [Watch the random column change](work/The%20Fourth%20Point%20-%20noise.mp4). The [settings and scores](assets/refits.jpg) stay fixed. [The rankings](assets/screening.jpg) show a close call for flow. X3 is irrelevant here. |
-| [03:36](compare.html#216) to [04:12](compare.html#252) | [Length scales](assets/length-scales.jpg) and [stopping](assets/stopping.jpg) |
-| [04:30](compare.html#270.2) | The signed brief carries Ruth’s handwritten approval |
-| [04:35](compare.html#275.6) | The highest of [three forecasts](assets/presets.jpg) is 0.76. The [fourth trial](assets/update.jpg) returns 0.93. |
-| [06:05](compare.html#365.3) | Travelling waves, current, reflections and hull-following wake |
+| [00:00](The%20Fourth%20Point%20-%20Blender.mp4#t=0) and [05:37](The%20Fourth%20Point%20-%20Blender.mp4#t=337.74) | The camera moves over a settled key and split ring. The key moves and clinks when Leo pulls the tag. |
+| [01:19](The%20Fourth%20Point%20-%20Blender.mp4#t=79) to [01:47](The%20Fourth%20Point%20-%20Blender.mp4#t=105.3) | The 12-run plan includes four centre runs. [Keeping one to check curvature](work/The%20Fourth%20Point%20-%20curvature.mp4) leaves nine runs, five over budget. |
+| [01:55](The%20Fourth%20Point%20-%20Blender.mp4#t=115.7) and [02:46](The%20Fourth%20Point%20-%20Blender.mp4#t=166.4) | A [wide triangle](assets/triangle.jpg), uncertainty and a [proposed fourth trial](assets/choice.jpg) inside it |
+| [02:30](The%20Fourth%20Point%20-%20Blender.mp4#t=150.25) | Tom speaks over the three samples and the unoccupied fourth slot |
+| [03:08](The%20Fourth%20Point%20-%20Blender.mp4#t=188.15) | Network and four conditional profiles share the screen |
+| [03:14](The%20Fourth%20Point%20-%20Blender.mp4#t=194.5) to [03:36](The%20Fourth%20Point%20-%20Blender.mp4#t=216) | [Watch the random column change](work/The%20Fourth%20Point%20-%20noise.mp4). The [settings and scores](assets/refits.jpg) stay fixed. [The rankings](assets/screening.jpg) show a close call for flow. X3 is irrelevant here. |
+| [03:36](The%20Fourth%20Point%20-%20Blender.mp4#t=216) to [04:12](The%20Fourth%20Point%20-%20Blender.mp4#t=252) | [Length scales](assets/length-scales.jpg) and [stopping](assets/stopping.jpg) |
+| [04:30](The%20Fourth%20Point%20-%20Blender.mp4#t=270.2) | The signed brief carries Ruth’s handwritten approval |
+| [04:35](The%20Fourth%20Point%20-%20Blender.mp4#t=275.6) | The highest of [three forecasts](assets/presets.jpg) is 0.76. The [fourth trial](assets/update.jpg) returns 0.93. |
+| [06:05](The%20Fourth%20Point%20-%20Blender.mp4#t=365.3) | Travelling waves, current, reflections and hull-following wake |
 
 [Review the maths](work/The%20Fourth%20Point%20-%20maths.mp4) in nine chapters, running 3 minutes 57.5 seconds. [The local review copy](work/The%20Fourth%20Point%20-%20changes.mp4) collects seven excerpts in 60.75 seconds. The [technical notes](REFERENCES.md) cover the model assumptions and the difference between the two experiments.
 
 [Watch the handover and the closing sequence](work/The%20Fourth%20Point%20-%20ending.mp4) in the local export folder. The [closing card](assets/closing.jpg) at 06:08 returns to Leo’s reply when he takes the key. The [next card](assets/grid.jpg) compares the four simulated trials with the nine distinct settings of the fixed design. The [first fit](assets/prior-map.jpg) uses only the first three measurements.
 
 ## Review and edit
-
-Open [compare.html](compare.html) locally to play the films together, step through frames with the arrow keys or choose a shot. The soundtrack follows the Blender picture. Select **Art + Blender** for the [original boards](../../the-fourth-point/art/). The local master and side-by-side video are in the ignored `work/` folder.
 
 Keep the screening MP4, `assets/` and `soundtrack/` beside the Blender file. Textures are packed. The media links are relative. In Blender 5.3.1 the scene selector offers three views.
 
@@ -69,7 +67,7 @@ Use `bash build.sh audio` for the stereo mix and a voice-free `work/score-effect
 
 ## Rebuild locally
 
-The production used Blender 5.3.1, Apple Silicon, Python 3.12 and Node 24. Keep the original films and [site data](../../../scripts/figure_data/noise-film.json) in the repository. Use the [Film I dependencies](../three-points/README.md#rebuild-locally) and [English editor setup](../README.md). Set `BLENDER`, `NODE` or `PYTHON` to override executable paths. Run from this directory. The first two commands prepare the shared checkout.
+The production used Blender 5.3.1, Apple Silicon, Python 3.12 and Node 24. Keep a full Git checkout with [site data](../../../scripts/figure_data/noise-film.json) in the repository. Use the [Film I dependencies](../three-points/README.md#rebuild-locally) and [English editor setup](../README.md). Set `BLENDER`, `NODE` or `PYTHON` to override executable paths. Run from this directory. The first two commands prepare the shared checkout.
 
 ```sh
 (cd ../three-points && PYTHON=python3.12 bash build.sh setup)
@@ -84,7 +82,6 @@ bash build.sh edit
 bash build.sh project
 bash build.sh check
 bash build.sh verify
-bash build.sh pair
 bash build.sh review
 ```
 

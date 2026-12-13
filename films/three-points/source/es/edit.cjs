@@ -24,7 +24,7 @@ function glow(x,y,r,col,opacity=.4,squash=1){if(opacity<=0)return;save();c.trans
 function point(x,y,col,r=6){glow(x,y,r*6,col,.68);dot(x,y,r+3,'#051719');dot(x,y,r,col);dot(x,y,r*.58,white)}
 function ramp(x,y,ex,ey,col1,col2){let g=c.createLinearGradient(x,y,ex,ey);g.addColorStop(0,col1);g.addColorStop(1,col2);rect(0,0,W,H,g)}
 function zone(x,y,w,h,fn){if(w<=0||h<=0)return;save();c.beginPath();c.rect(x,y,w,h);c.clip();fn();back()}
-const THREE=require('three'),edl=require('./timeline.json'),rk0=require('./graph/rank0.json'),rk1=require('./graph/rank1.json')
+const edl=require('./timeline.json'),rk0=require('./graph/rank0.json'),rk1=require('./graph/rank1.json')
 let t=0,k=0
 const ice2='#41b4bc',smoke='#92acb9',amber='#ffad57',sun='#ffe0a6'
 const display=(s,x,y,sz=60,co=white,a='left',mw=1740)=>color(s,x,y,sz,co,a,head,true,-1,mw)
@@ -268,21 +268,6 @@ function pressure(){
  }
  fade(e((s-5.3)/.61),()=>{rect(169,701,13,13,gold);mono('NUEVA VARIABLE     •     CAMBIO DE PRESIÓN     | P(actual) − P(anterior) |',204,711,27,white,'left',1)})
 }
-function network(){
- let s=t-184.72;space(.936)
- header('RED NEURONAL    /    MODELO DE RENDIMIENTO',s<5.73?'Añadimos la magnitud del cambio de presión':'Comparamos con el modelo de temperatura y caudal','5 NEURONAS OCULTAS')
- let cam=new THREE.PerspectiveCamera(39,1920/810,.1,10e3)
- cam.position.set(213*sin(s*.35),-24+86*cos(s*.39),1289-47*sin(s*.27));cam.lookAt(0,0,0);cam.updateMatrixWorld()
- function pr(x,y,z){let v=new THREE.Vector3(x,y,z).project(cam);return [960+960*v.x,490-405*v.y,1290/v.z]}
- let w=e((s-1.11)/1.05)*(1-e((s-5.62)/1.14))+.11
- let A=[pr(-488,165,11),pr(-488,0,-12),pr(-488,-165,13)],B=Array.from({length:5},(_,i)=>pr(6,(2-i)*116,cos(i*1.72+s*.52)*123)),C=pr(488,0,0)
- let linePulse=(a,b,co,start,u=1)=>{fade(u,()=>{line(a[0],a[1],b[0],b[1],co+'86',2.45);let p=frac(s*.761+start);let u=mix(a[0],b[0],p),v=mix(a[1],b[1],p);glow(u,v,24,co,.5);dot(u,v,4.6,white)})}
- B.forEach((v,j)=>{A.forEach((a,i)=>linePulse(a,v,i===2?gold:ice,.2*j+.1*i,i==2?w:1));linePulse(v,C,ice,.5+.18*j)})
- const orb=(a,b,r,co)=>{glow(a,b,78,co,.29);dot(a,b,r+2.6,co);dot(a,b,r,'#021622');dot(a,b,r*.44,co);dot(a-2,b-2,2.1,white)}
- A.forEach(([a,b],i)=>fade(i==2?max(.27,w):1,()=>{orb(a,b,18,i===2?gold:ice);display(['Temperatura','Caudal','|Δ presión|'][i],a-53,b,41,i===2?gold:white,'right',300)}))
- B.forEach(([x,y],j)=>orb(x,y,15+2*sin(4*s+j),ice))
- orb(...C.slice(0,2),24,gold);display('Rendimiento',C[0]+56,C[1],41,white,'left',295)
-}
 function test(){
  let s=t-194.75
  space(.937)
@@ -309,7 +294,7 @@ function finish(fx,x,L){
  switch(fx){
  case 'steady':fade(ft(x,0,L),()=>{label('¿Estaba la columna en régimen estacionario?','MIÉRCOLES    /    02:37')});break
  case 'pressure':fade(ft(t,174.39,184.72,.39),pressure);break
- case 'network':fade(ft(t,184.72,194.75,.41),network);break
+ case 'network':throw Error('Use the Blender model chart adapter')
  case 'test':fade(ft(t,194.75,203.41,.4),test);break
  case 'target':fade(ft(x,0,L),()=>{forecast('PREDICCIÓN   /   PRESIÓN ESTABLE','70,7 %','53 °C     /     420 m³/h en condiciones estándar',ice);mono('UMBRAL DE RENTABILIDAD    70,0 %',119,686,25,gold)});break
  case 'trial':fade(ft(t,214.36,226.35,.46),()=>{
@@ -335,32 +320,3 @@ function finish(fx,x,L){
  });break
  }
 }
-const srcX=1536,srcY=648,bytes=srcX*srcY*4
-const bg=createCanvas(srcX,srcY),bgc=bg.getContext('2d')
-async function run(){
- const st=Date.now(),a=Number(process.argv[2]||0),b1=Number(process.argv[3]||edl.length-1)
- const enc=cut?null:spawn('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1920x1080','-r','24','-i','-','-filter_threads','1','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','veryfast','-threads','3','-crf','16','-g','48','-an','art/p'+a+'.mp4'],{stdio:['pipe','ignore','inherit']})
- let places=cut?process.argv.slice(3).map(Number):Array.from({length:b1-a},(_,j)=>j+a)
- let pixels=new Uint8ClampedArray(bytes),arr=new ImageData(pixels,srcX,srcY)
- for(let v of places){
- let j=cut?edl.findLastIndex(([u])=>v>=u):v
- let [start,name,fx,off=0]=edl[j],k0=cut?round(v*F):round(start*F),end=cut?k0+1:round(edl[j+1][0]*F)
- let k=k0,idx=0
- let cmd=['-nostats','-loglevel','error','-threads','1','-ss',String(off+(cut?v-start:0)),'-i','clips/'+name+'.mp4','-frames:v',String(end-k0),'-filter_threads','1','-threads','1','-pix_fmt','rgba','-f','rawvideo','pipe:1']
- let dec=spawn('ffmpeg',cmd,{stdio:['ignore','pipe','inherit']})
- for await(let block of dec.stdout){let i=0
- while(i<block.length){
- let n=min(bytes-idx,block.length-i)
- arr.data.set(block.subarray(i,i+n),idx);i+=n;idx+=n;
- if(idx===bytes){idx=0;bgc.putImageData(arr,0,0);draw(k/F,bg,j)
- if(cut)fs.writeFileSync('review/'+v+'.jpg',cv.toBuffer('image/jpeg',96))
- else{let buff=cv.data();if(!enc.stdin.write(buff))await once(enc.stdin,'drain')}
- k++
- }
- }}
- if(k!=end)throw new Error('incomplete '+[j,name,k,end])
- if(!cut)console.log('cut',j,name,k,round((Date.now()-st)/1000))
- }
- if(enc){enc.stdin.end();let [code]=await once(enc,'exit');if(code!==0)throw new Error('ffmpeg failed '+code);console.log('done',code,round((Date.now()-st)/100)/10)}
-}
-run().catch(e=>{console.error(e);process.exit(1)})

@@ -15,7 +15,9 @@ for d in [
     CACHE / "audio",
 ]:
     d.mkdir(exist_ok=True, parents=True)
-shutil.copy(ORIGINAL / "watch/widescreen.mp4", CACHE / "original.mp4")
+import sys
+sp.run([sys.executable, HERE.parent / "handoff.py", "--prepare"], check=True)
+shutil.copy(HERE.parent / "work/reference/films/the-fourth-point/watch/widescreen.mp4", CACHE / "original.mp4")
 for n in ["screens.cjs", "edit.cjs", "timeline.json"]:
     shutil.copy(ORIGINAL / "source" / n, REFERENCE / "source" / n)
 shutil.copy(HERE / "assets/pilot.json", REFERENCE / "source/results.json")

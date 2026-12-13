@@ -64,34 +64,9 @@ Edit the English sources first. Update the matching English keys in the [Spanish
 
 The keys in `scripts/i18n/runtime.json` cover interactive figures and exercises. For a new scenario, add the complete English observation with its computed values and translate it in each catalog. Unknown strings fall back to English. The visual tests check the results against the English data and observations.
 
-### Dubbed videos and summaries
+### Film production
 
-All seven localizations have dubbed films, a dubbed Short, open captions and transcripts. The English players use WebVTT tracks at the top of the picture so the original captions remain visible. The page build converts the Spanish SRTs for *Three Points* and its Short to WebVTT. The two sequels have separate Spanish tracks timed to the English performances.
-
-- **Spanish** uses ElevenLabs voices on the Blender editions of [Three Points and the Short](films/three-points/README.md#tres-puntos-menos). [Ten High](films/ten-high/README.md#build-the-spanish-edition) and [The Fourth Point](films/the-fourth-point/README.md#el-cuarto-punto) use separately rendered graphics and Piper dialogue. The three Spanish paper summaries have translated captions with English narration.
-- **French, Italian, Brazilian Portuguese, Japanese, Mandarin Chinese and Hindi** have translated on-screen text, posters, Kokoro dialogue, open captions and three localized two-minute narrations. They retain the camera moves, character performances, music and effects of the source films. Mandarin uses Simplified Chinese text. Each dub has a WebVTT file. Use the commands below for these six languages.
-
-The [graphics catalog](scripts/i18n/film-graphics.json) maps English screen text to the six languages in its `languages` array. Use `#` for a batch, sample or equipment number. Keep instrument tags, names, citations and units intact. The compositor looks up each string at the point where it is drawn. A missing label stops the render. Edit text for the interactive publication summaries in the individual language catalogs and list the keys in `scripts/i18n/runtime.json`.
-
-**Rebuild the picture with the existing audio.** The reference renderer uses Apple Silicon, Xcode Command Line Tools, Node.js 24 and Python 3.12 with PyAV, NumPy, SciPy, Pillow and `imageio-ffmpeg==0.8.2`. FFmpeg needs libass and libx264. Install the fonts listed in [fonts.cjs](films/three-points/source/es/fonts.cjs), Hiragino Sans, Hiragino Sans GB and Kohinoor Devanagari.
-
-Build the [Three Points and Short camera clips](films/three-points/README.md#build-the-spanish-editions) with the two Spanish master builds. For the sequels, use the English [Ten High](films/ten-high/README.md#build-and-review-the-english-original) and [The Fourth Point](films/the-fourth-point/README.md) builds. The camera clips, motion files, textures and renderer sources live in the ignored work folders. The map pass uses the same depth test and camera paths to record which display pixels are visible. It runs once per camera build. Changing a translation only requires the picture pass.
-
-From the repository root, with the film dependencies installed, run the following for all six languages. Pass film names to `film_maps.py` or use `--film short --language fr` with `render_editions.py` to limit the work. Use `--stills 4.5 11 62` to preview frames in the camera work folder under `preview/{language}/` or `--posters-only` for the covers.
-
-```sh
-export NODE_PATH="$PWD/films/three-points/work/spanish/node_modules:$PWD/films/three-points/work/node_modules"
-python3 -B scripts/film_maps.py
-python3 -B scripts/render_editions.py
-python3 -B scripts/check_editions.py
-python3 -B scripts/build_lessons.py
-```
-
-**Record new dialogue.** Install `kokoro-onnx==0.5.0`, `onnxruntime==1.22.1`, `misaki[ja,zh]==0.9.4` and a UniDic dictionary for Japanese. Put `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) in a separate directory. The film builds supply the original effects and music at `films/{film}/work/score-effects.wav` and `films/three-points/work/vertical/final-score-effects.wav`.
-
-Edit dialogue timing in `scripts/i18n/timeline.json`, closing captions in `scripts/i18n/cards.json` and translations in the catalogs. Use `--audition` to cache the voice takes and inspect timings. After preparing camera maps, run `python3 -B scripts/record_editions.py /path/to/models /path/to/cache --language fr --film short` to render a new dub with the same graphics pipeline. Run the media checks and page build again.
-
-For browsers without WebGL, refresh the stills after changes to scene labels. With Playwright and Google Chrome available, run `node scripts/capture_stills.cjs` after building the pages. Pass language directories as arguments to render a subset. Run the page build again to update the hashes.
+The [Blender projects](films/blender/) contain the cast, camera animation, edit decisions, artwork references and ElevenLabs mixes. The first film also has an independent portrait edit. The [YouTube kit](youtube/) uses a single English picture per cut and separate language tracks. The [archive branch](https://github.com/industrial-data/web/tree/codex/archive-threejs) preserves the older Three.js film production and its localized renders. The interactive paper summaries still use their own web graphics.
 
 ## GitHub Pages
 

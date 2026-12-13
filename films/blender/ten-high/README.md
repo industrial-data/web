@@ -1,21 +1,19 @@
 # Ten High · English Blender film
 
-[Watch in English](Ten%20High%20-%20Blender.mp4) · [Compare pictures](compare.html) · [Open the project](Ten%20High.blend) · [Equipment and artwork review](REFERENCES.md) · [Mass balance](assets/mass-balance.csv)
+[Watch in English](Ten%20High%20-%20Blender.mp4) · [Open the project](Ten%20High.blend) · [Equipment and artwork review](REFERENCES.md) · [Mass balance](assets/mass-balance.csv)
 
-[![Twelve frames from the gate, laboratory, dryer and shift at East Quay](assets/review.jpg)](compare.html?art#6.7)
+[![Twelve frames from the gate, laboratory, dryer and shift at East Quay](assets/review.jpg)](Ten%20High%20-%20Blender.mp4#t=6.7)
 
-The English widescreen film runs **6:12** at 24 fps. Its 74 shots occupy 8,928 frames. The original [Ten High edit](../../ten-high/watch/widescreen.mp4) at `baeb05b` supplies the edit clock, caption windows, charts, labels and credits. The Blender edition has its own [English soundtrack](#english-soundtrack). The site releases and other languages are unchanged.
+The English widescreen film runs **6:12** at 24 fps. Its 74 shots occupy 8,928 frames. The original [Ten High edit](https://github.com/industrial-data/web/blob/baeb05b/films/ten-high/watch/widescreen.mp4) at `baeb05b` supplies the edit clock, caption windows, charts, labels and credits. The Blender edition has its own [English soundtrack](#english-soundtrack). The site releases and other languages are unchanged.
 
 ## Review
-
-Open `compare.html` in a browser with both local movies present. Use the shot selector to jump to any cut. Space starts or pauses playback. The arrow keys step by one frame. **Art + Blender** pairs each scene with the closest original concept image. Click the artwork to inspect it at full size. The player mutes the original film and plays the Blender soundtrack against both pictures.
 
 The [Blender project](Ten%20High.blend) opens on the gate. Its timeline markers use the zero-based IDs from the [production shot list](../plans/ten-high.csv). Blender frame 1 is output frame 0. Play or scrub in camera view to see the animated sets. The camera renders the clean 2.37:1 image. The original English editor adds the mattes, typography and overlays after grading.
 
 | Inspect | Relevant files |
 | --- | --- |
 | Cast, wardrobe, console bank, process yard, sky and grade shared with Film I | [Stage](../three-points/stage.py) · [Cast](../three-points/cast.py) · [Room](../three-points/room.py) · [Plant](../three-points/plant.py) · [Process structures](../three-points/process.py) · [Finish](../three-points/finish.py) |
-| Maya, Ruth, Tom and Elena | [Performance and likeness](company.py) · [Original poses and pauses](../../ten-high/source/motion.cjs) |
+| Maya, Ruth, Tom and Elena | [Performance and likeness](company.py) · [Original poses and pauses](../../ten-high/source/acting.cjs) |
 | Apprentice card, result, HOLD state and handover | [Control room](gallery.py) · [Original display art](../../ten-high/source/screens.cjs) |
 | Dryer, solids, recovery, QC sample rack and observers | [Process hall](hall.py) · [Agitator and bed](bed.py) · [Laboratory](lab.py) |
 | Gate, truck, apron, estuary, quay and end-of-shift light | [Exteriors](outside.py) · [Camera and stage assembly](film.py) |
@@ -72,7 +70,6 @@ do
 done
 bash build.sh edit
 bash build.sh verify
-bash build.sh pair
 ```
 
 For fast checks use `bash build.sh edges hall 14 15 56 63` after building the hall unit. For a different sampling pass, `bash build.sh full` renders all 8,928 clean exposures from the packed scene at 1920 × 810 and 32 samples. Finish that pass with `FRAMES=full bash build.sh edit` and `FRAMES=full bash build.sh verify`. Both variants write the same delivery names.

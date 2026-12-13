@@ -26,7 +26,6 @@ case "$action" in
  audio) "$python" soundtrack.py "$@" ;;
  edit) "$python" finish.py "$@" ;;
  verify) "$python" verify.py ;;
- pair) "$python" pair.py ;;
  review) "$python" review.py ;;
- *) echo "prepare project unit/proof/edges/render UNIT [shots] full check audio edit verify pair review";;
+ *) echo "prepare project unit/proof/edges/render UNIT [shots] full check audio edit verify review";;
 esac

@@ -158,8 +158,21 @@ def main():
     for slug, (shots, total, count, data, digest) in FILMS.items():
         base = REPO / "films" / slug
         cuts = json.loads((base / "source/timeline.json").read_text(encoding="utf-8"))
-        cues = captions(base / "captions")
-        with (base / "watch/widescreen.mp4").open("rb") as file:
+        # These immutable clock references predate the revised Film III dialogue.
+        # Extract just the necessary files from Git into the ignored edit cache.
+        ref = HERE / "work/reference/films" / slug
+        srt = next((base / "captions").glob("*.en.srt"))
+        for rel in (Path("captions") / srt.name, Path("watch/widescreen.mp4")):
+            dest = ref / rel
+            if dest.exists() and dest.suffix == ".mp4" and hashlib.sha256(dest.read_bytes()).hexdigest() == digest:
+                continue
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            revision = "baeb05be1b9c1ddd86481ff1c8d4fd7aaebbda3f91495f0dd711370d12b44ed6"
+            dest.write_bytes(subprocess.check_output(
+                ["git", "-C", REPO, "show", f"{revision}:films/{slug}/{rel}"]
+            ))
+        cues = captions(ref / "captions")
+        with (ref / "watch/widescreen.mp4").open("rb") as file:
             signature = hashlib.sha256()
             for block in iter(lambda: file.read(1024 * 1024), b""):
                 signature.update(block)

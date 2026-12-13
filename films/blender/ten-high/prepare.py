@@ -13,7 +13,7 @@ ref = root.parent / "work/reference/films/ten-high"
 work = root / "work"
 (work / "assets").mkdir(parents=True, exist_ok=True)
 sp.run([sys.executable, root.parent / "handoff.py", "--prepare"], check=True)
-mp4 = film / "watch/widescreen.mp4"
+mp4 = ref / "watch/widescreen.mp4"
 shutil.copyfile(mp4, work / "original.mp4")
 # Keep the original jaw motion even when the external dialogue is replaced.
 with av.open(str(mp4)) as movie:
@@ -57,17 +57,9 @@ with (work / "paste.bin").open("wb") as positions, (work / "rheology.log").open(
     sp.run(["./knead"], cwd=work, stdout=positions, stderr=log, check=True)
 assert (work / "paste.bin").stat().st_size == STATES * 10500 * 16
 assert (work / "ties.bin").stat().st_size > 0
-# Reuse the authored pauses and gaze beats without running the Three.js renderer.
-source = (film / "source/motion.cjs").read_text()
-section = source[source.index("const pauses=") : source.index("function keyframes(")]
+# Original performance timing drives the Blender cast.
 (work / "acting.json").write_bytes(
-    sp.check_output(
-        [
-            os.environ.get("NODE", "node"),
-            "-e",
-            section + "console.log(JSON.stringify({tracks,pauses}))",
-        ]
-    )
+    sp.check_output([os.environ.get("NODE", "node"), film / "source/acting.cjs"])
 )
 
 # Calibrate against the exact meshing graph before building the delivery units.

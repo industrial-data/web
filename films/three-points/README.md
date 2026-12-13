@@ -6,172 +6,15 @@ Elena and Tom have until Friday to recover three points of distillation yield. O
 
 The [five original storyboards](art/), [image prompts](art/prompts.md#original-image-prompts) and [ChatGPT film brief](art/prompts.md#original-chatgpt-film-brief) document the first cinematic cut. The 3D film and Short build independently of the artwork.
 
-## English original and localizations
-
-| Language | Watch film | Film files | Short · 1:57 |
-| --- | --- | --- | --- |
-| **English (original)** | [Three Points](https://industrialdata.org/films/three-points/) | [MP4](watch/widescreen.mp4) · [Transcript](captions/Recording-script.txt) · [SRT](captions/Three-Points-3D.en.srt) | [MP4](watch/short.mp4) · [Transcript](captions/Short-recording-script.txt) · [SRT](captions/Three-Points-Short-Credits.en.srt) |
-| Español | [Tres puntos menos](https://industrialdata.org/es/films/three-points/) | [MP4](watch/widescreen-es.mp4) · [Transcript](captions/Guion-es.txt) · [SRT](captions/Tres-puntos-menos.es.srt) | [MP4](watch/short-es.mp4) · [Transcript](captions/Guion-Short-es.txt) · [SRT](captions/Tres-puntos-menos-Short.es.srt) |
-| Français | [Trois points](https://industrialdata.org/fr/films/three-points/) | [MP4](watch/widescreen-fr.mp4) · [Transcript](captions/widescreen-fr.txt) · [WebVTT](captions/widescreen-fr.vtt) | [MP4](watch/short-fr.mp4) · [Transcript](captions/short-fr.txt) · [WebVTT](captions/short-fr.vtt) |
-| Italiano | [Tre punti](https://industrialdata.org/it/films/three-points/) | [MP4](watch/widescreen-it.mp4) · [Transcript](captions/widescreen-it.txt) · [WebVTT](captions/widescreen-it.vtt) | [MP4](watch/short-it.mp4) · [Transcript](captions/short-it.txt) · [WebVTT](captions/short-it.vtt) |
-| Português (Brasil) | [Três pontos](https://industrialdata.org/pt-br/films/three-points/) | [MP4](watch/widescreen-pt-br.mp4) · [Transcript](captions/widescreen-pt-br.txt) · [WebVTT](captions/widescreen-pt-br.vtt) | [MP4](watch/short-pt-br.mp4) · [Transcript](captions/short-pt-br.txt) · [WebVTT](captions/short-pt-br.vtt) |
-| 日本語 | [３ポイント](https://industrialdata.org/ja/films/three-points/) | [MP4](watch/widescreen-ja.mp4) · [Transcript](captions/widescreen-ja.txt) · [WebVTT](captions/widescreen-ja.vtt) | [MP4](watch/short-ja.mp4) · [Transcript](captions/short-ja.txt) · [WebVTT](captions/short-ja.vtt) |
-| 简体中文 | [三个百分点](https://industrialdata.org/zh/films/three-points/) | [MP4](watch/widescreen-zh.mp4) · [Transcript](captions/widescreen-zh.txt) · [WebVTT](captions/widescreen-zh.vtt) | [MP4](watch/short-zh.mp4) · [Transcript](captions/short-zh.txt) · [WebVTT](captions/short-zh.vtt) |
-| हिन्दी | [तीन अंक](https://industrialdata.org/hi/films/three-points/) | [MP4](watch/widescreen-hi.mp4) · [Transcript](captions/widescreen-hi.txt) · [WebVTT](captions/widescreen-hi.vtt) | [MP4](watch/short-hi.mp4) · [Transcript](captions/short-hi.txt) · [WebVTT](captions/short-hi.vtt) |
-
-The original English masters are 1920 × 1080 for the film and 1080 × 1920 for the Short. The Short includes the research references in its closing credits. For distribution, use the current stereo masters at `work/out/Three-Points-3D.mp4` and `work/vertical/out/Three-Points-Short-Credits.mp4`.
+[Blender project and rebuild instructions](../blender/three-points/README.md) · [Concept art](art/) · [Transcript](captions/Recording-script.txt) · [YouTube package](../../youtube/README.md)
 
 ## English soundtrack and dubbing
 
-The English film and Short use ElevenLabs voices, instrumental music and sound effects. The [production files](https://github.com/industrial-data/web/tree/9cc9b2262f94bb9fa04fb0e3d15d2cb36a3f3e687b63b745ff2eb0dd005ae3d8/films/three-points#english-soundtrack-and-dubbing) include the mixer and five separate 48 kHz stereo tracks for each edit. For a new dub, replace only the dialogue. Keep the score, plant ambience, scene effects and descending bass hit after “Wait.” The Spanish editions use this approach. The other six dubs retain their previous audio.
+[Film](soundtrack/widescreen/) and [Short](soundtrack/short/) have independent 48 kHz stereo dialogue, music, ambience, scene effects and suspense tracks from ElevenLabs. Run `python3 soundtrack.py` with FFmpeg on PATH to sum the stems. The Blender projects link to these files. Keep them in place.
 
-The [Blender versions](https://github.com/industrial-data/web/tree/9cc9b2262f94bb9fa04fb0e3d15d2cb36a3f3e687b63b745ff2eb0dd005ae3d8/films/blender/three-points) use the same English mixes as the web players. The editable project and lossless tracks live on the production branch.
+## Tres puntos menos
 
-## Get the original English files
-
-The media archive preserves the original English release, which predates the new titles and closing dialogue. For the current soundtrack, use the [production files](#english-soundtrack-and-dubbing). Git and Python 3.10+ can restore the archival files. Run the first two commands only for a new checkout.
-
-```sh
-git clone --depth 1 --branch main https://github.com/industrial-data/web.git
-cd web/films/three-points
-python3 restore.py all
-```
-
-Files appear in `originals/`. Running `python3 restore.py` without arguments restores just the two master MP4s. Choose specific files with commands such as `python3 restore.py short short-dialogue short-score-effects`.
-
-The [media branch](https://github.com/industrial-data/web/tree/three-points-media/archive/three-points) keeps the large originals separate from the website. Each file is stored as numbered binary parts. The script reads the commit pinned in [manifest.json](manifest.json), verifies the SHA-256 of every part and finished file, and refuses to overwrite a modified copy. It can reuse a local Git checkout containing that commit. Otherwise the first run downloads the media branch into `.cache/media` even for one item. Allow roughly 1 GB of free space for the cache and restored files together. No Git LFS setup is needed.
-
-For offline use, keep this folder together with the unpacked media branch. Run `python3 restore.py all --from-dir /path/to/branch-root` where the branch root contains `archive/three-points/`. For a backup on a different drive, add `--output /path/to/backup`.
-
-| Restore key | Original | Use |
-| --- | --- | --- |
-| `wide` | `Three-Points-3D.mp4` | Finished widescreen master with three chapters |
-| `short` | `Three-Points-Short-Credits.mp4` | Finished vertical master |
-| `dialogue`, `score-effects` | `dialogue.flac`, `score-effects.flac` | Widescreen stereo stems at 48 kHz |
-| `short-dialogue`, `short-score-effects` | `short-dialogue.flac`, `short-score-effects.flac` | Vertical stereo stems at 48 kHz |
-| `takes` | `takes.zip` | 93 individual WAV recordings used by the two production timelines |
-| `scenes` | `scenes.zip` | Four static GLB scenes for Blender or a glTF viewer |
-
-**To dub an archived film**, mute its MP4 audio, place the corresponding score and effects track at 00:00 and record the replacement dialogue against the script. The original dialogue stem includes the radio treatment. The final mix applies nonlinear saturation, so adding the stems can give slightly different peaks. Both films have visible captions. For a translated picture edit, update the caption text in the source and render again.
-
-## Rebuild or change the English films
-
-The commands below rebuild the previous Kokoro version. For the current English audio, follow the [soundtrack instructions](#english-soundtrack-and-dubbing).
-
-The production pipeline uses Three.js to generate the plant, control room and characters. Python and GLSL render the animated cameras and lighting. The Node editors add full-resolution graphics and captions. FFmpeg encodes the final films. These tools run independently of the website.
-
-The reference environment used Linux, Bash, Node.js 24 with npm, Python 3.12, FFmpeg 7.1 with libx264 and ffprobe, and OpenGL 3.3 via EGL. Mesa software rendering works. Allow several GB of temporary storage and time for thousands of frames. Install Inter, Space Grotesk, DM Mono and DejaVu Sans for the main lettering. The source also names Barlow Condensed, Caveat and Cormorant Garamond. Fonts, graphics drivers and encoder versions can affect output. Use `restore.py` when you need the exact original bytes.
-
-From this directory, prepare a virtual environment and try one shot of each format first.
-
-```sh
-python3.12 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r requirements.txt
-bash build.sh check
-```
-
-The build installs the locked npm dependencies in `work/` and restores the original takes automatically. The check creates both full mixes, captions, four GLBs, two camera clips and two finished frames in `work/review/18.jpg` and `work/vertical/still/60.jpg`.
-
-| Command | Result |
-| --- | --- |
-| `bash build.sh all` | Both master renders plus captions in `work/out/` and `work/vertical/out/` |
-| `bash build.sh wide` or `bash build.sh short` | One picture edit. Both mixes are built because the Short reuses the last line from the film. |
-| `bash build.sh audio` | `work/mix.wav`, `work/vertical/final-mix.wav`, stems, captions and recording text |
-| `bash build.sh scenes` | Static model exports under `work/scenes/` |
-| `bash build.sh edit` | Both edits using previously rendered camera clips. Run a full build first. |
-| `bash previews.sh` | Encode the two current English masters and their stereo mixes into `work/previews/` |
-
-Change files in [source](source) and keep generated work separate. Each invocation refreshes source files inside `work/`. For a clean build move `work/` aside first. To review individual moments after a full render, run the following from the project directory.
-
-```sh
-(cd work && node edit.cjs frames 18 77 161 269)
-(cd work/vertical && node edit.cjs frames 60 99 111)
-```
-
-### Where to edit
-
-| Change | Files under `source/` |
-| --- | --- |
-| Equipment, people, materials and screens | `set.cjs`, `female.json`, `male.json`, `vertical/display.cjs` |
-| Cameras, timing and lighting | `shots.py`, `shoot.py` and the corresponding files in `vertical/` |
-| Cuts, charts, typography and end credits | `timeline.json`, `edit.cjs`, `graph/`, `vertical/cuts.json`, `vertical/edit.cjs` |
-| Widescreen dialogue and music | `story.txt`, `voice.py`, `lock.json`, `dialog.json`, `cues.json`, `mix.py` |
-| Short dialogue, score, closing line and captions | `vertical/script.txt`, `talk.py`, `dialog.json`, `score.py`, `coda.py`, `cc.txt`, `cc.py` in the same folder |
-| Scene export and final encoding | `glb.py`, `master.sh`, `vertical/finish.sh` |
-
-Numeric rows in the Short’s script reuse zero-based lines from the widescreen dialogue. Both English edits use [take 69](source/takes/69-f1ddb3790.wav) for the ending. [coda.py](source/vertical/coda.py) copies the mixed performance and room decay from 266.776 s in the film to 97.415 s in the Short. Its music continues over the paper credits. For a new ending, adjust that handoff, the last cue in `vertical/cc.txt` and its timing in `vertical/cc.py`. Update the [Short recording script](captions/Short-recording-script.txt) to match.
-
-### Generate new voice lines
-
-Normal renders use the archived takes and the revised closing take in `source/takes/`. Only new synthesized speech needs eSpeak NG and the two external [Kokoro ONNX v1.0 files](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0). Put them in a separate folder. To test changed dialogue, then render with the new performance, use
-
-```sh
-python3 -m pip install -r voice-requirements.txt
-export KOKORO_DIR=/absolute/path/to/model-folder
-bash build.sh voices
-REVOICE=1 bash build.sh all
-```
-
-Unchanged lines use cached WAVs. To resynthesize a particular take with a different voice blend, move its WAV out of `work/takes/` or `work/vertical/takes/` after the initial build. Check the original timing lock, the Short's line breaks and both edit lists for overlaps. Changes to `work/` stay local, so keep any new takes you want to reuse.
-
-| Model file | SHA-256 used for these films |
-| --- | --- |
-| `kokoro-v1.0.onnx` | `7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5` |
-| `voices-v1.0.bin` | `bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d` |
-
-## Rebuild the localizations
-
-French, Italian, Brazilian Portuguese, Japanese, Mandarin Chinese and Hindi use localized titles, diagrams, displays, credits and posters with their own voice mixes. The camera moves and performances follow the original edit. Follow the [shared dubbing instructions](../../README.md#dubbed-videos-and-summaries) with `--film three-points` or `--film short`. Spanish has a separate picture render with translated graphics and its own voice recordings.
-
-### Tres puntos menos
-
-The [Spanish film](watch/widescreen-es.mp4) and [Short](watch/short-es.mp4) use the Blender picture with dialogue in Spanish from Spain. They have 98 and 53 open captions respectively. The graphics and titles retain their original English text. The full film closes with Spanish credits, including the distillation data source. The site build converts each Spanish SRT to a WebVTT track for the corresponding English player.
-
-The [production folder](https://github.com/industrial-data/web/tree/9cc9b2262f94bb9fa04fb0e3d15d2cb36a3f3e687b63b745ff2eb0dd005ae3d8/films/blender/three-points/es) includes the masters, editable Blender project, clean video, per-character recordings and timed scripts. The [cast guide](https://github.com/industrial-data/web/tree/9cc9b2262f94bb9fa04fb0e3d15d2cb36a3f3e687b63b745ff2eb0dd005ae3d8/films/blender/reparto-es) documents the ElevenLabs voices for Elena, Tom and Ruth. Both edits retain the English music and effects.
-
-For the site, encode the two Spanish masters at 24 fps with two-pass H.264, preset `slow`, animation tuning and a 72-frame GOP. Use 845 kb/s for the film and 1,350 kb/s for the Short. Copy the AAC audio and chapters, set both track languages to `spa` and enable fast start. Extract the two posters from the clean videos at 257.8 s and 83.8 s respectively. Copy the matching SRTs, update the two transcripts from the dialogue CSVs, then run `python3 -B scripts/build_lessons.py` from the repository root.
-
-#### Earlier Spanish edition with Piper dialogue
-
-The following instructions reproduce the previous Spanish picture and soundtrack. Keep those outputs in the work folder to avoid replacing the published Blender editions.
-
-The stereo masters are `work/spanish/out/Tres-puntos-menos.mp4` and `work/spanish/short/out/Tres-puntos-menos-Short.mp4`.
-
-#### Build the Spanish editions
-
-Run these commands from `films/three-points/`. The mixer needs Python 3.10+, NumPy, SciPy, Git and FFmpeg. It restores the matching score and effects stem and reads the included voices. The film builds in `work/spanish/` and the Short in `work/spanish/short/`. Put `short` before any action to select the vertical edit.
-
-| Command | Result |
-| --- | --- |
-| `bash build-es.sh audio` | Individual WAVs in `takes/`, stereo `dialogue-es.wav` with radio and room effects, `mix.wav`, and the script and SRT in `out/` |
-| `bash build-es.sh short audio` | The same files for the Short, using its own timing and score |
-| `bash build-es.sh dub /path/to/spanish-picture.mp4` | Replace the soundtrack on a matching 4:40 Spanish cut. The supplied picture must already include the current titles and captions. |
-| `bash build-es.sh check` | Test the audio, render sample shots and compose the title frame in `review/18.jpg` |
-| `bash build-es.sh short check` | Test the Short mix and compose the pressure replay in `still/60.jpg` |
-| `bash build-es.sh all` | Render the full Spanish master from source in `out/Tres-puntos-menos.mp4` |
-| `bash build-es.sh short all` | Render the vertical master in `out/Tres-puntos-menos-Short.mp4` |
-| `bash previews.sh es` | Encode the Spanish master and its stereo mix into `work/previews/widescreen-es.mp4` |
-| `bash previews.sh short-es` | Encode the vertical master and its stereo mix into `work/previews/short-es.mp4` |
-
-The Spanish picture renderer in [source/es](source/es) uses macOS on Apple Silicon, Xcode Command Line Tools, Node.js 24 with npm, Pillow and FFmpeg with libx264. [fonts.cjs](source/es/fonts.cjs) looks for Roboto Regular and Bold, Arial Bold and Courier New Bold in `work/spanish/fonts/` or the macOS font folders. Move the relevant `clips/` folder aside after changing cameras or screens. Run `bash build-es.sh edit` or `bash build-es.sh short edit` to reuse clips after changing overlays or subtitles. Copy reviewed previews into `watch/` and updated scripts and SRTs into `captions/`.
-
-#### Edit the Spanish dialogue
-
-The film uses [cues.json](source/es/cues.json) and the [widescreen timing](source/lock.json). The Short uses [cc.txt](source/es/short/cc.txt) with one row per [vertical performance](source/vertical/dialog.json). A vertical bar starts a new caption and a slash starts a new line. Adjust split times in [dialogue.py](source/es/dialogue.py) and chart text in [labels.json](source/es/short/labels.json).
-
-Only new speech needs Piper. Download the `.onnx` and matching `.onnx.json` files from both [Davefx](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/davefx/medium) and [Sharvard](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/sharvard/medium) to the same folder. Use a separate Python 3.12 environment for synthesis.
-
-```sh
-python3 -m pip install -r voice-es-requirements.txt
-export PIPER_DIR=/absolute/path/to/model-folder
-bash build-es.sh voices
-bash build-es.sh short voices
-```
-
-[voice.py](source/es/voice.py) controls the cast, pronunciation and pace. Review each new `voices.flac` in the corresponding working directory. Copy approved performances back to `source/es/` or `source/es/short/` before rebuilding. Each build refreshes its working copy from source.
-
-Tom uses [Davefx](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/davefx/medium/MODEL_CARD) (CC0 dataset). Elena and Ruth use two blends of the [Sharvard](https://huggingface.co/rhasspy/piper-voices/raw/main/es/es_ES/sharvard/medium/MODEL_CARD) speakers with adjusted question intonation. The training corpus is [Sharvard_IJA](https://doi.org/10.7488/ds/75) by Vincent Aubanel, Maria Luisa García Lecumberri and Martin Cooke, LISTA Consortium (2014), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+The [Spanish film and Short](../blender/three-points/es/README.md) have separate voice takes, transcripts, timed captions and a clean picture for the Blender timeline.
 
 ## Research and credits
 
@@ -182,4 +25,4 @@ python3 -m pip install -r research/requirements.txt
 python3 research/check_case.py research/distillation_tower_noise_paper.xlsx
 ```
 
-The film draws on [Mowbray et al. (2022)](https://doi.org/10.1039/D1RE00541C) and [Vallerio, del Rio Chanona and Navarro-Brull (2026)](https://doi.org/10.1016/j.dche.2026.100290). Character meshes derive from the [MakeHuman](https://github.com/makehumancommunity/makehuman) CC0 base and targets. The scenes use [Three.js](https://threejs.org/). The production scripts supply the plant ambience and radio effects. See the [site credits](../../credits.html) for research material attribution.
+The film draws on [Mowbray et al. (2022)](https://doi.org/10.1039/D1RE00541C) and [Vallerio, del Rio Chanona and Navarro-Brull (2026)](https://doi.org/10.1016/j.dche.2026.100290). Character meshes derive from the [MakeHuman](https://github.com/makehumancommunity/makehuman) CC0 base and targets. Blender renders the characters and sets. See the [site credits](../../credits.html) for research material attribution.

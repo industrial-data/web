@@ -19,14 +19,13 @@ const resolve = id => id === './cues.json' && captionFile
   : id.startsWith('.') ? require(path.join(src, id)) : require(id)
 let source = fs.readFileSync(path.join(src, spanishCredits ? 'es/edit.cjs' : 'edit.cjs'), 'utf8')
 if (captionFile && portrait) source = source.replace('   /   PLANT MANAGER', '   /   DIRECTORA DE PLANTA')
-const end = source.indexOf('const srcX=')
-if(end < 0) throw Error('Review the updated English editor before using this adapter')
+
 // Only change the outer envelope of each graphic. The data animation, cue
 // lookup and character performances keep using the original frame clock.
 const envelope = portrait ? 'ease' : 'ft'
 const declaration = 'const '+envelope+'='
 if (!source.includes(declaration)) throw Error('Missing graphics envelope: '+envelope)
-source = source.slice(0,end).replace(declaration,'const originalEnvelope=')
+source = source.replace(declaration,'const originalEnvelope=')
 for (const [file,alias] of [
   ['/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf','Barlow Condensed'],
   ['/Library/Fonts/Roboto-Regular.ttf','Inter'], ['/Library/Fonts/Roboto-Bold.ttf','Space Grotesk'],

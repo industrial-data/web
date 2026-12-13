@@ -1,10 +1,10 @@
 # East Quay in Blender
 
-This branch holds the English Blender editions of Three Points, its Short, Ten High and The Fourth Point, plus Spanish dubs with Spanish subtitles for Three Points and its Short. Nothing in this folder changes the live players.
+This branch holds the English Blender editions of Three Points, its Short, Ten High and The Fourth Point, plus Spanish dubs with Spanish subtitles for Three Points and its Short. See the [YouTube package](../../youtube/) for the four upload cuts.
 
 **Español de España** · [Película y Short doblados y subtitulados](three-points/es/README.md) · [Reparto, muestras y criterios para los próximos vídeos](reparto-es/README.md)
 
-[The Fourth Point widescreen](the-fourth-point/The%20Fourth%20Point%20-%20Blender.mp4) · [Blender project](the-fourth-point/The%20Fourth%20Point.blend) · [Compare editions](the-fourth-point/compare.html) · [English soundtrack](the-fourth-point/README.md#english-soundtrack) · [Engineering review](the-fourth-point/REFERENCES.md)
+[The Fourth Point widescreen](the-fourth-point/The%20Fourth%20Point%20-%20Blender.mp4) · [Blender project](the-fourth-point/The%20Fourth%20Point.blend) · [English soundtrack](the-fourth-point/README.md#english-soundtrack) · [Engineering review](the-fourth-point/REFERENCES.md)
 
 [Ten High widescreen](ten-high/Ten%20High%20-%20Blender.mp4) · [Blender project](ten-high/Ten%20High.blend) · [Separate audio tracks and dialogue replacement](ten-high/README.md#english-soundtrack)
 
@@ -12,7 +12,7 @@ This branch holds the English Blender editions of Three Points, its Short, Ten H
 
 [![English Short, from the radio call through the sight glass and pressure replay to sunrise](three-points/assets/short-review.jpg)](three-points/README.md)
 
-After checkout, open [compare.html](three-points/compare.html) locally to switch between formats, play Three.js and Blender together or step a frame with ← and →. The original MP4s must be present in their sibling folders. The GitHub file viewer shows the HTML source.
+The [archived production](https://github.com/industrial-data/web/tree/codex/archive-threejs/films) contains the retired Three.js renderers, translations and comparison players. Use a full Git checkout for rebuilds. The setup commands extract the original timing references from history under ignored work directories.
 
 ## What to preserve
 
@@ -23,13 +23,13 @@ The original English MP4 for each edit supplies the reference clock. Ten High an
 | Three Points | 4:40 | 59 | 6,720 | 89 | [Production](../three-points/README.md) |
 | Three Points Short | 1:57 | 35 | 2,808 | 55 | [Vertical edit](../three-points/source/vertical/) |
 | Ten High | 6:12 | 74 | 8,928 | 111 | [Shot list](plans/ten-high.csv) · [Production](../ten-high/README.md) |
-| The Fourth Point | 6:32 | 103 | 9,408 | 122 | [Shot list](plans/the-fourth-point.csv) · [Production](../the-fourth-point/README.md) |
+| The Fourth Point | 6:32 | 103 | 9,408 | 123 | [Shot list](plans/the-fourth-point.csv) · [Production](../the-fourth-point/README.md) |
 
 Film I uses the original revision `e009ad6`. The two sequel plans use the English films at `baeb05b`. [The handoff script](handoff.py) checks their MP4 hashes. Treat a changed hash as a reason to compare the replacement edit, timeline and captions before updating the plan.
 
 ## Prepare the sequel editors
 
-From the repository root, run the following. The check and preparation use the Python standard library. The default check is read-only. Preparation copies editor inputs into this folder's ignored `work/reference/` directory.
+From the repository root, run the following. The check and preparation use the Python standard library. The check caches only the original timing references. The third film’s original plan has 122 captions. Its revised Blender edit has 123. Preparation copies editor inputs into this folder's ignored `work/reference/` directory.
 
 ```sh
 cd films/blender
