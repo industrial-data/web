@@ -20,20 +20,28 @@ At [01:55](compare.html#115.7) the team places three well-separated settings in 
 
 | Simulated trial | Flow X1 | Temperature X2 | Score |
 | --- | ---: | ---: | ---: |
-| 01 | −1.10 | +2.88 | 0.631497 |
-| 02 | +0.50 | −0.63 | 0.800216 |
-| 03 | +1.75 | +1.39 | 0.632866 |
-| 04 | +0.50 | +0.67 | 0.933291 |
+| 01 | −1.10 | +2.88 | 0.628682 |
+| 02 | +0.50 | +0.06 | 0.798575 |
+| 03 | +1.75 | +1.39 | 0.630272 |
+| 04 | +0.50 | +0.67 | 0.933042 |
 
 The [film calculation](experiment.py) uses a Matérn 5/2 covariance with unit variance, a fixed length of 1.5 in both equal-width coded ranges, sample-mean centring and a diagonal regularizer of 0.000001. The display uses relative uncertainty. The three observations cannot estimate a separate length scale for each factor reliably. The film uses the notebook’s benchmark for a new fictional sequence, separate from the study’s nine starting points.
 
-At [04:35](compare.html#275.6), the operator has three allowed flow presets at one new temperature, +0.67. The [candidate table](assets/pilot.csv) gives A at −1.50 a forecast of 0.69838, B at +0.50 a forecast of 0.71474 and C at +1.50 a forecast of 0.67854. B is inside the triangle. Even B falls below the best measured score. The aim is to find a new setting above 0.90. The story assumes the team accepts the risk of using the last material. The model sees only the first three scores before selection.
+At [04:35](compare.html#275.6), the operator has three allowed flow presets at one new temperature, +0.67. The [candidate table](assets/pilot.csv) gives A at −1.50 a forecast of 0.71098, B at +0.50 a forecast of 0.75780 and C at +1.50 a forecast of 0.69367. B is inside the triangle. Even B falls below the best measured score. The aim is to find a new setting above 0.90. The story assumes the team accepts the risk of using the last material. The model sees only the first three scores before selection.
 
-At [04:59](compare.html#299.2), the dials move from trial 03 to trial 04. Trial 04 uses trial 02’s flow and a higher temperature. The readouts are coded commands. Actual operating ranges, heating duty and settling time are unspecified. At [05:08](compare.html#308.5) the lab result of 0.93 supersedes the forecast of 0.71. The team has spent its four-run budget and met the goal for further validation. The production vessel remains empty while repeat and neighbouring trials await more material.
+At [04:59](compare.html#299.2), the dials move from trial 03 to trial 04. Trial 04 uses trial 02’s flow and a higher temperature. The readouts are coded commands. Actual operating ranges, heating duty and settling time are unspecified. At [05:08](compare.html#308.5) the lab result of 0.93 supersedes the forecast of 0.76. The team has spent its four-run budget and met the goal for further validation. The production vessel remains empty while repeat and neighbouring trials await more material.
 
 ## Data behind the coating visuals
 
-The [companion notebook](https://github.com/industrial-data/all-you-need-is-noise/blob/0ec78fd4aa2c0cab0c202f1211190cb835c24a40/04_Act_Learning/python/reproduce_figures_15_16_17_active_learning.ipynb) supplies the response for the coating simulation. The film uses the clean version, with no added response noise. The visible charts label X1 as flow, X2 as temperature and X3 as the deliberately irrelevant factor. A separate random input is redrawn for each forest fit. The coating, operating conditions, settings, threshold and decisions are fictional.
+The [companion notebook](https://github.com/industrial-data/all-you-need-is-noise/blob/0ec78fd4aa2c0cab0c202f1211190cb835c24a40/04_Act_Learning/python/reproduce_figures_15_16_17_active_learning.ipynb) supplies the base response for the coating simulation. The film uses the clean version, with no added response noise. The visible charts label X1 as flow, X2 as temperature and X3 as the deliberately irrelevant factor. A separate random input is redrawn for each forest fit. The coating, operating conditions, settings, threshold and decisions are fictional.
+
+### Where the peak falls
+
+For the coating illustration, subtract (0, 1) from the pilot coordinates, rotate that input vector 18.5° counterclockwise, scale its components by 1.14 and 1.35 respectively, and add (0.43, 1.82). Evaluate the notebook response at the resulting coordinates. These transformations rotate, shift and change the width of the response relative to the pilot axes. The operating window stays fixed.
+
+We deliberately chose an example in which the corners and centre miss the high-scoring region. We placed trial two at (+0.50, +0.06) and kept the same Gaussian process assumptions. This gives a 0.76 forecast at (+0.50, +0.67). The model selects this setting using only the three initial measurements. The separate forest rankings and the archived Gaussian process data retain their original coordinates.
+
+In the [closing plot](assets/grid.jpg), squares mark the [nine fixed settings](assets/fixed-comparison.csv), calculated after the pilot choice. The highest corner is 0.6220. The centre is 0.6388 and the best edge midpoint is 0.5821. The maximum of 1 occurs at (0.2814, 0.2653). Trial four clears the validation threshold but misses that maximum. The fixed grid samples the range to estimate curvature and interaction. A fitted response surface can suggest additional settings between those samples. This constructed example cannot establish which method performs better across processes.
 
 ## What the camera shows
 

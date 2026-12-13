@@ -38,10 +38,10 @@ def stage_editor():
         assert s.count(a) == s.count(b) == 1
         return s[: s.index(a)] + replacement + "\n" + s[s.index(b) :]
 
+    code = code.replace("  panel(.87)", "  if(network)return profile(dt)\n  panel(.952)")
     # Keep overlay interiors opaque between adjacent dialogue segments.
     code = splice(code, "function fixed(", "function noise(", (HERE / "education.cjs").read_text())
     code = splice(code, "  const layers=[[571", "function draws(", "}")
-    code = code.replace("  panel(.87)", "  if(network)return profile(dt)\n  panel(.952)")
     code = code.replace("THE COLUMN    /    RECALL","DISTILLATION COLUMN    /    RECALL")
     study = (HERE / "study.cjs").read_text().replace(
         "null /*REFITS_DATA*/", (HERE / "assets/refits.json").read_text()
@@ -65,7 +65,7 @@ def stage_editor():
     path(a,c,5);dot(...a.at(-1),8.7,c)""",
     )
     code = code.replace("  overlay(mode,t,dt,len)", "  editedOverlay(idx,mode,t,dt,len)")
-    code = code.replace("0.81 forecast", "0.71 forecast")
+    code = code.replace("0.81 forecast", "0.76 forecast")
     code = code.replace("PAPER    /    ONE SIMULATION", "GAUSSIAN PROCESS    /    SIMULATION")
     code = code.replace("ROSENBROCK    /    PI     •     9 SEED POINTS", "9 STARTING POINTS")
     code = code.replace("text(['X1','X2','X3  /  dummy'][j],1478,312+j*135,37,c)",

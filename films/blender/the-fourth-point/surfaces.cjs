@@ -1,8 +1,4 @@
-// The companion notebook scales the loss before taking log10.
-function objective(x,y) {
-  const f=(1-x)**2+100*(y-x*x)**2
-  return 1/(1+Math.log10(1+f/100))
-}
+// The research card uses the same simulated values as the pilot.
 function colour(k,haze) {
   k=cap(k)
   const c=k<.67?[20+34*k,65+184*k,92+134*k]:[43+617*(k-.67),188+61*(k-.67),181-324*(k-.67)]
@@ -13,14 +9,15 @@ function colour(k,haze) {
 function surface(mode,dt,len){
   const u=dt/len,update=mode==='update',uncertain=mode==='uncertain'
   const truth=mode==='end',show=mode==='exploit'
-  panel(.936)
-  const title=truth?'The coating trials':update?'Refit with the fourth result':show?'Exploit the best forecast available':uncertain?'Where the model is least certain':'Three measurements, one rough map'
-  heading(truth?'EAST QUAY    /    AFTER THE TRIAL':'PILOT    /    FILM SIMULATION',title,truth?'COATING SCORE    /    SIMULATION':'GAUSSIAN PROCESS    /    ESTIMATE')
+  if(!truth){
+    panel(.936)
+    const title=update?'Refit with the fourth result':show?'Exploit the best forecast available':uncertain?'Where the model is least certain':'Three measurements, one rough map'
+    heading('PILOT    /    FILM SIMULATION',title,'GAUSSIAN PROCESS    /    ESTIMATE')
+  }
   const amount=update?ease(dt,.25,1.94):0
   const theta=(truth||update) ? .382+.123*Math.sin(u*2.03) : .382+.123*Math.sin((renderTime-timeline[43][0])*.20)
   const C=Math.cos(theta),S=Math.sin(theta)
-  const project=(x,y,h)=>[730+224*(x*C+(y-1)*S),586+51*(x*S-(y-1)*C)-h]
-  const z=objective
+  const project=(x,y,h)=>[730+224*(x*C+(y-1)*S),(truth?542:586)+(truth?74:51)*(x*S-(y-1)*C)-h]
   const height=v=>truth?(v-.35)*223:(v-.54)*407
   const map=(i,j)=>{
     let idx=i+j*41
@@ -41,7 +38,7 @@ function surface(mode,dt,len){
     let row=[]
     for(let i=0;i<41;i++){
       const x=-2+i*.1,y=-1+j*.1
-      const [m,s]=truth?[z(x,y),0]:map(i,j)
+      const [m,s]=truth?[data.surface[i+j*41],0]:map(i,j)
       const h=height(m)
       row.push([...project(x,y,h),tone(m,s)])
     }
@@ -57,27 +54,30 @@ function surface(mode,dt,len){
     pts=row
   }
   const A=project(-.08,-1,0),B=project(2,1.1,0)
-  middle('FLOW   /   X1',A[0],A[1]+57,25,mint,'Mono')
-  middle('TEMPERATURE  /  X2',B[0]+64,B[1]+78,22,mint,'Mono')
+  middle('FLOW   /   X1',A[0],A[1]+57,truth?39:25,mint,'Mono')
+  middle('TEMPERATURE  /  X2',B[0]+64,B[1]+78,truth?37:22,mint,'Mono')
+  if(truth){
+    for(const [x,y,v] of data.fixedScores){
+      const [a,b]=project(x,y,height(v))
+      rect(a-15,b-15,30,30,black)
+      rect(a-11,b-11,22,22,mint)
+    }
+  }
   let points=data.points.slice()
   if(update||truth)points.push([...data.candidates[data.chosen].slice(0,2),data.score])
   points.forEach(([x,y,v],j)=>{
     let [a,b]=project(x,y,height(v)),c=j===3?gold:ink
     let prog=update&&j===3?amount:mode==='map'?ease(dt,.2*j,.7+.2*j):1
     alpha(prog,()=>{
-      
-      let top=b-(j===3?54:51)*prog,tx=a+(j===3?24:0)
+      let top=b-(j===3?54:51)*prog,tx=a+(j===3?24:truth&&j===1?-82:0)
       path([[a,b],[tx,top]],black,9);path([[a,b],[tx,top]],c,4);dot(a,b,8,c)
-      dot(tx,top,22,black);circle(tx,top,21,c,3);middle(String(j+1),tx,top+9,26,c)
+      const r=truth?31:21
+      dot(tx,top,r+1,black);circle(tx,top,r,c,3);middle(String(j+1),tx,top+(truth?13:9),truth?39:26,c)
     })
   })
   const x=1388
-  if(truth){
-    mono('SAMPLE 04',x,306,25,gold)
-    text('0.93 measured',x,391,50)
-    text('Goal met',x,460,43,mint)
-    ;['Repeat the trial.','Check nearby settings.','Keep the tank empty.'].forEach((s,j)=>text(s,x,565+j*51,40,dim,'Normal'))
-  }else if(uncertain){
+  if(truth)return
+  if(uncertain){
     mono('PALE AREAS',x,340,29,gold)
     text('Greater',x,427,53)
     text('uncertainty',x,488,53)
@@ -134,18 +134,18 @@ function candidates(t,mode) {
   path([...pts,pts[0]],mint+'77',3,[9,8])
   path([[X(-1),pt(fourth)[1]],[X(1),pt(fourth)[1]]],gold+'88',2,[9,9])
   alpha(ease(t,279.43,280.63),()=>path([pts[1],pt(fourth)],gold,4,[8,10]))
-  pts.forEach((a,i)=>ringPin(...a,String(i+1),mint,24))
+  pts.forEach((a,i)=>ringPin(...a,String(i+1),mint,20))
   mono('FLOW',1285,287,26,mint);mono('FORECAST',1805,287,26,mint,'right')
   data.candidates.forEach((row,i)=>{
     const y=390+i*110,c=i===chosen?gold:ink
     const name=String.fromCharCode(65+i)
     const [x0,y0]=pt(row)
     alpha(ease(sec,.05+i*.17,.49+i*.17),()=>{
-      ringPin(x0,y0,name,c,28);ringPin(1210,y-18,name,c,28)
+      ringPin(x0,y0,name,c,22);ringPin(1210,y-18,name,c,28)
       text((row[0]>0?'+':'−')+Math.abs(row[0]).toFixed(2),1285,y,43,c,'Normal')
       text(row[2].toFixed(2),1805,y,49,c,'Fuerte','right')
     })
-    if(i===chosen)alpha(show,()=>circle(x0,y0,45,gold,3))
+    if(i===chosen)alpha(show,()=>circle(x0,y0,30,gold,3))
   })
   mono('TEMPERATURE    +0.67',1184,687,27,mint)
   alpha(show,()=>text('B has the highest forecast.',1184,755,39,gold))

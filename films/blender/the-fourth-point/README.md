@@ -18,10 +18,12 @@ The English cut runs **6:32 at 24 fps**. The [original](../../the-fourth-point/w
 | [03:14](compare.html#194.5) to [03:36](compare.html#216) | [Watch the random column change](work/The%20Fourth%20Point%20-%20noise.mp4). The [settings and scores](assets/refits.jpg) stay fixed. [The rankings](assets/screening.jpg) show a close call for flow. X3 is irrelevant here. |
 | [03:36](compare.html#216) to [04:12](compare.html#252) | [Length scales](assets/length-scales.jpg) and [stopping](assets/stopping.jpg) |
 | [04:30](compare.html#270.2) | The signed brief carries Ruth’s handwritten approval |
-| [04:35](compare.html#275.6) | The highest of three forecasts is 0.71. The [fourth trial](assets/update.jpg) returns 0.93. |
+| [04:35](compare.html#275.6) | The highest of [three forecasts](assets/presets.jpg) is 0.76. The [fourth trial](assets/update.jpg) returns 0.93. |
 | [06:05](compare.html#365.3) | Travelling waves, current, reflections and hull-following wake |
 
-[Review the maths](work/The%20Fourth%20Point%20-%20maths.mp4) in nine chapters, running 3:48. [The local review copy](work/The%20Fourth%20Point%20-%20changes.mp4) collects seven excerpts in 60.75 seconds. The [technical notes](REFERENCES.md) cover the model assumptions and the difference between the two experiments.
+[Review the maths](work/The%20Fourth%20Point%20-%20maths.mp4) in nine chapters, running 3 minutes 57.5 seconds. [The local review copy](work/The%20Fourth%20Point%20-%20changes.mp4) collects seven excerpts in 60.75 seconds. The [technical notes](REFERENCES.md) cover the model assumptions and the difference between the two experiments.
+
+[Watch the handover and the closing sequence](work/The%20Fourth%20Point%20-%20ending.mp4) in the local export folder. The [closing card](assets/closing.jpg) at 06:08 returns to Leo’s reply when he takes the key. The [next card](assets/grid.jpg) compares the four simulated trials with the nine distinct settings of the fixed design. The [first fit](assets/prior-map.jpg) uses only the first three measurements.
 
 ## Review and edit
 
@@ -94,8 +96,8 @@ The teaching example is reproducible with `python3 experiment.py`. The optional 
 
 ## Delivery checks
 
-[Project checks](check.py) inspect the saved cameras, sequence strips, sample rack, controls, key, drawer and ferry. [Movie checks](verify.py) compare the complete edit with the [original captions](../../the-fourth-point/captions/The-Fourth-Point.en.srt), source data and encoded shot clips. The mixer checks audio length and clipping. The screening film measures **−15.0 LUFS integrated** with a **−2.3 dBTP** true peak. The Blender mixdown agreed with the master within one 16-bit step throughout the 392-second program.
+[Project checks](check.py) inspect the saved cameras, sequence strips, sample rack, controls, key, drawer and ferry. [Movie checks](verify.py) compare the complete edit with the [original captions](../../the-fourth-point/captions/The-Fourth-Point.en.srt), source data and encoded shot clips. The mixer checks audio length and clipping. The screening film measures **−15.0 LUFS integrated** with a **−2.2 dBTP** true peak. The Blender mixdown agreed with the master within one 16-bit step throughout the 392-second program.
 
 The audit checks the original timing on every frame, compares the 32 revised caption windows against freshly typeset reference images and tests the other 90 against the original. It compares the first, middle and last pictures of every segment to the independently encoded clips. See [the transition measurements](assets/joins.csv) for the 25 joins that stay on one setup. Local export hashes are in `work/SHA256SUMS`.
 
-This revision decoded all 9,408 frames at their original timestamps. All 122 caption intervals matched. The minimum correlation with the appropriate caption image was 0.99735. The 309 start, middle and end comparisons had a maximum mean luma difference of 2.10 on an 8-bit scale. The full film, master and comparison share the same 18,376 encoded audio packets.
+This revision decoded all 9,408 frames at their original timestamps. All 122 caption intervals matched. The minimum correlation with the appropriate caption image was 0.99746. The 309 start, middle and end comparisons had a maximum mean luma difference of 2.11 on an 8-bit scale. The full film, master and comparison share the same 18,376 encoded audio packets.

@@ -209,7 +209,46 @@ function editedOverlay(i,mode,t,dt,len) {
   }
   if(i===63||i===64)return stopping(t)
   if(i===72||i===73||i===75)return candidates(t,mode)
-  if(i===87||i===100)return surface(mode,dt,len)
-  if(i===101||i===102)return credits(mode)
+  if(i===87)return surface(mode,dt,len)
+  if(i===100)return handover(dt)
+  if(i===101)return research(dt,len)
+  if(i===102)return credits(mode)
   return overlay(mode,t,dt,len)
+}
+
+function handover(dt) {
+  rect(0,0,W,H,gradient(0,0,W,0,['#031421eb','#051524c9','#06142165']))
+  const x=111
+  mono('THE FOURTH POINT    /    EAST QUAY    /    III',x,101,28,gold)
+  text('IndustrialData.org',1813,102,36,ink,'Fuerte','right')
+  path([[x,147],[1812,147]],'#9bbdc480',1.8)
+  text('“I’d still like to check.”',x-6,295,96)
+  mono('LEO GRANT    /    INCOMING PROCESS ENGINEER',x,363,28,mint)
+  text('With industrial AI to guide new trials and check plant documentation,',x,511,52)
+  text('engineers can design manufacturing processes that are',x,584,52)
+  text('safe, reliable, and optimized to cut waste and costs.',x,657,52,gold)
+}
+function research(dt,len) {
+  panel(.87)
+  const x=108
+  mono('RESEARCH    /    DIGITAL CHEMICAL ENGINEERING    18    (2026)    100290',x,101,28,gold)
+  path([[x,147],[1812,147]],grid,1.8)
+  text('All you need is noise',x,257,73)
+  text('From feature selection to explainable industrial AI',x,329,40)
+  text('Mattia Vallerio, Antonio del Rio Chanona',x,424,40,mint,'Normal')
+  text('and Francisco J. Navarro-Brull',x,477,40,mint,'Normal')
+  mono('doi.org/10.1016/j.dche.2026.100290',x,564,32,ink)
+  p.save()
+  p.translate(1062,79)
+  p.scale(.55,.55)
+  surface('end',dt,len)
+  p.restore()
+  const best = Math.max(...data.fixedScores.map(r=>r[2]))
+  mono('COATING SIMULATION',1812,101,28,mint,'right')
+  rect(1127,540,15,15,mint)
+  mono('RSM GRID    BEST '+best.toFixed(2),1159,559,24,mint)
+  mono('TRIAL 4   '+data.score.toFixed(2),1805,559,24,gold,'right')
+  path([[x,615],[1812,615]],grid,2)
+  text('Data adapted from the companion repository under CC BY 4.0.',x,685,36,dim,'Normal')
+  text('The setting, review threshold and characters are fictional.',x,738,36,dim,'Normal')
 }

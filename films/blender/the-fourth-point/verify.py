@@ -99,8 +99,8 @@ def audit():
     from experiment import compute, benchmark, DESIGN
     data = json.loads((REFERENCE / "source/results.json").read_text())
     assert data == RESULTS == compute()
-    assert data["chosen"] == 1 and data["score"] == 0.93329118
-    assert data["candidates"][1][:3] == [0.50, 0.67, 0.71474227]
+    assert data["chosen"] == 1 and data["score"] == 0.93304173
+    assert data["candidates"][1][:3] == [0.50, 0.67, 0.75780374]
     assert [round(row[2],2) for row in data["points"]] == [0.63,0.8,0.63]
     study = json.loads((CACHE/"editor/scripts/figure_data/noise-film.json").read_text())
     archive = np.array(study["bayes"]["rows"])
@@ -114,6 +114,13 @@ def audit():
     assert list(draws) == ["1", "2", "3", "1000"]
     assert np.shape(list(draws.values())) == (4, 16)
     assert np.all(np.diff(list(draws.values()),axis=0)[:,4:9]!=0)
+    from experiment import coating, GRID
+    grid = np.array(data['fixedScores'])
+    assert grid.shape == (9,3) and np.allclose(coating(grid[:,:2]),grid[:,2])
+    assert np.allclose(np.array(data['surface']),coating(GRID),rtol=0,atol=5.e-9)
+    assert grid[:,2].max()<.65 and np.isclose(coating(data['peak']),1.)
+    assert np.allclose(coating(np.array(data['points'])[:,:2]),np.array(data['points'])[:,2])
+    assert np.isclose(coating(data['candidates'][1][:2]),data['score'])
     assert len(DESIGN)==12 and len(np.unique(DESIGN,axis=0))==9
     trimmed = np.array(data['reduced'])
     assert len(trimmed)==9 and (trimmed==0).all(axis=1).sum()==1

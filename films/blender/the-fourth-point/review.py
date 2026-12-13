@@ -25,7 +25,7 @@ maths = [
     (57, 64, "Length scales and stopping"),
     (71, 77, "Choose among three settings"),
     (80, 87, "Measure, update and validate"),
-    (100, 100, "The coating trials"),
+    (100, 101, "The handover and the coating trials"),
 ]
 
 
@@ -122,3 +122,4 @@ if __name__ == "__main__":
     make(maths, "maths")
     make([(23, 28, "Keep one centre run to check curvature")], "curvature")
     make([(53, 56, "Changing the random column")], "noise")
+    make([(90, 102, "The handover and the last ferry")], "ending")

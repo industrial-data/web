@@ -1,0 +1,11 @@
+Design setting,X1 flow,X2 temperature,Simulated score,Target met
+Corner,-2.0,-1.0,0.52732417,False
+Edge midpoint,-2.0,1.0,0.58205193,False
+Corner,-2.0,3.0,0.53495641,False
+Edge midpoint,0.0,-1.0,0.58025746,False
+Centre,0.0,1.0,0.63878574,False
+Edge midpoint,0.0,3.0,0.43685222,False
+Corner,2.0,-1.0,0.32500431,False
+Edge midpoint,2.0,1.0,0.44647604,False
+Corner,2.0,3.0,0.62198464,False
+True maximum,0.28142863,0.26532886,1.0,True

@@ -221,19 +221,6 @@
       25
     ]
   },
-  "fixMathL": {
-    "ids": [
-      26,
-      61,
-      79
-    ],
-    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
-    "model_id": "eleven_v4",
-    "prompt": "[curious] Wouldn't we normally repeat a run?\n[pause] Why's the ridge so flat in their study?\n[pause] [concerned] Point seven one? That's below our best.",
-    "use": [
-      79
-    ]
-  },
   "fixMathA": {
     "ids": [
       29,
@@ -388,6 +375,17 @@
     "prompt": "[explaining] If our points miss where flow matters, its effect can look small.",
     "use": [
       60
+    ]
+  },
+  "fixPilotL": {
+    "ids": [
+      79
+    ],
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model_id": "eleven_v4",
+    "prompt": "[concerned] Point seven six? That’s below our best.",
+    "use": [
+      79
     ]
   }
 }
