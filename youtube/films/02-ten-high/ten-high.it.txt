@@ -1,0 +1,23 @@
+Dieci di fila | La coppia dell’agitatore è una causa o un sintomo?
+
+È il primo giorno di Maya a East Quay. Ha appena varcato il cancello. Dieci lotti sono usciti dall’essiccatore con troppo solvente. Un camion è in attesa e Maya teme che suo padre stia per prendere una decisione di cui potrebbe pentirsi.
+
+East Quay è uno stabilimento di fantasia. L’analisi si basa su studi pubblicati e simulazioni.
+
+00:00 Dieci lotti di fila
+01:02 Dentro l’essiccatore
+01:32 Cosa nasconde il minuto 70
+02:03 150 variabili per 71 lotti
+02:58 Cosa rivela la coppia dell’agitatore
+03:42 Maya mette in dubbio la causa
+04:47 Il cambio turno
+
+Studi e dati
+https://industrialdata.org/it/films/ten-high/
+https://industrialdata.org/it/publications/batch.html#illustrated-guide
+
+Arzac-Garmendia et al. (2022)  https://arxiv.org/abs/2209.09660
+García-Muñoz et al. (2003)  https://doi.org/10.1021/ie0300023
+
+Guarda la trilogia ed esplora i dati
+https://industrialdata.org/it/

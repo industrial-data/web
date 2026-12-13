@@ -1,0 +1,23 @@
+Dix lots de suite | Le couple de l’agitateur, cause ou symptôme ?
+
+C’est le premier jour de Maya à East Quay. À peine a-t-elle franchi le portail que les problèmes commencent. Dix lots sortent du sécheur avec trop de solvant. Un camion attend. Son père s’apprête à prendre une décision qu’il risque de regretter, pense-t-elle.
+
+East Quay est une usine fictive. L’analyse s’appuie sur des études publiées et des simulations.
+
+00:00 Dix lots de suite
+01:02 Dans le sécheur
+01:32 Ce que cache la 70ᵉ minute
+02:03 150 variables pour 71 lots
+02:58 Ce que révèle le couple de l’agitateur
+03:42 Maya remet la cause en question
+04:47 La relève
+
+Études et données
+https://industrialdata.org/fr/films/ten-high/
+https://industrialdata.org/fr/publications/batch.html#illustrated-guide
+
+Arzac-Garmendia et al. (2022)  https://arxiv.org/abs/2209.09660
+García-Muñoz et al. (2003)  https://doi.org/10.1021/ie0300023
+
+Découvrez la trilogie et explorez les données
+https://industrialdata.org/fr/

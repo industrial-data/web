@@ -1,0 +1,467 @@
+1
+00:00:01,748 --> 00:00:03,317
+Tom: Necesitarás la llave.
+
+2
+00:00:03,463 --> 00:00:04,863
+Leo: ¿De qué archivador?
+
+3
+00:00:05,051 --> 00:00:06,333
+Tom: De todos.
+
+4
+00:00:06,891 --> 00:00:11,412
+Leo: La IA busca en todo lo que escaneamos, Tom. Encuentro lo que sea.
+
+5
+00:00:12,436 --> 00:00:14,750
+Tom: Búscame la hoja con la mancha de café.
+
+6
+00:00:16,162 --> 00:00:19,257
+Ruth: Maya, adelantan la evaluación a las seis.
+
+7
+00:00:19,586 --> 00:00:20,868
+Maya: ¿Hoy?
+
+8
+00:00:21,206 --> 00:00:25,017
+Ruth: Hoy. Si no llegamos, el recubrimiento se va a otra planta.
+
+9
+00:00:25,100 --> 00:00:27,696
+Elena: Un año de trabajo del equipo de la planta piloto.
+
+10
+00:00:27,874 --> 00:00:31,164
+Ruth: Lo sé. Ya me han preguntado a quién podemos trasladar.
+
+11
+00:00:35,378 --> 00:00:38,099
+Maya: ¿Ves ese tanque? Cuarenta mil litros.
+
+12
+00:00:38,332 --> 00:00:42,057
+Maya: Un error y nos puede tocar pagar por desecharlo todo.
+
+13
+00:00:42,140 --> 00:00:45,259
+Ruth: Maya, tú diriges operaciones. ¿Qué necesitas?
+
+14
+00:00:45,342 --> 00:00:48,446
+Maya: La planta piloto. Y el tanque grande, vacío.
+
+15
+00:00:48,795 --> 00:00:52,914
+Ruth: De acuerdo. Leo, vas a sustituir a Tom. Trabaja con Elena.
+
+16
+00:00:52,997 --> 00:00:54,746
+Tom: Mi turno acaba a las seis.
+
+17
+00:00:54,931 --> 00:00:58,314
+Elena: Pues échame una mano. ¿Cuánto material tenemos?
+
+18
+00:00:58,783 --> 00:01:01,684
+Tom: Para cuatro ensayos pequeños. Nada más.
+
+19
+00:01:02,520 --> 00:01:05,104
+Leo: ¿Podemos usar los datos de la planta?
+
+20
+00:01:05,270 --> 00:01:08,595
+Elena: De la columna de destilación teníamos años de datos.
+
+21
+00:01:08,678 --> 00:01:10,961
+Tom: Y del secador, setenta y un lotes.
+
+22
+00:01:11,197 --> 00:01:13,979
+Maya: ¿Cuántas veces hemos hecho este recubrimiento?
+
+23
+00:01:14,062 --> 00:01:15,344
+Leo: Ninguna.
+
+24
+00:01:15,872 --> 00:01:18,697
+Elena: Pues diseñamos los experimentos. Mira.
+
+25
+00:01:18,925 --> 00:01:22,360
+Elena: En horizontal, el caudal. En vertical, la temperatura.
+
+26
+00:01:22,443 --> 00:01:24,681
+Elena: Elegimos de antemano las combinaciones.
+
+27
+00:01:24,681 --> 00:01:26,574
+Elena: Cubrimos los bordes y el centro.
+
+28
+00:01:26,657 --> 00:01:28,719
+Leo: ¿Para qué repetir un punto?
+
+29
+00:01:29,368 --> 00:01:33,238
+Elena: Para ver cuánto varía el resultado. Y mira las esquinas.
+
+30
+00:01:33,439 --> 00:01:35,263
+Elena: ¿Y si al subir la temperatura mejoramos
+
+31
+00:01:35,263 --> 00:01:37,133
+Elena: con poco caudal y empeoramos con mucho?
+
+32
+00:01:37,216 --> 00:01:40,985
+Maya: Hay interacción. El centro indica si la respuesta se curva.
+
+33
+00:01:41,130 --> 00:01:44,327
+Elena: Exacto. Este diseño exige dieciséis ensayos.
+
+34
+00:01:44,715 --> 00:01:46,144
+Tom: Nos faltan doce.
+
+35
+00:01:47,187 --> 00:01:49,853
+Maya: ¿Y si dejamos la cuarta casilla en blanco?
+
+36
+00:01:50,051 --> 00:01:51,788
+Leo: ¿Quieres hacerlo en tres?
+
+37
+00:01:51,920 --> 00:01:55,247
+Maya: Quiero elegir el cuarto después de ver los tres primeros.
+
+38
+00:01:55,614 --> 00:01:59,469
+Maya: Es aprendizaje activo. Empezamos con tres puntos distintos.
+
+39
+00:01:59,552 --> 00:02:04,240
+Maya: Trazamos un mapa. Elegimos dónde probar, medimos y lo actualizamos.
+
+40
+00:02:04,323 --> 00:02:06,065
+Elena: Para buscar una pista, vale.
+
+41
+00:02:06,065 --> 00:02:09,053
+Elena: Para entender el proceso, ampliaría el estudio.
+
+42
+00:02:09,522 --> 00:02:13,366
+Maya: De acuerdo. Estamos en desarrollo. Producción sigue en espera.
+
+43
+00:02:13,529 --> 00:02:17,608
+Ruth: Nos piden un mínimo de 0,90. Tenéis hasta las seis.
+
+44
+00:02:19,395 --> 00:02:21,945
+Leo: Primera muestra. 0,63.
+
+45
+00:02:22,235 --> 00:02:24,227
+Elena: Segunda. 0,80.
+
+46
+00:02:24,716 --> 00:02:27,370
+Leo: Tercera. 0,63.
+
+47
+00:02:27,600 --> 00:02:31,083
+Tom: Hemos gastado tres cuartas partes del material y vamos a peor.
+
+48
+00:02:32,077 --> 00:02:33,640
+Maya: Enséñame el mapa.
+
+49
+00:02:34,099 --> 00:02:37,891
+Maya: Medimos los puntos y estimamos la superficie entre ellos.
+
+50
+00:02:38,084 --> 00:02:39,670
+Leo: ¿Y las zonas claras?
+
+51
+00:02:39,784 --> 00:02:42,853
+Maya: Ahí el proceso gaussiano tiene más incertidumbre.
+
+52
+00:02:42,936 --> 00:02:46,223
+Elena: Podemos explorar. Probar donde sabemos muy poco.
+
+53
+00:02:46,306 --> 00:02:47,954
+Maya: O aprovechar lo aprendido.
+
+54
+00:02:47,954 --> 00:02:51,059
+Maya: Cerca de la segunda muestra, intentar mejorarla.
+
+55
+00:02:51,394 --> 00:02:54,545
+Leo: Espera. ¿Y si solo ha aprendido ruido?
+
+56
+00:02:55,366 --> 00:02:57,118
+Tom: Teníamos un sensor para eso.
+
+57
+00:02:57,772 --> 00:02:59,335
+Elena: El peor de la planta.
+
+58
+00:02:59,668 --> 00:03:04,003
+Tom: Nos lo inventamos. Números al azar junto a las medidas reales.
+
+59
+00:03:04,337 --> 00:03:06,427
+Maya: Los usamos en un bosque aleatorio.
+
+60
+00:03:06,427 --> 00:03:09,194
+Maya: También se pueden añadir a una red neuronal.
+
+61
+00:03:09,627 --> 00:03:12,041
+Maya: Si al variar una señal ficticia cambia
+
+62
+00:03:12,041 --> 00:03:14,137
+Maya: mucho la predicción, mala señal.
+
+63
+00:03:14,220 --> 00:03:18,430
+Leo: ¿Con tan pocos datos, no podría parecer útil por casualidad?
+
+64
+00:03:18,618 --> 00:03:20,015
+Elena: Sí. Mira este estudio.
+
+65
+00:03:20,015 --> 00:03:23,508
+Elena: Los mismos dieciséis ensayos y mil ajustes del bosque.
+
+66
+00:03:23,591 --> 00:03:27,245
+Elena: Cada vez, números al azar distintos. Fíjate en dónde caen.
+
+67
+00:03:27,328 --> 00:03:30,655
+Leo: Sesenta veces el ruido superó al segundo factor.
+
+68
+00:03:31,014 --> 00:03:33,545
+Maya: Y eso con dieciséis ensayos. Con tres,
+
+69
+00:03:33,545 --> 00:03:35,744
+Maya: no descartaría ninguna variable.
+
+70
+00:03:36,118 --> 00:03:38,759
+Leo: ¿Y cómo lo compruebas al ampliar el mapa?
+
+71
+00:03:38,842 --> 00:03:41,571
+Maya: El modelo aprende una escala de longitud por variable.
+
+72
+00:03:41,571 --> 00:03:43,946
+Maya: Antes hay que ponerlas en escalas comparables.
+
+73
+00:03:44,029 --> 00:03:48,014
+Elena: Si es corta, la predicción puede cambiar deprisa en esa dirección.
+
+74
+00:03:48,097 --> 00:03:51,152
+Maya: Mira la variable ficticia en esta simulación más larga.
+
+75
+00:03:51,152 --> 00:03:53,430
+Maya: Su escala se dispara y se mantiene alta.
+
+76
+00:03:53,513 --> 00:03:57,618
+Leo: Podemos recorrer ese eje casi sin que cambie la predicción.
+
+77
+00:03:58,261 --> 00:04:01,012
+Elena: Exacto. Si pasara con una variable real,
+
+78
+00:04:01,012 --> 00:04:04,314
+Elena: lo investigaría antes de dedicarle más ensayos.
+
+79
+00:04:04,835 --> 00:04:07,274
+Tom: ¿Cuánto tardaron en obtener esa gráfica?
+
+80
+00:04:07,531 --> 00:04:09,800
+Maya: Partieron de nueve puntos. Con tres,
+
+81
+00:04:09,800 --> 00:04:12,574
+Maya: apenas podemos ordenar unas pocas opciones.
+
+82
+00:04:13,086 --> 00:04:15,988
+Ruth: Diez minutos. ¿Les mando la previsión?
+
+83
+00:04:16,071 --> 00:04:18,130
+Leo: Espera. He encontrado la hoja.
+
+84
+00:04:18,405 --> 00:04:20,488
+Leo: La IA encontró el antiguo nombre del
+
+85
+00:04:20,488 --> 00:04:22,456
+Leo: recubrimiento. Archivador cuatro.
+
+86
+00:04:22,539 --> 00:04:23,821
+Tom: ¿Y la mancha?
+
+87
+00:04:24,170 --> 00:04:28,013
+Leo: Justo sobre la palabra «medido». He comprobado la copia firmada.
+
+88
+00:04:28,096 --> 00:04:32,140
+Leo: Exigen un valor medido antes de las seis. Una previsión no vale.
+
+89
+00:04:32,452 --> 00:04:34,976
+Ruth: Pues gastamos lo que queda. ¿Dónde?
+
+90
+00:04:35,528 --> 00:04:39,412
+Maya: Tres opciones cerca del segundo punto. El modelo prefiere esta.
+
+91
+00:04:39,495 --> 00:04:42,794
+Maya: Mismo caudal. Subimos medio paso la temperatura.
+
+92
+00:04:42,877 --> 00:04:45,317
+Elena: He revisado los límites con el operador.
+
+93
+00:04:45,317 --> 00:04:47,270
+Elena: Las tres opciones los respetan.
+
+94
+00:04:47,698 --> 00:04:51,255
+Leo: Solo predice un 0,81. No llega.
+
+95
+00:04:51,852 --> 00:04:54,680
+Maya: Nunca nos iba a decir cómo acaba esto.
+
+96
+00:04:55,083 --> 00:04:57,307
+Maya: Elena, prueba el cuarto punto.
+
+97
+00:05:00,863 --> 00:05:02,934
+Ruth: ¿Maya? Están al teléfono.
+
+98
+00:05:03,943 --> 00:05:06,028
+Maya: Dale un minuto al laboratorio.
+
+99
+00:05:08,291 --> 00:05:10,144
+Leo: 0,93.
+
+100
+00:05:10,548 --> 00:05:11,830
+Elena: Repítelo.
+
+101
+00:05:12,293 --> 00:05:15,922
+Leo: Muestra cuatro. 0,93. Confirmado.
+
+102
+00:05:16,352 --> 00:05:19,235
+Ruth: Nos quedamos el proyecto. Llamo al equipo.
+
+103
+00:05:19,535 --> 00:05:20,891
+Tom: ¿Y el tanque grande?
+
+104
+00:05:21,277 --> 00:05:25,748
+Maya: Vacío. Primero repetimos. Luego vemos qué pasa a ambos lados.
+
+105
+00:05:25,835 --> 00:05:28,663
+Elena: Añado el resultado al mapa para mañana.
+
+106
+00:05:29,667 --> 00:05:31,364
+Leo: ¿Tom? Dame la llave.
+
+107
+00:05:32,276 --> 00:05:33,956
+Tom: ¿No encontrabas lo que fuera?
+
+108
+00:05:34,729 --> 00:05:36,951
+Leo: Sí. Pero prefiero comprobarlo.
+
+109
+00:05:38,704 --> 00:05:41,913
+Maya: Treinta y ocho años. ¿Qué tal la jubilación?
+
+110
+00:05:42,264 --> 00:05:44,179
+Tom: Qué raro. Pensé que esta noche le daría
+
+111
+00:05:44,179 --> 00:05:46,142
+Tom: vueltas a lo que se me olvidó contaros.
+
+112
+00:05:46,691 --> 00:05:47,973
+Maya: ¿Y ahora?
+
+113
+00:05:48,630 --> 00:05:50,498
+Tom: Ahora pienso en el ferri.
+
+114
+00:05:51,302 --> 00:05:55,211
+Tom: Siempre me siento abajo, junto a la puerta, para salir el primero.
+
+115
+00:05:56,434 --> 00:05:58,763
+Maya: ¿Dónde te vas a sentar hoy, Tom?
+
+116
+00:05:59,729 --> 00:06:01,011
+Tom: Arriba.
+
+117
+00:06:01,993 --> 00:06:03,517
+Tom: Quiero ver el río.

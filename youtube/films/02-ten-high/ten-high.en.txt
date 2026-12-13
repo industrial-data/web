@@ -1,0 +1,23 @@
+Ten High | Is agitator torque a cause or a symptom?
+
+On Maya’s first shift, ten batches in a row leave the dryer with too much solvent. Her father wants to change the agitator speed. Maya has a question that could change his mind.
+
+The lab results and sensor histories come from 71 recorded dryer batches. The characters and the decision about the waiting truck are fictional. The team compares batches by phase and asks whether torque could be a symptom of wetter material.
+
+00:00 Ten batches in a row
+01:02 Inside the dryer
+01:32 What minute 70 hides
+02:03 150 features, 71 batches
+02:58 What torque can tell us
+03:42 Maya questions the cause
+04:47 The handover
+
+Research and data
+https://industrialdata.org/films/ten-high/
+https://industrialdata.org/publications/batch.html#illustrated-guide
+
+Arzac-Garmendia et al. (2022)  https://arxiv.org/abs/2209.09660
+García-Muñoz et al. (2003)  https://doi.org/10.1021/ie0300023
+
+Watch all three films and explore the data
+https://industrialdata.org/

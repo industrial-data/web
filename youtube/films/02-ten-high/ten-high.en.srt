@@ -1,0 +1,443 @@
+1
+00:00:01,748 --> 00:00:04,302
+Maya: Dad. You can let go of my pass now.
+
+2
+00:00:04,730 --> 00:00:07,558
+Tom: Last week I didn’t think you’d get to use it.
+
+3
+00:00:07,946 --> 00:00:10,258
+Maya: First rule of the apprenticeship?
+
+4
+00:00:10,556 --> 00:00:13,342
+Tom: If something looks wrong, you say it out loud.
+
+5
+00:00:14,040 --> 00:00:17,764
+Ruth: Tom, it’s Ruth. I need you and Elena in the control room.
+
+6
+00:00:17,982 --> 00:00:19,264
+Tom: What’s wrong?
+
+7
+00:00:19,600 --> 00:00:23,026
+Ruth: The dryer’s just given us another high solvent result.
+
+8
+00:00:23,304 --> 00:00:24,849
+Tom: How many is that?
+
+9
+00:00:25,517 --> 00:00:27,193
+Ruth: Ten. In a row.
+
+10
+00:00:32,781 --> 00:00:35,729
+Elena: Batch seventy-one. Five point two eight percent
+
+11
+00:00:35,729 --> 00:00:37,486
+Elena: solvent left in the solids.
+
+12
+00:00:37,654 --> 00:00:41,463
+Ruth: There’s a truck at the gate. If it leaves empty, we lose the order.
+
+13
+00:00:41,971 --> 00:00:44,863
+Tom: And if the lab won’t clear it, it leaves empty.
+
+14
+00:00:45,481 --> 00:00:47,643
+Ruth: Agreed. But the next load’s waiting.
+
+15
+00:00:47,643 --> 00:00:50,165
+Ruth: Do we give every batch more time on heat?
+
+16
+00:00:50,373 --> 00:00:53,329
+Elena: That’s a lot of steam, Ruth. Let us look first.
+
+17
+00:00:54,437 --> 00:00:56,049
+Tom: Maya, induction done?
+
+18
+00:00:56,257 --> 00:00:58,430
+Maya: Yes. They said I could sit in.
+
+19
+00:00:58,578 --> 00:01:01,235
+Elena: Pull up a chair. You can help me with the clock.
+
+20
+00:01:02,003 --> 00:01:05,322
+Elena: We load wet cake. The agitator breaks up the lumps.
+
+21
+00:01:05,450 --> 00:01:09,622
+Tom: Solvent evaporates. We condense it and collect it in that tank.
+
+22
+00:01:09,710 --> 00:01:12,900
+Elena: Then we heat the cake to its target, cool it and unload.
+
+23
+00:01:13,138 --> 00:01:15,217
+Maya: And the lab sees what’s left?
+
+24
+00:01:15,335 --> 00:01:18,376
+Elena: One result per batch. Seventy-one results.
+
+25
+00:01:18,634 --> 00:01:21,172
+Tom: And ten signals recorded every minute.
+
+26
+00:01:21,172 --> 00:01:24,043
+Tom: Put the temperatures on top of each other.
+
+27
+00:01:24,861 --> 00:01:26,826
+Maya: How long does a batch take?
+
+28
+00:01:26,944 --> 00:01:29,808
+Tom: Twelve took an hour and thirty-eight minutes.
+
+29
+00:01:29,808 --> 00:01:32,417
+Tom: Thirty-four took three hours and twenty.
+
+30
+00:01:32,705 --> 00:01:35,121
+Maya: Wait. Stop it at seventy minutes.
+
+31
+00:01:35,909 --> 00:01:38,204
+Maya: That one’s cooling. That one’s heating.
+
+32
+00:01:38,402 --> 00:01:41,038
+Tom: And thirty-four’s still breaking up the cake.
+
+33
+00:01:41,396 --> 00:01:43,942
+Maya: So what’s the point of comparing them there?
+
+34
+00:01:44,840 --> 00:01:48,138
+Elena: There isn’t one. Show me where heating starts on each run.
+
+35
+00:01:48,606 --> 00:01:50,708
+Tom: Got it. And where cooling starts.
+
+36
+00:01:50,876 --> 00:01:54,707
+Elena: Line those switches up. Stretch each phase to the same width.
+
+37
+00:01:55,095 --> 00:01:56,984
+Maya: Now halfway through heating means
+
+38
+00:01:56,984 --> 00:01:59,160
+Maya: halfway through heating for everyone.
+
+39
+00:01:59,388 --> 00:02:03,006
+Tom: Keep the real times too. A delay might be the clue.
+
+40
+00:02:03,704 --> 00:02:05,684
+Elena: Back to the original readings.
+
+41
+00:02:05,684 --> 00:02:08,324
+Elena: Take every signal, one phase at a time.
+
+42
+00:02:08,412 --> 00:02:11,858
+Tom: Average. Minimum. Maximum. Standard deviation.
+
+43
+00:02:12,006 --> 00:02:15,645
+Elena: And the spread relative to the average. That’s five numbers.
+
+44
+00:02:15,833 --> 00:02:19,972
+Maya: For ten signals, in three phases. A hundred and fifty columns?
+
+45
+00:02:20,360 --> 00:02:22,092
+Elena: And only seventy-one rows.
+
+46
+00:02:22,092 --> 00:02:25,023
+Elena: One for each batch, next to its lab result.
+
+47
+00:02:25,361 --> 00:02:26,766
+Tom: Run a random forest.
+
+48
+00:02:26,766 --> 00:02:30,279
+Tom: See which columns help the trees predict solvent.
+
+49
+00:02:30,777 --> 00:02:33,719
+Maya: They all get a score. How do you know where to stop?
+
+50
+00:02:34,147 --> 00:02:37,615
+Tom: Remember that terrible sensor we used on the column?
+
+51
+00:02:37,943 --> 00:02:39,406
+Elena: The one we made up?
+
+52
+00:02:39,514 --> 00:02:42,150
+Tom: Pure noise. Worst sensor in the plant.
+
+53
+00:02:42,418 --> 00:02:43,881
+Maya: You kept it?
+
+54
+00:02:44,299 --> 00:02:46,735
+Elena: It’s useful. Give random numbers the
+
+55
+00:02:46,735 --> 00:02:49,239
+Elena: same five statistics in every phase.
+
+56
+00:02:49,447 --> 00:02:51,659
+Tom: Run it again. How much credit does
+
+57
+00:02:51,659 --> 00:02:54,131
+Tom: the forest give them, just by chance?
+
+58
+00:02:54,489 --> 00:02:57,666
+Maya: So look for something well above the best of the fakes.
+
+59
+00:02:58,154 --> 00:03:00,001
+Elena: There. Agitator torque.
+
+60
+00:03:00,759 --> 00:03:03,438
+Tom: How hard the motor has to twist the shaft.
+
+61
+00:03:03,636 --> 00:03:06,332
+Elena: During heating, it’s the variation in torque
+
+62
+00:03:06,332 --> 00:03:08,661
+Elena: relative to its mean that stands out.
+
+63
+00:03:08,889 --> 00:03:11,371
+Tom: And earlier, while we’re breaking up the cake,
+
+64
+00:03:11,371 --> 00:03:12,720
+Tom: it’s the average torque.
+
+65
+00:03:12,998 --> 00:03:16,876
+Maya: Can we see the actual curves? Colour them by what the lab found.
+
+66
+00:03:17,564 --> 00:03:19,750
+Elena: Look at thirty-four and sixty-nine.
+
+67
+00:03:19,750 --> 00:03:23,123
+Elena: The higher solvent batch pulls harder in both phases.
+
+68
+00:03:23,301 --> 00:03:25,041
+Tom: Show all seventy-one.
+
+69
+00:03:25,879 --> 00:03:27,861
+Maya: There’s a lot of overlap.
+
+70
+00:03:28,259 --> 00:03:30,411
+Elena: Yes. And the average torque during
+
+71
+00:03:30,411 --> 00:03:32,879
+Elena: heating alone tells us almost nothing.
+
+72
+00:03:33,447 --> 00:03:37,363
+Ruth: The driver’s asking for a decision. Is it the agitator?
+
+73
+00:03:37,991 --> 00:03:41,736
+Tom: The torque keeps coming up. I think we should change the speed.
+
+74
+00:03:42,754 --> 00:03:44,036
+Maya: Dad?
+
+75
+00:03:44,797 --> 00:03:46,079
+Tom: Go on.
+
+76
+00:03:46,486 --> 00:03:50,061
+Maya: What if the motor’s working harder because the cake came in wetter?
+
+77
+00:03:51,379 --> 00:03:53,652
+Tom: Do we know how much solvent went in?
+
+78
+00:03:53,810 --> 00:03:56,489
+Elena: We know the weight of the cake. We don’t know that.
+
+79
+00:03:57,647 --> 00:04:00,219
+Tom: She’s right. We could be looking at a symptom.
+
+80
+00:04:00,697 --> 00:04:03,727
+Elena: Think about a temperature controller. The cake cools,
+
+81
+00:04:03,727 --> 00:04:05,957
+Elena: so the controller calls for more heat.
+
+82
+00:04:06,115 --> 00:04:09,817
+Maya: And in the log I’d see more heat going in when the cake’s colder.
+
+83
+00:04:10,105 --> 00:04:14,106
+Tom: Exactly. With feedback, the response can look like the cause.
+
+84
+00:04:14,294 --> 00:04:18,103
+Elena: And every cycle, the recipe changes several things together.
+
+85
+00:04:18,331 --> 00:04:22,828
+Maya: So the AI finds the correlation. It can’t tell us which way it goes.
+
+86
+00:04:23,226 --> 00:04:25,310
+Elena: That’s where we need first principles.
+
+87
+00:04:25,310 --> 00:04:27,120
+Elena: What sets the load on the shaft?
+
+88
+00:04:27,248 --> 00:04:29,545
+Tom: How the cake resists the paddles.
+
+89
+00:04:29,545 --> 00:04:32,956
+Tom: And any extra solvent takes energy to evaporate.
+
+90
+00:04:33,174 --> 00:04:36,002
+Elena: So check what went in before we touch the drive.
+
+91
+00:04:36,790 --> 00:04:39,867
+Elena: Ruth, hold the product. No change to speed.
+
+92
+00:04:39,867 --> 00:04:42,157
+Elena: No extra heat across the board.
+
+93
+00:04:43,525 --> 00:04:45,308
+Ruth: I’ll tell the driver.
+
+94
+00:04:47,706 --> 00:04:49,744
+Ruth: What do I tell the next shift?
+
+95
+00:04:50,032 --> 00:04:52,067
+Elena: We’ve got a possible early warning.
+
+96
+00:04:52,067 --> 00:04:54,567
+Elena: Put the torque trace on the shift display.
+
+97
+00:04:54,705 --> 00:04:58,453
+Tom: Check the drive and the incoming cake with the operators.
+
+98
+00:04:58,453 --> 00:05:00,754
+Tom: Keep the lab in charge of release.
+
+99
+00:05:01,002 --> 00:05:04,386
+Elena: One supervised trial, inside the approved limits.
+
+100
+00:05:04,386 --> 00:05:07,286
+Elena: Track solvent, steam and waste per tonne.
+
+101
+00:05:07,994 --> 00:05:10,950
+Ruth: Approved. Maya, put your question in the handover.
+
+102
+00:05:12,048 --> 00:05:14,552
+Maya: I thought we were supposed to save the order.
+
+103
+00:05:15,170 --> 00:05:16,509
+Tom: So did I.
+
+104
+00:05:17,227 --> 00:05:20,717
+Tom: You know what a process engineer can save, every shift?
+
+105
+00:05:21,065 --> 00:05:22,810
+Maya: Money on steam?
+
+106
+00:05:23,078 --> 00:05:26,439
+Tom: That too. But think about the fuel we don’t have to burn.
+
+107
+00:05:26,547 --> 00:05:29,097
+Elena: And the material we don’t have to throw away.
+
+108
+00:05:29,097 --> 00:05:30,570
+Elena: That’s the bigger saving.
+
+109
+00:05:31,588 --> 00:05:33,873
+Maya: Dad? I wrote down the first rule.
+
+110
+00:05:34,431 --> 00:05:36,128
+Tom: You did better than that.
+
+111
+00:05:36,796 --> 00:05:38,152
+Tom: You used it.

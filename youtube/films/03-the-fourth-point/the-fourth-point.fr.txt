@@ -1,0 +1,25 @@
+Le quatrième point | Quel essai feriez-vous ensuite ?
+
+À 18 heures, Tom part à la retraite et East Quay risque de perdre un an de travail. Maya a juste assez de matière pour quatre essais à petite échelle d’un nouveau revêtement. Elle trace quatre cases sur son plan et laisse la dernière vide.
+
+East Quay est une usine fictive. L’analyse s’appuie sur des études publiées et des simulations.
+
+00:00 Le dernier service de Tom
+01:02 Un nouveau revêtement sans historique
+01:47 Garder le quatrième essai en réserve
+02:18 Trois points et une carte incertaine
+02:51 Le modèle a-t-il appris le bruit ?
+04:13 Le document signé
+04:35 Un dernier essai
+05:30 Le retour en ferry
+
+Études et données
+https://industrialdata.org/fr/films/the-fourth-point/
+https://industrialdata.org/fr/publications/noise.html#illustrated-guide
+
+Vallerio, del Rio Chanona & Navarro-Brull (2026)  https://doi.org/10.1016/j.dche.2026.100290
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+https://industrialdata.org/fr/credits.html
+
+Découvrez la trilogie et explorez les données
+https://industrialdata.org/fr/

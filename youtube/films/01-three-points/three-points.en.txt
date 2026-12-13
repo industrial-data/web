@@ -1,0 +1,22 @@
+Three Points | Can machine learning explain a drop in distillation yield?
+
+Elena and Tom have until Friday to get distillation yield back to 70%. They have 253 lab results, 23 plant signals and permission for one trial. Why would they add a column of random numbers?
+
+The East Quay story and trial outcome are fictional. The team uses a random forest to screen signals, then checks whether pressure changes improve predictions on 76 samples set aside for testing.
+
+00:00 One trial before Friday
+00:47 253 samples and 23 signals
+01:47 A sensor that measures nothing
+02:31 Two similar readings, two different yields
+03:15 A test on unseen data
+03:52 The lab calls back
+
+Research and data
+https://industrialdata.org/films/three-points/
+https://industrialdata.org/publications/review.html#illustrated-guide
+
+Mowbray et al. (2022)  https://doi.org/10.1039/D1RE00541C
+Vallerio, del Rio Chanona & Navarro-Brull (2026)  https://doi.org/10.1016/j.dche.2026.100290
+
+Watch all three films and explore the data
+https://industrialdata.org/

@@ -1,0 +1,25 @@
+The Fourth Point | Which experiment would you run next?
+
+A new coating, no historical data and enough material for four pilot trials. Maya leaves the fourth box blank. How should the first three results change the plan?
+
+This animated story explores active learning and Gaussian processes. The coating project is fictional. Three points from a published benchmark seed the model. The fourth result comes from a new simulation for the film.
+
+00:00 Tom’s last shift
+01:02 A coating with no history
+01:47 Leaving the fourth trial open
+02:18 Three points and an uncertain map
+02:51 Could the model be fitting noise?
+04:13 What the signed brief says
+04:35 One trial left
+05:30 The ferry home
+
+Research and data
+https://industrialdata.org/films/the-fourth-point/
+https://industrialdata.org/publications/noise.html#illustrated-guide
+
+Vallerio, del Rio Chanona & Navarro-Brull (2026)  https://doi.org/10.1016/j.dche.2026.100290
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+https://industrialdata.org/credits.html
+
+Watch all three films and explore the data
+https://industrialdata.org/

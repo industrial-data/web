@@ -1,0 +1,22 @@
+三个百分点 | 机器学习能解释蒸馏收率为什么下降吗？
+
+埃琳娜和汤姆必须在周五前把蒸馏收率提高三个百分点，否则工厂就要关闭。下周一，汤姆的女儿就要来厂里当学徒了。
+
+东码头是一座虚构的工厂。分析基于已发表的研究和仿真结果。
+
+00:00 周五之前只有一次试验机会
+00:47 253个样本和23个信号
+01:47 什么也不测的传感器
+02:31 读数相近，收率却不同
+03:15 用未参与训练的数据检验模型
+03:52 实验室回电
+
+研究和数据
+https://industrialdata.org/zh/films/three-points/
+https://industrialdata.org/zh/publications/review.html#illustrated-guide
+
+Mowbray et al. (2022)  https://doi.org/10.1039/D1RE00541C
+Vallerio, del Rio Chanona & Navarro-Brull (2026)  https://doi.org/10.1016/j.dche.2026.100290
+
+观看三部曲，探索数据
+https://industrialdata.org/zh/

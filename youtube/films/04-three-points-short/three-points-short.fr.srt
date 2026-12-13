@@ -1,0 +1,151 @@
+1
+00:00:00,190 --> 00:00:03,386
+Elena · Tom, le rendement a chuté de trois points.
+
+2
+00:00:03,406 --> 00:00:04,686
+Tom · Le labo a vérifié ?
+
+3
+00:00:04,696 --> 00:00:05,628
+Elena · Deux fois.
+
+4
+00:00:05,779 --> 00:00:09,851
+Ruth · Sans 70 % d’ici vendredi, on ferme l’usine.
+
+5
+00:00:10,151 --> 00:00:12,987
+Tom · Ma fille commence ici lundi comme apprentie.
+
+6
+00:00:13,287 --> 00:00:14,906
+Elena · Alors, au travail.
+
+7
+00:00:15,086 --> 00:00:17,561
+Tom · 23 capteurs. Par où commencer ?
+
+8
+00:00:17,571 --> 00:00:19,086
+Elena · Une régression linéaire.
+
+9
+00:00:19,168 --> 00:00:22,280
+Tom · On rate le pic. Le débit aide, puis il nuit.
+
+10
+00:00:22,300 --> 00:00:24,491
+Elena · C’est non linéaire. Essayons l’IA.
+
+11
+00:00:24,501 --> 00:00:25,908
+Tom · Quel type d’IA ?
+
+12
+00:00:25,948 --> 00:00:29,964
+Elena · L’apprentissage automatique. Une forêt aléatoire repère vite ces tendances.
+
+13
+00:00:29,974 --> 00:00:32,669
+Tom · Il les classe tous. Où s’arrêter ?
+
+14
+00:00:32,679 --> 00:00:34,100
+Elena · Ajoute un capteur.
+
+15
+00:00:34,110 --> 00:00:35,988
+Tom · Elena, il est deux heures du matin.
+
+16
+00:00:35,998 --> 00:00:38,150
+Elena · Inventes-en un. Du bruit aléatoire.
+
+17
+00:00:38,160 --> 00:00:40,462
+Tom · Relance. Qui dépasse le bruit ?
+
+18
+00:00:40,492 --> 00:00:42,413
+Elena · Température et débit en tête.
+
+19
+00:00:42,423 --> 00:00:46,240
+Tom · Bien. Comment expliquer 400 arbres à l’équipe ?
+
+20
+00:00:46,280 --> 00:00:47,398
+Elena · Montre-en un.
+
+21
+00:00:47,488 --> 00:00:50,765
+Tom · Température basse, débit moyen. Voilà le bon réglage.
+
+22
+00:00:50,775 --> 00:00:54,993
+Elena · Attends. Même branche, mesures presque identiques. Trois points d’écart.
+
+23
+00:00:55,103 --> 00:00:57,480
+Tom · La colonne était bien en régime stable ?
+
+24
+00:00:57,540 --> 00:01:00,992
+Elena · Regarde la pression. Elle a chuté de 8 % sur le mauvais essai.
+
+25
+00:01:01,002 --> 00:01:04,000
+Tom · Ajoute l’amplitude de cette variation au réseau de neurones.
+
+26
+00:01:04,010 --> 00:01:06,674
+Elena · Sur le test, l’erreur baisse d’un tiers.
+
+27
+00:01:06,704 --> 00:01:09,650
+Elena · Rendement prévu, 70,7 %.
+
+28
+00:01:09,661 --> 00:01:11,920
+Ruth · Tu jouerais l’usine là-dessus ?
+
+29
+00:01:11,980 --> 00:01:14,218
+Elena · Non. Juste un essai.
+
+30
+00:01:14,618 --> 00:01:18,871
+Ruth · Trois équipes. 70,4 %. Conforme. Moins de vapeur par tonne.
+
+31
+00:01:18,881 --> 00:01:20,200
+Tom · Et la fermeture ?
+
+32
+00:01:20,660 --> 00:01:23,388
+Ruth · Annulée. Dis à ta fille que je la vois lundi.
+
+33
+00:01:23,898 --> 00:01:27,748
+Tom · On faisait déjà ça bien avant de parler d’IA.
+
+34
+00:01:27,758 --> 00:01:31,894
+Elena · Ajuster des corrélations aux données ? Dès le premier cours de conception.
+
+35
+00:01:31,914 --> 00:01:37,349
+Tom · Même principe. Avec l’IA industrielle, on peut optimiser tout le procédé.
+
+36
+00:01:37,379 --> 00:01:41,450
+Elena · C’est toujours à l’ingénieur procédés de poser les questions et de décider en toute sécurité.
+
+37
+00:01:41,620 --> 00:01:47,380
+L’IA industrielle aide les ingénieurs à repérer les problèmes plus vite, à protéger le personnel et à réduire le gaspillage.
+
+38
+00:01:47,900 --> 00:01:54,300
+L’usine et son équipe sont fictives. L’analyse des ingénieurs s’appuie sur deux études.

@@ -1,0 +1,22 @@
+Tre punti | Il machine learning può spiegare un calo della resa?
+
+Elena e Tom hanno tempo fino a venerdì per recuperare tre punti di resa nella distillazione. Altrimenti lo stabilimento chiuderà. Lunedì la figlia di Tom dovrebbe iniziare lì il suo apprendistato.
+
+East Quay è uno stabilimento di fantasia. L’analisi si basa su studi pubblicati e simulazioni.
+
+00:00 Una prova prima di venerdì
+00:47 253 campioni e 23 segnali
+01:47 Un sensore che non misura nulla
+02:31 Letture simili, rese diverse
+03:15 Una verifica con dati nuovi
+03:52 Richiama il laboratorio
+
+Studi e dati
+https://industrialdata.org/it/films/three-points/
+https://industrialdata.org/it/publications/review.html#illustrated-guide
+
+Mowbray et al. (2022)  https://doi.org/10.1039/D1RE00541C
+Vallerio, del Rio Chanona & Navarro-Brull (2026)  https://doi.org/10.1016/j.dche.2026.100290
+
+Guarda la trilogia ed esplora i dati
+https://industrialdata.org/it/

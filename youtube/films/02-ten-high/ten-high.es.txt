@@ -1,0 +1,23 @@
+Diez seguidos | ¿El par del agitador es causa o síntoma?
+
+Maya acaba de cruzar la puerta en su primer día en East Quay. Diez lotes han salido del secador con demasiado disolvente. Hay un camión esperando y su padre está a punto de tomar una decisión de la que ella cree que podría arrepentirse.
+
+East Quay es una planta ficticia. El análisis se basa en estudios publicados y simulaciones.
+
+00:00 Diez lotes seguidos
+01:02 Dentro del secador
+01:32 Lo que oculta el minuto 70
+02:03 150 variables y 71 lotes
+02:58 Qué nos dice el par del agitador
+03:42 Maya cuestiona la causa
+04:47 El relevo
+
+Estudios y datos
+https://industrialdata.org/es/films/ten-high/
+https://industrialdata.org/es/publications/batch.html#illustrated-guide
+
+Arzac-Garmendia et al. (2022)  https://arxiv.org/abs/2209.09660
+García-Muñoz et al. (2003)  https://doi.org/10.1021/ie0300023
+
+Ve la trilogía y explora los datos
+https://industrialdata.org/es/

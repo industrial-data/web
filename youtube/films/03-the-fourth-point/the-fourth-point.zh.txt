@@ -1,0 +1,25 @@
+第四个点 | 下一次试验，你会怎么选？
+
+六点，汤姆就要退休了，而东码头一年的努力也可能付诸东流。玛雅手里的材料只够做四次新涂层的小规模试验。她在计划表上画了四个格子，把最后一个留空。
+
+东码头是一座虚构的工厂。分析基于已发表的研究和仿真结果。
+
+00:00 汤姆的最后一个班次
+01:02 没有历史数据的新涂层
+01:47 把第四次试验留到最后再定
+02:18 三个点和一张充满不确定性的图
+02:51 模型学到的会不会是噪声？
+04:13 签字文件中的要求
+04:35 只剩一次试验
+05:30 回家的渡轮
+
+研究和数据
+https://industrialdata.org/zh/films/the-fourth-point/
+https://industrialdata.org/zh/publications/noise.html#illustrated-guide
+
+Vallerio, del Rio Chanona & Navarro-Brull (2026)  https://doi.org/10.1016/j.dche.2026.100290
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+https://industrialdata.org/zh/credits.html
+
+观看三部曲，探索数据
+https://industrialdata.org/zh/

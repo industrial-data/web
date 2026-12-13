@@ -1,0 +1,22 @@
+３ポイント | 蒸留の収率が落ちた理由を機械学習で探れるか？
+
+金曜日までに蒸留の収率を３ポイント回復できなければ、工場は閉鎖される。エレナとトムに残された時間はわずかだ。月曜日にはトムの娘がこの工場で見習いとして働き始める。
+
+イーストキーは架空の工場です。分析は公表された研究とシミュレーションに基づいています。
+
+00:00 金曜日までに試験は１回
+00:47 ２５３個の試料と２３の信号
+01:47 何も測らないセンサー
+02:31 測定値は近いのに収率が違う
+03:15 学習に使わなかったデータで検証
+03:52 分析室からの電話
+
+研究とデータ
+https://industrialdata.org/ja/films/three-points/
+https://industrialdata.org/ja/publications/review.html#illustrated-guide
+
+Mowbray et al. (2022)  https://doi.org/10.1039/D1RE00541C
+Vallerio, del Rio Chanona & Navarro-Brull (2026)  https://doi.org/10.1016/j.dche.2026.100290
+
+３部作とデータはこちら
+https://industrialdata.org/ja/

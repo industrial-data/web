@@ -1,0 +1,10 @@
+Industrial Data é um canal para engenheiros de processos interessados em análise de dados e aprendizado de máquina.
+
+Três curtas de animação acompanham a equipe da fábrica fictícia East Quay. Em Três pontos, os engenheiros investigam uma queda no rendimento. Em Dez seguidos, comparam lotes de secagem. Em O quarto ponto, escolhem o próximo teste.
+
+Três resumos narrados de dois minutos cada abordam o aprendizado de máquina na indústria, o monitoramento de lotes e o ruído sintético. Explore os gráficos interativos e leia os estudos em https://industrialdata.org/pt-br/#publications
+
+Segurança em primeiro lugar, sempre.
+Conteúdo ilustrativo, apenas para educação e entretenimento. Nunca o use como instrução de operação. Siga os procedimentos aprovados na sua unidade e consulte profissionais qualificados antes de fazer alterações.
+
+Os autores e as instituições às quais estão vinculados não se responsabilizam pelo uso que os espectadores fazem do material.
