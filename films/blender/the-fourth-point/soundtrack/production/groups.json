@@ -387,5 +387,49 @@
     "use": [
       79
     ]
+  },
+  "fixQuayA": {
+    "ids": [
+      99
+    ],
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "model_id": "eleven_v4",
+    "prompt": "[gently] So where are you sitting tonight?",
+    "use": [
+      99
+    ]
+  },
+  "fixViewTop": {
+    "ids": [
+      101
+    ],
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "model_id": "eleven_v4",
+    "prompt": "[warmly] Tonight I’ll go up top. Take my time and enjoy the view.",
+    "use": [
+      101
+    ]
+  },
+  "fixViewLast": {
+    "ids": [
+      102
+    ],
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "model_id": "eleven_v4",
+    "prompt": "[warmly] And think about where your mother and I might retire.",
+    "use": [
+      102
+    ]
+  },
+  "fixTrust": {
+    "ids": [
+      95
+    ],
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "model_id": "eleven_v4",
+    "prompt": "[thoughtfully] I was worried about what I’d forgotten to tell you. [warmly] Then I watched you three work today.",
+    "use": [
+      95
+    ]
   }
 }

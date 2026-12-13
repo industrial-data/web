@@ -28,7 +28,7 @@ def check_reference():
         assert (REFERENCE / "source" / name).read_bytes() == (
             ORIGINAL / "source" / name
         ).read_bytes()
-    assert len(json.loads((REFERENCE / "work/cues.json").read_text())) == 122
+    assert len(json.loads((REFERENCE / "work/cues.json").read_text())) == 123
 
 
 REEL = HERE / "assets/East Quay selects.mp4"

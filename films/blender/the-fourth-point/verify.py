@@ -16,15 +16,21 @@ captions = json.loads((REFERENCE / "work/cues.json").read_text())
 from revisions import WORDS, revise
 
 original_captions = handoff.captions(ORIGINAL / "captions")
-assert len(captions) == 122 and captions == revise(original_captions) == handoff.captions(
+assert len(captions) == 123 and captions == revise(original_captions) == handoff.captions(
     HERE / "soundtrack"
 )
-assert all(a[:3] == b[:3] for a, b in zip(captions, original_captions, strict=True))
+assert all(a[1] <= b[0] for a, b in zip(captions, captions[1:]))
+for i, (cue, ref) in enumerate(zip(captions, original_captions)):
+    assert cue[2] == ref[2]
+    if i not in (113, 114, 115, 121):
+        assert cue[:2] == ref[:2]
+    else:
+        assert i in WORDS
+assert captions[114][1] <= captions[115][0] < captions[115][1] <= CUTS[95] / 24
 
 
 def new_bands():
-    # Replacement caption windows keep the reference clock. Compare the
-    # decoded lettering against a fresh uncompressed English typesetting pass.
+    # Compare the decoded lettering against a fresh uncompressed English typesetting pass.
     import subprocess
 
     result = {}
@@ -131,14 +137,15 @@ def audit():
 
     with open(HERE / "soundtrack/dialogue-en.csv") as f:
         rows = list(csv.reader(f))[1:]
-    assert len(rows) == 102
+    assert len(rows) == 103
     audio = soundtrack.decode(HERE / "soundtrack/dialogue-en.flac")
     for row, (start, stop, key, line) in zip(
         rows, json.load(open(REFERENCE / "work/dialogue.json")), strict=True
     ):
         assert (float(row[1]), float(row[2]), row[-1]) == (start, stop, line)
         assert np.max(abs(audio[round(start * 48000) : round(stop * 48000)])) > 2000
-    assert not np.any(audio[365 * 48000 :])
+    assert captions[-1][1] < CUTS[100] / 24
+    assert not np.any(audio[round(CUTS[100] * 2000) :])
     with open(HERE / "assets/selects.csv") as f:
         frames = list(csv.DictReader(f))
     assert [int(r["blender_frame"]) for r in frames] == [
@@ -152,7 +159,7 @@ def audit():
         where = np.array([float(r["source_frame"]) for r in frames if int(r["shot"]) == i])
         step = np.diff(where)
         assert np.all(step > 0.49) and np.all(step < 1.001) and np.ptp(step) < 0.00001
-    print("102 spoken lines, pilot data and", len(frames), "continuous source positions verified")
+    print("103 spoken lines, pilot data and", len(frames), "continuous source positions verified")
     revised = new_bands()
     cast_changes = []
     joins = []
@@ -191,7 +198,12 @@ def audit():
             while cue < len(captions) and captions[cue][1] <= i / 24:
                 cue += 1
             present = cue < len(captions) and captions[cue][0] <= i / 24
-            assert bool(y[970:1050].max() > 85) == bool(old[647:700].max() > 85) == present, (
+            # Compare the old caption band to its own clock during the retimed exchange.
+            old_present = present
+            if captions[113][0] <= i / 24 < captions[116][0] or i / 24 >= captions[121][0]:
+                old_present = any(a <= i / 24 < b for a, b, _, _ in original_captions[113:])
+            assert bool(old[647:700].max() > 85) == old_present, (i, cue)
+            assert bool(y[970:1050].max() > 85) == present, (
                 i,
                 cue,
             )
@@ -246,8 +258,8 @@ def audit():
                 if i > CUTS[shot]:
                     changes.append((float(np.abs(raw - last).mean()), i))
                 last = raw
-        assert i == 9407 and len(seen) == 122
-        print("All 9408 frames, 122 cue windows, minimum caption correlation", lowest)
+        assert i == 9407 and len(seen) == len(captions)
+        print("All 9408 frames, 123 cue windows, minimum caption correlation", lowest)
         print("309 shot comparisons, max mean luma difference", max_error)
         print("Largest motion steps", sorted(changes, reverse=True)[:6])
         print("Smallest archived interframe changes", sorted(cast_changes)[:4])

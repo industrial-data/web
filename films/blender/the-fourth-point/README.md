@@ -4,9 +4,9 @@
 
 [![Leo, the archive key, the pilot trial and the last ferry at East Quay](assets/review.jpg)](compare.html?art#9.3)
 
-[Preview the opening shot](work/The%20Fourth%20Point%20-%20opening.mp4) in the local export folder.
+The local export folder includes previews of the [opening shot](work/The%20Fourth%20Point%20-%20opening.mp4) and [the last ferry](work/The%20Fourth%20Point%20-%20ferry.mp4).
 
-The English cut runs **6:32 at 24 fps**. The [original](../../the-fourth-point/watch/widescreen.mp4) supplies the clock for 103 editorial segments. The revision groups these into 78 camera setups. The 102 dialogue windows and 122 caption windows stay on that clock. The maths revision changes 23 English lines and 32 [caption texts](soundtrack/The-Fourth-Point.en.srt). The [trial table](assets/pilot.csv) gives all three forecasts and the measured result in the simulation.
+The English cut runs **6:32 at 24 fps**. The [original](../../the-fourth-point/watch/widescreen.mp4) supplies the clock for 103 editorial segments. The revision groups these into 78 camera setups. The English edit changes 26 lines and adds Tom’s final thought over the ferry. The [103 lines](soundtrack/dialogue-en.csv) have [123 captions](soundtrack/The-Fourth-Point.en.srt). Tom’s answer about the handover and Maya’s follow-up use three retimed captions. The last two captions carry his reply over the ferry shot. The [trial table](assets/pilot.csv) gives all three forecasts and the measured result in the simulation.
 
 | Time | Change |
 | --- | --- |
@@ -98,6 +98,6 @@ The teaching example is reproducible with `python3 experiment.py`. The optional 
 
 [Project checks](check.py) inspect the saved cameras, sequence strips, sample rack, controls, key, drawer and ferry. [Movie checks](verify.py) compare the complete edit with the [original captions](../../the-fourth-point/captions/The-Fourth-Point.en.srt), source data and encoded shot clips. The mixer checks audio length and clipping. The screening film measures **−15.0 LUFS integrated** with a **−2.2 dBTP** true peak. The Blender mixdown agreed with the master within one 16-bit step throughout the 392-second program.
 
-The audit checks the original timing on every frame, compares the 32 revised caption windows against freshly typeset reference images and tests the other 90 against the original. It compares the first, middle and last pictures of every segment to the independently encoded clips. See [the transition measurements](assets/joins.csv) for the 25 joins that stay on one setup. Local export hashes are in `work/SHA256SUMS`.
+The audit checks the original timing on every frame, compares the 38 revised caption windows against freshly typeset reference images and tests the other 85 against the original. It compares the first, middle and last pictures of every segment to the independently encoded clips. See [the transition measurements](assets/joins.csv) for the 25 joins that stay on one setup. Local export hashes are in `work/SHA256SUMS`.
 
-This revision decoded all 9,408 frames at their original timestamps. All 122 caption intervals matched. The minimum correlation with the appropriate caption image was 0.99746. The 309 start, middle and end comparisons had a maximum mean luma difference of 2.11 on an 8-bit scale. The full film, master and comparison share the same 18,376 encoded audio packets.
+This revision decoded all 9,408 frames at their original timestamps. All 123 caption intervals matched. The minimum correlation with the appropriate caption image was 0.99734. The 309 start, middle and end comparisons had a maximum mean luma difference of 2.15 on an 8-bit scale. The full film, master and comparison share the same 18,376 encoded audio packets.

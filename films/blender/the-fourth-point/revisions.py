@@ -6,7 +6,16 @@ WORDS = {int(i): s for i,s in json.loads((HERE / "assets/math-cues.json").read_t
 
 
 def revise(cues):
-    return [[a, b, k, WORDS.get(i, s)] for i, (a, b, k, s) in enumerate(cues)]
+    # The last reply carries across the cut from the quay to the ferry.
+    # Keep the shot boundaries fixed while Tom turns towards Maya.
+    assert len(cues) == 122 and cues[-1][2] == "T"
+    revised = [[a, b, k, WORDS.get(i, s)] for i, (a, b, k, s) in enumerate(cues[:-1])]
+    revised[113][:2] = [342.148, 345.065]
+    revised[114][:2] = [345.065, 347.25]
+    revised[115][:2] = [347.418, 348.42]
+    revised.append([361.353, 363.708, "T", WORDS[121]])
+    revised.append([364.023, 367.205, "T", WORDS[122]])
+    return revised
 
 
 def stage_editor():

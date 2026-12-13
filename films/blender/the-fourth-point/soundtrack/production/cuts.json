@@ -220,5 +220,21 @@
   "fixPilotL": [
     0,
     3.04
+  ],
+  "fixQuayA": [
+    0,
+    2.32
+  ],
+  "fixViewTop": [
+    1.84,
+    4.4
+  ],
+  "fixViewLast": [
+    0,
+    2.96
+  ],
+  "fixTrust": [
+    0,
+    5.44
   ]
 }

@@ -79,17 +79,17 @@ for name in sorted(edits_by_take, key=lambda g: g.startswith("fix")):
         if key in group.get("use", group["ids"]):
             takes[key] = raw[round(a * R) : round(b * R)]
 
-assert sorted(takes) == list(range(102))
+assert sorted(takes) == list(range(len(scripts)))
 bus = np.zeros((392 * R, 2), "f")
 dry = np.zeros(392 * R, "f")
 Path("../../work/takes").mkdir(exist_ok=True)
 for i, (start, end, k, phrase) in enumerate(scripts):
     x = takes[i]
-    nextline = scripts[i + 1][0] if i < 101 else 367
+    nextline = scripts[i + 1][0] if i + 1 < len(scripts) else 367.66
     radio = i in [5, 7, 9, 14, 39, 69, 75, 82, 87]
     length = end - start
     allowance = min(0.125, max(0, nextline - end - 0.23), max(0, len(trim(x)) / R - length * 1.08))
-    if radio or i in [81, 84, 86, 101]:
+    if radio or i in [81, 84, 86, 101, 102]:
         allowance = 0
     y, speed = tighten(x, length + allowance)
     stop = start + len(y) / R
@@ -113,7 +113,7 @@ for i, (start, end, k, phrase) in enumerate(scripts):
     y /= np.interp(np.arange(len(y)) / 240, np.arange(len(env)), np.maximum(0.7, env) ** 0.34)
     y = np.tanh(y * 0.24)
     y *= (
-        0.113 if radio else (0.12 if i in (81, 83, 84, 95, 96, 97, 98, 99, 100, 101) else 0.133)
+        0.113 if radio else (0.12 if i in (81, 83, 84, 95, 96, 97, 98, 99, 100, 101, 102) else 0.133)
     ) / rms(y)
     pan = {"T": -0.056, "E": 0.052, "M": 0, "A": 0.039, "L": 0.055}[k]
     for side, sgn in enumerate([-1, 1]):
