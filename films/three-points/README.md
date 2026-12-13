@@ -2,6 +2,8 @@
 
 Elena and Tom have until Friday to recover three points of distillation yield. On Monday, Tom’s daughter is supposed to start her apprenticeship at the plant.
 
+The [five original storyboards](art/), [image prompts](art/prompts.md#original-image-prompts) and [ChatGPT film brief](art/prompts.md#original-chatgpt-film-brief) document the first cinematic cut. The 3D film and Short build independently of the artwork.
+
 | Final edit | Duration | Master at 24 fps | Compact MP4 | Captions | Voice script |
 | --- | ---: | --- | --- | --- | --- |
 | Widescreen · English | 4:40 | 1920 × 1080 | [Preview](watch/widescreen.mp4) | [SRT](captions/Three-Points-3D.en.srt) | [Script](captions/Recording-script.txt) |
