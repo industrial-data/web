@@ -1,0 +1,8 @@
+Stage,X1 flow,X2 temperature,Observed score,Forecast,Relative SD,Chosen for trial 4
+Trial 1,-1.1,2.88,0.63149699,,,
+Trial 2,0.5,-0.63,0.80021575,,,
+Trial 3,1.75,1.39,0.63286622,,,
+Preset A,-1.5,0.67,,0.69837563,0.92952635,False
+Preset B,0.5,0.67,,0.71474227,0.6773999,True
+Preset C,1.5,0.67,,0.67854457,0.49692242,False
+Trial 4,0.5,0.67,0.93329118,,,

@@ -1,0 +1,614 @@
+[
+  [
+    1.8,
+    2.995,
+    "T",
+    "You’ll need this key."
+  ],
+  [
+    3.515,
+    4.603,
+    "L",
+    "Which cabinet?"
+  ],
+  [
+    5.103,
+    6.063,
+    "T",
+    "All of them."
+  ],
+  [
+    6.943,
+    11.828,
+    "L",
+    "The AI can search every file we scanned, Tom. I can find anything in there."
+  ],
+  [
+    12.488,
+    14.664,
+    "T",
+    "Find me the page with the coffee stain."
+  ],
+  [
+    16.214,
+    19.158,
+    "M",
+    "Maya, the review’s been brought forward. Six o’clock."
+  ],
+  [
+    19.638,
+    20.598,
+    "A",
+    "Today?"
+  ],
+  [
+    21.258,
+    24.522,
+    "M",
+    "Today. If we miss it, the new coating goes to another site."
+  ],
+  [
+    25.152,
+    27.136,
+    "E",
+    "That was a year’s work for the pilot team."
+  ],
+  [
+    27.926,
+    30.55,
+    "M",
+    "I know. They’ve already asked me who we can transfer."
+  ],
+  [
+    35.43,
+    37.694,
+    "A",
+    "See that tank? Forty thousand litres."
+  ],
+  [
+    38.384,
+    41.712,
+    "A",
+    "One bad guess and we could be paying to dispose of the whole lot."
+  ],
+  [
+    42.192,
+    44.774,
+    "M",
+    "You’re leading operations, Maya. What do you need?"
+  ],
+  [
+    45.394,
+    47.887,
+    "A",
+    "The pilot rig. Keep the big tank empty."
+  ],
+  [
+    48.847,
+    52.409,
+    "M",
+    "You’ve got it. Leo, you’re taking over from Tom. Work with Elena."
+  ],
+  [
+    53.049,
+    54.543,
+    "T",
+    "I’m still here till six."
+  ],
+  [
+    54.983,
+    58.055,
+    "E",
+    "Then make yourself useful. How much material have we got?"
+  ],
+  [
+    58.835,
+    61.352,
+    "T",
+    "Enough for four small trials. That’s it."
+  ],
+  [
+    62.572,
+    64.812,
+    "L",
+    "Can we train something on the plant history?"
+  ],
+  [
+    65.322,
+    68.33,
+    "E",
+    "On the distillation column we had years of readings."
+  ],
+  [
+    68.73,
+    70.799,
+    "T",
+    "And seventy-one batches on the dryer."
+  ],
+  [
+    71.249,
+    73.404,
+    "A",
+    "How many times have we made this coating?"
+  ],
+  [
+    74.114,
+    74.924,
+    "L",
+    "Zero."
+  ],
+  [
+    75.924,
+    78.527,
+    "E",
+    "So we design the experiments. Here’s one way."
+  ],
+  [
+    78.977,
+    81.985,
+    "E",
+    "Across the page, flow. Up the page, temperature."
+  ],
+  [
+    82.495,
+    86.228,
+    "E",
+    "Vary both across the range to see how they interact."
+  ],
+  [
+    86.709,
+    88.97,
+    "L",
+    "Do we need four runs in the middle?"
+  ],
+  [
+    89.42,
+    92.961,
+    "E",
+    "Usually, yes. That’s how we measure run-to-run variation."
+  ],
+  [
+    93.491,
+    96.798,
+    "E",
+    "Our sensors are precise. We just calibrated them."
+  ],
+  [
+    97.268,
+    100.662,
+    "A",
+    "At pilot scale, we’re at steady state. No disturbances."
+  ],
+  [
+    101.182,
+    103.657,
+    "E",
+    "Keep one to check curvature. That’s nine."
+  ],
+  [
+    104.767,
+    105.919,
+    "T",
+    "We’re five short."
+  ],
+  [
+    107.239,
+    109.273,
+    "A",
+    "What if we leave the fourth square blank?"
+  ],
+  [
+    110.103,
+    111.532,
+    "L",
+    "You want to do it in three?"
+  ],
+  [
+    111.972,
+    114.836,
+    "A",
+    "I want to choose the fourth after we see the first three."
+  ],
+  [
+    115.666,
+    119.184,
+    "A",
+    "It’s called active learning. Start with a wide triangle."
+  ],
+  [
+    119.604,
+    123.715,
+    "A",
+    "Fit a rough map. Ask where to try next. Measure it, then draw the map again."
+  ],
+  [
+    124.375,
+    129.004,
+    "E",
+    "Good for finding a lead. I’d still want a wider study to understand the process."
+  ],
+  [
+    129.574,
+    132.801,
+    "A",
+    "Agreed. This is development. Production stays on hold."
+  ],
+  [
+    133.581,
+    137.527,
+    "M",
+    "The panel wants a score of point nine or better. You have until six."
+  ],
+  [
+    139.447,
+    141.367,
+    "L",
+    "First sample. Point six three."
+  ],
+  [
+    142.287,
+    143.848,
+    "E",
+    "Second. Point eight zero."
+  ],
+  [
+    144.768,
+    146.432,
+    "L",
+    "Third. Point six three again."
+  ],
+  [
+    147.652,
+    151.279,
+    "T",
+    "We’ve used three quarters of our material. We’re going backwards."
+  ],
+  [
+    152.129,
+    153.361,
+    "A",
+    "Show me the map."
+  ],
+  [
+    154.151,
+    157.516,
+    "A",
+    "Each pin is a measurement. The surface between them is a guess."
+  ],
+  [
+    158.136,
+    159.416,
+    "L",
+    "And the pale areas?"
+  ],
+  [
+    159.836,
+    162.328,
+    "A",
+    "That’s where the Gaussian process is least certain."
+  ],
+  [
+    162.988,
+    165.868,
+    "E",
+    "We could explore. Go somewhere we know very little about."
+  ],
+  [
+    166.358,
+    170.746,
+    "A",
+    "Or exploit what we know. One trial left. Take the highest forecast."
+  ],
+  [
+    171.446,
+    174.198,
+    "L",
+    "Could noise flag a factor we don’t need in that design?"
+  ],
+  [
+    175.418,
+    177.184,
+    "T",
+    "We used to have a sensor for that."
+  ],
+  [
+    177.824,
+    179.04,
+    "E",
+    "Worst one in the plant."
+  ],
+  [
+    179.72,
+    183.859,
+    "T",
+    "On the distillation column, we fed in random numbers alongside the real readings."
+  ],
+  [
+    184.389,
+    189.209,
+    "A",
+    "Look at the neural network. Flow and temperature both affect the predicted yield."
+  ],
+  [
+    189.679,
+    193.662,
+    "A",
+    "Change just the noise. The prediction barely moves."
+  ],
+  [
+    194.272,
+    198.24,
+    "L",
+    "But with so few readings, couldn’t the fake one look useful by accident?"
+  ],
+  [
+    198.67,
+    203.193,
+    "E",
+    "Same sixteen runs. A thousand forest fits, each with a fresh random column."
+  ],
+  [
+    203.643,
+    206.8,
+    "E",
+    "That way, we don’t rely on a single chance correlation."
+  ],
+  [
+    207.38,
+    210.516,
+    "L",
+    "Sixty times, noise actually beat the second factor."
+  ],
+  [
+    211.066,
+    215.37,
+    "A",
+    "If our points miss where flow matters, its effect can look small."
+  ],
+  [
+    216.17,
+    218.474,
+    "L",
+    "How do you check that as the map fills in?"
+  ],
+  [
+    218.894,
+    223.651,
+    "A",
+    "The model learns a length scale for each input. Put them on comparable scales first."
+  ],
+  [
+    224.081,
+    227.729,
+    "E",
+    "A short length means the prediction can change fast in that direction."
+  ],
+  [
+    228.149,
+    233.035,
+    "A",
+    "Now give the Gaussian process a dummy. Its length scale shoots up."
+  ],
+  [
+    233.565,
+    237.853,
+    "L",
+    "So we can move a long way along that axis and barely change the prediction."
+  ],
+  [
+    238.313,
+    244.137,
+    "E",
+    "If a factor keeps tracking the dummy, we check whether it’s worth exploring any further."
+  ],
+  [
+    244.887,
+    247.063,
+    "T",
+    "Four trials. When do you stop?"
+  ],
+  [
+    247.583,
+    251.998,
+    "A",
+    "Target met or budget spent. Four runs can’t settle those length scales."
+  ],
+  [
+    253.138,
+    255.463,
+    "M",
+    "Ten minutes. Can I send them your forecast?"
+  ],
+  [
+    256.123,
+    257.617,
+    "L",
+    "Wait. I found that page."
+  ],
+  [
+    258.457,
+    262.041,
+    "L",
+    "The search picked up the old name for the coating. Cabinet four."
+  ],
+  [
+    262.591,
+    263.572,
+    "T",
+    "Coffee stain?"
+  ],
+  [
+    264.222,
+    267.358,
+    "L",
+    "Right through the word “measured.” I checked the signed copy."
+  ],
+  [
+    268.148,
+    271.604,
+    "L",
+    "They need a measured score by six. A forecast won’t count."
+  ],
+  [
+    272.504,
+    274.68,
+    "M",
+    "Then we use the last of it. Where?"
+  ],
+  [
+    275.58,
+    279.087,
+    "A",
+    "Of the three settings, the one near the centre scores highest."
+  ],
+  [
+    279.547,
+    282.359,
+    "A",
+    "Same flow as sample two. More heat."
+  ],
+  [
+    282.929,
+    287.11,
+    "E",
+    "I’ve checked the pilot limits with the operator. All three moves are inside."
+  ],
+  [
+    287.75,
+    290.694,
+    "L",
+    "Point seven one? That’s below our best."
+  ],
+  [
+    291.904,
+    294.315,
+    "A",
+    "It was never going to tell us how this ends."
+  ],
+  [
+    295.135,
+    296.955,
+    "A",
+    "Elena, run the fourth point."
+  ],
+  [
+    300.915,
+    302.515,
+    "M",
+    "Maya? They’re on the line."
+  ],
+  [
+    303.995,
+    305.483,
+    "A",
+    "Give the lab a minute."
+  ],
+  [
+    308.343,
+    309.58,
+    "L",
+    "Point nine three."
+  ],
+  [
+    310.6,
+    311.725,
+    "E",
+    "Read it back to me."
+  ],
+  [
+    312.345,
+    315.374,
+    "L",
+    "Sample four. Point nine three. Lab confirmed."
+  ],
+  [
+    316.404,
+    318.687,
+    "M",
+    "We keep the project. I’ll call the team."
+  ],
+  [
+    319.587,
+    320.739,
+    "T",
+    "And the big tank?"
+  ],
+  [
+    321.329,
+    325.357,
+    "A",
+    "Still empty. First we repeat it. Then we check what happens on either side."
+  ],
+  [
+    325.887,
+    328.319,
+    "E",
+    "I’ll put the new result on the map for tomorrow."
+  ],
+  [
+    329.719,
+    331.148,
+    "L",
+    "Tom? I’ll take that key."
+  ],
+  [
+    332.328,
+    333.971,
+    "T",
+    "Thought you could find anything."
+  ],
+  [
+    334.781,
+    336.466,
+    "L",
+    "I can. I’d still like to check."
+  ],
+  [
+    338.756,
+    341.256,
+    "A",
+    "Thirty eight years. How does retirement feel?"
+  ],
+  [
+    342.316,
+    345.943,
+    "T",
+    "Funny. I thought I’d spend tonight wondering what I forgot to tell you."
+  ],
+  [
+    346.743,
+    347.732,
+    "A",
+    "And now?"
+  ],
+  [
+    348.682,
+    350.474,
+    "T",
+    "Now I’m thinking about the ferry."
+  ],
+  [
+    351.354,
+    355.386,
+    "T",
+    "Every night I’ve sat downstairs, by the door, so I could be first off."
+  ],
+  [
+    356.486,
+    358.551,
+    "A",
+    "Where are you going to sit tonight, Tom?"
+  ],
+  [
+    359.781,
+    360.655,
+    "T",
+    "Up top."
+  ],
+  [
+    362.045,
+    363.432,
+    "T",
+    "I’d like to see the river."
+  ]
+]

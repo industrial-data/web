@@ -1,8 +1,10 @@
 # East Quay in Blender
 
-This branch holds the English Blender editions of Three Points, its Short and Ten High, plus Spanish dubs with Spanish subtitles for Three Points and its Short. The Fourth Point has a shot plan and tested inputs for its original graphics. Nothing in this folder changes the live players.
+This branch holds the English Blender editions of Three Points, its Short, Ten High and The Fourth Point, plus Spanish dubs with Spanish subtitles for Three Points and its Short. Nothing in this folder changes the live players.
 
 **Español de España** · [Película y Short doblados y subtitulados](three-points/es/README.md) · [Reparto, muestras y criterios para los próximos vídeos](reparto-es/README.md)
+
+[The Fourth Point widescreen](the-fourth-point/The%20Fourth%20Point%20-%20Blender.mp4) · [Blender project](the-fourth-point/The%20Fourth%20Point.blend) · [Compare editions](the-fourth-point/compare.html) · [English soundtrack](the-fourth-point/README.md#english-soundtrack) · [Engineering review](the-fourth-point/REFERENCES.md)
 
 [Ten High widescreen](ten-high/Ten%20High%20-%20Blender.mp4) · [Blender project](ten-high/Ten%20High.blend) · [Separate audio tracks and dialogue replacement](ten-high/README.md#english-soundtrack)
 
@@ -14,7 +16,7 @@ After checkout, open [compare.html](three-points/compare.html) locally to switch
 
 ## What to preserve
 
-The original English MP4 for each edit supplies the reference clock. Ten High uses its own English mix from five linked stems. Keep dialogue, titles, data, charts, citations, credits, cut times and caption windows on their original clocks. The Short has a separate performance and edit. All four timelines run at 24 fps.
+The original English MP4 for each edit supplies the reference clock. Ten High and The Fourth Point each use their own English mix from five linked stems. Keep dialogue, titles, data, charts, citations, credits, cut times and caption windows on their original clocks. The Short has a separate performance and edit. All four timelines run at 24 fps.
 
 | Edit | Duration | Shots | Frames | English captions | Source |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -25,7 +27,7 @@ The original English MP4 for each edit supplies the reference clock. Ten High us
 
 Film I uses the original revision `e009ad6`. The two sequel plans use the English films at `baeb05b`. [The handoff script](handoff.py) checks their MP4 hashes. Treat a changed hash as a reason to compare the replacement edit, timeline and captions before updating the plan.
 
-## Start the next film
+## Prepare the sequel editors
 
 From the repository root, run the following. The check and preparation use the Python standard library. The default check is read-only. Preparation copies editor inputs into this folder's ignored `work/reference/` directory.
 
@@ -44,7 +46,7 @@ python3 handoff.py --proof
 
 The proof command includes preparation. It runs each original English compositor at the middle of every shot. Inspect `work/reference/films/<slug>/work/review/f<frame>.jpg` for text placement, chart coverage and available space for faces. A plain frame is expected when no graphic or caption is active. The script uses `NODE` and `NODE_PATH` when supplied. For font locations see [fonts.cjs](../three-points/source/es/fonts.cjs). Local fonts can go in the staged `work/fonts/` for each film. The proofs test the editor only.
 
-Create a new production folder alongside `three-points/` named `ten-high/` or `the-fourth-point/`. Give it its own ignored `work/` for temporary scenes, simulations, JPEG sequences, masters and comparison exports. Keep source, prepared assets, review stills, packed project and finished screening MP4 together. Keep the existing web editions and Film I intact. The website publishes from the root of `main`. Keep this work on a separate branch until a site release is requested.
+The [Ten High](ten-high/README.md) and [The Fourth Point](the-fourth-point/README.md) production folders each have an ignored `work/` directory for temporary scenes, simulations, JPEG sequences, masters and comparison exports. Keep source, prepared assets, review stills, packed project and finished screening MP4 together. Keep the existing web editions and Film I intact. The website publishes from the root of `main`. Keep this work on a separate branch until a site release is requested.
 
 ### Read the shot lists
 

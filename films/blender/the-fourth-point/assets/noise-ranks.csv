@@ -1,0 +1,5 @@
+Factor,Coating example,Median importance (%),Noise ranked higher,Fits
+X1,Flow,16.094,517,1000
+X2,Temperature,64.158,60,1000
+X3 (non-informative),Irrelevant factor,1.595,1000,1000
+Random Normal,Random noise,16.734,,1000

@@ -1,0 +1,393 @@
+{
+  "L0": {
+    "ids": [
+      1,
+      3,
+      18,
+      22,
+      26,
+      33,
+      40,
+      42
+    ],
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model_id": "eleven_v4",
+    "prompt": "[curious] Which cabinet?\n[pause] [confident] The AI can search every file we scanned, Tom. I can find anything in there.\n[pause] Can we train something on the plant history?\n[pause] Zero.\n[pause] Why visit the same spot more than once?\n[pause] [surprised] You want to do it in three?\n[pause] [focused] First sample. Point six three.\n[pause] Third. Point six three again."
+  },
+  "L1": {
+    "ids": [
+      46,
+      50,
+      56,
+      59,
+      61,
+      65,
+      70,
+      71
+    ],
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model_id": "eleven_v4",
+    "prompt": "And the pale areas?\n[pause] [skeptical] Hang on. How do we know it hasn’t just learned noise?\n[pause] [curious] But with so few readings, couldn’t the fake one look useful by accident?\n[pause] Sixty times, noise actually beat the second factor.\n[pause] [curious] How do you check that as the map fills in?\n[pause] So we can move a long way along that axis and barely change the prediction.\n[pause] [excited] Wait. I found that page.\n[pause] The search picked up the old name for the coating. Cabinet four."
+  },
+  "L2": {
+    "ids": [
+      73,
+      74,
+      79,
+      84,
+      86,
+      91,
+      93
+    ],
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model_id": "eleven_v4",
+    "prompt": "Right through the word “measured.” I checked the signed copy.\n[pause] They need a measured score by six. A forecast won’t count.\n[pause] [worried] It only predicts point eight one. That’s still short.\n[pause] [surprised] Point nine three.\n[pause] [relieved] Sample four. Point nine three. Lab confirmed.\n[pause] [warmly] Tom? I’ll take that key.\n[pause] [smiling] I can. I’d still like to check."
+  },
+  "A0": {
+    "ids": [
+      6,
+      10,
+      11,
+      13,
+      21,
+      29,
+      32,
+      34
+    ],
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "model_id": "eleven_v4",
+    "prompt": "[surprised] Today?\n[pause] See that tank? Forty thousand litres.\n[pause] One bad guess and we could be paying to dispose of the whole lot.\n[pause] The pilot rig. Keep the big tank empty.\n[pause] [questioning] How many times have we made this coating?\n[pause] [thoughtfully] An interaction. And the middle tells us if the response bends.\n[pause] [curious] What if we leave the fourth square blank?\n[pause] I want to choose the fourth after we see the first three."
+  },
+  "A1": {
+    "ids": [
+      35,
+      36,
+      38,
+      44,
+      45,
+      47,
+      49,
+      54
+    ],
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "model_id": "eleven_v4",
+    "prompt": "[explaining] It’s called active learning. We start with three different set points.\n[pause] Fit a rough map. Ask where to try next. Measure it, then draw the map again.\n[pause] [firm] Agreed. This is development. Production stays on hold.\n[pause] [determined] Show me the map.\n[pause] Each pin is a measurement. The surface between them is a guess.\n[pause] That’s where the Gaussian process is least certain.\n[pause] Or exploit what we’ve learned. Try to beat sample two, close to where we took it.\n[pause] We gave it to a random forest. You can give a neural network that same extra input."
+  },
+  "A2": {
+    "ids": [
+      55,
+      60,
+      62,
+      64,
+      68,
+      76,
+      77,
+      80
+    ],
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "model_id": "eleven_v4",
+    "prompt": "If its prediction swings when you change a made-up signal, that’s a warning.\n[pause] And that’s with sixteen runs. With three, I wouldn’t rule either variable out.\n[pause] The model learns a length scale for each input. Put them on comparable scales first.\n[pause] Look at the dummy input in this longer simulation. Its length shoots up and stays there.\n[pause] They started with nine points. We’ve got three. We can rank a few moves, that’s all.\n[pause] Three moves near sample two. The model likes this one best.\n[pause] Same flow. Temperature up half a step on our scale.\n[pause] [quietly] It was never going to tell us how this ends."
+  },
+  "A3": {
+    "ids": [
+      81,
+      83,
+      89,
+      94,
+      96,
+      99
+    ],
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "model_id": "eleven_v4",
+    "prompt": "[firm] Elena, run the fourth point.\n[pause] [quietly] Give the lab a minute.\n[pause] Still empty. First we repeat it. Then we check what happens on either side.\n[pause] [warmly] Thirty eight years. How does retirement feel?\n[pause] [gently] And now?\n[pause] [gently] Where are you going to sit tonight, Tom?"
+  },
+  "T0": {
+    "ids": [
+      0,
+      2,
+      4,
+      15,
+      17,
+      20,
+      31,
+      43
+    ],
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "model_id": "eleven_v4",
+    "prompt": "[warmly] You’ll need this key.\n[pause] All of them.\n[pause] [dryly] Find me the page with the coffee stain.\n[pause] [dryly] I’m still here till six.\n[pause] [serious] Enough for four small trials. That’s it.\n[pause] And seventy-one batches on the dryer.\n[pause] [dryly] We’re twelve short.\n[pause] [disappointed] We’ve used three quarters of our material. We’re going backwards."
+  },
+  "T1": {
+    "ids": [
+      51,
+      53,
+      67,
+      72,
+      88,
+      92
+    ],
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "model_id": "eleven_v4",
+    "prompt": "[wryly] We used to have a sensor for that.\n[pause] [amused] We made it up. Random numbers, right alongside the real readings.\n[pause] [questioning] How long did they spend getting that picture?\n[pause] [curious] Coffee stain?\n[pause] [questioning] And the big tank?\n[pause] [teasing] Thought you could find anything."
+  },
+  "T2": {
+    "ids": [
+      95,
+      97,
+      98,
+      100,
+      101
+    ],
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "model_id": "eleven_v4",
+    "prompt": "[thoughtfully] Funny. I thought I’d spend tonight wondering what I forgot to tell you.\n[pause] [softly] Now I’m thinking about the ferry.\n[pause] [reflective] Every night I’ve sat downstairs, by the door, so I could be first off.\n[pause] [smiling] Up top.\n[pause] [quietly] I’d like to see the river."
+  },
+  "E0": {
+    "ids": [
+      8,
+      16,
+      19,
+      23,
+      24,
+      25,
+      27,
+      28
+    ],
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "model_id": "eleven_v4",
+    "prompt": "[concerned] That was a year’s work for the pilot team.\n[pause] [teasing] Then make yourself useful. How much material have we got?\n[pause] On the distillation column we had years of readings.\n[pause] [explaining] So we design the experiments. Here’s one way.\n[pause] Across the page, flow. Up the page, temperature.\n[pause] Pick the combinations in advance. Cover the edges and the middle.\n[pause] To check how much the result varies. And look at these corners.\n[pause] Does a little more heat help at low flow, but hurt at high flow?"
+  },
+  "E1": {
+    "ids": [
+      30,
+      37,
+      41,
+      48,
+      52,
+      57
+    ],
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "model_id": "eleven_v4",
+    "prompt": "Exactly. This plan takes sixteen runs.\n[pause] Good for finding a lead. I’d still want a wider study to understand the process.\n[pause] Second. Point eight zero.\n[pause] We could explore. Go somewhere we know very little about.\n[pause] [dryly] Worst one in the plant.\n[pause] It can. Look at this study. Same sixteen runs, a thousand forest fits."
+  },
+  "E2": {
+    "ids": [
+      58,
+      63,
+      66,
+      78,
+      85,
+      90
+    ],
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "model_id": "eleven_v4",
+    "prompt": "Fresh random numbers each time. Watch where they land.\n[pause] A short length means the prediction can change fast in that direction.\n[pause] Exactly. If a real setting behaves like that, we’d investigate before spending more trials on it.\n[pause] I’ve checked the pilot limits with the operator. All three moves are inside.\n[pause] [carefully] Read it back to me.\n[pause] I’ll put the new result on the map for tomorrow."
+  },
+  "M0": {
+    "ids": [
+      5,
+      7,
+      9,
+      12,
+      14,
+      39
+    ],
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model_id": "eleven_v4",
+    "prompt": "[serious] Maya, the review’s been brought forward. Six o’clock.\n[pause] Today. If we miss it, the new coating goes to another site.\n[pause] [quietly] I know. They’ve already asked me who we can transfer.\n[pause] [serious] You’re leading operations, Maya. What do you need?\n[pause] You’ve got it. Leo, you’re taking over from Tom. Work with Elena.\n[pause] [serious] The panel wants a score of point nine or better. You have until six."
+  },
+  "M1": {
+    "ids": [
+      69,
+      75,
+      82,
+      87
+    ],
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model_id": "eleven_v4",
+    "prompt": "[urgent] Ten minutes. Can I send them your forecast?\n[pause] [decisive] Then we use the last of it. Where?\n[pause] [anxious] Maya? They’re on the line.\n[pause] [relieved] We keep the project. I’ll call the team."
+  },
+  "fixMathE": {
+    "ids": [
+      25,
+      27,
+      28,
+      30,
+      63
+    ],
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "model_id": "eleven_v4",
+    "prompt": "[explaining] Vary both across the range to see how they interact.\n[pause] Normally, yes. That's how we measure run-to-run variation.\n[pause] [reassuring] We just calibrated the rig. We're at steady state.\n[pause] [matter-of-fact] A full quadratic still needs six runs.\n[pause] A short length scale means the prediction can change fast.",
+    "use": [
+      25
+    ]
+  },
+  "fixMathL": {
+    "ids": [
+      26,
+      61,
+      79
+    ],
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model_id": "eleven_v4",
+    "prompt": "[curious] Wouldn't we normally repeat a run?\n[pause] Why's the ridge so flat in their study?\n[pause] [concerned] Point seven one? That's below our best.",
+    "use": [
+      79
+    ]
+  },
+  "fixMathA": {
+    "ids": [
+      29,
+      35,
+      49,
+      62,
+      76,
+      77
+    ],
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "model_id": "eleven_v4",
+    "prompt": "[thoughtful] So we expect little scatter. We haven't measured it.\n[pause] [confident] It's called active learning. Start with a wide triangle.\n[pause] Or exploit what we know. One trial left. Take the highest forecast.\n[pause] [explaining] They took logs, then a reciprocal. That squeezes the scores together.\n[pause] [decisive] Of the three settings, the one near the centre scores highest.\n[pause] Same flow as sample two. More heat.",
+    "use": [
+      35,
+      49,
+      76,
+      77
+    ]
+  },
+  "fixNoiseL": {
+    "ids": [
+      50
+    ],
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model_id": "eleven_v4",
+    "prompt": "[curious] Could noise flag a factor we don't need in that design?",
+    "use": [
+      50
+    ]
+  },
+  "fixNoiseT": {
+    "ids": [
+      53,
+      67
+    ],
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "model_id": "eleven_v4",
+    "prompt": "[amused] On the distillation column, we fed in random numbers alongside the real readings.\n[pause] [curious] Four trials. When do you stop?",
+    "use": [
+      53,
+      67
+    ]
+  },
+  "fixNoiseA": {
+    "ids": [
+      54,
+      55,
+      60,
+      64,
+      68
+    ],
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "model_id": "eleven_v4",
+    "prompt": "[explaining] Look at the neural network. Flow and temperature both affect the predicted yield.\n[pause] Change just the noise. The prediction barely moves.\n[pause] [thoughtful] See how factor three overlaps the noise? That's the one I'd check.\n[pause] [explaining] Now give the Gaussian process a dummy. Its length scale shoots up.\n[pause] [decisive] Target met or budget spent. Four runs can't settle those length scales.",
+    "use": [
+      54,
+      55,
+      64,
+      68
+    ]
+  },
+  "fixNoiseE": {
+    "ids": [
+      57,
+      58,
+      66
+    ],
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "model_id": "eleven_v4",
+    "prompt": "[explaining] That's why they took a larger response surface design. Sixteen runs, a thousand forest fits.\n[pause] Redraw the noise each time. One lucky match can fool you.\n[pause] [thoughtful] If a factor keeps tracking the dummy, we check whether it's worth exploring any further.",
+    "use": [
+      66
+    ]
+  },
+  "fixCentreL": {
+    "ids": [
+      26
+    ],
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model_id": "eleven_v4",
+    "prompt": "[curious] Do we need four runs in the middle?",
+    "use": [
+      26
+    ]
+  },
+  "fixCentreE": {
+    "ids": [
+      27,
+      28,
+      30
+    ],
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "model_id": "eleven_v4",
+    "prompt": "[explaining] Usually, yes. That's how we measure run-to-run variation.\n[pause] [reassuring] Our sensors are precise. We just calibrated them.\n[pause] [matter-of-fact] Drop all four. That still leaves eight.",
+    "use": [
+      27,
+      28
+    ]
+  },
+  "fixSteadyA": {
+    "ids": [
+      29
+    ],
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "model_id": "eleven_v4",
+    "prompt": "[thoughtful] At pilot scale, we're at steady state. No disturbances.",
+    "use": [
+      29
+    ]
+  },
+  "fixCurvatureE": {
+    "ids": [
+      30
+    ],
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "model_id": "eleven_v4",
+    "prompt": "[explaining] Keep one to check curvature. That's nine.",
+    "use": [
+      30
+    ]
+  },
+  "fixCurvatureT": {
+    "ids": [
+      31
+    ],
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "model_id": "eleven_v4",
+    "prompt": "[dryly] We're five short.",
+    "use": [
+      31
+    ]
+  },
+  "fixRandomE": {
+    "ids": [
+      57,
+      58
+    ],
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "model_id": "eleven_v4",
+    "prompt": "[explaining] Same sixteen runs. A thousand forest fits, each with a fresh random column.\n[pause] That way, we don’t rely on a single chance correlation.",
+    "use": [
+      57,
+      58
+    ]
+  },
+  "fixEffectA": {
+    "ids": [
+      60
+    ],
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "model_id": "eleven_v4",
+    "prompt": "[explaining] If our points miss where flow matters, its effect can look small.",
+    "use": [
+      60
+    ]
+  }
+}

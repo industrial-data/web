@@ -1,0 +1,103 @@
+Line,Start (s),Target end (s),Character,Voice,Voice ID,Treatment,English dialogue
+1,1.800,2.995,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,You’ll need this key.
+2,3.515,4.603,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,Which cabinet?
+3,5.103,6.063,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,All of them.
+4,6.943,11.828,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,"The AI can search every file we scanned, Tom. I can find anything in there."
+5,12.488,14.664,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,Find me the page with the coffee stain.
+6,16.214,19.158,Ruth Shaw,Alice,Xb7hH8MSUJpSbSDYk0k2,Radio,"Maya, the review’s been brought forward. Six o’clock."
+7,19.638,20.598,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,Today?
+8,21.258,24.522,Ruth Shaw,Alice,Xb7hH8MSUJpSbSDYk0k2,Radio,"Today. If we miss it, the new coating goes to another site."
+9,25.152,27.136,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,That was a year’s work for the pilot team.
+10,27.926,30.550,Ruth Shaw,Alice,Xb7hH8MSUJpSbSDYk0k2,Radio,I know. They’ve already asked me who we can transfer.
+11,35.430,37.694,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,See that tank? Forty thousand litres.
+12,38.384,41.712,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,One bad guess and we could be paying to dispose of the whole lot.
+13,42.192,44.774,Ruth Shaw,Alice,Xb7hH8MSUJpSbSDYk0k2,Room,"You’re leading operations, Maya. What do you need?"
+14,45.394,47.887,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,The pilot rig. Keep the big tank empty.
+15,48.847,52.409,Ruth Shaw,Alice,Xb7hH8MSUJpSbSDYk0k2,Radio,"You’ve got it. Leo, you’re taking over from Tom. Work with Elena."
+16,53.049,54.543,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,I’m still here till six.
+17,54.983,58.055,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,Then make yourself useful. How much material have we got?
+18,58.835,61.352,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,Enough for four small trials. That’s it.
+19,62.572,64.812,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,Can we train something on the plant history?
+20,65.322,68.330,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,On the distillation column we had years of readings.
+21,68.730,70.799,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,And seventy-one batches on the dryer.
+22,71.249,73.404,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,How many times have we made this coating?
+23,74.114,74.924,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,Zero.
+24,75.924,78.527,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,So we design the experiments. Here’s one way.
+25,78.977,81.985,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,"Across the page, flow. Up the page, temperature."
+26,82.495,86.228,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,Vary both across the range to see how they interact.
+27,86.709,88.970,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,Do we need four runs in the middle?
+28,89.420,92.961,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,"Usually, yes. That’s how we measure run-to-run variation."
+29,93.491,96.798,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,Our sensors are precise. We just calibrated them.
+30,97.268,100.662,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,"At pilot scale, we’re at steady state. No disturbances."
+31,101.182,103.657,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,Keep one to check curvature. That’s nine.
+32,104.767,105.919,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,We’re five short.
+33,107.239,109.273,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,What if we leave the fourth square blank?
+34,110.103,111.532,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,You want to do it in three?
+35,111.972,114.836,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,I want to choose the fourth after we see the first three.
+36,115.666,119.184,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,It’s called active learning. Start with a wide triangle.
+37,119.604,123.715,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,"Fit a rough map. Ask where to try next. Measure it, then draw the map again."
+38,124.375,129.004,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,Good for finding a lead. I’d still want a wider study to understand the process.
+39,129.574,132.801,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,Agreed. This is development. Production stays on hold.
+40,133.581,137.527,Ruth Shaw,Alice,Xb7hH8MSUJpSbSDYk0k2,Radio,The panel wants a score of point nine or better. You have until six.
+41,139.447,141.367,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,First sample. Point six three.
+42,142.287,143.848,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,Second. Point eight zero.
+43,144.768,146.432,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,Third. Point six three again.
+44,147.652,151.279,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,We’ve used three quarters of our material. We’re going backwards.
+45,152.129,153.361,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,Show me the map.
+46,154.151,157.516,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,Each pin is a measurement. The surface between them is a guess.
+47,158.136,159.416,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,And the pale areas?
+48,159.836,162.328,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,That’s where the Gaussian process is least certain.
+49,162.988,165.868,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,We could explore. Go somewhere we know very little about.
+50,166.358,170.746,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,Or exploit what we know. One trial left. Take the highest forecast.
+51,171.446,174.198,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,Could noise flag a factor we don’t need in that design?
+52,175.418,177.184,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,We used to have a sensor for that.
+53,177.824,179.040,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,Worst one in the plant.
+54,179.720,183.859,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,"On the distillation column, we fed in random numbers alongside the real readings."
+55,184.389,189.209,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,Look at the neural network. Flow and temperature both affect the predicted yield.
+56,189.679,193.662,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,Change just the noise. The prediction barely moves.
+57,194.272,198.240,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,"But with so few readings, couldn’t the fake one look useful by accident?"
+58,198.670,203.193,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,"Same sixteen runs. A thousand forest fits, each with a fresh random column."
+59,203.643,206.800,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,"That way, we don’t rely on a single chance correlation."
+60,207.380,210.516,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,"Sixty times, noise actually beat the second factor."
+61,211.066,215.370,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,"If our points miss where flow matters, its effect can look small."
+62,216.170,218.474,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,How do you check that as the map fills in?
+63,218.894,223.651,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,The model learns a length scale for each input. Put them on comparable scales first.
+64,224.081,227.729,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,A short length means the prediction can change fast in that direction.
+65,228.149,233.035,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,Now give the Gaussian process a dummy. Its length scale shoots up.
+66,233.565,237.853,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,So we can move a long way along that axis and barely change the prediction.
+67,238.313,244.137,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,"If a factor keeps tracking the dummy, we check whether it’s worth exploring any further."
+68,244.887,247.063,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,Four trials. When do you stop?
+69,247.583,251.998,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,Target met or budget spent. Four runs can’t settle those length scales.
+70,253.138,255.463,Ruth Shaw,Alice,Xb7hH8MSUJpSbSDYk0k2,Radio,Ten minutes. Can I send them your forecast?
+71,256.123,257.617,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,Wait. I found that page.
+72,258.457,262.041,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,The search picked up the old name for the coating. Cabinet four.
+73,262.591,263.572,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,Coffee stain?
+74,264.222,267.358,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,Right through the word “measured.” I checked the signed copy.
+75,268.148,271.604,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,They need a measured score by six. A forecast won’t count.
+76,272.504,274.680,Ruth Shaw,Alice,Xb7hH8MSUJpSbSDYk0k2,Radio,Then we use the last of it. Where?
+77,275.580,279.087,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,"Of the three settings, the one near the centre scores highest."
+78,279.547,282.359,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,Same flow as sample two. More heat.
+79,282.929,287.110,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,I’ve checked the pilot limits with the operator. All three moves are inside.
+80,287.750,290.694,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,Point seven one? That’s below our best.
+81,291.904,294.315,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,It was never going to tell us how this ends.
+82,295.135,296.955,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,"Elena, run the fourth point."
+83,300.915,302.515,Ruth Shaw,Alice,Xb7hH8MSUJpSbSDYk0k2,Radio,Maya? They’re on the line.
+84,303.995,305.483,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,Give the lab a minute.
+85,308.343,309.580,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,Point nine three.
+86,310.600,311.725,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,Read it back to me.
+87,312.345,315.374,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,Sample four. Point nine three. Lab confirmed.
+88,316.404,318.687,Ruth Shaw,Alice,Xb7hH8MSUJpSbSDYk0k2,Radio,We keep the project. I’ll call the team.
+89,319.587,320.739,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,And the big tank?
+90,321.329,325.357,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,Still empty. First we repeat it. Then we check what happens on either side.
+91,325.887,328.319,Elena Marín,Sarah,EXAVITQu4vr4xnSDxMaL,Room,I’ll put the new result on the map for tomorrow.
+92,329.719,331.148,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,Tom? I’ll take that key.
+93,332.328,333.971,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,Thought you could find anything.
+94,334.781,336.466,Leo Grant,Liam,TX3LPaxmHKxFdv7VOQHJ,Room,I can. I’d still like to check.
+95,338.756,341.256,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,Thirty eight years. How does retirement feel?
+96,342.316,345.943,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,Funny. I thought I’d spend tonight wondering what I forgot to tell you.
+97,346.743,347.732,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,And now?
+98,348.682,350.474,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,Now I’m thinking about the ferry.
+99,351.354,355.386,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,"Every night I’ve sat downstairs, by the door, so I could be first off."
+100,356.486,358.551,Maya Ellis,Jessica,cgSgspJ2msm6clMCkdW9,Room,"Where are you going to sit tonight, Tom?"
+101,359.781,360.655,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,Up top.
+102,362.045,363.432,Tom Ellis,Roger,CwhRBWXzGAHq8TQ4Fs17,Room,I’d like to see the river.

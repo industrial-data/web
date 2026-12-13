@@ -1,0 +1,10 @@
+Flow (local code),Temperature (local code),Initial runs,Runs after removing repeats
+-1,-1,1,1
+1,-1,1,1
+-1,1,1,1
+1,1,1,1
+0,-1,1,1
+1,0,1,1
+0,1,1,1
+-1,0,1,1
+0,0,4,1
