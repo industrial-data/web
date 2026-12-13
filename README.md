@@ -1,5 +1,24 @@
 # Industrial Data
 
+[Industrial Data on YouTube](https://www.youtube.com/@Industrial_Data) is for process engineers interested in data analytics and machine learning. Three animated films follow the engineers at the fictional East Quay plant as they investigate a drop in yield, compare dryer batches and choose their next experiment.
+
+The website pairs three narrated two-minute summaries with interactive charts and the original research.
+
+| Topic | Watch and explore | Read the research |
+| --- | --- | --- |
+| Industrial machine learning | [Two-minute overview](https://industrialdata.org/publications/review.html#summary) | [Industrial data science – a review](https://doi.org/10.1039/D1RE00541C) |
+| Batch monitoring | [Two-minute case study](https://industrialdata.org/publications/batch.html#summary) | [Industrial Data Science for Batch Manufacturing Processes](https://arxiv.org/abs/2209.09660) |
+| Synthetic noise | [Two-minute demonstration](https://industrialdata.org/publications/noise.html#summary) | [All you need is noise](https://doi.org/10.1016/j.dche.2026.100290) |
+
+> [!IMPORTANT]
+> **Safety first, always.**
+>
+> This material is for illustration, education and entertainment only. Never use it as operating instructions. Follow your site’s approved procedures and consult qualified personnel before making any changes.
+>
+> The authors and their affiliated organizations are not responsible for how viewers apply the material.
+
+## Watch in your language
+
 **English is the original language** of the site, research guides and East Quay films. The seven localizations share the same page structure. Choose a language below to open the live site or go straight to a film.
 
 | Language | Site | Short · 1:57 | Film I · 4:40 | Film II · 6:12 | Film III · 6:32 |
