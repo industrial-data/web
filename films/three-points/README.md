@@ -148,7 +148,7 @@ French, Italian, Brazilian Portuguese, Japanese, Mandarin Chinese and Hindi use 
 
 ### Tres puntos menos
 
-The [Spanish film](watch/widescreen-es.mp4) has 94 captions. Elena answers «Ya lo veo» in the opening radio exchange. The [Spanish Short](watch/short-es.mp4) has its own script, 54 captions and localized graphics. The research titles stay in their original language. The site build converts the two Spanish SRT files to WebVTT for the original [film](captions/widescreen-es.vtt) and [Short](captions/short-es.vtt).
+The [Spanish film](watch/widescreen-es.mp4) has 95 captions. Elena answers «Ya lo veo» in the opening radio exchange. The [Spanish Short](watch/short-es.mp4) has its own script, 54 captions and localized graphics. The research titles stay in their original language. The site build converts the two Spanish SRT files to WebVTT for the original [film](captions/widescreen-es.vtt) and [Short](captions/short-es.vtt).
 
 Elena, Tom and Ruth speak Castilian Spanish. Elena’s voice is higher and more expressive, while Ruth speaks in a lower register at a steadier pace. The dry recordings for the [film](source/es/voices.flac) and [Short](source/es/short/voices.flac) contain 70 and 36 lines respectively, in mono at 24 kHz from picture start. Both cuts keep the music and effects of their English originals.
 
@@ -191,7 +191,7 @@ Tom uses [Davefx](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES
 
 ## Research and credits
 
-The plant, people and trial are fictional. The workbook uses a constructed yield. See [engineering notes](research/Research-notes.txt) for assumptions, data attribution and model limitations. To repeat the numerical checks, run
+The plant, people and trial are fictional. The workbook pairs 253 snapshots from the [Distillation tower dataset on OpenMV.net](https://openmv.net/info/distillation-tower) (contact Kevin Dunn) with a constructed yield. See [engineering notes](research/Research-notes.txt) for assumptions, data attribution and model limitations. To repeat the numerical checks, run
 
 ```sh
 python3 -m pip install -r research/requirements.txt

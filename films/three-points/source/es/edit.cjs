@@ -328,9 +328,10 @@ function finish(fx,x,L){
  display('Con la IA industrial, los ingenieros de procesos',115,273,68)
  display('pueden diagnosticar fallos más rápido,',115,366,68)
  display('proteger a las personas y reducir las pérdidas.',115,459,68)
- line(120,584,1803,584,'#b1dae060',1.4)
- mono('DRAMATIZACIÓN    /    LA PLANTA Y LA PRUEBA SON FICTICIAS',120,641,24,gold,'left',2)
- color('Basada en los trabajos de Mowbray et al. (2022) y Vallerio et al. (2026).',120,707,32,gray)
+ line(120,554,1803,554,'#b1dae060',1.4)
+ mono('DRAMATIZACIÓN    /    LA PLANTA Y LA PRUEBA SON FICTICIAS',120,606,24,gold,'left',2)
+ color('Basada en los trabajos de Mowbray et al. (2022) y Vallerio et al. (2026).',120,667,32,gray)
+ color('Datos de la columna de destilación  ·  Kevin Dunn  ·  OpenMV.net',120,725,32,gray)
  });break
  }
 }

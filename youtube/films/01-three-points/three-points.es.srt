@@ -255,121 +255,125 @@ Ahí. En la primera apenas cambió.
 En la otra, la presión cayó un 8 %.
 
 65
-00:03:00,060 --> 00:03:02,913
-Una lectura no basta. ¿Cuánto cambió la presión?
+00:03:00,060 --> 00:03:02,100
+El árbol nos da una foto fija.
 
 66
-00:03:04,870 --> 00:03:07,704
-Añadamos la magnitud del cambio, suba o baje.
+00:03:02,100 --> 00:03:04,265
+Pero la columna es un sistema dinámico.
 
 67
-00:03:07,704 --> 00:03:10,064
-Y ajustemos una red neuronal pequeña.
+00:03:04,870 --> 00:03:06,923
+Podemos usar una red neuronal.
 
 68
+00:03:06,923 --> 00:03:09,760
+Añadamos la magnitud del cambio de presión.
+
+69
 00:03:10,505 --> 00:03:13,895
 Compárala con la misma red usando solo temperatura y caudal.
 
-69
+70
 00:03:14,963 --> 00:03:18,210
 Dejé las últimas 76 muestras fuera del entrenamiento.
 
-70
+71
 00:03:18,210 --> 00:03:19,700
 Probemos con ellas.
 
-71
+72
 00:03:20,732 --> 00:03:22,483
 El error baja más de un tercio.
 
-72
+73
 00:03:23,438 --> 00:03:24,910
 Con la presión estable,
 
-73
+74
 00:03:24,910 --> 00:03:28,106
 el modelo predice un 70,7 % en esta zona.
 
-74
+75
 00:03:28,652 --> 00:03:30,890
 ¿Te jugarías la planta a esa cifra?
 
-75
+76
 00:03:31,542 --> 00:03:34,176
 La planta, no. Una prueba, sí.
 
-76
+77
 00:03:34,460 --> 00:03:36,570
 Revisaremos las oscilaciones de presión
 
-77
+78
 00:03:36,570 --> 00:03:40,110
 con los operadores, sin salirnos de los límites autorizados.
 
-78
+79
 00:03:40,499 --> 00:03:43,571
 Y vigilaremos la pureza, la alimentación y el vapor.
 
-79
+80
 00:03:43,571 --> 00:03:46,253
 Si gastamos más energía, de poco sirve.
 
-80
+81
 00:03:47,363 --> 00:03:48,890
 Autorizo la prueba.
 
-81
+82
 00:03:52,156 --> 00:03:54,652
 ¿Elena? Llaman del laboratorio.
 
-82
+83
 00:03:55,048 --> 00:03:56,206
 Adelante.
 
-83
+84
 00:03:57,256 --> 00:04:01,684
 Tres turnos seguidos. Rendimiento medio del 70,4 %.
 
-84
+85
 00:04:01,747 --> 00:04:05,413
 Pureza en regla. Menos alimentación y vapor por tonelada.
 
-85
+86
 00:04:05,898 --> 00:04:07,056
 ¿Y el cierre?
 
-86
+87
 00:04:08,826 --> 00:04:12,257
 Cancelado. Dile a tu hija que nos vemos el lunes.
 
-87
+88
 00:04:13,715 --> 00:04:15,290
 Ya hacíamos esto mucho antes
 
-88
+89
 00:04:15,290 --> 00:04:17,387
 de llamarlo inteligencia artificial.
 
-89
+90
 00:04:17,967 --> 00:04:19,900
 ¿Ajustar correlaciones a los datos?
 
-90
+91
 00:04:19,900 --> 00:04:22,235
 Lo vimos en el primer curso de diseño.
 
-91
+92
 00:04:22,334 --> 00:04:23,980
 Ahora buscamos esas relaciones
 
-92
+93
 00:04:23,980 --> 00:04:25,837
 en los datos de toda la planta.
 
-93
+94
 00:04:26,718 --> 00:04:29,350
 Y el ingeniero de procesos siempre debe preguntar
 
-94
+95
 00:04:29,350 --> 00:04:31,275
 y tomar decisiones seguras.

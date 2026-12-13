@@ -54,8 +54,8 @@ Ruth Shaw   /   Plant manager
 00:02:48,15   Tom Ellis          What was happening just before the lab took those samples?
 00:02:51,99   Elena Marín        Pull up the pressure history.
 00:02:54,44   Elena Marín        There. On the good run, it barely moved. On the other one, it dropped eight percent.
-00:03:00,11   Tom Ellis          So the reading alone misses the part that matters. How much did it change?
-00:03:04,92   Elena Marín        Let’s add the size of that change, up or down. Then fit a small neural network.
+00:03:00,11   Tom Ellis          Our tree only sees a snapshot. How do we model a dynamic system?
+00:03:04,92   Elena Marín        We can use a small neural network. Let’s add the size of that pressure change.
 00:03:10,56   Tom Ellis          Compare it with the same network using just temperature and flow.
 00:03:15,02   Elena Marín        I’ve kept the last seventy-six samples out of training. Let’s try those.
 00:03:20,79   Tom Ellis          The error dropped by more than a third.

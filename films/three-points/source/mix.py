@@ -77,10 +77,20 @@ for i,(at,end,k,s,name) in enumerate(lines):
   x=at-.061+(until-at+.061)*a/len(s)
   y=at-.061+(until-at+.061)*b/len(s)
   cues.append([x,y,k,phrase])
-# Keep the original sub-millisecond picture timings when dialogue and line starts match.
-# The WAV filenames and recorded durations can change for voice retakes.
+# Preserve edited sentence breaks and timings when the spoken lines still match.
 locked=json.load(open('cues.json'))
-if len(locked)==len(cues) and all(a[2:]==b[2:] and abs(a[0]-b[0])<.001 for a,b in zip(locked,cues)):
+def matches_script():
+ cursor=0
+ for at,_,speaker,text,_ in lines:
+  if cursor>=len(locked) or abs(locked[cursor][0]-(at-.061))>=.001:return False
+  words=[]
+  while cursor<len(locked) and locked[cursor][2]==speaker:
+   words.append(locked[cursor][3])
+   cursor+=1
+   if ' '.join(words)==text:break
+  else:return False
+ return cursor==len(locked)
+if matches_script():
  cues=locked
 st=[f'{i}\n{xt(x)} --> {xt(y)}\n{phrase}\n' for i,(x,y,k,phrase) in enumerate(cues,1)]
 json.dump(cues,open('cues.json','w'));open('out/Three-Points-3D.en.srt','w').write('\n'.join(st))

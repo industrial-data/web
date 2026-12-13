@@ -48,8 +48,8 @@ Toma,Entrada (s),Salida (s),ID,Personaje,Tratamiento,Texto
 47,168.150,171.014,T,Tom Ellis,Sala,¿Qué pasaba justo antes de que tomaran esas muestras?
 48,171.990,173.603,E,Elena Marín,Sala,Abre los datos históricos de presión.
 49,174.440,179.386,E,Elena Marín,Sala,"Ahí. En la primera apenas cambió. En la otra, la presión cayó un 8 %."
-50,180.118,184.102,T,Tom Ellis,Sala,Con una sola lectura no basta. ¿Cuánto ha cambiado la presión?
-51,184.928,189.824,E,Elena Marín,Sala,"Añadamos la magnitud del cambio, suba o baje. Y ajustemos una red neuronal pequeña."
+50,180.118,184.110,T,Tom Ellis,Sala,El árbol nos da una foto fija. Pero la columna es un sistema dinámico.
+51,184.928,189.822,E,Elena Marín,Sala,Podemos usar una red neuronal. Añadamos la magnitud del cambio de presión.
 52,190.563,193.863,T,Tom Ellis,Sala,Compárala con la misma red usando solo temperatura y caudal.
 53,195.021,199.239,E,Elena Marín,Sala,Dejé las últimas 76 muestras fuera del entrenamiento. Probemos con ellas.
 54,200.790,202.741,T,Tom Ellis,Sala,El error baja más de un tercio.

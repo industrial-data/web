@@ -177,7 +177,7 @@ def edit(i):
 def join():
     assert (
         hashlib.sha256(VIDEO.read_bytes()).hexdigest()
-        == "52b364a37267bb548a1d5e19978f1a7ccbb591d6e06c102fae3b25398b96eeb4"
+        == "a3e0f354c18695096426584685e2478300805dd00f9a864d0766a9ec149f058c"
     ), "English reference has changed"
     assemble(CLIPS, len(EDL) - 1, VIDEO, OUT)
 

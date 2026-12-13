@@ -54,8 +54,8 @@ Ruth Shaw  ·  Directora de planta
 00:02:48,15   Tom Ellis          ¿Qué pasaba justo antes de que tomaran esas muestras?
 00:02:51,99   Elena Marín        Abre el histórico de presión.
 00:02:54,44   Elena Marín        Ahí. En la primera apenas cambió. En la otra, la presión cayó un 8 %.
-00:03:00,11   Tom Ellis          Una lectura no basta. ¿Cuánto cambió la presión?
-00:03:04,92   Elena Marín        Añadamos la magnitud del cambio, suba o baje. Y ajustemos una red neuronal pequeña.
+00:03:00,11   Tom Ellis          El árbol nos da una foto fija. Pero la columna es un sistema dinámico.
+00:03:04,92   Elena Marín        Podemos usar una red neuronal. Añadamos la magnitud del cambio de presión.
 00:03:10,56   Tom Ellis          Compárala con la misma red usando solo temperatura y caudal.
 00:03:15,02   Elena Marín        Dejé las últimas 76 muestras fuera del entrenamiento. Probemos con ellas.
 00:03:20,79   Tom Ellis          El error baja más de un tercio.

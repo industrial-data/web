@@ -385,21 +385,27 @@
  ],
  [
   180.06,
-  182.91254166666667,
+  182.1,
   "T",
-  "Una lectura no basta. ¿Cuánto cambió la presión?"
+  "El árbol nos da una foto fija."
+ ],
+ [
+  182.1,
+  184.265,
+  "T",
+  "Pero la columna es un sistema dinámico."
  ],
  [
   184.87,
-  187.704,
+  186.923,
   "E",
-  "Añadamos la magnitud del cambio, suba o baje."
+  "Podemos usar una red neuronal."
  ],
  [
-  187.704,
-  190.06383333333332,
+  186.923,
+  189.76,
   "E",
-  "Y ajustemos una red neuronal pequeña."
+  "Añadamos la magnitud del cambio de presión."
  ],
  [
   190.505,

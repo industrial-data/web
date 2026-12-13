@@ -38,10 +38,12 @@ In Blender choose **Three Points • Short review** and use **Render Image** or 
 | 02:15–02:28 | The four partitions form next to the tree. Each color links a flow and temperature region to its mean yield. |
 | 02:28–02:43 | The middle band stays lit beside Tom. On “Wait,” 16 large errors turn red before the plot zooms into the December and March samples. |
 | 02:49–02:54 | Sight glass and moving liquid surface, followed by synchronized analog and digital readings |
+| 03:00–03:10 | Tom asks how to model a dynamic system when the tree sees only a snapshot. Elena proposes adding the size of the pressure change to a small neural network. |
 | 03:05–03:15 | The network appears beside three partial-dependence curves, then the flow and temperature contours for the two-input comparison. |
 | 03:23–03:28 | The three-input forecast marks the trial conditions on the stable-pressure surface. |
 | 03:58 | Friday's lab result on the monitors |
 | 04:15–04:31 | Elena and Tom on the gallery, then the full column and sunrise at 04:24 |
+| 04:31–04:40 | The closing card credits the two papers and Kevin Dunn for the [OpenMV.net distillation column data](https://openmv.net/info/distillation-tower). |
 
 [![The Three.js and Blender renders of Elena at the same time in the English film](assets/comparison.jpg)](compare.html)
 
@@ -61,7 +63,7 @@ The model file is included. To reproduce it, run `python -B fit_models.py` in an
 
 ## What stayed fixed
 
-The English [film and script](../../three-points/README.md) at repository revision `e009ad6` define the picture edit. The [English soundtrack](../../three-points/README.md#english-soundtrack-and-dubbing) uses ElevenLabs for the three voices, instrumental score, scene effects and bass hit after “Wait.” Both cuts retain the existing jaw animation, camera moves and caption windows. The original boards cover an earlier 2:59 cut, so they guide framing, wardrobe, materials and light. The 4:40 film determines the shot order and timing. All animated sets and people are 3D geometry. The reference panels appear only in the comparison player.
+The English [film and script](../../three-points/README.md) at repository revision `e009ad6` define the picture edit. The [English soundtrack](../../three-points/README.md#english-soundtrack-and-dubbing) uses ElevenLabs for the three voices, instrumental score, scene effects and bass hit after “Wait.” Both cuts retain the existing jaw animation and camera moves. The widescreen build uses the current dialogue, caption timings and closing card for shots 38, 39 and 58. The original boards cover an earlier 2:59 cut, so they guide framing, wardrobe, materials and light. The 4:40 film determines the shot order and timing. All animated sets and people are 3D geometry. The reference panels appear only in the comparison player.
 
 Elena and Tom have until Friday to recover three points of yield. The [engineering notes](../../three-points/research/Research-notes.txt) explain why the noise signal gives them a comparison for 23 measured signals across 253 samples, and why two similar samples send them back to the pressure history. The teaching case uses a constructed yield. The sparse pressure observations leave gaps. The model forecasts 70.7% and the scripted trial returns 70.4%. Instrument motion illustrates the story and does not reconstruct the missing plant history.
 

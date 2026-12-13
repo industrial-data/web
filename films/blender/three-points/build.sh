@@ -23,6 +23,9 @@ case "$action" in
     mkdir -p "$ORIGINAL/watch"
     git -C ../../.. archive "$baseline" films/three-points/source |
         tar -xf - -C "$ORIGINAL" --strip-components=2
+    # Keep the widescreen dialogue and closing credits in sync with the current film.
+    cp ../../three-points/source/{edit.cjs,cues.json,dialog.json,lock.json,story.txt} "$ORIGINAL/source/"
+    cp ../../three-points/source/es/{edit.cjs,fonts.cjs} "$ORIGINAL/source/es/"
     cp ../../three-points/watch/{widescreen,short}.mp4 "$ORIGINAL/watch/"
     if [[ ! -x "$python" ]]; then "${PYTHON:-python3}" -m venv work/env; fi
     "$python" -m pip install -r requirements.txt

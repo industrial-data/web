@@ -2,7 +2,7 @@
 
 [Película · 4 min 40 s](Tres%20puntos%20menos%20-%20Blender.mp4) · [Short · 1 min 57 s](Tres%20puntos%20menos%20-%20Short.mp4) · [Proyecto de Blender](Tres%20puntos%20menos.blend) · [Reparto de la serie](../../reparto-es/README.md)
 
-Los dos MP4 incluyen el diálogo en español de España y los subtítulos españoles integrados en la imagen. Los rótulos, los gráficos y los créditos conservan el inglés original. La animación de las bocas sigue la interpretación original.
+Los dos MP4 incluyen el diálogo en español de España y los subtítulos españoles integrados en la imagen. Los rótulos, los gráficos y los créditos del Short conservan el inglés original. La película cierra con los créditos en español, incluida la referencia a los [datos de la columna de destilación de OpenMV.net](https://openmv.net/info/distillation-tower) y a Kevin Dunn. La animación de las bocas sigue la interpretación original.
 
 ## Subtítulos
 

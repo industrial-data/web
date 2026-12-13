@@ -182,12 +182,6 @@
         },
         {
           "lines": [
-            "P51"
-          ],
-          "prompt": "[confident] Añadamos la magnitud del cambio, suba o baje. Y ajustemos una red neuronal pequeña."
-        },
-        {
-          "lines": [
             "P53"
           ],
           "prompt": "Dejé las últimas 76 muestras fuera del entrenamiento. Probemos con ellas."
@@ -456,12 +450,6 @@
         },
         {
           "lines": [
-            "P50"
-          ],
-          "prompt": "[thoughtfully] Con una sola lectura no basta. [short pause] ¿Cuánto ha cambiado la presión?"
-        },
-        {
-          "lines": [
             "P52"
           ],
           "prompt": "Compárala con la misma red usando solo temperatura y caudal."
@@ -678,6 +666,32 @@
             "S31"
           ],
           "prompt": "[concerned, slowly] ¿Y el cierre?"
+        }
+      ]
+    },
+    {
+      "character": "T",
+      "voice_id": "1L0ubPimgT4w6tFx3EmH",
+      "generation_id": "ic5QBsDmxUgl9De4lPNE",
+      "lines": [
+        {
+          "lines": [
+            "P50"
+          ],
+          "prompt": "[thoughtfully] El árbol nos da una foto fija. [realizing] Pero la columna es un sistema dinámico."
+        }
+      ]
+    },
+    {
+      "character": "E",
+      "voice_id": "f9DFWr0Y8aHd6VNMEdTt",
+      "generation_id": "GxoLru8AXnk8p8G0gcf5",
+      "lines": [
+        {
+          "lines": [
+            "P51"
+          ],
+          "prompt": "[confident] Podemos usar una red neuronal. [explaining] Añadamos la magnitud del cambio de presión."
         }
       ]
     }

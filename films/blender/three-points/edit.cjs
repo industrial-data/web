@@ -8,12 +8,15 @@ const original = process.env.ORIGINAL || path.resolve(__dirname, '../../three-po
 const portrait=process.argv.includes('--portrait')
 const outputSize=portrait?'1080x1920':'1920x1080'
 const src = path.join(original, 'source',portrait?'vertical':'')
-// The Spanish dub keeps the chart artwork and changes just the dialogue captions.
+// The Spanish dub keeps the chart artwork and uses the Spanish film's closing card.
 const captionFile = process.env.THREE_POINTS_ES_CUES
+const spanishCredits = captionFile && !portrait &&
+  require(path.join(src, 'timeline.json'))[Number(process.argv[2])][2] === 'end'
 const resolve = id => id === './cues.json' && captionFile
   ? require(captionFile)
+  : id === './fonts.cjs' && spanishCredits ? require(path.join(src, 'es', id))
   : id.startsWith('.') ? require(path.join(src, id)) : require(id)
-let source = fs.readFileSync(path.join(src, 'edit.cjs'), 'utf8')
+let source = fs.readFileSync(path.join(src, spanishCredits ? 'es/edit.cjs' : 'edit.cjs'), 'utf8')
 if (captionFile && portrait) source = source.replace('   /   PLANT MANAGER', '   /   DIRECTORA DE PLANTA')
 const end = source.indexOf('const srcX=')
 if(end < 0) throw Error('Review the updated English editor before using this adapter')

@@ -50,7 +50,8 @@ https://doi.org/10.1039/D1RE00541C
 Vallerio, M., del Rio Chanona, A. and Navarro-Brull, F. J. (2026). All you need is noise – from feature selection to explainable industrial AI. Digital Chemical Engineering 18, 100290.
 https://doi.org/10.1016/j.dche.2026.100290
 
-The study workbook and supporting materials are credited to Mattia Vallerio, Ehecatl Antonio del Rio Chanona and Francisco J. Navarro-Brull. The original plant records come from Kevin Dunn's OpenMV collection. The film uses a new script, new fitted models, metric conversions and redrawn diagrams.
+The study workbook and supporting materials are credited to Mattia Vallerio, Ehecatl Antonio del Rio Chanona and Francisco J. Navarro-Brull. The 253 industrial snapshots come from the Distillation tower dataset on OpenMV.net (contact: Kevin Dunn). The workbook authors constructed the yield. The film uses a new script, new fitted models, metric conversions and redrawn diagrams.
+https://openmv.net/info/distillation-tower
 Study materials and attribution information
 https://industrialdata.org/credits.html
 https://creativecommons.org/licenses/by/4.0/

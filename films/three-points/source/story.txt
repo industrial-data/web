@@ -47,8 +47,8 @@ T|We've been treating every sample as if the column was at steady state.|0.67
 T|What was happening just before the lab took those samples?|0.64
 E|Pull up the pressure history.|1.0
 E|There. On the good run, it barely moved. On the other one, it dropped eight percent.|0.92
-T|So the reading alone misses the part that matters. How much did it change?|0.33
-E|Let's add the size of that change, up or down. Then fit a small neural network.|0.75
+T|Our tree only sees a snapshot. How do we model a dynamic system?|0.33
+E|We can use a small neural network. Let's add the size of that pressure change.|0.75
 T|Compare it with the same network using just temperature and flow.|0.49
 E|I've kept the last seventy-six samples out of training. Let's try those.|1.63
 T|The error dropped by more than a third.|0.68

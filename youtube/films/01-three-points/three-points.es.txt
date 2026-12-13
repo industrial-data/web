@@ -17,6 +17,7 @@ https://industrialdata.org/es/publications/review.html#illustrated-guide
 
 Mowbray et al. (2022)  https://doi.org/10.1039/D1RE00541C
 Vallerio, del Rio Chanona & Navarro-Brull (2026)  https://doi.org/10.1016/j.dche.2026.100290
+Datos de la columna de destilación · Kevin Dunn · OpenMV.net  https://openmv.net/info/distillation-tower
 
 Ve la trilogía y explora los datos
 https://industrialdata.org/es/
