@@ -12,9 +12,13 @@ assert sorted(m.frame for m in s.timeline_markers) == [round(c[0] * 24) + 1 for 
 assert (s.frame_start, s.frame_end, s.render.fps) == (1, 6720, 24)
 assert s.camera and s.render.engine == "CYCLES"
 assert all(i.packed_file for i in bpy.data.images if i.source == "FILE")
-assert s.sequence_editor.strips[0].sound.packed_file
-assert s.sequence_editor.strips[0].frame_start == 1
-assert s.sequence_editor.strips[0].frame_duration == 6720
+strips = sorted(s.sequence_editor.strips, key=lambda strip: strip.channel)
+stem_names = ["dialogue-en.flac", "music.flac", "effects.flac", "scene-effects.flac", "wait.flac"]
+assert [strip.channel for strip in strips] == [1, 2, 3, 4, 5]
+for strip, name in zip(strips, stem_names):
+    assert Path(strip.sound.filepath).name == name and strip.sound.packed_file
+    assert strip.frame_start == 1 and strip.frame_duration == 6720
+    assert not strip.mute and strip.volume == 1
 assert not s.render.use_sequencer
 
 # A small pan across the +/-180 degree boundary must never spin the camera.
@@ -34,7 +38,7 @@ for frame in [1, 144, 517, 2726, 4156, 5619, 5735, 6346, 6720]:
     s.frame_set(frame)
     print("Scene sample", frame, tuple(round(v, 3) for v in s.camera.location), s.camera.data.lens)
 print(
-    "Verified", len(s.objects), "objects,", len(s.timeline_markers), "cuts and packed English mix"
+    "Verified", len(s.objects), "objects,", len(s.timeline_markers), "cuts and five packed stems"
 )
 
 # Read the actual characters enabled for rendering, independently of the

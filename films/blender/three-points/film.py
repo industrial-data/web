@@ -123,9 +123,7 @@ if part in ("gauge", "all"):
     gauge.build(take)
 if part == "all":
     assert len(scene.timeline_markers) == len(EDL) - 1
-    strip = scene.sequence_editor_create().strips.new_sound(
-        "English • 48 kHz", str(WORK / "English.m4a"), 1, 1
-    )
+    stage.add_soundtrack()
     scene.render.use_sequencer = False
     scene.sync_mode = "AUDIO_SYNC"
     scene.render.filepath = "//work/full/view-"

@@ -21,6 +21,36 @@ The [five original storyboards](art/), [image prompts](art/prompts.md#original-i
 
 The original English masters are 1920 × 1080 for the film and 1080 × 1920 for the Short. The Short includes the research references in its closing credits. For distribution, use the current stereo masters at `work/out/Three-Points-3D.mp4` and `work/vertical/out/Three-Points-Short-Credits.mp4`.
 
+## English soundtrack and dubbing
+
+The English film and Short use ElevenLabs v4 for dialogue. Eleven Music v2 supplied one instrumental score. The Short uses a separate edit of that score and reuses 14 spoken lines from the film. The seven existing dubs retain their previous audio.
+
+| Character | Voice | ElevenLabs voice ID |
+| --- | --- | --- |
+| Elena Marín | Sarah | `EXAVITQu4vr4xnSDxMaL` |
+| Tom Ellis | Roger | `CwhRBWXzGAHq8TQ4Fs17` |
+| Ruth Shaw | Alice | `Xb7hH8MSUJpSbSDYk0k2` |
+
+| Edit | 1 · English voices | 2 · Score | 3 · Plant and radio | 4 · Scene effects | 5 · Suspense |
+| --- | --- | --- | --- | --- | --- |
+| 4:40 film | [Dialogue](soundtrack/widescreen/dialogue-en.flac) | [Music](soundtrack/widescreen/music.flac) | [Ambience](soundtrack/widescreen/effects.flac) | [Scene effects](soundtrack/widescreen/scene-effects.flac) | [Wait](soundtrack/widescreen/wait.flac) |
+| 1:57 Short | [Dialogue](soundtrack/short/dialogue-en.flac) | [Music](soundtrack/short/music.flac) | [Ambience](soundtrack/short/effects.flac) | [Scene effects](soundtrack/short/scene-effects.flac) | [Wait](soundtrack/short/wait.flac) |
+
+All five FLAC tracks for each edit start at picture zero and run to the final frame in 48 kHz stereo. Dialogue includes the radio filtering and room reflections. Track 3 holds the original equipment sounds, radio clicks and plant ambience. Track 4 adds the door latch in the film, plus typing, liquid bubbling, pressure releases and waterfront sounds in both edits.
+
+Track 5 is a single falling bass hit just after Elena says “Wait.” A layer of sub-bass descends from 57 to 32 Hz and fades under her next line. The hit starts at 02:32.706 and lasts 3.8 seconds in the film. In the Short it starts at 00:51.202 and lasts 2.65 seconds. For a dub, time the end of the translated word to the hit. You can move or mute this track independently of the music and scene effects.
+
+Run `python3 soundtrack.py` from this folder with NumPy and FFmpeg to build both English mixes without calling ElevenLabs. The voice-free mixes of tracks 2–5 are `work/score-effects.wav` and `work/vertical/final-score-effects.wav`. Each adds to its matching dialogue track at unity gain. The [Blender project](../blender/three-points/Three%20Points.blend) also packs the five widescreen stems on separate channels.
+
+For a new dub, record only the translated dialogue. Match the localized caption times and supply a full-length, level-matched WAV or FLAC including silence over the credits. For example, to audition a French performance against the existing French picture, run
+
+```sh
+python3 soundtrack.py --cut widescreen --language fr --dialogue /path/to/film-fr.flac
+python3 soundtrack.py --cut short --language fr --dialogue /path/to/short-fr.flac
+```
+
+The [mixer](soundtrack.py) checks duration and peak levels, sums the new voices with the shared music and effects, and copies the localized video stream. Review the WAV and MP4 in `work/dubs/fr/`. Files in `watch/` stay untouched. Substitute the corresponding site language code for other editions. The English dialogue stems can be used to test the workflow with `--language en`.
+
 ## Get the original English files
 
 The media archive preserves the original English release, which predates the new titles and closing dialogue. Use the [English build](#rebuild-or-change-the-english-films) for updated masters. Git and Python 3.10+ can restore the archival files. Run the first two commands only for a new checkout.
@@ -63,12 +93,12 @@ python3 -m pip install -r requirements.txt
 bash build.sh check
 ```
 
-The build installs the locked npm dependencies in `work/` and restores the original takes automatically. The check creates both full mixes, captions, four GLBs, two camera clips and two finished frames in `work/review/18.jpg` and `work/vertical/still/60.jpg`.
+The picture build installs the locked npm dependencies in `work/`. The check creates both full mixes, captions, four GLBs, two camera clips and two finished frames in `work/review/18.jpg` and `work/vertical/still/60.jpg`.
 
 | Command | Result |
 | --- | --- |
 | `bash build.sh all` | Both master renders plus captions in `work/out/` and `work/vertical/out/` |
-| `bash build.sh wide` or `bash build.sh short` | One picture edit. Both mixes are built because the Short reuses the last line from the film. |
+| `bash build.sh wide` or `bash build.sh short` | One picture edit and both English mixes |
 | `bash build.sh audio` | `work/mix.wav`, `work/vertical/final-mix.wav`, stems, captions and recording text |
 | `bash build.sh scenes` | Static model exports under `work/scenes/` |
 | `bash build.sh edit` | Both edits using previously rendered camera clips. Run a full build first. |
@@ -88,15 +118,15 @@ Change files in [source](source) and keep generated work separate. Each invocati
 | Equipment, people, materials and screens | `set.cjs`, `female.json`, `male.json`, `vertical/display.cjs` |
 | Cameras, timing and lighting | `shots.py`, `shoot.py` and the corresponding files in `vertical/` |
 | Cuts, charts, typography and end credits | `timeline.json`, `edit.cjs`, `graph/`, `vertical/cuts.json`, `vertical/edit.cjs` |
-| Widescreen dialogue and music | `story.txt`, `voice.py`, `lock.json`, `dialog.json`, `cues.json`, `mix.py` |
-| Short dialogue, score, closing line and captions | `vertical/script.txt`, `talk.py`, `dialog.json`, `score.py`, `coda.py`, `cc.txt`, `cc.py` in the same folder |
+| Widescreen script and timings | `story.txt`, `lock.json`, `dialog.json`, `cues.json` |
+| Short dialogue and captions | `vertical/script.txt`, `vertical/dialog.json`, `vertical/cc.txt`, `vertical/cc.py` |
 | Scene export and final encoding | `glb.py`, `master.sh`, `vertical/finish.sh` |
 
-Numeric rows in the Short’s script reuse zero-based lines from the widescreen dialogue. Both English edits use [take 69](source/takes/69-f1ddb3790.wav) for the ending. [coda.py](source/vertical/coda.py) copies the mixed performance and room decay from 266.776 s in the film to 97.415 s in the Short. Its music continues over the paper credits. For a new ending, adjust that handoff, the last cue in `vertical/cc.txt` and its timing in `vertical/cc.py`. Update the [Short recording script](captions/Short-recording-script.txt) to match.
+Numeric rows in the Short’s script reuse zero-based lines from the widescreen dialogue. The last line starts at 266.776 s in the film and 97.419 s in the Short. Its music continues over the paper credits. When changing a performance, update the matching [dialogue stem](#english-soundtrack-and-dubbing), captions and recording script together.
 
-### Generate new voice lines
+### Rebuild the previous Kokoro soundtrack
 
-Normal renders use the archived takes and the revised closing take in `source/takes/`. Only new synthesized speech needs eSpeak NG and the two external [Kokoro ONNX v1.0 files](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0). Put them in a separate folder. To test changed dialogue, then render with the new performance, use
+`LEGACY_AUDIO=1 bash build.sh audio` restores the archived takes, uses the revised closing take in `source/takes/` and runs the previous procedural score. Run `bash build.sh audio` to return to the ElevenLabs mix. Only new Kokoro speech needs eSpeak NG and the two external [Kokoro ONNX v1.0 files](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0). Put them in a separate folder. To test changed dialogue, then render with the new performance, use
 
 ```sh
 python3 -m pip install -r voice-requirements.txt
@@ -168,4 +198,4 @@ python3 -m pip install -r research/requirements.txt
 python3 research/check_case.py research/distillation_tower_noise_paper.xlsx
 ```
 
-The film draws on [Mowbray et al. (2022)](https://doi.org/10.1039/D1RE00541C) and [Vallerio, del Rio Chanona and Navarro-Brull (2026)](https://doi.org/10.1016/j.dche.2026.100290). Character meshes derive from the [MakeHuman](https://github.com/makehumancommunity/makehuman) CC0 base and targets. The scenes use [Three.js](https://threejs.org/). The score, ambience and effects are generated by the included scripts. See the [site credits](../../credits.html) for research material attribution.
+The film draws on [Mowbray et al. (2022)](https://doi.org/10.1039/D1RE00541C) and [Vallerio, del Rio Chanona and Navarro-Brull (2026)](https://doi.org/10.1016/j.dche.2026.100290). Character meshes derive from the [MakeHuman](https://github.com/makehumancommunity/makehuman) CC0 base and targets. The scenes use [Three.js](https://threejs.org/). The English soundtrack combines ElevenLabs voices, music and Sound Effects v2 with plant ambience and effects from the production scripts. See the [site credits](../../credits.html) for research material attribution.

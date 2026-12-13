@@ -37,7 +37,7 @@ The [English Short](../../three-points/watch/short.mp4) has its own dialogue and
 
 ## What stayed fixed
 
-The English [film and script](../../three-points/README.md) at repository revision `e009ad6` define the edit. The original boards cover an earlier 2:59 cut, so they guide framing, wardrobe, materials and light. The 4:40 film determines the shot order and timing. All animated sets and people are 3D geometry. The reference panels appear only in the comparison player.
+The English [film and script](../../three-points/README.md) at repository revision `e009ad6` define the picture edit. The [English soundtrack](../../three-points/README.md#english-soundtrack-and-dubbing) uses ElevenLabs for the three voices, instrumental score, scene effects and bass hit after “Wait.” Both cuts retain the existing jaw animation, camera moves and caption windows. The original boards cover an earlier 2:59 cut, so they guide framing, wardrobe, materials and light. The 4:40 film determines the shot order and timing. All animated sets and people are 3D geometry. The reference panels appear only in the comparison player.
 
 Elena and Tom have until Friday to recover three points of yield. The [engineering notes](../../three-points/research/Research-notes.txt) explain why the noise signal gives them a comparison for 23 measured signals across 253 samples, and why two similar samples send them back to the pressure history. The teaching case uses a constructed yield. The sparse pressure observations leave gaps. The model forecasts 70.7% and the scripted trial returns 70.4%. Instrument motion illustrates the story and does not reconstruct the missing plant history.
 
@@ -48,7 +48,7 @@ Each MP4 carries the corresponding English AAC stream, source metadata and any o
 - `cast.py` adapts the project's existing MakeHuman faces with subdivision, UV skin detail, eyes, brows, strand hair and stubble. The engineers are stylized upper-body models staged for these camera angles. Gaze, blinks, breathing and head turns are animated. Speech uses the recorded energy within each speaker's lines to animate the jaw. It approximates articulation without phoneme tracking.
 - `plant.py` and `process.py` build the yard, switchback access structure, overhead line, condenser, reflux receiver and pump, feed and reboiler loop. `room.py` stages the console, cards and lab. `deck.py` adds the final conversation against the sunrise. A procedural volume moves through the yard.
 - `gauge.py` builds the shell, observation port and needle with an animated digital field. `fluid.py` integrates 340 bubbles and drives a wet, rippling surface with their release impulses. See [visual references, assumptions and limits](REFERENCES.md) for the distinction between the motion model and the teaching data.
-- `Three Points.blend` has the animated camera, 59 timeline markers, 1,461 objects, packed textures and a packed English audio strip. The viewport starts on Elena. Use **Render Image** to inspect the lit Cycles picture. The project renders the 1920 × 810 camera area with the sequencer bypassed. The final grade, graphics, captions and letterboxing are applied separately by `finish.py` and `edit.cjs`.
+- `Three Points.blend` has the animated camera, 59 timeline markers, 1,461 objects and packed textures. The Video Sequencer has five packed 48 kHz stereo strips starting at frame 1. Replace only the dialogue on channel 1 for a dub. Channel 2 carries the score, 3 the original plant and radio sounds, 4 the scene effects and 5 the descending bass hit after “Wait.” Mute channel 5 to audition the scene without that hit. The viewport starts on Elena. Use **Render Image** to inspect the lit Cycles picture. The project renders the 1920 × 810 camera area with the sequencer bypassed. The final grade, graphics, captions and letterboxing are applied separately by `finish.py` and `edit.cjs`.
 
 ## Camera motion and finishing
 
@@ -69,7 +69,7 @@ The Short keeps its own voice timing. Elena’s two new lines and Tom’s longer
 
 ## Rebuild locally
 
-The film plays without setup. To rebuild, run these commands from this folder. The reference machine uses Blender 5.3.1 with Metal, Python 3.12 and Node.js with native canvas support. Use `BLENDER`, `PYTHON` and `NODE` to select other executables. Setup needs Git access to the pinned revision and npm if the sibling production dependencies are absent. It puts the pinned source, original video, isolated Python environment and caches under ignored `work/`.
+The film plays without setup. To rebuild, run these commands from this folder. The reference machine uses Blender 5.3.1 with Metal, Python 3.12 and Node.js with native canvas support. Use `BLENDER`, `PYTHON` and `NODE` to select other executables. Setup needs Git access to the pinned revision and npm if the sibling production dependencies are absent. It stages the pinned picture source, the current English MP4s from `../../three-points/watch/`, the isolated Python environment and caches under ignored `work/`. The scene builder reads the [five source stems](../../three-points/soundtrack/widescreen/) directly.
 
 ```sh
 bash build.sh setup

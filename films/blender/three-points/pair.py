@@ -27,7 +27,12 @@ job = target.with_suffix(".partial.mp4")
 
 
 def export():
-    assert audio(alt, seconds) == audio(original, seconds)
+    current = audio(alt, seconds)
+    previous = audio(original, seconds)
+    # The earlier camera pass predates the new voices. Its timing and chapters still match.
+    assert current[1:] == previous[1:]
+    if not revision:
+        assert current[0] == previous[0]
     # Both cuts keep the whole picture. For portrait, add a margin above
     # the active area. Widescreen already has a blank top matte.
     w, h = (648, 1152) if portrait else (960, 540)
@@ -69,9 +74,9 @@ def export():
             "-map",
             "[out]",
             "-map",
-            "0:a:0",
+            "1:a:0",
             "-map_chapters",
-            "0",
+            "1",
             "-c:a",
             "copy",
             "-c:v",
@@ -98,7 +103,7 @@ def export():
             and v.frames == seconds * 24
         )
         assert (v.cctx.width, v.cctx.height) == (w * 2, h + margin)
-    assert audio(job, seconds) == audio(original, seconds)
+    assert audio(job, seconds) == current
     job.replace(target)
     print(
         "Side by side",

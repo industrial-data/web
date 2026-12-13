@@ -19,6 +19,19 @@ U, pick = rng.uniform, rng.choice
 zero = (0, 0, 0)
 
 
+def add_soundtrack():
+    stems = ROOT.parents[1] / "three-points" / "soundtrack" / "widescreen"
+    strips = scene.sequence_editor_create().strips
+    for channel, (name, filename) in enumerate([
+        ("English dialogue", "dialogue-en.flac"),
+        ("Music", "music.flac"),
+        ("Plant ambience and effects", "effects.flac"),
+        ("Scene effects", "scene-effects.flac"),
+        ("Wait • suspense", "wait.flac"),
+    ], 1):
+        strips.new_sound(name, str(stems / filename), channel, 1)
+
+
 def frames(i):
     return round(EDL[i][0] * 24) + 1, round(EDL[i + 1][0] * 24)
 

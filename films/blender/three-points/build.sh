@@ -20,9 +20,10 @@ action="${1:-help}"
 if [[ $# -gt 0 ]]; then shift; fi
 case "$action" in
   setup)
-    mkdir -p "$ORIGINAL"
-    git -C ../../.. archive "$baseline" films/three-points/source films/three-points/watch/widescreen.mp4 films/three-points/watch/short.mp4 |
+    mkdir -p "$ORIGINAL/watch"
+    git -C ../../.. archive "$baseline" films/three-points/source |
         tar -xf - -C "$ORIGINAL" --strip-components=2
+    cp ../../three-points/watch/{widescreen,short}.mp4 "$ORIGINAL/watch/"
     if [[ ! -x "$python" ]]; then "${PYTHON:-python3}" -m venv work/env; fi
     "$python" -m pip install -r requirements.txt
     if [[ ! -d work/node_modules/@napi-rs ]]; then
@@ -33,8 +34,6 @@ case "$action" in
         npm ci --prefix work
       fi
     fi
-    ffmpeg=$("$python" -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
-    "$ffmpeg" -v error -y -i "$ORIGINAL/watch/widescreen.mp4" -map 0:a:0 -c:a copy -map_chapters -1 work/English.m4a
     ;;
   mcp-setup)
     if [[ ! -e work/mcp ]]; then

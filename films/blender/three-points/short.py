@@ -102,7 +102,7 @@ def cut(i):
 def join():
     assert (
         hashlib.sha256(reference.read_bytes()).hexdigest()
-        == "d2a568b95c29993d0bb933537c7eaeb26ed5075fa4cd46f7d139999953921b89"
+        == "a81602844982ef31af413d957608b8a201e37901f8521a1a3c812b89cfe8006d"
     )
     assemble(clips, len(vertical) - 1, reference, film)
 
