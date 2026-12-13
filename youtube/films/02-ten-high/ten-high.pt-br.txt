@@ -1,0 +1,23 @@
+Dez seguidos | O torque do agitador é causa ou sintoma?
+
+É o primeiro dia de Maya em East Quay. Ela mal passou pelo portão e já há dez lotes com excesso de solvente na saída do secador. Um caminhão está esperando. Maya teme que o pai esteja prestes a tomar uma decisão da qual pode se arrepender.
+
+East Quay é uma fábrica fictícia. A análise se baseia em pesquisas publicadas e simulações.
+
+00:00 Dez lotes seguidos
+01:02 Dentro do secador
+01:32 O que o minuto 70 esconde
+02:03 150 variáveis e 71 lotes
+02:58 O que o torque do agitador revela
+03:42 Maya questiona a causa
+04:47 A troca de turno
+
+Pesquisas e dados
+https://industrialdata.org/pt-br/films/ten-high/
+https://industrialdata.org/pt-br/publications/batch.html#illustrated-guide
+
+Arzac-Garmendia et al. (2022)  https://arxiv.org/abs/2209.09660
+García-Muñoz et al. (2003)  https://doi.org/10.1021/ie0300023
+
+Assista à trilogia e explore os dados
+https://industrialdata.org/pt-br/

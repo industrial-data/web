@@ -1,0 +1,23 @@
+连续十批超标 | 搅拌器扭矩是原因还是表现？
+
+到东码头上班的第一天，玛雅刚进厂门就遇到了难题。十批物料经过干燥后，溶剂残留量都超标了。卡车还在等着，父亲眼看就要做出一个决定，玛雅担心他日后会后悔。
+
+东码头是一座虚构的工厂。分析基于已发表的研究和仿真结果。
+
+00:00 连续十批
+01:02 走进干燥机
+01:32 第70分钟隐藏的问题
+02:03 71个批次，150个特征
+02:58 搅拌器扭矩能告诉我们什么
+03:42 玛雅质疑原因
+04:47 交接班
+
+研究和数据
+https://industrialdata.org/zh/films/ten-high/
+https://industrialdata.org/zh/publications/batch.html#illustrated-guide
+
+Arzac-Garmendia et al. (2022)  https://arxiv.org/abs/2209.09660
+García-Muñoz et al. (2003)  https://doi.org/10.1021/ie0300023
+
+观看三部曲，探索数据
+https://industrialdata.org/zh/

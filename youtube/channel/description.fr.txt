@@ -1,0 +1,10 @@
+Industrial Data s’adresse aux ingénieurs procédés passionnés d’analyse de données et d’apprentissage automatique.
+
+Trois films d’animation suivent l’équipe de l’usine fictive d’East Quay. Elle enquête sur une baisse de rendement dans Trois points, compare des lots de séchage dans Dix lots de suite et choisit le prochain essai dans Le quatrième point.
+
+Trois vidéos commentées de deux minutes présentent le machine learning industriel, le suivi des lots et le bruit synthétique. Explorez les graphiques interactifs et lisez les études sur https://industrialdata.org/fr/#publications
+
+La sécurité avant tout, toujours.
+Ces exemples visent uniquement à illustrer, instruire et divertir. Ne les utilisez jamais comme consignes d’exploitation. Suivez les procédures approuvées sur site et consultez le personnel qualifié avant tout changement.
+
+Les auteurs et leurs organismes de rattachement déclinent toute responsabilité quant à l’usage de ce contenu par le public.

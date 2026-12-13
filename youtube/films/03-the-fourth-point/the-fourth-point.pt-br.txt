@@ -1,0 +1,25 @@
+O quarto ponto | Qual seria seu próximo experimento?
+
+Às seis, Tom se aposenta e East Quay corre o risco de perder um ano de trabalho. Maya só tem material para quatro pequenos testes de um novo revestimento. Ela desenha quatro quadrados no plano e deixa o último em branco.
+
+East Quay é uma fábrica fictícia. A análise se baseia em pesquisas publicadas e simulações.
+
+00:00 O último turno de Tom
+01:02 Um revestimento sem histórico
+01:47 Deixar o quarto teste em aberto
+02:18 Três pontos e um mapa incerto
+02:51 Será que o modelo aprendeu o ruído?
+04:13 O documento assinado
+04:35 Só resta um teste
+05:30 A volta de balsa
+
+Pesquisas e dados
+https://industrialdata.org/pt-br/films/the-fourth-point/
+https://industrialdata.org/pt-br/publications/noise.html#illustrated-guide
+
+Vallerio, del Rio Chanona & Navarro-Brull (2026)  https://doi.org/10.1016/j.dche.2026.100290
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+https://industrialdata.org/pt-br/credits.html
+
+Assista à trilogia e explore os dados
+https://industrialdata.org/pt-br/

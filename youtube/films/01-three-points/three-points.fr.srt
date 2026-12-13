@@ -1,0 +1,287 @@
+1
+00:00:01,460 --> 00:00:04,082
+Elena · Tom ? C’est Elena. Je suis à la colonne.
+
+2
+00:00:04,892 --> 00:00:06,193
+Tom · Le labo a appelé ?
+
+3
+00:00:06,463 --> 00:00:07,762
+Elena · Deux analyses.
+
+4
+00:00:08,122 --> 00:00:08,976
+Tom · Alors ?
+
+5
+00:00:09,570 --> 00:00:11,535
+Elena · 67,14.
+
+6
+00:00:11,951 --> 00:00:13,528
+Tom · Trois points de moins.
+
+7
+00:00:14,438 --> 00:00:15,339
+Elena · Je sais.
+
+8
+00:00:20,048 --> 00:00:22,435
+Ruth · Elena, Tom, fermez la porte.
+
+9
+00:00:23,146 --> 00:00:26,951
+Ruth · Après une semaine de fortes variations, le rendement s’est stabilisé.
+
+10
+00:00:27,284 --> 00:00:28,971
+Elena · Bien trop bas.
+
+11
+00:00:29,431 --> 00:00:34,826
+Ruth · Il faut 70 % pour couvrir les frais. En dessous, l’usine ferme.
+
+12
+00:00:35,456 --> 00:00:36,946
+Tom · Décision quand ?
+
+13
+00:00:37,277 --> 00:00:39,536
+Ruth · Vendredi. Je peux obtenir un essai.
+
+14
+00:00:40,546 --> 00:00:43,381
+Tom · Ma fille commence ici lundi comme apprentie.
+
+15
+00:00:44,371 --> 00:00:45,990
+Elena · Alors, au travail.
+
+16
+00:00:47,801 --> 00:00:51,767
+Tom · Composition de la charge, vapeur, reflux… Par où commencer ?
+
+17
+00:00:52,097 --> 00:00:57,450
+Elena · Dans les archives de l’usine. Relions chaque analyse aux conditions de la colonne ce jour-là.
+
+18
+00:00:58,189 --> 00:01:01,984
+Tom · 253 échantillons. 23 signaux.
+
+19
+00:01:02,495 --> 00:01:05,117
+Elena · Commençons par une régression linéaire.
+
+20
+00:01:06,687 --> 00:01:11,485
+Tom · La droite est presque plate. Le rendement varie de plusieurs points.
+
+21
+00:01:11,895 --> 00:01:16,074
+Elena · Regarde le débit. Jusqu’ici, l’augmenter aide. Au-delà, c’est l’inverse.
+
+22
+00:01:16,604 --> 00:01:19,759
+Tom · Avec une seule pente, les deux effets s’annulent.
+
+23
+00:01:20,169 --> 00:01:25,458
+Elena · Voilà. C’est non linéaire. Et si on cherchait ces combinaisons avec l’IA ?
+
+24
+00:01:26,068 --> 00:01:27,474
+Tom · Quel type d’IA ?
+
+25
+00:01:27,981 --> 00:01:32,288
+Elena · L’apprentissage automatique. Une méthode appelée forêt aléatoire.
+
+26
+00:01:32,649 --> 00:01:38,002
+Elena · Elle construit des centaines de petits arbres de décision, chacun sur un échantillon différent.
+
+27
+00:01:38,361 --> 00:01:43,842
+Tom · On peut détecter des droites, des courbes, même des effets qui dépendent d’un autre capteur ?
+
+28
+00:01:44,052 --> 00:01:45,885
+Elena · Oui. Et très vite.
+
+29
+00:01:47,095 --> 00:01:50,506
+Tom · Chaque signal a une note. Où placer la limite ?
+
+30
+00:01:51,066 --> 00:01:52,528
+Elena · Ajoute un capteur.
+
+31
+00:01:52,818 --> 00:01:54,715
+Tom · Elena, il est deux heures du matin.
+
+32
+00:01:55,095 --> 00:01:56,177
+Elena · Invente-le.
+
+33
+00:01:56,887 --> 00:02:01,514
+Elena · Une colonne de nombres aléatoires. Elle ne nous dit rien sur l’usine.
+
+34
+00:02:01,724 --> 00:02:04,837
+Tom · Relance la forêt. Qui dépasse le bruit ?
+
+35
+00:02:05,927 --> 00:02:08,890
+Elena · Température et débit. Loin devant.
+
+36
+00:02:09,150 --> 00:02:12,967
+Tom · Bien. Comment expliquer 400 arbres à l’équipe ?
+
+37
+00:02:13,327 --> 00:02:14,446
+Elena · Montre-en un.
+
+38
+00:02:15,056 --> 00:02:19,876
+Elena · Un arbre simple nous oriente. D’abord, séparons les données selon la température.
+
+39
+00:02:20,114 --> 00:02:24,315
+Tom · Sous 66,5 degrés, le débit moyen l’emporte.
+
+40
+00:02:24,854 --> 00:02:27,935
+Elena · 70,65 % en moyenne.
+
+41
+00:02:28,056 --> 00:02:30,782
+Tom · C’est la bonne zone. J’appelle l’équipe.
+
+42
+00:02:31,642 --> 00:02:32,914
+Elena · Tom, attends.
+
+43
+00:02:34,224 --> 00:02:36,697
+Elena · Ces deux échantillons suivent la même branche.
+
+44
+00:02:37,056 --> 00:02:40,297
+Tom · Un demi-degré d’écart. Débits quasi identiques.
+
+45
+00:02:40,507 --> 00:02:42,126
+Elena · Et trois points d’écart.
+
+46
+00:02:43,216 --> 00:02:47,630
+Tom · On a supposé la colonne en régime permanent pour chaque prélèvement.
+
+47
+00:02:48,110 --> 00:02:51,500
+Tom · Que se passait-il juste avant le prélèvement ?
+
+48
+00:02:51,950 --> 00:02:53,590
+Elena · Affiche la pression passée.
+
+49
+00:02:54,400 --> 00:02:59,347
+Elena · Là. Sur le bon essai, elle bouge à peine. Sur l’autre, elle chute de 8 %.
+
+50
+00:03:00,078 --> 00:03:04,748
+Tom · La mesure seule ne suffit pas. C’est l’amplitude du changement qui compte.
+
+51
+00:03:04,888 --> 00:03:09,963
+Elena · Ajoutons l’amplitude, dans les deux sens. Ajustons un petit réseau de neurones.
+
+52
+00:03:10,523 --> 00:03:14,681
+Tom · Compare avec le même réseau limité à la température et au débit.
+
+53
+00:03:14,981 --> 00:03:19,310
+Elena · J’ai réservé les 76 derniers échantillons pour le test.
+
+54
+00:03:20,750 --> 00:03:22,967
+Tom · L’erreur baisse de plus d’un tiers.
+
+55
+00:03:23,456 --> 00:03:28,634
+Elena · À pression stable, le modèle prévoit ici un rendement de 70,7 %.
+
+56
+00:03:28,670 --> 00:03:30,929
+Ruth · Tu jouerais l’usine là-dessus ?
+
+57
+00:03:31,560 --> 00:03:33,798
+Elena · Non. Juste un essai.
+
+58
+00:03:34,478 --> 00:03:40,346
+Tom · Vérifions d’abord les variations de pression avec les opérateurs. Respectons les limites autorisées.
+
+59
+00:03:40,517 --> 00:03:45,571
+Elena · Suivons la pureté, la charge et la vapeur. Pas question de gaspiller de l’énergie.
+
+60
+00:03:47,381 --> 00:03:49,064
+Ruth · Essai approuvé.
+
+61
+00:03:52,174 --> 00:03:54,156
+Tom · Elena ? C’est le labo.
+
+62
+00:03:55,066 --> 00:03:56,171
+Elena · Vas-y.
+
+63
+00:03:57,274 --> 00:04:01,629
+Ruth · Trois équipes de suite. Rendement moyen, 70,4 %.
+
+64
+00:04:01,765 --> 00:04:05,006
+Ruth · Pureté conforme. Moins de charge et de vapeur par tonne.
+
+65
+00:04:05,916 --> 00:04:07,235
+Tom · Et la fermeture ?
+
+66
+00:04:08,844 --> 00:04:11,573
+Ruth · Annulée. Dis à ta fille que je la vois lundi.
+
+67
+00:04:13,733 --> 00:04:17,592
+Tom · On faisait déjà ça bien avant de parler d’IA.
+
+68
+00:04:17,985 --> 00:04:22,122
+Elena · Ajuster des corrélations aux données ? Dès le premier cours de conception.
+
+69
+00:04:22,352 --> 00:04:26,297
+Tom · On peut maintenant chercher ces relations dans toute l’usine.
+
+70
+00:04:26,736 --> 00:04:31,330
+Elena · C’est toujours à l’ingénieur procédés de poser les questions et de décider en toute sécurité.
+
+71
+00:04:31,500 --> 00:04:36,620
+L’IA industrielle aide les ingénieurs à repérer les problèmes plus vite, à protéger le personnel et à réduire le gaspillage.
+
+72
+00:04:36,660 --> 00:04:39,900
+L’usine et son équipe sont fictives. L’analyse des ingénieurs s’appuie sur deux études.

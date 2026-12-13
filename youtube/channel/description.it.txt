@@ -1,0 +1,10 @@
+Industrial Data si rivolge agli ingegneri di processo interessati all’analisi dei dati e all’apprendimento automatico.
+
+Tre corti animati seguono gli ingegneri dell’impianto immaginario di East Quay. Indagano su un calo della resa in «Tre punti», confrontano lotti di essiccazione in «Dieci di fila» e scelgono la prossima prova in «Il quarto punto».
+
+Tre sintesi narrate di due minuti ciascuna illustrano il machine learning nell’industria, il monitoraggio dei lotti e il rumore sintetico. Esplora i grafici interattivi e leggi gli studi su https://industrialdata.org/it/#publications
+
+La sicurezza prima di tutto, sempre.
+I contenuti hanno solo scopo illustrativo, educativo e di intrattenimento. Non usarli mai come istruzioni operative. Segui le procedure approvate nel tuo impianto e consulta personale qualificato prima di ogni modifica.
+
+Gli autori e gli enti di appartenenza non sono responsabili dell’uso che gli spettatori fanno del materiale.

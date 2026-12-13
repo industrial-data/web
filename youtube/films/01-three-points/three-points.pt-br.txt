@@ -1,0 +1,22 @@
+Três pontos | O aprendizado de máquina explica a queda no rendimento?
+
+Elena e Tom têm até sexta-feira para recuperar três pontos percentuais no rendimento da destilação. Se não conseguirem, a fábrica vai fechar. A filha de Tom começa a trabalhar lá como aprendiz na segunda-feira.
+
+East Quay é uma fábrica fictícia. A análise se baseia em pesquisas publicadas e simulações.
+
+00:00 Um teste antes de sexta-feira
+00:47 253 amostras e 23 sinais
+01:47 Um sensor que não mede nada
+02:31 Leituras parecidas, rendimentos diferentes
+03:15 Um teste com dados novos
+03:52 O laboratório liga de volta
+
+Pesquisas e dados
+https://industrialdata.org/pt-br/films/three-points/
+https://industrialdata.org/pt-br/publications/review.html#illustrated-guide
+
+Mowbray et al. (2022)  https://doi.org/10.1039/D1RE00541C
+Vallerio, del Rio Chanona & Navarro-Brull (2026)  https://doi.org/10.1016/j.dche.2026.100290
+
+Assista à trilogia e explore os dados
+https://industrialdata.org/pt-br/

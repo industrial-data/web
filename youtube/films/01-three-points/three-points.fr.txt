@@ -1,0 +1,22 @@
+Trois points | L’apprentissage automatique peut-il expliquer la baisse du rendement ?
+
+Elena et Tom ont jusqu’à vendredi pour regagner trois points de rendement à la distillation. Sinon, l’usine fermera. La fille de Tom doit y commencer son apprentissage lundi.
+
+East Quay est une usine fictive. L’analyse s’appuie sur des études publiées et des simulations.
+
+00:00 Un seul essai avant vendredi
+00:47 253 échantillons et 23 signaux
+01:47 Un capteur qui ne mesure rien
+02:31 Mesures proches, rendements différents
+03:15 Un test sur des données inédites
+03:52 Le labo rappelle
+
+Études et données
+https://industrialdata.org/fr/films/three-points/
+https://industrialdata.org/fr/publications/review.html#illustrated-guide
+
+Mowbray et al. (2022)  https://doi.org/10.1039/D1RE00541C
+Vallerio, del Rio Chanona & Navarro-Brull (2026)  https://doi.org/10.1016/j.dche.2026.100290
+
+Découvrez la trilogie et explorez les données
+https://industrialdata.org/fr/

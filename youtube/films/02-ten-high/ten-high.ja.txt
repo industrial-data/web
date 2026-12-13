@@ -1,0 +1,23 @@
+１０バッチ連続 | 撹拌機のトルクは原因か、結果か？
+
+イーストキー初日、マヤが門をくぐったばかりのことだ。乾燥機から出た１０バッチに溶媒が残りすぎている。トラックは待機中だ。父が今下そうとしている決断を、後で悔やむのではないかとマヤは心配する。
+
+イーストキーは架空の工場です。分析は公表された研究とシミュレーションに基づいています。
+
+00:00 １０バッチ連続
+01:02 乾燥機の内部
+01:32 ７０分後の比較で見落とすこと
+02:03 ７１バッチに１５０の特徴量
+02:58 撹拌機のトルクからわかること
+03:42 マヤが原因を問い直す
+04:47 次の班への引き継ぎ
+
+研究とデータ
+https://industrialdata.org/ja/films/ten-high/
+https://industrialdata.org/ja/publications/batch.html#illustrated-guide
+
+Arzac-Garmendia et al. (2022)  https://arxiv.org/abs/2209.09660
+García-Muñoz et al. (2003)  https://doi.org/10.1021/ie0300023
+
+３部作とデータはこちら
+https://industrialdata.org/ja/

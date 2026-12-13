@@ -1,0 +1,22 @@
+Tres puntos menos | ¿Puede el aprendizaje automático explicar una caída del rendimiento?
+
+Elena y Tom tienen hasta el viernes para recuperar tres puntos de rendimiento en la destilación o la planta cerrará. El lunes, la hija de Tom empieza allí de aprendiz.
+
+East Quay es una planta ficticia. El análisis se basa en estudios publicados y simulaciones.
+
+00:00 Un ensayo antes del viernes
+00:47 253 muestras y 23 señales
+01:47 Un sensor que no mide nada
+02:31 Lecturas parecidas, rendimientos distintos
+03:15 La prueba con datos nuevos
+03:52 Llama el laboratorio
+
+Estudios y datos
+https://industrialdata.org/es/films/three-points/
+https://industrialdata.org/es/publications/review.html#illustrated-guide
+
+Mowbray et al. (2022)  https://doi.org/10.1039/D1RE00541C
+Vallerio, del Rio Chanona & Navarro-Brull (2026)  https://doi.org/10.1016/j.dche.2026.100290
+
+Ve la trilogía y explora los datos
+https://industrialdata.org/es/

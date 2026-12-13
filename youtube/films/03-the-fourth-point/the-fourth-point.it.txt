@@ -1,0 +1,25 @@
+Il quarto punto | Quale prova faresti adesso?
+
+Alle sei Tom va in pensione ed East Quay rischia di perdere un anno di lavoro. Maya ha materiale appena sufficiente per quattro piccole prove di un nuovo rivestimento. Disegna quattro caselle sul piano e lascia vuota l’ultima.
+
+East Quay è uno stabilimento di fantasia. L’analisi si basa su studi pubblicati e simulazioni.
+
+00:00 L’ultimo turno di Tom
+01:02 Un rivestimento senza dati storici
+01:47 Lasciare aperta la quarta prova
+02:18 Tre punti e una mappa incerta
+02:51 Il modello ha imparato il rumore?
+04:13 Il documento firmato
+04:35 Resta una prova
+05:30 Il traghetto verso casa
+
+Studi e dati
+https://industrialdata.org/it/films/the-fourth-point/
+https://industrialdata.org/it/publications/noise.html#illustrated-guide
+
+Vallerio, del Rio Chanona & Navarro-Brull (2026)  https://doi.org/10.1016/j.dche.2026.100290
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+https://industrialdata.org/it/credits.html
+
+Guarda la trilogia ed esplora i dati
+https://industrialdata.org/it/

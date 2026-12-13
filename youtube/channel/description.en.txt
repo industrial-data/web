@@ -1,0 +1,10 @@
+Industrial Data is for process engineers interested in data analytics and machine learning.
+
+Our three animated films follow the engineers at East Quay, a fictional plant. In Three Points, they investigate a drop in yield. In Ten High, they compare dryer batches. In The Fourth Point, they choose the next experiment.
+
+Three narrated summaries, each two minutes long, cover industrial machine learning, batch monitoring and how synthetic noise can reveal misleading patterns. Explore the interactive charts and read the original papers at https://industrialdata.org/#publications
+
+Safety first, always.
+This material is for illustration, education and entertainment only. Never use it as operating instructions. Follow your site’s approved procedures and consult qualified personnel before making any changes.
+
+The authors and their affiliated organizations are not responsible for how viewers apply the material.
