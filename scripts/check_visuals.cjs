@@ -63,18 +63,14 @@ function checkFilmGuides(doc, code, slug, short) {
     if (!code) assert.match(row,/English \(original\)/);
     return row;
   };
-  const index = guideRow(root), production = guideRow(folder);
+  const index = guideRow(root);
   if (short) {
     assert(index.includes(']('+site+'#short)') && index.includes(']('+site+')'), site);
   } else {
     const player = '['+doc.querySelector('h1').textContent+']('+film+')';
-    assert(index.includes(player) && production.includes(player), player);
+    assert(index.includes(player), player);
   }
-  const links = short ? '.short-transcript a' : '.movie-meta a';
-  for (const element of doc.querySelectorAll('video, '+links)) {
-    const target = path.relative(folder,fileURLToPath(element.src || element.href)).split(path.sep).join('/');
-    assert(production.includes(']('+target+')'), slug+' guide missing '+target);
-  }
+  assert(fs.readFileSync(path.join(folder,'README.md'),'utf8').includes('../blender/'+slug+'/'));
 }
 
 // Exercise the real Three.js scene builders after the fallback-player test.
@@ -137,6 +133,12 @@ function inspect(file, width, counts) {
   };
   w.addEventListener('error', event => errors.push(event.error));
   w.ResizeObserver = class { observe() {} };
+  // jsdom lacks the native dialog lifecycle used by the Short.
+  w.HTMLDialogElement.prototype.showModal ??= function () { this.open = true; };
+  w.HTMLDialogElement.prototype.close ??= function () {
+    this.open = false;
+    this.dispatchEvent(new w.Event('close'));
+  };
   w.matchMedia = () => ({matches:false, addEventListener() {}});
   w.Element.prototype.getBoundingClientRect = () => ({width, height:245, left:0, top:0});
   Object.defineProperty(w.Element.prototype, 'clientWidth', {get:() => width});
@@ -146,28 +148,14 @@ function inspect(file, width, counts) {
     const invalid = element.innerHTML.match(/.{0,30}(?:NaN|undefined|Infinity).{0,30}/);
     assert(!invalid, file + ' invalid output ' + invalid?.[0]);
   }
-  function checkSubtitles(video, slug, kind) {
-    const tracks = all('track', video);
-    // Dubs have open captions. Only the original offers switchable translations.
-    const languages = code ? [] : Object.entries(editions).filter(([dir]) => dir);
-    assert.deepEqual(tracks.map(track => track.srclang), languages.map(([,tag]) => tag), file);
-    for (const [i,track] of tracks.entries()) {
-      const [dir,tag] = languages[i];
-      assert.equal(track.label,one('a.language[hreflang="'+tag+'"]').textContent);
-      assert.equal(track.kind,'subtitles');
-      assert(!track.default);
-      const spanishTrack = {'ten-high':'Ten-High.es.vtt', 'the-fourth-point':'The-Fourth-Point.es.vtt'};
-      const name = dir==='es' && spanishTrack[slug] ? spanishTrack[slug] : kind+'-'+dir+'.vtt';
-      // The short in the header lives in an inert template until first playback.
-      const url = new URL(track.getAttribute('src'), d.URL);
-      assert.equal(fileURLToPath(url),path.join(root,'films',slug,'captions',name));
-      const vtt = fs.readFileSync(fileURLToPath(url),'utf8');
-      assert(vtt.startsWith('WEBVTT\n\n') && vtt.includes(' --> '), name);
-      for (const timing of vtt.split('\n').filter(line => line.includes(' --> '))) {
-        assert(timing.includes(' line:3%'), name+' overlaps the English captions');
-      }
-      assert.equal(url.searchParams.get('v'),createHash('sha256').update(vtt).digest('hex').slice(0,12));
-    }
+  function checkPlayer(link, slug, kind) {
+    const id = link.dataset.youtube;
+    assert.match(id, /^[a-zA-Z0-9_-]{11}$/);
+    assert.equal(link.getAttribute('href'), 'https://www.youtube.com/watch?v='+id);
+    assert(link.getAttribute('aria-label'));
+    const url = new URL(link.querySelector('img').getAttribute('src'),d.URL);
+    assert.equal(fileURLToPath(url),path.join(root,'films',slug,'watch',kind+'.webp'));
+    assert.equal(url.searchParams.get('v'),createHash('sha256').update(fs.readFileSync(fileURLToPath(url))).digest('hex').slice(0,12));
   }
   try {
     if (width === 275) {
@@ -183,12 +171,8 @@ function inspect(file, width, counts) {
       assert.equal(fileURLToPath(films.href), path.join(root,code,'index.html'));
       if (original !== 'index.html') {
         const dialog = one('#short-player').content.querySelector('dialog.short-screen');
-        const target = selector => fileURLToPath(new URL(dialog.querySelector(selector).getAttribute(
-          selector==='video'?'src':'href'),d.URL));
-        assert.equal(target('video'),path.join(root,'films/three-points/watch','short'+suffix+'.mp4'));
-        const poster = new URL(dialog.querySelector('video').getAttribute('poster'),d.URL);
-        assert.equal(fileURLToPath(poster),path.join(root,'films/three-points/watch','short'+suffix+'.webp'));
-        checkSubtitles(one('video',dialog),'three-points','short');
+        checkPlayer(dialog.querySelector('.play'),'three-points','short');
+        const target = selector => fileURLToPath(new URL(dialog.querySelector(selector).getAttribute('href'),d.URL));
         assert.equal(target('.watch-link'),path.join(root,code,'films/three-points/index.html'));
         assert(dialog.querySelector('button').getAttribute('aria-label'));
         if (!extra) assert.equal(dialog.querySelector('button').getAttribute('aria-label'),spanish?'Cerrar vídeo':'Close video');
@@ -204,42 +188,26 @@ function inspect(file, width, counts) {
       }
       if (original==='index.html' || original.startsWith('films/')) {
         const short = original==='index.html';
-        const video = one('video');
         const slug = short ? 'three-points' : original.split('/')[1];
-        const name = (short?'short':'widescreen')+suffix;
+        const kind = short ? 'short' : 'widescreen';
         checkFilmGuides(d,code,slug,short);
-        checkSubtitles(video,slug,short?'short':'widescreen');
-        assert.equal(fileURLToPath(video.src),path.join(root,'films',slug,'watch',name+'.mp4'));
-        assert(fs.existsSync(fileURLToPath(video.poster)));
-        assert.equal(fileURLToPath(video.poster),path.join(root,'films',slug,'watch',name+'.webp'));
-        assert(video.controls && video.playsInline && !video.autoplay);
-        assert.equal(video.preload,'none');
+        checkPlayer(one('.movie .play'),slug,kind);
+        assert(!one('.movie video, .movie iframe'));
+        const captions = one(short ? '.short-transcript a[download]' : '.movie-meta a[download]');
+        const subtitle = kind+'-'+(code || 'en')+'.srt';
+        assert.equal(fileURLToPath(captions.href),path.join(root,'films',slug,'captions',subtitle));
+        const fileHash = createHash('sha256').update(fs.readFileSync(fileURLToPath(captions.href))).digest('hex');
+        assert.equal(new URL(captions.href).searchParams.get('v'),fileHash.slice(0,12));
         const filmPage = name => path.join(root,code,'films',name,'index.html');
         if (short) {
-          const files = extra ? [name+'.txt', name+'.vtt'] : spanish
-            ? ['Guion-Short-es.txt', 'Tres-puntos-menos-Short.es.srt']
-            : ['Short-recording-script.txt', 'Three-Points-Short-Credits.en.srt'];
-          assert.deepEqual(all('.short-transcript a').map(link=>fileURLToPath(link.href)),
-            files.map(item=>path.join(root,'films',slug,'captions',item)));
+          const transcript = extra ? 'short-'+code+'.txt' : spanish ? 'Guion-Short-es.txt' : 'Short-recording-script.txt';
+          assert.equal(fileURLToPath(one('.short-transcript a').href),path.join(root,'films',slug,'captions',transcript));
           assert.equal(fileURLToPath(one('.watch-link').href),filmPage('three-points'));
           for(const later of trilogy.slice(1)) assert(!one('a[href*="films/'+later+'/"]'));
         } else {
-          assert.equal(one('.movie-meta a[download]').href,video.src);
-          for (const media of new Set([video.src,video.poster,one('.movie-meta a:not([download])').href,
-                                       ...all('video track').map(track=>track.src)])) {
-            const url = new URL(media);
-            const digest = createHash('sha256').update(fs.readFileSync(fileURLToPath(url))).digest('hex');
-            assert.equal(url.searchParams.get('v'),digest.slice(0,12),file+' stale media '+url.pathname);
-          }
+          assert.equal(one('.movie-meta a[href^="https://www.youtube.com/"]').href,one('.movie .play').href);
           assert.equal(fileURLToPath(one('.movie-meta a:not([download])').href),
-            path.join(root,'films',slug,'captions',extra?name+'.txt':spanish?'Guion-es.txt':'Recording-script.txt'));
-          const captions = one('.movie-meta a[href*=".vtt"], .movie-meta a[href*=".srt"]');
-          const subtitle = extra ? name+'.vtt' : (slug==='three-points'
-            ? (spanish ? 'Tres-puntos-menos' : 'Three-Points-3D')
-            : (slug==='ten-high' ? 'Ten-High' : 'The-Fourth-Point'))+'.'+editions[code]+'.srt';
-          assert.equal(fileURLToPath(captions.href),path.join(root,'films',slug,'captions',subtitle));
-          assert(captions.hasAttribute('download'));
-          if (!code) assert.match(one('.movie-meta span').textContent,/English original/);
+            path.join(root,'films',slug,'captions',extra?'widescreen-'+code+'.txt':spanish?'Guion-es.txt':'Recording-script.txt'));
           const episode = trilogy.indexOf(slug);
           if (episode < trilogy.length-1) {
             assert.equal(fileURLToPath(one('.watch-link').href),filmPage(trilogy[episode+1]));
@@ -270,6 +238,26 @@ function inspect(file, width, counts) {
       const src = fileURLToPath(script.src);
       if (src.includes('/vendor/')) continue;
       vm.runInContext(fs.readFileSync(src, 'utf8'), dom.getInternalVMContext(), {filename:src});
+    }
+    if (one('.movie .play')) {
+      const link = one('.movie .play');
+      const isShort = original === 'index.html';
+      assert(!one('iframe'));
+      link.click();
+      const player = one(isShort ? 'dialog[open] iframe' : '.movie iframe');
+      assert(player && player.title, file+' missing player');
+      const url = new URL(player.src);
+      assert.equal(url.origin,'https://www.youtube-nocookie.com');
+      assert.equal(url.pathname, '/embed/'+link.dataset.youtube);
+      assert.equal(url.searchParams.get('cc_lang_pref'),editions[code].split('-')[0]);
+      assert.equal(url.searchParams.get('cc_load_policy'),code ? '1' : null);
+      if (!isShort) {
+        one('.navlinks .films').click();
+        assert(!one('.movie iframe') && !link.hidden);
+        assert(one('dialog[open] iframe'));
+      }
+      one('dialog[open] button').click();
+      assert(!one('dialog[open]'));
     }
     const film = one('[data-film]');
     if (film) {

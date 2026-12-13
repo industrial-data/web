@@ -1,108 +1,110 @@
-O quarto ponto · Filme completo
+O quarto ponto | Qual seria seu próximo experimento?
 
-00:01   Tom   Leve esta chave.
-00:03   Leo   Qual armário?
-00:05   Tom   Todos.
-00:06   Leo   A IA pesquisa todos os arquivos digitalizados, Tom. Posso achar qualquer coisa.
-00:12   Tom   Ache a página manchada de café.
-00:16   Ruth   Maya, anteciparam a avaliação para as seis.
-00:19   Maya   Hoje?
-00:21   Ruth   Hoje. Se atrasarmos, o novo revestimento vai para outra fábrica.
-00:25   Elena   Um ano de trabalho da equipe piloto.
-00:27   Ruth   Sei. Já perguntaram quem transferir.
-00:35   Maya   Vê o tanque? 40 mil litros.
-00:38   Maya   Um erro e pagamos para descartar tudo.
-00:42   Ruth   Você lidera a operação. O que precisa?
-00:45   Maya   A unidade piloto. Deixe o tanque grande vazio.
-00:48   Ruth   Certo. Leo, você assume o lugar do Tom. Trabalhe com a Elena.
-00:53   Tom   Fico até as seis.
-00:54   Elena   Então ajude. Quanto material temos?
-00:58   Tom   Para quatro testes pequenos. Só.
-01:02   Leo   Dá para treinar com o histórico?
-01:05   Elena   Na coluna, tínhamos anos de medições.
-01:08   Tom   E 71 lotes no secador.
-01:11   Maya   Quantas vezes fizemos esse revestimento?
-01:14   Leo   Zero.
-01:15   Elena   Então planejamos os testes. Veja uma opção.
-01:18   Elena   Vazão na horizontal, temperatura na vertical.
-01:22   Elena   Escolhemos as combinações antes, cobrindo bordas e centro.
-01:26   Leo   Por que repetir o mesmo ponto?
-01:29   Elena   Para ver quanto o resultado varia. Veja os cantos.
-01:33   Elena   Mais calor ajuda com vazão baixa, mas prejudica com vazão alta?
-01:37   Maya   Uma interação. O centro revela a curvatura da resposta.
-01:41   Elena   Isso. São 16 testes nesse plano.
-01:44   Tom   Faltam doze.
-01:47   Maya   E se deixarmos o quarto espaço vazio?
-01:50   Leo   Só três testes?
-01:51   Maya   Quero escolher o quarto depois de ver os três primeiros.
-01:55   Maya   É aprendizado ativo. Começamos com três ajustes diferentes.
-01:59   Maya   Traçamos um mapa, escolhemos o próximo ponto, medimos e atualizamos.
-02:04   Elena   Bom para achar uma pista. Para entender o processo, eu faria um estudo maior.
-02:09   Maya   Certo. É desenvolvimento. A produção continua suspensa.
-02:13   Ruth   A comissão exige pelo menos 0,9. Vocês têm até as seis.
-02:19   Leo   Primeira amostra. 0,63.
-02:22   Elena   Segunda. 0,80.
-02:24   Leo   Terceira. Outra vez 0,63.
-02:27   Tom   Usamos três quartos do material. Estamos regredindo.
-02:32   Maya   Mostre o mapa.
-02:34   Maya   Cada pino é uma medição. A superfície entre eles é uma estimativa.
-02:38   Leo   E as áreas claras?
-02:39   Maya   Ali o processo gaussiano tem mais incerteza.
-02:42   Elena   Podemos explorar uma área pouco conhecida.
-02:46   Maya   Ou usamos o que aprendemos. Tentamos superar a segunda amostra perto dela.
-02:51   Leo   E se aprendeu só o ruído?
-02:55   Tom   Tínhamos um sensor para isso.
-02:57   Elena   O pior da fábrica.
-02:59   Tom   Nós o inventamos. Números aleatórios ao lado das medições reais.
-03:04   Maya   Usamos numa floresta aleatória. Dá para incluir essa entrada numa rede neural também.
-03:09   Maya   Se mudar o sinal inventado altera a previsão, é um alerta.
-03:14   Leo   Com tão poucos dados, o sinal falso pode parecer útil por acaso?
-03:18   Elena   Sim. Neste estudo, ajustaram mil florestas aos mesmos 16 testes.
-03:23   Elena   Novos números aleatórios a cada vez. Veja a posição.
-03:27   Leo   O ruído superou o segundo fator 60 vezes.
-03:31   Maya   Isso com 16 testes. Com três, não descartaria nenhuma variável.
-03:36   Leo   E quando o mapa vai se preenchendo?
-03:38   Maya   Usamos escalas comparáveis. O modelo aprende uma escala de comprimento por entrada.
-03:44   Elena   Se for curta, a previsão pode mudar rápido nessa direção.
-03:48   Maya   Veja a entrada fictícia na simulação mais longa. A escala sobe e continua alta.
-03:53   Leo   Podemos avançar bastante nesse eixo e quase não mudar a previsão.
-03:58   Elena   Isso. Se um ajuste real agir assim, investigamos antes de gastar mais testes com ele.
-04:04   Tom   Quantos testes para chegar aí?
-04:07   Maya   Começaram com nove pontos. Com três, só dá para classificar algumas opções.
-04:13   Ruth   Dez minutos. Envio a previsão?
-04:16   Leo   Espere. Achei a página.
-04:18   Leo   A busca achou o nome antigo do revestimento. Armário quatro.
-04:22   Tom   A mancha?
-04:24   Leo   Bem na palavra “medido”. Conferi a cópia assinada.
-04:28   Leo   Precisam da medição até as seis. Previsão não vale.
-04:32   Ruth   Então é o último teste. Onde?
-04:35   Maya   Três opções perto da segunda amostra. O modelo prefere esta.
-04:39   Maya   Mesma vazão. Temperatura meio passo acima.
-04:42   Elena   Conferi com o operador. As três opções respeitam os limites da unidade piloto.
-04:47   Leo   Prevê só 0,81. Não basta.
-04:51   Maya   Não ia nos dizer como isso acaba.
-04:55   Maya   Elena, teste o quarto ponto.
-05:00   Ruth   Maya? Estão na linha.
-05:03   Maya   Um minuto para o laboratório.
-05:08   Leo   0,93.
-05:10   Elena   Repita.
-05:12   Leo   Amostra quatro, 0,93. Laboratório confirmou.
-05:16   Ruth   O projeto fica. Vou ligar para a equipe.
-05:19   Tom   E o tanque grande?
-05:21   Maya   Ainda vazio. Primeiro repetimos. Depois verificamos os dois lados.
-05:25   Elena   Vou atualizar o mapa para amanhã.
-05:29   Leo   Tom, aceito a chave.
-05:32   Tom   Não achava tudo?
-05:34   Leo   Sim. Mas prefiro conferir.
-05:38   Maya   38 anos. Como é se aposentar?
-05:42   Tom   Estranho. Achei que ia passar a noite pensando no que esqueci de dizer.
-05:46   Maya   E agora?
-05:48   Tom   Penso na balsa.
-05:51   Tom   Toda noite eu sentava embaixo, junto à porta, para descer primeiro.
-05:56   Maya   E hoje, Tom, vai sentar onde?
-05:59   Tom   Lá em cima.
-06:02   Tom   Quero ver o rio.
-06:07   O estudo começa com nove pontos. O ajuste com três pontos e o quarto teste foram criados para o filme.
-06:15   O projeto de revestimento e os testes piloto são fictícios. As pontuações usam a função de Rosenbrock.
-06:24   Os diálogos e a narração usam vozes sintéticas do Kokoro.
-Vallerio, del Rio Chanona & Navarro-Brull (2026) • doi.org/10.1016/j.dche.2026.100290
+00:00:01,760   Tom · Leve esta chave.
+00:00:03,475   Leo · Qual armário?
+00:00:05,063   Tom · Todos.
+00:00:06,903   Leo · A IA pesquisa todos os arquivos digitalizados, Tom. Posso achar qualquer coisa.
+00:00:12,448   Tom · Ache a página manchada de café.
+00:00:16,174   Ruth · Maya, anteciparam a avaliação para as seis.
+00:00:19,598   Maya · Hoje?
+00:00:21,218   Ruth · Hoje. Se atrasarmos, o novo revestimento vai para outra fábrica.
+00:00:25,112   Elena · Um ano de trabalho da equipe piloto.
+00:00:27,886   Ruth · Sei. Já perguntaram quem transferir.
+00:00:35,390   Maya · Vê o tanque? 40 mil litros.
+00:00:38,344   Maya · Um erro e pagamos para descartar tudo.
+00:00:42,152   Ruth · Você lidera a operação. O que precisa?
+00:00:45,354   Maya · A unidade piloto. Deixe o tanque grande vazio.
+00:00:48,807   Ruth · Certo. Leo, você assume o lugar do Tom. Trabalhe com a Elena.
+00:00:53,009   Tom · Fico até as seis.
+00:00:54,943   Elena · Então ajude. Quanto material temos?
+00:00:58,795   Tom · Para quatro testes pequenos. Só.
+00:01:02,532   Leo · Dá para treinar com o histórico?
+00:01:05,282   Elena · Na coluna, tínhamos anos de medições.
+00:01:08,690   Tom · E 71 lotes no secador.
+00:01:11,209   Maya · Quantas vezes fizemos esse revestimento?
+00:01:14,074   Leo · Zero.
+00:01:15,884   Elena · Então planejamos os testes. Veja uma opção.
+00:01:18,937   Elena · Vazão na horizontal, temperatura na vertical.
+00:01:22,455   Elena · Variamos os dois em toda a faixa para ver como interagem.
+00:01:26,669   Leo · Precisamos de quatro ensaios no centro?
+00:01:29,380   Elena · Em geral, sim. Assim medimos a variação entre os ensaios.
+00:01:33,451   Elena · Os sensores são precisos. Acabamos de calibrá-los.
+00:01:37,228   Maya · A planta piloto está em regime permanente, sem perturbações.
+00:01:41,142   Elena · Mantemos um para verificar a curvatura. São nove.
+00:01:44,727   Tom · Faltam cinco.
+00:01:47,199   Maya · E se deixarmos o quarto espaço vazio?
+00:01:50,063   Leo · Só três testes?
+00:01:51,932   Maya · Quero escolher o quarto depois de ver os três primeiros.
+00:01:55,626   Maya · É a aprendizagem ativa. Começamos com um triângulo amplo.
+00:01:59,564   Maya · Traçamos um mapa, escolhemos o próximo ponto, medimos e atualizamos.
+00:02:04,335   Elena · Bom para achar uma pista. Para entender o processo, eu faria um estudo maior.
+00:02:09,534   Maya · Certo. É desenvolvimento. A produção continua suspensa.
+00:02:13,541   Ruth · A comissão exige pelo menos 0,9. Vocês têm até as seis.
+00:02:19,407   Leo · Primeira amostra. 0,63.
+00:02:22,247   Elena · Segunda. 0,80.
+00:02:24,728   Leo · Terceira. Outra vez 0,63.
+00:02:27,612   Tom · Usamos três quartos do material. Estamos regredindo.
+00:02:32,089   Maya · Mostre o mapa.
+00:02:34,111   Maya · Cada pino é uma medição. A superfície entre eles é uma estimativa.
+00:02:38,096   Leo · E as áreas claras?
+00:02:39,796   Maya · Ali o processo gaussiano tem mais incerteza.
+00:02:42,948   Elena · Podemos explorar uma área pouco conhecida.
+00:02:46,318   Maya · Ou usamos o que já sabemos. Resta um ensaio. Vamos com a maior previsão.
+00:02:51,406   Leo · O ruído pode indicar um fator desnecessário no planejamento?
+00:02:55,378   Tom · Tínhamos um sensor para isso.
+00:02:57,784   Elena · O pior da fábrica.
+00:02:59,680   Tom · Na coluna de destilação, incluímos números aleatórios junto com as medições reais.
+00:03:04,349   Maya · Veja a rede neural. A vazão e a temperatura afetam o rendimento previsto.
+00:03:09,639   Maya · Mude só o ruído. A previsão quase não muda.
+00:03:14,232   Leo · Com tão poucos dados, o sinal falso pode parecer útil por acaso?
+00:03:18,630   Elena · Os mesmos 16 ensaios. Mil ajustes da floresta, cada um com uma nova coluna aleatória.
+00:03:23,603   Elena · Assim, não dependemos de uma única correlação por acaso.
+00:03:27,340   Leo · O ruído superou o segundo fator 60 vezes.
+00:03:31,026   Maya · Se não testarmos onde a vazão importa, seu efeito pode parecer pequeno.
+00:03:36,130   Leo · E quando o mapa vai se preenchendo?
+00:03:38,854   Maya · Usamos escalas comparáveis. O modelo aprende uma escala de comprimento por entrada.
+00:03:44,041   Elena · Se for curta, a previsão pode mudar rápido nessa direção.
+00:03:48,109   Maya · Inclua uma variável fictícia no processo gaussiano. A escala de comprimento dela dispara.
+00:03:53,525   Leo · Podemos avançar bastante nesse eixo e quase não mudar a previsão.
+00:03:58,273   Elena · Se um fator acompanha a variável fictícia, avaliamos se vale a pena investigá-lo mais.
+00:04:04,847   Tom · Quatro ensaios. Quando parar?
+00:04:07,543   Maya · Ao atingir a meta ou esgotar o orçamento. Quatro ensaios não bastam para estimar bem essas escalas.
+00:04:13,098   Ruth · Dez minutos. Envio a previsão?
+00:04:16,083   Leo · Espere. Achei a página.
+00:04:18,417   Leo · A busca achou o nome antigo do revestimento. Armário quatro.
+00:04:22,551   Tom · A mancha?
+00:04:24,182   Leo · Bem na palavra “medido”. Conferi a cópia assinada.
+00:04:28,108   Leo · Precisam da medição até as seis. Previsão não vale.
+00:04:32,464   Ruth · Então é o último teste. Onde?
+00:04:35,540   Maya · Das três opções, a mais próxima do centro tem a maior previsão.
+00:04:39,507   Maya · Mesma vazão da segunda amostra. Mais calor.
+00:04:42,889   Elena · Conferi com o operador. As três opções respeitam os limites da unidade piloto.
+00:04:47,710   Leo · 0,76? É menos que o nosso melhor resultado.
+00:04:51,864   Maya · Não ia nos dizer como isso acaba.
+00:04:55,095   Maya · Elena, teste o quarto ponto.
+00:05:00,875   Ruth · Maya? Estão na linha.
+00:05:03,955   Maya · Um minuto para o laboratório.
+00:05:08,303   Leo · 0,93.
+00:05:10,560   Elena · Repita.
+00:05:12,305   Leo · Amostra quatro, 0,93. Laboratório confirmou.
+00:05:16,364   Ruth · O projeto fica. Vou ligar para a equipe.
+00:05:19,547   Tom · E o tanque grande?
+00:05:21,289   Maya · Ainda vazio. Primeiro repetimos. Depois verificamos os dois lados.
+00:05:25,847   Elena · Vou atualizar o mapa para amanhã.
+00:05:29,679   Leo · Tom, aceito a chave.
+00:05:32,288   Tom · Não achava tudo?
+00:05:34,741   Leo · Sim. Mas prefiro conferir.
+00:05:38,716   Maya · 38 anos. Como é se aposentar?
+00:05:42,148   Tom · Fiquei com medo de ter esquecido de te contar algo.
+00:05:45,065   Tom · Aí hoje vi vocês três trabalhando.
+00:05:47,418   Maya · E agora?
+00:05:48,642   Tom · Penso na balsa.
+00:05:51,314   Tom · Toda noite eu sentava embaixo, junto à porta, para descer primeiro.
+00:05:56,446   Maya · E hoje à noite, onde vai se sentar?
+00:05:59,741   Tom · Lá em cima.
+00:06:01,353   Tom · Vou aproveitar a vista, sem pressa.
+00:06:04,023   Tom · E pensar onde sua mãe e eu poderíamos morar na aposentadoria.
+00:06:07,700   “Prefiro conferir.”
+00:06:09,250   A IA industrial orienta testes e confere documentos da planta para processos seguros e confiáveis com menos desperdício e custos.
+00:06:15,350   O projeto de revestimento e os testes piloto são fictícios. As pontuações usam a função de Rosenbrock.
+00:06:24,700   Vozes em inglês, música e efeitos sonoros com ElevenLabs.

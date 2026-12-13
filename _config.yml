@@ -1,0 +1,12 @@
+# Publish the static pages, posters and accessible text. Keep the much larger
+# Blender projects and masters in Git, outside the Pages deployment.
+exclude:
+  - films/blender
+  - films/three-points/soundtrack
+  - films/three-points/art
+  - films/three-points/source
+  - films/ten-high/art
+  - films/the-fourth-point/art
+  - youtube
+  - scripts
+  - README.md

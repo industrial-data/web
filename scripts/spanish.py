@@ -57,16 +57,8 @@ def resource(url, path):
     if target.startswith('assets/film-stills/'):
         target = target.replace('film-stills/', 'film-stills/es-')
     localized = {
-        'films/three-points/watch/short.mp4': 'films/three-points/watch/short-es.mp4',
-        'films/three-points/watch/widescreen.mp4': 'films/three-points/watch/widescreen-es.mp4',
-        'films/three-points/watch/short.webp': 'films/three-points/watch/short-es.webp',
-        'films/three-points/watch/widescreen.webp': 'films/three-points/watch/widescreen-es.webp',
         'films/three-points/captions/Recording-script.txt': 'films/three-points/captions/Guion-es.txt',
-        'films/ten-high/watch/widescreen.mp4': 'films/ten-high/watch/widescreen-es.mp4',
-        'films/ten-high/watch/widescreen.webp': 'films/ten-high/watch/widescreen-es.webp',
         'films/ten-high/captions/Recording-script.txt': 'films/ten-high/captions/Guion-es.txt',
-        'films/the-fourth-point/watch/widescreen.mp4': 'films/the-fourth-point/watch/widescreen-es.mp4',
-        'films/the-fourth-point/watch/widescreen.webp': 'films/the-fourth-point/watch/widescreen-es.webp',
         'films/the-fourth-point/captions/Recording-script.txt': 'films/the-fourth-point/captions/Guion-es.txt',
     }
     return relpath(localized.get(target, target), join('es', dirname(path)))
@@ -78,15 +70,3 @@ def write_labels(root):
     block = json.dumps(TERMS, ensure_ascii=False, indent=2)
     script.write_text(re.sub(r'/\* labels \*/.*?/\* /labels \*/',
                              lambda _: '/* labels */'+block+'/* /labels */', script.read_text(), flags=re.S))
-
-
-def write_subtitles(root):
-    """The first film and Short share their picture timing with the Spanish cuts."""
-    folder = root/'films/three-points/captions'
-    for kind, suffix in [('widescreen', ''), ('short', '-Short')]:
-        srt = (folder/f'Tres-puntos-menos{suffix}.es.srt').read_text()
-        blocks = ['WEBVTT']
-        for cue in srt.strip().split('\n\n'):
-            _, timing, text = cue.split('\n', 2)
-            blocks.append(timing.replace(',', '.') + ' line:3%\n' + text)
-        (folder/f'{kind}-es.vtt').write_text('\n\n'.join(blocks)+'\n')

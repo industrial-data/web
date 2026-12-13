@@ -100,31 +100,31 @@ Elena · Vazão na horizontal, temperatura na vertical.
 
 26
 00:01:22,455 --> 00:01:26,378
-Elena · Escolhemos as combinações antes, cobrindo bordas e centro.
+Elena · Variamos os dois em toda a faixa para ver como interagem.
 
 27
 00:01:26,669 --> 00:01:29,120
-Leo · Por que repetir o mesmo ponto?
+Leo · Precisamos de quatro ensaios no centro?
 
 28
 00:01:29,380 --> 00:01:33,111
-Elena · Para ver quanto o resultado varia. Veja os cantos.
+Elena · Em geral, sim. Assim medimos a variação entre os ensaios.
 
 29
 00:01:33,451 --> 00:01:37,218
-Elena · Mais calor ajuda com vazão baixa, mas prejudica com vazão alta?
+Elena · Os sensores são precisos. Acabamos de calibrá-los.
 
 30
 00:01:37,228 --> 00:01:40,812
-Maya · Uma interação. O centro revela a curvatura da resposta.
+Maya · A planta piloto está em regime permanente, sem perturbações.
 
 31
 00:01:41,142 --> 00:01:43,807
-Elena · Isso. São 16 testes nesse plano.
+Elena · Mantemos um para verificar a curvatura. São nove.
 
 32
 00:01:44,727 --> 00:01:46,069
-Tom · Faltam doze.
+Tom · Faltam cinco.
 
 33
 00:01:47,199 --> 00:01:49,711
@@ -140,7 +140,7 @@ Maya · Quero escolher o quarto depois de ver os três primeiros.
 
 36
 00:01:55,626 --> 00:01:59,554
-Maya · É aprendizado ativo. Começamos com três ajustes diferentes.
+Maya · É a aprendizagem ativa. Começamos com um triângulo amplo.
 
 37
 00:01:59,564 --> 00:02:03,877
@@ -196,11 +196,11 @@ Elena · Podemos explorar uma área pouco conhecida.
 
 50
 00:02:46,318 --> 00:02:50,920
-Maya · Ou usamos o que aprendemos. Tentamos superar a segunda amostra perto dela.
+Maya · Ou usamos o que já sabemos. Resta um ensaio. Vamos com a maior previsão.
 
 51
 00:02:51,406 --> 00:02:54,348
-Leo · E se aprendeu só o ruído?
+Leo · O ruído pode indicar um fator desnecessário no planejamento?
 
 52
 00:02:55,378 --> 00:02:57,376
@@ -212,15 +212,15 @@ Elena · O pior da fábrica.
 
 54
 00:02:59,680 --> 00:03:04,013
-Tom · Nós o inventamos. Números aleatórios ao lado das medições reais.
+Tom · Na coluna de destilação, incluímos números aleatórios junto com as medições reais.
 
 55
 00:03:04,349 --> 00:03:09,520
-Maya · Usamos numa floresta aleatória. Dá para incluir essa entrada numa rede neural também.
+Maya · Veja a rede neural. A vazão e a temperatura afetam o rendimento previsto.
 
 56
 00:03:09,639 --> 00:03:13,812
-Maya · Se mudar o sinal inventado altera a previsão, é um alerta.
+Maya · Mude só o ruído. A previsão quase não muda.
 
 57
 00:03:14,232 --> 00:03:18,404
@@ -228,11 +228,11 @@ Leo · Com tão poucos dados, o sinal falso pode parecer útil por acaso?
 
 58
 00:03:18,630 --> 00:03:23,343
-Elena · Sim. Neste estudo, ajustaram mil florestas aos mesmos 16 testes.
+Elena · Os mesmos 16 ensaios. Mil ajustes da floresta, cada um com uma nova coluna aleatória.
 
 59
 00:03:23,603 --> 00:03:27,071
-Elena · Novos números aleatórios a cada vez. Veja a posição.
+Elena · Assim, não dependemos de uma única correlação por acaso.
 
 60
 00:03:27,340 --> 00:03:30,666
@@ -240,7 +240,7 @@ Leo · O ruído superou o segundo fator 60 vezes.
 
 61
 00:03:31,026 --> 00:03:35,520
-Maya · Isso com 16 testes. Com três, não descartaria nenhuma variável.
+Maya · Se não testarmos onde a vazão importa, seu efeito pode parecer pequeno.
 
 62
 00:03:36,130 --> 00:03:38,624
@@ -256,7 +256,7 @@ Elena · Se for curta, a previsão pode mudar rápido nessa direção.
 
 65
 00:03:48,109 --> 00:03:53,185
-Maya · Veja a entrada fictícia na simulação mais longa. A escala sobe e continua alta.
+Maya · Inclua uma variável fictícia no processo gaussiano. A escala de comprimento dela dispara.
 
 66
 00:03:53,525 --> 00:03:58,003
@@ -264,15 +264,15 @@ Leo · Podemos avançar bastante nesse eixo e quase não mudar a previsão.
 
 67
 00:03:58,273 --> 00:04:04,287
-Elena · Isso. Se um ajuste real agir assim, investigamos antes de gastar mais testes com ele.
+Elena · Se um fator acompanha a variável fictícia, avaliamos se vale a pena investigá-lo mais.
 
 68
 00:04:04,847 --> 00:04:07,213
-Tom · Quantos testes para chegar aí?
+Tom · Quatro ensaios. Quando parar?
 
 69
 00:04:07,543 --> 00:04:12,148
-Maya · Começaram com nove pontos. Com três, só dá para classificar algumas opções.
+Maya · Ao atingir a meta ou esgotar o orçamento. Quatro ensaios não bastam para estimar bem essas escalas.
 
 70
 00:04:13,098 --> 00:04:15,613
@@ -304,11 +304,11 @@ Ruth · Então é o último teste. Onde?
 
 77
 00:04:35,540 --> 00:04:39,253
-Maya · Três opções perto da segunda amostra. O modelo prefere esta.
+Maya · Das três opções, a mais próxima do centro tem a maior previsão.
 
 78
 00:04:39,507 --> 00:04:42,509
-Maya · Mesma vazão. Temperatura meio passo acima.
+Maya · Mesma vazão da segunda amostra. Mais calor.
 
 79
 00:04:42,889 --> 00:04:47,631
@@ -316,7 +316,7 @@ Elena · Conferi com o operador. As três opções respeitam os limites da unida
 
 80
 00:04:47,710 --> 00:04:50,844
-Leo · Prevê só 0,81. Não basta.
+Leo · 0,76? É menos que o nosso melhor resultado.
 
 81
 00:04:51,864 --> 00:04:54,465
@@ -379,41 +379,53 @@ Leo · Sim. Mas prefiro conferir.
 Maya · 38 anos. Como é se aposentar?
 
 96
-00:05:42,276 --> 00:05:46,260
-Tom · Estranho. Achei que ia passar a noite pensando no que esqueci de dizer.
+00:05:42,148 --> 00:05:45,065
+Tom · Fiquei com medo de ter esquecido de te contar algo.
 
 97
-00:05:46,703 --> 00:05:47,882
-Maya · E agora?
+00:05:45,065 --> 00:05:47,250
+Tom · Aí hoje vi vocês três trabalhando.
 
 98
+00:05:47,418 --> 00:05:48,420
+Maya · E agora?
+
+99
 00:05:48,642 --> 00:05:50,624
 Tom · Penso na balsa.
 
-99
+100
 00:05:51,314 --> 00:05:55,536
 Tom · Toda noite eu sentava embaixo, junto à porta, para descer primeiro.
 
-100
-00:05:56,446 --> 00:05:58,701
-Maya · E hoje, Tom, vai sentar onde?
-
 101
+00:05:56,446 --> 00:05:58,701
+Maya · E hoje à noite, onde vai se sentar?
+
+102
 00:05:59,741 --> 00:06:00,902
 Tom · Lá em cima.
 
-102
-00:06:02,005 --> 00:06:03,582
-Tom · Quero ver o rio.
-
 103
-00:06:07,800 --> 00:06:14,930
-O estudo começa com nove pontos. O ajuste com três pontos e o quarto teste foram criados para o filme.
+00:06:01,353 --> 00:06:03,708
+Tom · Vou aproveitar a vista, sem pressa.
 
 104
-00:06:15,350 --> 00:06:21,800
-O projeto de revestimento e os testes piloto são fictícios. As pontuações usam a função de Rosenbrock.
+00:06:04,023 --> 00:06:07,205
+Tom · E pensar onde sua mãe e eu poderíamos morar na aposentadoria.
 
 105
+00:06:07,700 --> 00:06:09,250
+“Prefiro conferir.”
+
+106
+00:06:09,250 --> 00:06:15,170
+A IA industrial orienta testes e confere documentos da planta para processos seguros e confiáveis com menos desperdício e custos.
+
+107
+00:06:15,350 --> 00:06:23,700
+O projeto de revestimento e os testes piloto são fictícios. As pontuações usam a função de Rosenbrock.
+
+108
 00:06:24,700 --> 00:06:31,700
-Os diálogos e a narração usam vozes sintéticas do Kokoro.
+Vozes em inglês, música e efeitos sonoros com ElevenLabs.

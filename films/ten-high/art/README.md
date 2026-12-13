@@ -1,6 +1,6 @@
 # East Quay continuity references
 
-These 14 concept images belong to the first treatment of *Ten High*. They are kept for planning future stories. The finished film and poster render directly from the [Three.js sets](../source/scenes.cjs). For continuity, use the [finished film](../watch/widescreen.mp4) for character appearance, costume colors and the plant layout. The [original prompts](prompts.md) document how the references were made.
+These 14 concept images belong to the first treatment of *Ten High*. They are kept for planning future stories. The [archived Three.js sets](https://github.com/industrial-data/web/blob/codex/archive-threejs/films/ten-high/source/scenes.cjs) document the earlier edition. For continuity, use the [Blender film](../../blender/ten-high/Ten%20High%20-%20Blender.mp4) for character appearance, costume colors and the plant layout. The [original prompts](prompts.md) document how the references were made.
 
 | Story beat | Reference images | What carries forward |
 | --- | --- | --- |

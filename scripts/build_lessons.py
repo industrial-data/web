@@ -219,7 +219,7 @@ def shared_header(home, prefix):
     """Keep the short available off the homepage without preloading a second player."""
     header = re.search(r'<header>.*?</header>', home, re.S)[0].replace('./index.html', prefix+'index.html')
     short = re.search(r'<section class="short".*?</section>', home, re.S)[0]
-    video = re.search(r'<video .*?</video>', short, re.S)[0]
+    video = re.search(r'<a class="play".*?</a>', short, re.S)[0]
     link = re.search(r'<a class="watch-link".*?</a>', short, re.S)[0]
     label = re.search(r'aria-label="[^"]+"', video)[0]
     dialog = re.search(r'<dialog .*?</dialog>', short, re.S)[0].replace('aria-labelledby="short-title"', label)

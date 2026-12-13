@@ -32,19 +32,19 @@ The website pairs three narrated two-minute summaries with interactive charts an
 | 简体中文 | [Home](https://industrialdata.org/zh/) | [Short](https://industrialdata.org/zh/#short) | [三个百分点](https://industrialdata.org/zh/films/three-points/) | [连续十批超标](https://industrialdata.org/zh/films/ten-high/) | [第四个点](https://industrialdata.org/zh/films/the-fourth-point/) |
 | हिन्दी | [Home](https://industrialdata.org/hi/) | [Short](https://industrialdata.org/hi/#short) | [तीन अंक](https://industrialdata.org/hi/films/three-points/) | [लगातार दस बैच](https://industrialdata.org/hi/films/ten-high/) | [चौथा बिंदु](https://industrialdata.org/hi/films/the-fourth-point/) |
 
-The language menu keeps you on the same guide, lesson, film or credits page. With JavaScript enabled, it also keeps your place in the section. To hear a dub, switch the page language. To keep the original English soundtrack, choose a subtitle language in the video controls.
+The language menu keeps you on the same guide, lesson, film or credits page. With JavaScript enabled, it also keeps your place in the section. The YouTube player loads on demand. Localized pages request captions in the page language. You can also download the SRT or read the transcript.
 
 ## East Quay films
 
-Each production guide links to the MP4s, transcripts and captions for all eight languages, along with the original artwork, scripts and build instructions.
+Each production guide links to the Blender sources, artwork and film research. The [YouTube package](youtube/) holds all eight sets of titles, descriptions and captions.
 
 ### Three Points
 
-Elena and Tom have until Friday to recover three points of distillation yield. The [production guide](films/three-points/README.md) covers the widescreen film and the vertical Short. Both English cuts use ElevenLabs voices, music and sound effects. The [separate dialogue, music and effects tracks](films/three-points/README.md#english-soundtrack-and-dubbing) allow future dubs to replace just the dialogue. The [Spanish film and Short](films/three-points/README.md#tres-puntos-menos) use the Blender picture, Spanish dialogue and subtitles, and the same music and effects as the English cuts. The other six dubs retain their earlier soundtracks. Keep the separate `three-points-media` branch available to restore the original English masters, takes, audio stems and 3D models. The posters use frames at 83.8 seconds in the Short and 257.8 seconds in the film. The players load the videos on demand.
+Elena and Tom have until Friday to recover three points of distillation yield. The [production guide](films/three-points/README.md) covers the widescreen film and the vertical Short. Both English cuts use ElevenLabs voices, music and sound effects. The [separate dialogue, music and effects tracks](films/three-points/README.md#english-soundtrack-and-dubbing) allow future dubs to replace just the dialogue. The [Spanish film and Short](films/three-points/README.md#tres-puntos-menos) use the Blender picture, Spanish dialogue and subtitles, and the same music and effects as the English cuts.
 
 ### Ten High
 
-On Maya’s first shift, ten dryer batches in a row have too much residual solvent. The [production guide](films/ten-high/README.md) includes the data analysis, 3D dryer and screenplay. The English web and Blender editions share an ElevenLabs soundtrack with [separate dialogue, music and effects tracks](films/ten-high/README.md#english-soundtrack-and-dubbing).
+On Maya’s first shift, ten dryer batches in a row have too much residual solvent. The [production guide](films/ten-high/README.md) includes the data analysis, 3D dryer and screenplay. The Blender edition uses an ElevenLabs soundtrack with [separate dialogue, music and effects tracks](films/blender/ten-high/README.md#english-soundtrack).
 
 ### The Fourth Point
 
@@ -58,7 +58,7 @@ The homepage and article navigation follow the review, the September 2022 chapte
 
 ## Languages and translations
 
-English pages live at the root, with no language prefix. Localized pages mirror those paths under `es/`, `fr/`, `it/`, `pt-br/`, `ja/`, `zh/` and `hi/`. Each page has a canonical URL, alternate links and a sitemap entry. The original film files are `watch/widescreen.mp4` and `watch/short.mp4`. Localized videos add the directory code before the extension, as in `widescreen-fr.mp4`.
+English pages live at the root, with no language prefix. Localized pages mirror those paths under `es/`, `fr/`, `it/`, `pt-br/`, `ja/`, `zh/` and `hi/`. Each page has a canonical URL, alternate links and a sitemap entry. Each of the four cuts has one YouTube ID shared by all eight pages and a local WebP poster.
 
 Edit the English sources first. Update the matching English keys in the [Spanish catalogs](scripts/es/) and the [other six catalogs](scripts/i18n/). Run `python3 -B scripts/build_lessons.py` with Python 3.9 or later to regenerate the localized pages, menus, client dictionaries and asset hashes. Keep the original papers, source identifiers, measurements and model inputs intact. The six catalogs under `scripts/i18n/` use machine-assisted translation with manual edits, including rewritten dialogue. Have a fluent subject specialist review new translations before publication.
 
@@ -70,7 +70,7 @@ The [Blender projects](films/blender/) contain the cast, camera animation, edit 
 
 ## GitHub Pages
 
-Publish the repository root from the main branch in Settings → Pages. The site needs no build or dependencies. For a local preview, open index.html or run `python3 -m http.server` from the repository root. Update canonical URLs, publication metadata and sitemap.xml if the public address changes.
+Publish the repository root from the main branch in Settings → Pages. The HTML is prebuilt. GitHub Pages uses `_config.yml` to exclude production assets from its published files. For a local preview, open index.html or run `python3 -m http.server` from the repository root. Update canonical URLs, publication metadata and sitemap.xml if the public address changes.
 
 ## Publications
 
@@ -92,7 +92,7 @@ The batch film uses the phase changes recorded in `align.json`. It shows elapsed
 
 ## Rebuilding the interactive charts
 
-The published site runs offline as plain HTML, CSS and JavaScript. Each section maps to a source-backed chart and an interpretation prompt in `scripts/sections/experiments.txt`. The chart data are stored in `scripts/figure_data` and embedded in the lesson HTML by `scripts/build_lessons.py`.
+The interactive charts run offline as plain HTML, CSS and JavaScript. Each section maps to a source-backed chart and an interpretation prompt in `scripts/sections/experiments.txt`. The chart data are stored in `scripts/figure_data` and embedded in the lesson HTML by `scripts/build_lessons.py`.
 
 To recompute the extracts, place checkouts of `industrial-data/predictor-explainer` and `industrial-data/all-you-need-is-noise` beside this repository, or set `RESEARCH_CHECKOUTS` to their parent directory. Use the revisions listed in `scripts/research_sources.py` (the Predictor Explainer data revision is on its v3 branch). Run `python3 -B scripts/prepare_figures.py` with NumPy and openpyxl, then refresh the homepage and review network extracts and rebuild the pages. The extraction checks each input file against the pinned Git object. The two-state and inventory calculations implement the documented equations or parameter subsets linked in their captions. See [Sources and reuse](credits.html) for the applicable notices.
 
@@ -123,4 +123,4 @@ npm install --prefix "$test_dir" jsdom@31.2.0
 NODE_PATH="$test_dir/node_modules" node scripts/check_visuals.cjs main
 ```
 
-The check exercises all eight languages, charts, scenario controls, chapter seeking and fallback images at two simulated widths. It also checks the strings that the Three.js summaries draw on their textures. It checks language links, subtitle tracks, local links and fragments. It also compares the language tables in this README and the three production guides with the film pages, videos, transcripts and captions. Inspect video playback, the rendered WebGL scenes and responsive layout separately in a browser.
+The check exercises all eight languages, charts, scenario controls, chapter seeking and fallback images at two simulated widths. It also checks the strings that the Three.js summaries draw on their textures. It checks language links, subtitle tracks, local links and fragments. It checks the language table against the film pages and verifies the links to the posters, transcripts and captions. Inspect video playback, the rendered WebGL scenes and responsive layout separately in a browser.

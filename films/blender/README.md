@@ -46,7 +46,7 @@ python3 handoff.py --proof
 
 The proof command includes preparation. It runs each original English compositor at the middle of every shot. Inspect `work/reference/films/<slug>/work/review/f<frame>.jpg` for text placement, chart coverage and available space for faces. A plain frame is expected when no graphic or caption is active. The script uses `NODE` and `NODE_PATH` when supplied. For font locations see [fonts.cjs](../three-points/source/es/fonts.cjs). Local fonts can go in the staged `work/fonts/` for each film. The proofs test the editor only.
 
-The [Ten High](ten-high/README.md) and [The Fourth Point](the-fourth-point/README.md) production folders each have an ignored `work/` directory for temporary scenes, simulations, JPEG sequences, masters and comparison exports. Keep source, prepared assets, review stills, packed project and finished screening MP4 together. Keep the existing web editions and Film I intact. The website publishes from the root of `main`. Keep this work on a separate branch until a site release is requested.
+The [Ten High](ten-high/README.md) and [The Fourth Point](the-fourth-point/README.md) production folders each have an ignored `work/` directory for temporary scenes, simulations, JPEG sequences, masters and comparison exports. Keep source, prepared assets, review stills, packed project and finished screening MP4 together. The website publishes from the root of `main`.
 
 ### Read the shot lists
 
@@ -69,7 +69,7 @@ The [Ten High](ten-high/README.md) and [The Fourth Point](the-fourth-point/READM
 | Cameras | [Shot assembly](three-points/conform.py), [Cycles render](three-points/render.py), [portrait cameras](three-points/portrait.py) | Use a fresh shot map and cache. Give each moving take the full frame count. Check camera rotation continuity within the shot and cut directly to the next angle. |
 | Finish | [Grade and audio remux](three-points/finish.py), [verification](three-points/verify.py), [motion check](three-points/check_takes.py) | Use each sequel’s own compositor, MP4, scene IDs, dimensions, duration and expected captions. Film I’s adapter, checksums and frame counts are specific to its edit. |
 
-Blender opens native projects and Python scene builders. Three.js files supply the original staging, story and measurements. Recreate geometry and keyframes in Blender, then send clean renders to the existing graphics editor. The saved Film I project has packed audio and textures. The final grade, mattes, charts and captions happen after Cycles rendering.
+Blender opens native projects and Python scene builders. The retained timelines, screen artwork and datasets define the staging and measurements. Recreate geometry and keyframes in Blender, then send clean renders to the existing graphics editor. The saved Film I project has packed audio and textures. The final grade, mattes, charts and captions happen after Cycles rendering.
 
 ### Decisions that mattered in review
 
@@ -79,26 +79,8 @@ Blender opens native projects and Python scene builders. Three.js files supply t
 4. **Drive related displays from one value.** The Film I needle and LCD share the same pressure curve. [Scene checks](three-points/check_scene.py) decode the visible digits and compare them with the mechanical angle on all 402 instrument frames. Test both endpoints and the moving interval on any new gauge.
 5. **Lock sound before posing.** Use staged `work/dialogue.json` for the speaker windows and the original decoded mix for approximate jaw energy. At 48 kHz and 24 fps there are 2,000 samples per channel per frame. Use staged `work/cues.json` for captions. For Ten High, run `bash build.sh audio --apply` in `ten-high/` to change the soundtrack without re-encoding the picture.
 
-## Film II · Ten High
+## Final cuts
 
-[Story](../ten-high/source/story.txt) · [14 concept images](../ten-high/art/) · [Camera plans](../ten-high/source/takes.py) · [Motion](../ten-high/source/motion.cjs) · [Dryer](../ten-high/source/rig.cjs) · [Bed solver](../ten-high/source/bed.cpp) · [Results](../ten-high/source/data.json)
+Use the [Ten High build guide](ten-high/README.md) for the dryer simulation, animated cast and five audio stems. The [Fourth Point guide](the-fourth-point/README.md) documents the revised coating study, dialogue and last ferry scene. The [pilot data](the-fourth-point/assets/pilot.csv) distinguish the fictional trials from the underlying paper.
 
-Start with shot 1 at the gate, shots 14–15 inside the dryer, shot 56 along the shaft and shot 70 on the quay. These cover Maya and Tom, industrial motion, camera clearance and the closing conversation. Maya wears an amber helmet stripe and has an auburn bun. Ruth wears a red stripe and carries a radio. Check truck movement, vials and the shift notebook against [the original sets](../ten-high/source/scenes.cjs).
-
-The original wet bed uses 10,500 parcels and six solver steps per frame. Review the shaft, opposed paddles, guarded drive, condenser and receiver as one assembly. Keep the phased bed motion consistent through repeated cutaways. Test that parcels rest on the vessel, lift with the blades and fall away. The original 8.01 rpm is an initial visual reference. The animation illustrates motion and cannot predict torque or residual solvent.
-
-At 02:10 preserve the four missing temperature readings at minutes 4–7. Keep the phases distinct, including their different durations. Runs 62–71 carry the High-Solvent label and the last result is 5.28%. The [research notes](../ten-high/README.md#what-the-records-establish) explain why the ranking does not establish a cause or a release limit.
-
-## Film III · The Fourth Point
-
-[Story treatment](../the-fourth-point/STORY.md) · [Key and river boards](../the-fourth-point/art/prompts.md) · [Shots](../the-fourth-point/source/shots.py) · [Sets](../the-fourth-point/source/sets.cjs) · [Motion](../the-fourth-point/source/motion.cjs) · [Results](../the-fourth-point/source/results.json)
-
-Start with the worn key in shot 0, the rack and gauges in shots 37–40 and 77–83, the handover in shot 91 and the ferry through shot 99. Track the brass key, blue fob, drawer, hand contacts and waterline across the cuts. Match Leo’s curls and Tom’s glasses to [the key board](../the-fourth-point/art/the-key.png). Maintain Maya’s continuity from Film II. Review the occupied sockets at each trial so the fourth sample appears only when the story calls for it.
-
-Keep the pilot inputs in coded units. The first three points are archived seeds. The fourth score of 0.931599 is a film simulation. The fictional 0.90 threshold leads to further validation while production stays on hold. Keep the objective hidden until the closing reveal. See [the measurement notes](../the-fourth-point/README.md#which-measurements-are-in-the-film) and [the inputs for the original graphics](../../scripts/figure_data/noise-film.json).
-
-## Connect the final picture and verify it
-
-Both sequel editors have the same command-line frame interface. See [Ten High encode.py](../ten-high/source/encode.py) and [The Fourth Point encode.py](../the-fourth-point/source/encode.py). Run the staged copy inside `work/reference/films/<slug>/`. Pass Node `source/edit.cjs`, a JSON array of zero-based output frame numbers and the mode `render`. Feed each graded picture as **1536 × 648 RGBA bytes** on stdin and read **1920 × 1080 RGBA bytes** from stdout before feeding the next one. Use small batches. The CLI adds the 135-pixel mattes, charts, English captions and fades. Importing the module selects a smaller preview mode that omits captions.
-
-Before delivery, decode every frame at index `n` and check its timestamp against `n / 24`. Compare the first and last frame of each shot with the shot list, inspect every cut for repeats or a camera spin, and check displayed captions against the SRT at frame precision. Compare audio packet timestamps and payload hashes with the approved mix for that edition. Verify chapter markers when present. Review the original and new films side by side with one soundtrack. Record the reference revision, render settings, checks and known limits in the new film’s README.
+The [YouTube package](../../youtube/README.md) uses the final mix of each cut. The captioned screening exports stay with their respective Blender projects. Keep the clean picture layers, audio and project files together.

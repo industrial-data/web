@@ -1,0 +1,355 @@
+1
+00:00:01,439 --> 00:00:04,160
+Tom? It’s Elena. I’m up at the column.
+
+2
+00:00:04,871 --> 00:00:06,271
+Did the lab call?
+
+3
+00:00:06,442 --> 00:00:07,840
+They ran it twice.
+
+4
+00:00:08,101 --> 00:00:09,212
+And?
+
+5
+00:00:09,549 --> 00:00:11,459
+Sixty-seven point one four.
+
+6
+00:00:11,930 --> 00:00:13,606
+That’s three points down.
+
+7
+00:00:14,417 --> 00:00:15,528
+I know.
+
+8
+00:00:20,027 --> 00:00:22,513
+Elena. Tom. Shut the door, please.
+
+9
+00:00:23,125 --> 00:00:26,913
+For a week, the yield was all over the place. Now it’s settled.
+
+10
+00:00:27,263 --> 00:00:29,049
+At a level we can’t afford.
+
+11
+00:00:29,410 --> 00:00:31,773
+We need seventy percent to cover our costs.
+
+12
+00:00:31,773 --> 00:00:34,904
+If we can’t hold that, they’re shutting this plant down.
+
+13
+00:00:35,435 --> 00:00:37,024
+When do they decide?
+
+14
+00:00:37,256 --> 00:00:39,614
+Friday. I can get you one trial.
+
+15
+00:00:40,525 --> 00:00:43,459
+My daughter starts her apprenticeship here on Monday.
+
+16
+00:00:44,350 --> 00:00:46,068
+Then we’d better get to work.
+
+17
+00:00:47,780 --> 00:00:51,845
+Feed composition, steam, reflux. Where would you even start?
+
+18
+00:00:52,076 --> 00:00:54,678
+The plant historian. Let’s match every lab
+
+19
+00:00:54,678 --> 00:00:57,528
+result to what the column was doing that day.
+
+20
+00:00:58,168 --> 00:01:02,062
+Two hundred and fifty-three samples. Twenty-three signals.
+
+21
+00:01:02,474 --> 00:01:05,195
+Let’s start simple. Fit a linear regression.
+
+22
+00:01:06,666 --> 00:01:08,230
+That line barely moves.
+
+23
+00:01:08,230 --> 00:01:11,563
+The yield’s going up and down by several points.
+
+24
+00:01:11,874 --> 00:01:16,152
+Look at the flow. Up to here, more flow helps. Past here, it hurts.
+
+25
+00:01:16,583 --> 00:01:19,837
+So a single slope averages the two effects away.
+
+26
+00:01:20,148 --> 00:01:23,038
+Exactly. It’s nonlinear. What if we used
+
+27
+00:01:23,038 --> 00:01:25,856
+AI to look for combinations like that?
+
+28
+00:01:26,047 --> 00:01:27,829
+What kind of AI?
+
+29
+00:01:27,960 --> 00:01:29,946
+Machine learning. There’s a data
+
+30
+00:01:29,946 --> 00:01:32,366
+science method called a random forest.
+
+31
+00:01:32,628 --> 00:01:35,180
+It builds hundreds of little decision trees.
+
+32
+00:01:35,180 --> 00:01:38,080
+Each one looks at a different sample of our data.
+
+33
+00:01:38,340 --> 00:01:41,130
+So we can screen for straight lines, curves,
+
+34
+00:01:41,130 --> 00:01:43,920
+even effects that depend on another sensor?
+
+35
+00:01:44,031 --> 00:01:45,963
+Right. And we can do it fast.
+
+36
+00:01:47,074 --> 00:01:50,584
+Every single signal got a score. Where do we stop?
+
+37
+00:01:51,045 --> 00:01:52,606
+Add one more sensor.
+
+38
+00:01:52,797 --> 00:01:54,793
+Elena, it’s two in the morning.
+
+39
+00:01:55,074 --> 00:01:56,255
+Make one up.
+
+40
+00:01:56,866 --> 00:01:58,688
+Just a column of random numbers.
+
+41
+00:01:58,688 --> 00:02:01,592
+We know it can’t tell us anything about the plant.
+
+42
+00:02:01,703 --> 00:02:04,915
+Run the forest again. See what beats the noise.
+
+43
+00:02:05,906 --> 00:02:08,968
+Temperature and flow. Look how far ahead they are.
+
+44
+00:02:09,129 --> 00:02:13,045
+Great. How do I explain four hundred trees to the shift crew?
+
+45
+00:02:13,306 --> 00:02:14,524
+Give them one.
+
+46
+00:02:15,035 --> 00:02:17,483
+A simpler tree shows us where to look.
+
+47
+00:02:17,483 --> 00:02:19,932
+First, split the data by temperature.
+
+48
+00:02:20,093 --> 00:02:24,393
+Below sixty-six and a half degrees, the middle flow range wins.
+
+49
+00:02:24,833 --> 00:02:27,703
+Seventy point six five percent, on average.
+
+50
+00:02:28,035 --> 00:02:30,860
+There’s our sweet spot. I’ll call the crew.
+
+51
+00:02:31,621 --> 00:02:32,992
+Tom. Wait.
+
+52
+00:02:34,203 --> 00:02:36,775
+These two samples went down the same branch.
+
+53
+00:02:37,035 --> 00:02:40,375
+Half a degree apart. Flow’s almost identical.
+
+54
+00:02:40,486 --> 00:02:42,204
+And there’s our three-point gap.
+
+55
+00:02:43,195 --> 00:02:45,451
+We’ve been treating every sample as
+
+56
+00:02:45,451 --> 00:02:47,708
+if the column was at steady state.
+
+57
+00:02:48,089 --> 00:02:51,578
+What was happening just before the lab took those samples?
+
+58
+00:02:51,929 --> 00:02:53,668
+Pull up the pressure history.
+
+59
+00:02:54,379 --> 00:02:56,782
+There. On the good run, it barely moved.
+
+60
+00:02:56,782 --> 00:02:59,425
+On the other one, it dropped eight percent.
+
+61
+00:03:00,057 --> 00:03:02,364
+Our tree only sees a snapshot.
+
+62
+00:03:02,364 --> 00:03:04,816
+How do we model a dynamic system?
+
+63
+00:03:04,867 --> 00:03:07,208
+We can use a small neural network.
+
+64
+00:03:07,208 --> 00:03:10,041
+Let’s add the size of that pressure change.
+
+65
+00:03:10,502 --> 00:03:14,759
+Compare it with the same network using just temperature and flow.
+
+66
+00:03:14,960 --> 00:03:17,297
+I’ve kept the last seventy-six samples
+
+67
+00:03:17,297 --> 00:03:19,388
+out of training. Let’s try those.
+
+68
+00:03:20,729 --> 00:03:23,045
+The error dropped by more than a third.
+
+69
+00:03:23,435 --> 00:03:25,736
+With pressure steady, the model predicts
+
+70
+00:03:25,736 --> 00:03:28,268
+seventy point seven percent in this window.
+
+71
+00:03:28,649 --> 00:03:31,007
+Would you stake the plant on that number?
+
+72
+00:03:31,539 --> 00:03:33,876
+No. I’d stake one trial on it.
+
+73
+00:03:34,457 --> 00:03:37,984
+First we check the pressure swings with the operators.
+
+74
+00:03:37,984 --> 00:03:40,335
+We stay inside the approved limits.
+
+75
+00:03:40,496 --> 00:03:42,678
+And we track purity, feed and steam.
+
+76
+00:03:42,678 --> 00:03:45,649
+If we waste more energy, we’ve missed the point.
+
+77
+00:03:47,360 --> 00:03:49,142
+The trial’s approved.
+
+78
+00:03:52,153 --> 00:03:54,234
+Elena? The lab’s on the line.
+
+79
+00:03:55,045 --> 00:03:56,156
+Go ahead.
+
+80
+00:03:57,253 --> 00:04:01,403
+Three shifts in a row. Average yield, seventy point four percent.
+
+81
+00:04:01,744 --> 00:04:05,084
+Purity’s on spec. Less feed and less steam per tonne.
+
+82
+00:04:05,895 --> 00:04:07,313
+And the shutdown?
+
+83
+00:04:08,823 --> 00:04:11,651
+Cancelled. Tell your daughter I’ll see her Monday.
+
+84
+00:04:13,712 --> 00:04:17,713
+You know, we were doing this long before anyone called it AI.
+
+85
+00:04:17,964 --> 00:04:19,744
+Fitting correlations to data?
+
+86
+00:04:19,744 --> 00:04:22,200
+We did that in our first design course.
+
+87
+00:04:22,331 --> 00:04:26,375
+Now we can look for those relationships across a whole plant.
+
+88
+00:04:26,715 --> 00:04:28,858
+And it’s always up to the process engineer
+
+89
+00:04:28,858 --> 00:04:31,000
+to ask questions and make safe decisions.

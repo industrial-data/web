@@ -1,108 +1,110 @@
-Le quatrième point · Film complet
+Le quatrième point | Quel essai feriez-vous ensuite ?
 
-00:01   Tom   Prends cette clé.
-00:03   Leo   Quelle armoire ?
-00:05   Tom   Toutes.
-00:06   Leo   L’IA cherche dans tous les dossiers numérisés, Tom. Je peux tout y trouver.
-00:12   Tom   Trouve la page tachée de café.
-00:16   Ruth   Maya, le comité a avancé la réunion à six heures.
-00:19   Maya   Aujourd’hui ?
-00:21   Ruth   Oui. Trop tard, et le nouveau revêtement part ailleurs.
-00:25   Elena   Un an de travail pour l’équipe pilote.
-00:27   Ruth   Je sais. On m’a déjà parlé de mutations.
-00:35   Maya   Tu vois cette cuve ? 40 000 litres.
-00:38   Maya   Une erreur et on paie pour tout éliminer.
-00:42   Ruth   Tu pilotes les opérations. Il te faut quoi ?
-00:45   Maya   Le pilote. La grande cuve reste vide.
-00:48   Ruth   D’accord. Leo, tu succèdes à Tom. Travaille avec Elena.
-00:53   Tom   Je reste jusqu’à six heures.
-00:54   Elena   Alors rends-toi utile. On a combien de matière ?
-00:58   Tom   Pour quatre petits essais. Pas plus.
-01:02   Leo   On peut utiliser les données passées ?
-01:05   Elena   Pour la colonne, on avait des années de mesures.
-01:08   Tom   Et 71 lots au séchoir.
-01:11   Maya   Ce revêtement, on l’a fait combien de fois ?
-01:14   Leo   Zéro.
-01:15   Elena   Alors, planifions les essais. Par exemple…
-01:18   Elena   Débit en abscisse, température en ordonnée.
-01:22   Elena   On choisit les combinaisons à l’avance, aux bords et au centre.
-01:26   Leo   Pourquoi répéter un même point ?
-01:29   Elena   Pour mesurer la variabilité. Regarde les coins.
-01:33   Elena   Chauffer plus aide à faible débit, mais nuit à fort débit ?
-01:37   Maya   Une interaction. Le centre révèle une éventuelle courbure.
-01:41   Elena   Oui. Ce plan demande 16 essais.
-01:44   Tom   Il en manque douze.
-01:47   Maya   Et si on laissait la quatrième case vide ?
-01:50   Leo   Trois essais seulement ?
-01:51   Maya   Je veux choisir le quatrième après les trois premiers.
-01:55   Maya   C’est l’apprentissage actif. On part de trois réglages différents.
-01:59   Maya   On esquisse une carte, on choisit le point suivant, on mesure et on actualise.
-02:04   Elena   Bien pour une piste. Pour comprendre le procédé, il faudra élargir l’étude.
-02:09   Maya   D’accord. On reste en développement. La production attend.
-02:13   Ruth   Le comité exige au moins 0,9. Vous avez jusqu’à six heures.
-02:19   Leo   Premier échantillon. 0,63.
-02:22   Elena   Deuxième. 0,80.
-02:24   Leo   Troisième. Encore 0,63.
-02:27   Tom   Trois quarts de la matière utilisés, et on recule.
-02:32   Maya   Montre la carte.
-02:34   Maya   Chaque repère est une mesure. Entre les points, c’est une estimation.
-02:38   Leo   Et les zones claires ?
-02:39   Maya   Le processus gaussien y est moins sûr.
-02:42   Elena   On peut explorer une zone mal connue.
-02:46   Maya   Ou exploiter nos acquis. Chercher à dépasser le deuxième résultat tout près de lui.
-02:51   Leo   Et si le modèle n’avait appris que du bruit ?
-02:55   Tom   On avait un capteur pour ça.
-02:57   Elena   Le pire de l’usine.
-02:59   Tom   On l’a inventé. Des nombres aléatoires à côté des mesures réelles.
-03:04   Maya   On l’a ajouté à une forêt aléatoire. On peut faire pareil avec un réseau de neurones.
-03:09   Maya   Si le signal fictif fait varier la prédiction, méfiance.
-03:14   Leo   Avec si peu de mesures, le faux signal peut sembler utile par hasard ?
-03:18   Elena   Oui. Dans cette étude, on ajuste mille forêts sur les mêmes 16 essais.
-03:23   Elena   De nouveaux nombres aléatoires à chaque fois. Regarde leur rang.
-03:27   Leo   Le bruit dépasse le deuxième facteur 60 fois.
-03:31   Maya   Et ça, avec 16 essais. Avec trois, je garde les deux variables.
-03:36   Leo   Et quand la carte se remplit ?
-03:38   Maya   On met les entrées à des échelles comparables. Le modèle apprend une longueur caractéristique par entrée.
-03:44   Elena   Si elle est courte, la prédiction peut varier vite dans cette direction.
-03:48   Maya   Regarde l’entrée fictive de cette longue simulation. Sa longueur monte et reste élevée.
-03:53   Leo   Donc sur cet axe, on peut aller loin sans changer beaucoup la prédiction.
-03:58   Elena   Exact. Si un vrai réglage fait ça, il faut comprendre pourquoi avant de lui consacrer plus d’essais.
-04:04   Tom   Combien d’essais pour voir ça ?
-04:07   Maya   Ils ont commencé avec neuf points. Avec trois, on peut juste classer quelques options.
-04:13   Ruth   Dix minutes. J’envoie la prévision ?
-04:16   Leo   Attendez. J’ai la page.
-04:18   Leo   J’ai trouvé l’ancien nom du revêtement. Armoire quatre.
-04:22   Tom   La tache ?
-04:24   Leo   Sur le mot « mesuré ». J’ai vérifié l’original signé.
-04:28   Leo   Il faut une mesure avant six heures. Pas une prévision.
-04:32   Ruth   Alors, dernier essai. Où ?
-04:35   Maya   Trois options près du deuxième point. Le modèle préfère celle-ci.
-04:39   Maya   Même débit. Température augmentée d’un demi-pas.
-04:42   Elena   L’opérateur et moi avons vérifié. Les trois options respectent les limites du pilote.
-04:47   Leo   Prévision, 0,81. C’est trop bas.
-04:51   Maya   Ce n’est pas une boule de cristal.
-04:55   Maya   Elena, lance le quatrième essai.
-05:00   Ruth   Maya ? Ils appellent.
-05:03   Maya   Une minute pour le labo.
-05:08   Leo   0,93.
-05:10   Elena   Répète.
-05:12   Leo   Échantillon quatre, 0,93. Labo confirmé.
-05:16   Ruth   On garde le projet. J’appelle l’équipe.
-05:19   Tom   Et la grande cuve ?
-05:21   Maya   Toujours vide. On répète l’essai, puis on vérifie de chaque côté.
-05:25   Elena   J’ajoute le résultat à la carte pour demain.
-05:29   Leo   Tom, je prends la clé.
-05:32   Tom   Tu ne trouvais pas tout ?
-05:34   Leo   Si. Mais je préfère vérifier.
-05:38   Maya   38 ans. Alors, la retraite ?
-05:42   Tom   Drôle. Je pensais passer la soirée à me demander ce que j’avais oublié de te dire.
-05:46   Maya   Et maintenant ?
-05:48   Tom   Je pense au ferry.
-05:51   Tom   Chaque soir, je m’asseyais en bas près de la porte pour sortir le premier.
-05:56   Maya   Et ce soir, Tom ?
-05:59   Tom   En haut.
-06:02   Tom   J’aimerais voir le fleuve.
-06:07   L’étude part de neuf points. L’ajustement sur trois points et le quatrième essai ont été conçus pour le film.
-06:15   Le projet de revêtement et les essais pilotes sont fictifs. Les scores reposent sur la fonction de Rosenbrock.
-06:24   Les dialogues et la narration utilisent les voix de synthèse de Kokoro.
-Vallerio, del Rio Chanona & Navarro-Brull (2026) • doi.org/10.1016/j.dche.2026.100290
+00:00:01,760   Tom · Prends cette clé.
+00:00:03,475   Leo · Quelle armoire ?
+00:00:05,063   Tom · Toutes.
+00:00:06,903   Leo · L’IA cherche dans tous les dossiers numérisés, Tom. Je peux tout y trouver.
+00:00:12,448   Tom · Trouve la page tachée de café.
+00:00:16,174   Ruth · Maya, le comité a avancé la réunion à six heures.
+00:00:19,598   Maya · Aujourd’hui ?
+00:00:21,218   Ruth · Oui. Trop tard, et le nouveau revêtement part ailleurs.
+00:00:25,112   Elena · Un an de travail pour l’équipe pilote.
+00:00:27,886   Ruth · Je sais. On m’a déjà parlé de mutations.
+00:00:35,390   Maya · Tu vois cette cuve ? 40 000 litres.
+00:00:38,344   Maya · Une erreur et on paie pour tout éliminer.
+00:00:42,152   Ruth · Tu pilotes les opérations. Il te faut quoi ?
+00:00:45,354   Maya · Le pilote. La grande cuve reste vide.
+00:00:48,807   Ruth · D’accord. Leo, tu succèdes à Tom. Travaille avec Elena.
+00:00:53,009   Tom · Je reste jusqu’à six heures.
+00:00:54,943   Elena · Alors rends-toi utile. On a combien de matière ?
+00:00:58,795   Tom · Pour quatre petits essais. Pas plus.
+00:01:02,532   Leo · On peut utiliser les données passées ?
+00:01:05,282   Elena · Pour la colonne, on avait des années de mesures.
+00:01:08,690   Tom · Et 71 lots au séchoir.
+00:01:11,209   Maya · Ce revêtement, on l’a fait combien de fois ?
+00:01:14,074   Leo · Zéro.
+00:01:15,884   Elena · Alors, planifions les essais. Par exemple…
+00:01:18,937   Elena · Débit en abscisse, température en ordonnée.
+00:01:22,455   Elena · Faisons varier les deux sur toute la plage pour voir leur interaction.
+00:01:26,669   Leo · Quatre essais au centre, c’est nécessaire ?
+00:01:29,380   Elena · En général, oui. On mesure ainsi la variation entre les essais.
+00:01:33,451   Elena · Nos capteurs sont précis. On vient de les étalonner.
+00:01:37,228   Maya · Le pilote est en régime permanent, sans perturbations.
+00:01:41,142   Elena · Gardons-en un pour vérifier la courbure. Ça fait neuf.
+00:01:44,727   Tom · Il en manque cinq.
+00:01:47,199   Maya · Et si on laissait la quatrième case vide ?
+00:01:50,063   Leo · Trois essais seulement ?
+00:01:51,932   Maya · Je veux choisir le quatrième après les trois premiers.
+00:01:55,626   Maya · C’est l’apprentissage actif. On part d’un grand triangle.
+00:01:59,564   Maya · On esquisse une carte, on choisit le point suivant, on mesure et on actualise.
+00:02:04,335   Elena · Bien pour une piste. Pour comprendre le procédé, il faudra élargir l’étude.
+00:02:09,534   Maya · D’accord. On reste en développement. La production attend.
+00:02:13,541   Ruth · Le comité exige au moins 0,9. Vous avez jusqu’à six heures.
+00:02:19,407   Leo · Premier échantillon. 0,63.
+00:02:22,247   Elena · Deuxième. 0,80.
+00:02:24,728   Leo · Troisième. Encore 0,63.
+00:02:27,612   Tom · Trois quarts de la matière utilisés, et on recule.
+00:02:32,089   Maya · Montre la carte.
+00:02:34,111   Maya · Chaque repère est une mesure. Entre les points, c’est une estimation.
+00:02:38,096   Leo · Et les zones claires ?
+00:02:39,796   Maya · Le processus gaussien y est moins sûr.
+00:02:42,948   Elena · On peut explorer une zone mal connue.
+00:02:46,318   Maya · Ou exploitons nos acquis. Un dernier essai. Prenons la prévision la plus élevée.
+00:02:51,406   Leo · Le bruit peut-il signaler un facteur inutile dans ce plan ?
+00:02:55,378   Tom · On avait un capteur pour ça.
+00:02:57,784   Elena · Le pire de l’usine.
+00:02:59,680   Tom · Sur la colonne de distillation, on a ajouté des nombres aléatoires aux mesures.
+00:03:04,349   Maya · Regarde le réseau de neurones. Le débit et la température influent sur le rendement prévu.
+00:03:09,639   Maya · Change seulement le bruit. La prévision bouge à peine.
+00:03:14,232   Leo · Avec si peu de mesures, le faux signal peut sembler utile par hasard ?
+00:03:18,630   Elena · Les mêmes 16 essais. Mille ajustements de la forêt, chacun avec une nouvelle colonne aléatoire.
+00:03:23,603   Elena · Ainsi, on ne se fie pas à une seule corrélation fortuite.
+00:03:27,340   Leo · Le bruit dépasse le deuxième facteur 60 fois.
+00:03:31,026   Maya · Si on rate les zones où le débit compte, son effet peut sembler faible.
+00:03:36,130   Leo · Et quand la carte se remplit ?
+00:03:38,854   Maya · On met les entrées à des échelles comparables. Le modèle apprend une longueur caractéristique par entrée.
+00:03:44,041   Elena · Si elle est courte, la prédiction peut varier vite dans cette direction.
+00:03:48,109   Maya · Ajoute une variable fictive au processus gaussien. Son échelle de longueur s’envole.
+00:03:53,525   Leo · Donc sur cet axe, on peut aller loin sans changer beaucoup la prédiction.
+00:03:58,273   Elena · Si un facteur suit toujours la variable fictive, on vérifie s’il mérite d’autres essais.
+00:04:04,847   Tom · Quatre essais. Quand s’arrêter ?
+00:04:07,543   Maya · Objectif atteint ou budget épuisé. Quatre essais ne suffisent pas à estimer ces échelles.
+00:04:13,098   Ruth · Dix minutes. J’envoie la prévision ?
+00:04:16,083   Leo · Attendez. J’ai la page.
+00:04:18,417   Leo · J’ai trouvé l’ancien nom du revêtement. Armoire quatre.
+00:04:22,551   Tom · La tache ?
+00:04:24,182   Leo · Sur le mot « mesuré ». J’ai vérifié l’original signé.
+00:04:28,108   Leo · Il faut une mesure avant six heures. Pas une prévision.
+00:04:32,464   Ruth · Alors, dernier essai. Où ?
+00:04:35,540   Maya · Des trois réglages, celui près du centre a la meilleure prévision.
+00:04:39,507   Maya · Même débit qu’au deuxième essai. Plus chaud.
+00:04:42,889   Elena · L’opérateur et moi avons vérifié. Les trois options respectent les limites du pilote.
+00:04:47,710   Leo · 0,76 ? C’est moins que notre meilleur résultat.
+00:04:51,864   Maya · Ce n’est pas une boule de cristal.
+00:04:55,095   Maya · Elena, lance le quatrième essai.
+00:05:00,875   Ruth · Maya ? Ils appellent.
+00:05:03,955   Maya · Une minute pour le labo.
+00:05:08,303   Leo · 0,93.
+00:05:10,560   Elena · Répète.
+00:05:12,305   Leo · Échantillon quatre, 0,93. Labo confirmé.
+00:05:16,364   Ruth · On garde le projet. J’appelle l’équipe.
+00:05:19,547   Tom · Et la grande cuve ?
+00:05:21,289   Maya · Toujours vide. On répète l’essai, puis on vérifie de chaque côté.
+00:05:25,847   Elena · J’ajoute le résultat à la carte pour demain.
+00:05:29,679   Leo · Tom, je prends la clé.
+00:05:32,288   Tom · Tu ne trouvais pas tout ?
+00:05:34,741   Leo · Si. Mais je préfère vérifier.
+00:05:38,716   Maya · 38 ans. Alors, la retraite ?
+00:05:42,148   Tom · J’avais peur d’avoir oublié de te dire quelque chose.
+00:05:45,065   Tom · Puis je vous ai vus tous les trois au travail.
+00:05:47,418   Maya · Et maintenant ?
+00:05:48,642   Tom · Je pense au ferry.
+00:05:51,314   Tom · Chaque soir, je m’asseyais en bas près de la porte pour sortir le premier.
+00:05:56,446   Maya · Et ce soir, où vas-tu t’asseoir ?
+00:05:59,741   Tom · En haut.
+00:06:01,353   Tom · Je vais prendre mon temps et profiter de la vue.
+00:06:04,023   Tom · Et réfléchir à l’endroit où ta mère et moi pourrions passer notre retraite.
+00:06:07,700   « Je préfère vérifier. »
+00:06:09,250   L’IA industrielle guide les essais et vérifie les documents de l’usine pour des procédés sûrs et fiables, à moindre coût et avec moins de pertes.
+00:06:15,350   Le projet de revêtement et les essais pilotes sont fictifs. Les scores reposent sur la fonction de Rosenbrock.
+00:06:24,700   Voix anglaises, musique et effets sonores avec ElevenLabs.

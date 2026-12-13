@@ -100,31 +100,31 @@ Elena · Portata in orizzontale, temperatura in verticale.
 
 26
 00:01:22,455 --> 00:01:26,378
-Elena · Scegliamo prima le combinazioni, coprendo i bordi e il centro.
+Elena · Variamoli su tutto l’intervallo per vedere come interagiscono.
 
 27
 00:01:26,669 --> 00:01:29,120
-Leo · Perché ripetere lo stesso punto?
+Leo · Servono quattro prove al centro?
 
 28
 00:01:29,380 --> 00:01:33,111
-Elena · Per vedere quanto varia il risultato. Guarda gli angoli.
+Elena · Di solito sì. Così misuriamo la variabilità tra le prove.
 
 29
 00:01:33,451 --> 00:01:37,052
-Elena · Più calore aiuta a bassa portata ma nuoce ad alta portata?
+Elena · I sensori sono precisi. Li abbiamo appena tarati.
 
 30
 00:01:37,228 --> 00:01:40,812
-Maya · Un’interazione. Il centro mostra se la risposta si incurva.
+Maya · L’impianto pilota è a regime stazionario, senza perturbazioni.
 
 31
 00:01:41,142 --> 00:01:43,807
-Elena · Sì. Questo piano richiede 16 prove.
+Elena · Teniamone una per verificare la curvatura. Sono nove.
 
 32
 00:01:44,727 --> 00:01:46,564
-Tom · Ne mancano dodici.
+Tom · Ne mancano cinque.
 
 33
 00:01:47,199 --> 00:01:49,760
@@ -140,7 +140,7 @@ Maya · Scelgo la quarta dopo aver visto le prime tre.
 
 36
 00:01:55,626 --> 00:01:59,365
-Maya · È apprendimento attivo. Partiamo da tre impostazioni diverse.
+Maya · È l’apprendimento attivo. Partiamo da un triangolo ampio.
 
 37
 00:01:59,564 --> 00:02:03,865
@@ -196,11 +196,11 @@ Elena · Potremmo esplorare una zona poco nota.
 
 50
 00:02:46,318 --> 00:02:51,096
-Maya · Oppure sfruttiamo ciò che sappiamo. Proviamo a battere il secondo punto lì vicino.
+Maya · O sfruttiamo ciò che sappiamo. Un’ultima prova. Scegliamo la previsione più alta.
 
 51
 00:02:51,406 --> 00:02:54,348
-Leo · E se avesse imparato solo il rumore?
+Leo · Il rumore può segnalare un fattore superfluo nel piano?
 
 52
 00:02:55,378 --> 00:02:57,774
@@ -212,15 +212,15 @@ Elena · Il peggiore di tutti.
 
 54
 00:02:59,680 --> 00:03:04,009
-Tom · L’abbiamo inventato. Numeri casuali accanto alle misure vere.
+Tom · Per la colonna di distillazione abbiamo affiancato numeri casuali alle misure reali.
 
 55
 00:03:04,349 --> 00:03:09,359
-Maya · L’abbiamo usato in una foresta casuale. Si può aggiungere anche a una rete neurale.
+Maya · Guarda la rete neurale. Portata e temperatura incidono sulla resa prevista.
 
 56
 00:03:09,639 --> 00:03:13,812
-Maya · Se cambi il segnale finto e la previsione oscilla, fai attenzione.
+Maya · Cambia solo il rumore. La previsione varia appena.
 
 57
 00:03:14,232 --> 00:03:18,620
@@ -228,11 +228,11 @@ Leo · Con così pochi dati, il falso segnale può sembrare utile per caso?
 
 58
 00:03:18,630 --> 00:03:23,343
-Elena · Sì. In questo studio, mille foreste sugli stessi 16 esperimenti.
+Elena · Le stesse 16 prove. Mille stime della foresta, ogni volta con una nuova colonna casuale.
 
 59
 00:03:23,603 --> 00:03:27,020
-Elena · Numeri casuali nuovi ogni volta. Guarda la posizione.
+Elena · Così non ci affidiamo a una sola correlazione fortuita.
 
 60
 00:03:27,340 --> 00:03:30,847
@@ -240,7 +240,7 @@ Leo · Il rumore supera il secondo fattore 60 volte.
 
 61
 00:03:31,026 --> 00:03:35,520
-Maya · E con 16 prove. Con tre non escluderei nessuna variabile.
+Maya · Se non proviamo dove la portata conta, il suo effetto può sembrare piccolo.
 
 62
 00:03:36,130 --> 00:03:38,624
@@ -256,7 +256,7 @@ Elena · Se è corta, la previsione può cambiare rapidamente in quella direzion
 
 65
 00:03:48,109 --> 00:03:53,515
-Maya · Guarda l’ingresso fittizio in questa simulazione più lunga. La sua scala sale e resta alta.
+Maya · Aggiungi una variabile fittizia al processo gaussiano. La sua scala di lunghezza sale alle stelle.
 
 66
 00:03:53,525 --> 00:03:58,263
@@ -264,15 +264,15 @@ Leo · Su quell’asse possiamo spostarci molto senza quasi cambiare la previsio
 
 67
 00:03:58,273 --> 00:04:04,287
-Elena · Esatto. Se succede con un parametro vero, indaghiamo prima di dedicargli altre prove.
+Elena · Se un fattore continua a seguire la variabile fittizia, valutiamo se fare altre prove.
 
 68
 00:04:04,847 --> 00:04:07,213
-Tom · Quante prove per capirlo?
+Tom · Quattro prove. Quando ci fermiamo?
 
 69
 00:04:07,543 --> 00:04:12,148
-Maya · Sono partiti da nove punti. Con tre possiamo solo ordinare poche opzioni.
+Maya · Obiettivo raggiunto o budget esaurito. Quattro prove non bastano per stimare quelle scale.
 
 70
 00:04:13,098 --> 00:04:15,613
@@ -304,11 +304,11 @@ Ruth · Allora l’ultima prova. Dove?
 
 77
 00:04:35,540 --> 00:04:39,497
-Maya · Tre opzioni vicino al secondo punto. Il modello preferisce questa.
+Maya · Tra le tre opzioni, quella vicina al centro ha la previsione più alta.
 
 78
 00:04:39,507 --> 00:04:42,536
-Maya · Stessa portata. Temperatura su di mezzo passo.
+Maya · Stessa portata del secondo campione. Più calore.
 
 79
 00:04:42,889 --> 00:04:47,260
@@ -316,7 +316,7 @@ Elena · Ho verificato con l’operatore. Tutte e tre rispettano i limiti del pi
 
 80
 00:04:47,710 --> 00:04:51,246
-Leo · Prevede solo 0,81. Non basta.
+Leo · 0,76? È meno del nostro risultato migliore.
 
 81
 00:04:51,864 --> 00:04:54,465
@@ -379,41 +379,53 @@ Leo · Sì. Ma voglio verificare.
 Maya · 38 anni. Com’è la pensione?
 
 96
-00:05:42,276 --> 00:05:46,693
-Tom · Strano. Pensavo di chiedermi tutta la sera cosa avessi scordato di dirti.
+00:05:42,148 --> 00:05:45,065
+Tom · Temevo di aver scordato di dirti qualcosa.
 
 97
-00:05:46,703 --> 00:05:47,882
-Maya · E ora?
+00:05:45,065 --> 00:05:47,250
+Tom · Poi oggi vi ho visti lavorare tutti e tre.
 
 98
+00:05:47,418 --> 00:05:48,420
+Maya · E ora?
+
+99
 00:05:48,642 --> 00:05:50,624
 Tom · Penso al traghetto.
 
-99
+100
 00:05:51,314 --> 00:05:55,729
 Tom · Ogni sera sedevo sotto, vicino alla porta, per scendere per primo.
 
-100
-00:05:56,446 --> 00:05:58,701
-Maya · Dove ti siedi stasera, Tom?
-
 101
+00:05:56,446 --> 00:05:58,701
+Maya · E stasera dove ti siedi?
+
+102
 00:05:59,741 --> 00:06:00,837
 Tom · Di sopra.
 
-102
-00:06:02,005 --> 00:06:03,924
-Tom · Vorrei vedere il fiume.
-
 103
-00:06:07,800 --> 00:06:14,930
-Lo studio parte da nove punti. Il modello su tre punti e la quarta prova sono esempi creati per il film.
+00:06:01,353 --> 00:06:03,708
+Tom · Me la prendo comoda e mi godo il panorama.
 
 104
-00:06:15,350 --> 00:06:21,800
-Il progetto di rivestimento e le prove pilota sono di fantasia. I punteggi usano la funzione di Rosenbrock.
+00:06:04,023 --> 00:06:07,205
+Tom · E penso a dove potremmo passare la pensione, tua madre e io.
 
 105
+00:06:07,700 --> 00:06:09,250
+«Voglio verificare.»
+
+106
+00:06:09,250 --> 00:06:15,170
+L’IA industriale guida le prove e verifica i documenti d’impianto per processi sicuri e affidabili con meno sprechi e costi.
+
+107
+00:06:15,350 --> 00:06:23,700
+Il progetto di rivestimento e le prove pilota sono di fantasia. I punteggi usano la funzione di Rosenbrock.
+
+108
 00:06:24,700 --> 00:06:31,700
-I dialoghi e la narrazione usano le voci sintetiche di Kokoro.
+Voci inglesi, musica ed effetti sonori con ElevenLabs.

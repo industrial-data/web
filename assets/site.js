@@ -53,82 +53,81 @@ if (languages) {
   window.addEventListener('hashchange', matchSection);
 }
 
-// The header and homepage thumbnail share one player and one playback position.
-const filmsLink = document.querySelector('.navlinks .films');
-const shortTemplate = document.querySelector('#short-player');
+// Only contact YouTube after a play request. Ordinary links work without JavaScript.
 const shortCard = document.querySelector('#short');
+const shortTemplate = document.querySelector('#short-player');
+const filmsLink = document.querySelector('.navlinks .films');
+const preview = shortCard?.querySelector('.movie .play');
+const mainFilm = document.querySelector('.movie-page .movie .play');
+let mainFrame;
 
-function playMovie(video) {
-  video.controls = true;
-  video.focus({preventScroll:true});
-  video.play().catch(() => { /* Keep native controls if autoplay is restricted. */ });
+function makePlayer(link) {
+  const player = document.createElement('iframe');
+  const locale = document.documentElement.lang;
+  const options = new URLSearchParams({
+    autoplay: '1', playsinline: '1', rel: '0', hl: locale,
+    cc_lang_pref: locale.split('-')[0]
+  });
+  if (locale !== 'en') options.set('cc_load_policy', '1');
+  player.title = link.getAttribute('aria-label');
+  player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  player.allowFullscreen = true;
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  player.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.youtube + '?' + options;
+  return player;
 }
 
-function enableShort() {
-  const preview = shortCard?.querySelector('.movie');
-  const start = preview?.querySelector('button');
-  let screen = shortCard?.querySelector('.short-screen');
-  let video = preview?.querySelector('video');
-  let opener;
-  if (!filmsLink || !(video || shortTemplate?.content.querySelector('video'))?.canPlayType('video/mp4')) return;
-  if (typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
+function intercept(event) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return false;
+  event.preventDefault();
+  for (const media of document.querySelectorAll('video, audio')) {
+    if (!media.paused) media.pause();
+  }
+  return true;
+}
 
+mainFilm?.addEventListener('click', event => {
+  if (!intercept(event)) return;
+  mainFrame = makePlayer(mainFilm);
+  mainFilm.parentNode.append(mainFrame);
+  mainFilm.hidden = true;
+  mainFrame.focus({preventScroll:true});
+});
+
+if (filmsLink && (preview || shortTemplate) && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+  let screen = shortCard?.querySelector('.short-screen');
   function openShort(event) {
-    if (event.currentTarget === filmsLink && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
-    event.preventDefault();
-    opener = event.currentTarget;
-    for (const media of document.querySelectorAll('video, audio')) {
-      if (media !== video && !media.paused) media.pause();
+    if (!intercept(event)) return;
+    if (mainFrame) {
+      mainFrame.remove();
+      mainFilm.hidden = false;
+      mainFrame = null;
     }
+    const opener = event.currentTarget;
     if (!screen) {
-      // Import on first use so pages with articles or full films have no extra media requests.
       screen = document.importNode(shortTemplate.content.querySelector('dialog'), true);
-      video = screen.querySelector('video');
       document.body.append(screen);
     }
-    if (preview) screen.insertBefore(video, screen.querySelector('a'));
+    const link = preview || screen.querySelector('.play');
+    const frame = makePlayer(link);
+    if (!preview) link.hidden = true;
+    screen.insertBefore(frame, screen.querySelector('.watch-link'));
     screen.addEventListener('click', dismiss);
-    screen.addEventListener('close', restore, {once:true});
+    screen.addEventListener('close', () => {
+      screen.removeEventListener('click', dismiss);
+      frame.remove();
+      opener.focus({preventScroll:true});
+    }, {once:true});
     screen.showModal();
-    playMovie(video);
   }
   function dismiss(event) {
     if (event.target === screen || event.target.closest('button')) screen.close();
   }
-  function restore() {
-    screen.removeEventListener('click', dismiss);
-    video.pause();
-    if (preview) {
-      video.controls = false;
-      preview.prepend(video);
-    }
-    opener.focus({preventScroll:true});
-  }
   filmsLink.setAttribute('aria-haspopup', 'dialog');
   filmsLink.addEventListener('click', openShort);
-  if (start) {
+  if (preview) {
     screen.append(shortCard.querySelector('.watch-link').cloneNode(true));
-    video.controls = false;
-    start.hidden = false;
-    start.addEventListener('click', openShort);
+    preview.setAttribute('aria-haspopup', 'dialog');
+    preview.addEventListener('click', openShort);
   }
-}
-enableShort();
-
-// Full films retain their inline controls. With no dialog support the short
-// also plays inline, and the header link points to its homepage thumbnail.
-for (const player of document.querySelectorAll('.movie')) {
-  const video = player.querySelector('video');
-  const start = player.querySelector('button');
-  if (!start.hidden || !video.canPlayType('video/mp4')) continue;
-  video.controls = false;
-  start.hidden = false;
-  start.addEventListener('click', () => {
-    start.hidden = true;
-    playMovie(video);
-  });
-  video.addEventListener('play', () => {
-    start.hidden = true;
-    video.controls = true;
-  });
 }

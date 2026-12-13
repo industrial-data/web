@@ -73,7 +73,7 @@ def dub(cut, language, dialogue):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cut", choices=DURATION)
-    parser.add_argument("--language", choices=["en", "es", "fr", "it", "pt-br", "ja", "zh", "hi", "de"])
+    parser.add_argument("--language", choices=["en", "es", "fr", "it", "pt-br", "ja", "zh", "hi"])
     parser.add_argument("--dialogue", type=Path, help="Timed, full-length dialogue without music or effects")
     args = parser.parse_args()
     if args.dialogue or args.language:

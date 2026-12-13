@@ -12,7 +12,7 @@
 
 [![Elena on the radio, Tom, the sight glass, pressure replay and sunrise in the vertical film](assets/short-review.jpg)](Three%20Points%20-%20Short.mp4)
 
-The [English Short](../../three-points/watch/short.mp4) has its own dialogue and edit. Its 35 cuts determine the portrait framing. See [the take list](conform.py) for the corresponding widescreen camera and frame offset. Check the call at 00:02, the exchange at 00:34, the sight glass at 00:56, the pressure reading at 01:00 and the gallery at 01:25. Both films use the same characters, objects, lighting rigs and animation.
+The [English Short](Three%20Points%20-%20Short.mp4) has its own dialogue and edit. Its 35 cuts determine the portrait framing. See [the take list](conform.py) for the corresponding widescreen camera and frame offset. Check the call at 00:02, the exchange at 00:34, the sight glass at 00:56, the pressure reading at 01:00 and the gallery at 01:25. Both films use the same characters, objects, lighting rigs and animation.
 
 [![The four regions beneath the tree, red errors on Wait, partial dependence, two-input comparison and forecast](assets/short-model-review.jpg)](assets/short-model-review.jpg)
 

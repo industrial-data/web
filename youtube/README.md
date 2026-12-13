@@ -20,20 +20,31 @@ Use the [crop preview](preview.jpg) for review. Each banner has its own full-siz
 
 | Order | Cut | Length | Files |
 | --- | --- | --- | --- |
-| 1 | Three Points | 4:40 | [Text, covers and subtitles](films/01-three-points/) |
-| 2 | Ten High | 6:12 | [Text, covers and subtitles](films/02-ten-high/) |
-| 3 | The Fourth Point | 6:32 | [Text, covers and subtitles](films/03-the-fourth-point/) |
-| Short | Three Points | 1:57 | [Text, covers and subtitles](films/04-three-points-short/) |
+| 1 | [Three Points](https://youtu.be/0MdOL_DLfm8) | 4:40 | [Text, covers and subtitles](films/01-three-points/) |
+| 2 | [Ten High](https://youtu.be/_Ut9bPbasGw) | 6:12 | [Text, covers and subtitles](films/02-ten-high/) |
+| 3 | [The Fourth Point](https://youtu.be/B-MKXgt9Lk4) | 6:32 | [Text, covers and subtitles](films/03-the-fourth-point/) |
+| Short | [Three Points](https://youtu.be/fZZQzoCFvi4) | 1:57 | [Text, covers and subtitles](films/04-three-points-short/) |
 
 The [playlist copy](channel/playlist.txt) covers the three films. Feature the first film for new viewers. Link the vertical Short to the full first film. Its story overlaps the first film, so keep it outside the trilogy playlist.
 
 Each `films` folder groups the matching files by language code. Read the first line of the TXT as the title and the rest as the description. The widescreen descriptions include [chapter times](https://support.google.com/youtube/answer/9884579?hl=en). JPGs are 3840 × 2160 for films and 2160 × 3840 for the Short. For the Short, use the supplied cover if Studio offers [thumbnail uploads](https://support.google.com/youtube/answer/72431?hl=en). Otherwise choose the frame around 1:24. Caption files use [plain UTF-8 SRT](https://support.google.com/youtube/answer/2734698?hl=en).
 
 - `en` English original, `es` Spanish, `fr` French, `it` Italian, `pt-br` Brazilian Portuguese, `ja` Japanese, `zh` Mandarin with Simplified Chinese text and `hi` Hindi.
-- The full package adds `media` in the same folder order, with 32 MP4s and 28 audio-only M4A dubs. The smaller channel kit omits this folder. English and Spanish are 1080p stereo masters. The other six languages use the available 540p mono editions. All video files run at 24 fps. Each M4A contains the corresponding AAC soundtrack with no additional encoding.
-- To keep one upload per cut, publish the English master with translated titles, descriptions and captions. Where [multi-language audio](https://support.google.com/youtube/answer/13338784?hl=en) is enabled, use the matching audio-only dub. The on-screen graphics and embedded captions stay in English. If localized graphics are more important, use the matching localized MP4. The fully localized MP4 includes its own audio.
-- Review privately before release. Check embedded and optional subtitles for overlap, dub timing, translations and any automatically generated audio. Have a fluent reviewer check new copy. All films include synthetic voices. The English first film and Short also use AI-generated music and sound effects. Review [YouTube’s disclosure guidance](https://support.google.com/youtube/answer/14328491?hl=en) during upload.
-- The four cuts follow the website release. Separate Blender edits, production tests and the web-only interactive paper summaries are outside the video set.
+
+## Blender release
+
+All four videos are **Unlisted**. Studio shows eight published subtitle languages on each video. Use the existing uploads linked above to add audio. The local masters are in `media/upload/`. Each has one English soundtrack, English charts and no burned dialogue. Three films are 1920 × 1080 and the single Short is 1080 × 1920. All run at 24 fps. The matching UTF-8 SRTs are in `films/<cut>/`, including English. The alternate mixes in `media/<cut>/` are audio-only M4As for [YouTube Studio’s multi-language audio controls](https://support.google.com/youtube/answer/13338784?hl=en). The channel currently shows no audio column. Once YouTube grants access, open the existing video in Studio, choose a language, add the matching M4A under Audio and publish the track. Each mix combines character dialogue with the existing music, ambience and effects. The site uses the same video ID across languages.
+
+### Local rebuild
+
+Run these commands from the repository root with the Python environment described in [the Blender guide](../films/blender/three-points/README.md#rebuild-locally). Keep the generated media directory outside version control.
+
+1. `python3 -B youtube/prepare.py` builds four picture masters from the Blender cuts and extracts the two finished Spanish mixes. It prefers the higher-bitrate masters in the edit caches after checking audio identity. The Short uses the clean picture layer and English AAC. The films restore the empty area below the active picture.
+2. `python3 -B youtube/dialogue.py` groups translated cues by character, preserving the original cast and the Spanish voice selections. Each prompt in `media/jobs.json` corresponds to one ElevenLabs take in `media/takes/<key>.mp3`. Use the specified model for each batch. Multilingual v2 takes use SSML breaks. Japanese multi-line takes use v4 with paired long pauses. Reuse existing takes for unchanged prompts.
+3. `python3 -B youtube/mix.py --check` audits the recorded takes. `python3 -B youtube/mix.py` aligns the dialogue and mixes the four non-dialogue stems from each film. The CSV beside each mix records the edits in samples at 48 kHz. A language or single cut can be rebuilt with `--language` and `--cut`.
+4. `python3 -B youtube/verify.py --video` checks every frame. Run `python3 -B youtube/verify.py --complete` to validate all subtitles, durations and mixes. Run `python3 -B youtube/catalog.py` to refresh the offline dashboard after changing metadata or captions.
+
+The animated stories use synthetic voices, music and effects from ElevenLabs. Review [YouTube’s disclosure guidance](https://support.google.com/youtube/answer/14328491?hl=en) when uploading.
 
 ## Artwork and research credits
 
@@ -42,4 +53,4 @@ The four-bar logo follows Industrial Data’s navigation mark. The East Quay ill
 - The East Quay banner shows the final solvent concentration for [71 dryer batches](artwork/dryer-batches.csv). Points are in batch order. Orange marks the ten batches labelled high in the dataset. The line connects successive assays as a visual guide. The temperature banner shows minutes 13–141 of the runs, with one curve per batch on a common elapsed-minute scale. The points on batch 71 mark five-minute intervals. The dryer records come from [Predictor Explainer](https://github.com/industrial-data/predictor-explainer/blob/3a67b66a9a7b4bf869d0aa6edf544d0ed090cce6/data/dryer_dataset_imanol_et_al_2022.csv) © 2022 industrial-data, [BSD 3-Clause](artwork/predictor-explainer.txt). See [Arzac-Garmendia et al.](https://arxiv.org/abs/2209.09660) and [García-Muñoz et al.](https://doi.org/10.1021/ie0300023).
 - The thumbnails pair frames from the original production with a trace from the corresponding study. The first film and Short use the first 30 constructed distillation yields in sample order. Ten High uses all 71 final solvent concentrations. The Fourth Point uses the first 12 objective values from the archived optimization example, separate from the fictional four-trial pilot. Each trace uses its own vertical scale.
 - The distillation and optimization plots redraw selected values from [All you need is noise](https://github.com/industrial-data/all-you-need-is-noise/tree/0ec78fd4aa2c0cab0c202f1211190cb835c24a40) © 2026 Mattia Vallerio, Ehecatl Antonio del Rio Chanona and Francisco J. Navarro-Brull, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Paper](https://doi.org/10.1016/j.dche.2026.100290) · [Site credits](https://industrialdata.org/credits.html).
-- The films and captions come from the Industrial Data [Three Points](https://industrialdata.org/films/three-points/), [Ten High](https://industrialdata.org/films/ten-high/) and [The Fourth Point](https://industrialdata.org/films/the-fourth-point/) productions. Existing English and Spanish SRTs are preserved. Other timed tracks were converted from WebVTT with the web-specific positioning removed.
+- The films and captions come from the Industrial Data [Three Points](https://industrialdata.org/films/three-points/), [Ten High](https://industrialdata.org/films/ten-high/) and [The Fourth Point](https://industrialdata.org/films/the-fourth-point/) productions. The Spanish first film and Short use the timed Blender SRTs. The third film uses the revised pilot and ferry dialogue in all eight languages. WebVTT positioning was removed for YouTube.

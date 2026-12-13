@@ -69,9 +69,6 @@ class Edition:
         target = normpath(join(dirname(path), url.split('?v=',1)[0]))
         if target.startswith(('assets/film-stills/', 'assets/narration/')):
             target = join(dirname(target), self.code+'-'+Path(target).name)
-        if target.endswith('.mp4') or target.endswith(('/watch/widescreen.webp','/watch/short.webp')):
-            stem, ext = target.rsplit('.',1)
-            target = f'{stem}-{self.code}.{ext}'
         if target.endswith('captions/Recording-script.txt'):
             target = join(dirname(target),f'widescreen-{self.code}.txt')
         return relpath(target,join(self.code,dirname(path)))
@@ -193,54 +190,40 @@ def menu(code, path):
             + '<div>'+''.join(links)+'</div></details>')
 
 
-def original_player(match, path):
-    """Offer the seven translations above the English picture captions, including in the Short dialog."""
-    video, folder, kind = match.groups()
-    tracks = []
-    for code, (tag, label) in LANGUAGES.items():
-        if not code:
-            continue
-        filename = f'{kind}-{code}.vtt'
-        if path == 'films/the-fourth-point/index.html' and kind == 'widescreen':
-            # The Blender cut has revised dialogue. Keep the original dubs on their own tracks.
-            filename = f'english-cut-{code}.vtt'
-        elif code == 'es' and kind == 'widescreen' and path != 'films/three-points/index.html':
-            # The sequels have dedicated Spanish tracks timed to the English performances.
-            filename = Path(path).parent.name.title()+'.es.vtt'
-        tracks.append(f'<track kind="subtitles" src="{folder}captions/{filename}" srclang="{tag}" label="{label}">')
-    return video + ''.join(tracks)
-
-
 def caption_downloads(html, path, code, edition):
-    """Keep the original SRT files for the English and Spanish cuts."""
+    """Offer the exact SRT used by YouTube, even before a visitor loads the player."""
     if path == 'index.html':
         folder = '../films/three-points/captions/' if code else 'films/three-points/captions/'
-        script, subtitle = {
-            '': ('Short-recording-script.txt', 'Three-Points-Short-Credits.en.srt'),
-            'es': ('Guion-Short-es.txt', 'Tres-puntos-menos-Short.es.srt'),
-        }.get(code, (f'short-{code}.txt', f'short-{code}.vtt'))
+        script = {'': 'Short-recording-script.txt', 'es': 'Guion-Short-es.txt'}.get(code, f'short-{code}.txt')
         label = edition.translate('Read the transcript') if code else 'Read the transcript'
         link = f'<span class="short-transcript"><a href="{folder}{script}">{label}</a> · '
+        kind = 'short'
         target = r'<a class="watch-link".*?</a>'
         end = '</span>'
     elif path.startswith('films/'):
         slug = path.split('/')[1]
         folder = f'../../../films/{slug}/captions/' if code else 'captions/'
-        original = 'Three-Points-3D' if slug == 'three-points' else slug.title()
-        spanish_title = 'Tres-puntos-menos' if slug == 'three-points' else slug.title()
-        subtitle = {'': original+'.en.srt', 'es': spanish_title+'.es.srt'}.get(code, f'widescreen-{code}.vtt')
+        kind = 'widescreen'
         link = end = ''
-        target = r'<a href="[^"]+\.mp4[^"]*" download>.*?</a>'
+        target = r'<a href="https://www.youtube.com/watch[^"]+">YouTube ↗</a>'
     else:
         return html
-    title = 'SRT' if subtitle.endswith('.srt') else 'WebVTT'
-    link += f'<a href="{folder}{subtitle}" download>{title}</a>' + end
+    lang = code or 'en'
+    link += f'<a href="{folder}{kind}-{lang}.srt" download>SRT</a>' + end
     return re.sub(target, lambda m: m[0] + link, html, count=1)
 
 
 def build_editions(root, paths, base):
+    # Keep website downloads byte-identical to the files submitted to Studio.
+    for folder in sorted((root/'youtube/films').glob('[0-9][0-9]-*')):
+        slug = folder.name[3:]
+        destination = root/'films'/slug.removesuffix('-short')/'captions'
+        kind = 'short' if slug.endswith('-short') else 'widescreen'
+        for code in LANGUAGES:
+            lang = code or 'en'
+            source = folder/f'{slug}.{lang}.srt'
+            (destination/f'{kind}-{lang}.srt').write_bytes(source.read_bytes())
     spanish.write_labels(root)
-    spanish.write_subtitles(root)
     editions = {code:Edition(code) for code in LANGUAGES if code}
     runtime = json.loads((CATALOG/'runtime.json').read_text())
     for code,edition in editions.items():
@@ -256,7 +239,7 @@ def build_editions(root, paths, base):
         clean = re.sub(r'<details class="languages">.*?</details>|<a class="language"[^>]*>.*?</a>'
                        r'|<link rel="alternate" hreflang="[^"]+"[^>]*>'
                        r'|<track kind="subtitles"[^>]*>|<span class="short-transcript">.*?</span>'
-                       r'|<a href="captions/[^"]+\.en\.srt[^"]*" download>SRT</a>', '', source, flags=re.S)
+                       r'|<a href="captions/[^"]+-en\.srt[^"]*" download>SRT</a>', '', source, flags=re.S)
         depth = '../' * len(Path(path).parent.parts)
         urls = {key:base + join(key,path).removesuffix('index.html') for key in LANGUAGES}
         links = ''.join(f'<link rel="alternate" hreflang="{LANGUAGES[key][0]}" href="{url}">'
@@ -277,9 +260,6 @@ def build_editions(root, paths, base):
                     assets = ['spanish'] if code=='es' else ['labels-'+code, 'locale']
                     scripts = ''.join(f'<script defer src="../{depth}assets/{name}.js"></script>' for name in assets)
                     html = html.replace('</head>',scripts+'</head>')
-            else:
-                html = re.sub(r'(<video [^>]*src="([^"]*?)watch/(short|widescreen)\.mp4[^"]*"[^>]*>)',
-                              lambda match: original_player(match, path), html)
             html = caption_downloads(html, path, code, edition)
             html = html.replace('</head>',links+'</head>').replace('</nav>', menu(code,path)+'</nav>')
             dest = root/code/path
