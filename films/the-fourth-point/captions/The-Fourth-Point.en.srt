@@ -451,15 +451,15 @@ Leo: I can. I’d still like to check.
 Maya: Thirty eight years. How does retirement feel?
 
 114
-00:05:42,264 --> 00:05:44,160
-Tom: Funny. I thought I’d spend tonight
+00:05:42,148 --> 00:05:45,065
+Tom: I was worried about what I’d forgotten to tell you.
 
 115
-00:05:44,160 --> 00:05:46,223
-Tom: wondering what I forgot to tell you.
+00:05:45,065 --> 00:05:47,250
+Tom: Then I watched you three work today.
 
 116
-00:05:46,691 --> 00:05:48,012
+00:05:47,418 --> 00:05:48,420
 Maya: And now?
 
 117
@@ -476,12 +476,16 @@ Tom: by the door, so I could be first off.
 
 120
 00:05:56,434 --> 00:05:58,831
-Maya: Where are you going to sit tonight, Tom?
+Maya: So where are you sitting tonight?
 
 121
 00:05:59,729 --> 00:06:01,011
 Tom: Up top.
 
 122
-00:06:01,993 --> 00:06:03,712
-Tom: I’d like to see the river.
+00:06:01,353 --> 00:06:03,708
+Tom: Take my time and enjoy the view.
+
+123
+00:06:04,023 --> 00:06:07,205
+Tom: And think about where your mother and I might retire.

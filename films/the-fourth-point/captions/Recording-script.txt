@@ -102,13 +102,14 @@ Tom Ellis     /    Retiring engineer
 00:05:32,32    Tom Ellis          Thought you could find anything.
 00:05:34,78    Leo Grant          I can. I’d still like to check.
 00:05:38,75    Maya Ellis         Thirty eight years. How does retirement feel?
-00:05:42,31    Tom Ellis          Funny. I thought I’d spend tonight wondering what I forgot to tell you.
-00:05:46,74    Maya Ellis         And now?
+00:05:42,20    Tom Ellis          I was worried about what I’d forgotten to tell you. Then I watched you three work today.
+00:05:47,47    Maya Ellis         And now?
 00:05:48,68    Tom Ellis          Now I’m thinking about the ferry.
 00:05:51,35    Tom Ellis          Every night I’ve sat downstairs, by the door, so I could be first off.
-00:05:56,48    Maya Ellis         Where are you going to sit tonight, Tom?
+00:05:56,48    Maya Ellis         So where are you sitting tonight?
 00:05:59,78    Tom Ellis          Up top.
-00:06:02,04    Tom Ellis          I’d like to see the river.
+00:06:01,40    Tom Ellis          Take my time and enjoy the view.
+00:06:04,07    Tom Ellis          And think about where your mother and I might retire.
 
 00:06:07,67    Closing card
 “I’d still like to check.”    /    Leo Grant, incoming process engineer
