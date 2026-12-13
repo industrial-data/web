@@ -295,8 +295,9 @@ Elena · Vérifions la charge avant de toucher au moteur.
 Elena · Ruth, bloque le produit. On ne change ni la vitesse ni le chauffage de tous les lots.
 
 75
-00:04:43,537 --> 00:04:45,178
-Ruth · Je préviens le chauffeur.
+00:04:43,525 --> 00:04:46,490
+Ruth · Le camion repart vide.
+On a perdu la commande.
 
 76
 00:04:47,718 --> 00:04:49,614
@@ -335,8 +336,9 @@ Tom · Que peut économiser un ingénieur procédés à chaque poste ?
 Maya · Le coût de la vapeur ?
 
 85
-00:05:23,090 --> 00:05:26,309
-Tom · Aussi. Mais pense au combustible qu’on ne brûle pas.
+00:05:23,078 --> 00:05:26,460
+Tom · Et du temps. En corrigeant en amont,
+on évite de prolonger le séchage.
 
 86
 00:05:26,559 --> 00:05:30,440

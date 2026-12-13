@@ -72,7 +72,7 @@ E|That's where we need first principles. What sets the load on the shaft?|0.46
 T|How the cake resists the paddles. And any extra solvent takes energy to evaporate.|0.55
 E|So check what went in before we touch the drive.|1.12
 E|Ruth, hold the product. No change to speed. No extra heat across the board.|1.70
-M|I'll tell the driver.|2.73
+M|The truck's leaving empty. We've lost the order.|1.53
 M|What do I tell the next shift?|0.62
 E|We've got a possible early warning. Put the torque trace on the shift display.|0.47
 T|Check the drive and the incoming cake with the operators. Keep the lab in charge of release.|0.58
@@ -82,7 +82,7 @@ A|I thought we were supposed to save the order.|0.95
 T|So did I.|1.05
 T|You know what a process engineer can save, every shift?|0.68
 A|Money on steam?|0.60
-T|That too. But think about the fuel we don't have to burn.|0.44
+T|And time. Fix it upstream and we could skip the extra drying.|0.30
 E|And the material we don't have to throw away. That's the bigger saving.|1.35
 A|Dad? I wrote down the first rule.|0.89
 T|You did better than that.|1.00

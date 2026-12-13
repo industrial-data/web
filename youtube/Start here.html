@@ -78,9 +78,9 @@ p{margin-top:12px}section{padding:32px 0 42px}.heading{margin-bottom:20px}.eyebr
 <div class="heading"><div><span class="eyebrow">03 &nbsp; / &nbsp; Publishing notes</span><h2>Published videos</h2></div><a class="btn" href="https://studio.youtube.com/">YouTube Studio ↗</a></div>
 <div class="split">
 <div><ol>
-<li>Four unlisted videos are live. Each has all nine caption tracks. Open the selected video with the Studio link above.</li>
-<li>To add alternate audio once the channel has access, select the language here and download the dub. Choose the corresponding language in Studio and publish the M4A under Audio.</li>
-<li>Keep each video unlisted with embedding enabled. All site languages use the same four video IDs.</li>
+<li>The four videos above are public. Each has all nine caption tracks. Open the selected video with the Studio link above.</li>
+<li>To add alternate audio, select the language here and download the dub. Choose the corresponding language in Studio and publish the M4A under Audio.</li>
+<li>Keep embedding enabled. All site languages use the same four video IDs.</li>
 </ol></div>
 <div><p class="note">All four Blender masters keep the English graphics. Dialogue captions are selectable in the player.</p>
 <p>Use the three widescreen films and one portrait Short in <strong>media/upload</strong>. Alternate audio requires Advanced features in Studio.</p>
@@ -142,7 +142,7 @@ function render(){
   if(live)el(id).href=v[key];else el(id).removeAttribute('href')
  }
  el('page').href=v.canon
- const id=['0MdOL_DLfm8', '_Ut9bPbasGw', 'B-MKXgt9Lk4', 'fZZQzoCFvi4'][film]
+ const id=['0MdOL_DLfm8', '6xpbuyHKff4', 'B-MKXgt9Lk4', 'fZZQzoCFvi4'][film]
  el('watch').href='https://youtu.be/'+id
  el('studio').href='https://studio.youtube.com/video/'+id+'/translations'
  el('media').textContent=(hasMedia?v.size.replace('x',' × ')+' · MP4 · ':'')+v.cues+' subtitle cues · UTF-8 SRT'

@@ -4,7 +4,7 @@
 
 [![Twelve frames from the gate, laboratory, dryer and shift at East Quay](assets/review.jpg)](Ten%20High%20-%20Blender.mp4#t=6.7)
 
-The English widescreen film runs **6:12** at 24 fps. Its 74 shots occupy 8,928 frames. The original [Ten High edit](https://github.com/industrial-data/web/blob/baeb05b/films/ten-high/watch/widescreen.mp4) at `baeb05b` supplies the edit clock, caption windows, charts, labels and credits. The Blender edition has its own [English soundtrack](#english-soundtrack). The site releases and other languages are unchanged.
+The English widescreen film runs **6:12** at 24 fps. Its 74 shots occupy 8,928 frames. The original [Ten High edit](https://github.com/industrial-data/web/blob/baeb05b/films/ten-high/watch/widescreen.mp4) at `baeb05b` supplies the edit clock, caption windows, charts, labels and credits. The Blender edition has its own [English soundtrack](#english-soundtrack). The screening copy keeps the [original captions](../../ten-high/captions/Ten-High.en.srt). The [YouTube release](https://youtu.be/6xpbuyHKff4) keeps the picture and revises two lines at 4:43 and 5:23.
 
 ## Review
 

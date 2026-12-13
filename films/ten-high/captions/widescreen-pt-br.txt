@@ -74,7 +74,7 @@ Dez seguidos · Filme completo
 04:27   Tom   Da resistência da torta às pás. E evaporar o solvente extra exige energia.
 04:33   Elena   Verifique a carga antes de mexer no motor.
 04:36   Elena   Ruth, retenha o produto. Sem mudar a rotação nem aumentar o calor de todos os lotes.
-04:43   Ruth   Vou avisar o motorista.
+04:43   Ruth   O caminhão sai vazio. Perdemos o pedido.
 04:47   Ruth   E o próximo turno?
 04:50   Elena   O torque pode dar um alerta antecipado. Mostre a curva no painel do turno.
 04:54   Tom   Com os operadores, verifiquem o acionamento e a torta de entrada. A liberação fica com o laboratório.
@@ -84,7 +84,7 @@ Dez seguidos · Filme completo
 05:15   Tom   Eu também.
 05:17   Tom   Sabe o que um engenheiro de processos poupa por turno?
 05:21   Maya   Gasto com vapor?
-05:23   Tom   Também. Pense no combustível que não queimamos.
+05:23   Tom   E tempo. Corrigindo na origem, não precisamos prolongar a secagem.
 05:26   Elena   E o material que não jogamos fora. É a maior economia.
 05:31   Maya   Pai, anotei a primeira regra.
 05:34   Tom   Fez melhor que isso.

@@ -351,8 +351,9 @@ Elena: Ruth, retén el producto. No cambiamos la velocidad.
 Elena: Tampoco vamos a calentar más todos los lotes.
 
 89
-00:04:43,525 --> 00:04:45,262
-Ruth: Se lo diré al conductor.
+00:04:43,525 --> 00:04:46,490
+Ruth: El camión se va vacío.
+Hemos perdido el pedido.
 
 90
 00:04:47,706 --> 00:04:49,687
@@ -403,8 +404,9 @@ Tom: ¿Sabes qué puede ahorrar un ingeniero de procesos en cada turno?
 Maya: ¿Dinero en vapor?
 
 102
-00:05:23,078 --> 00:05:26,451
-Tom: También. Pero piensa en el combustible que no quemamos.
+00:05:23,078 --> 00:05:26,460
+Tom: Y tiempo. Si lo corregimos en
+origen, evitamos alargar el secado.
 
 103
 00:05:26,547 --> 00:05:29,197

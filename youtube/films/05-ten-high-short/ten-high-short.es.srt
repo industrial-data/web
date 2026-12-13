@@ -1,0 +1,165 @@
+1
+00:00:00,183 --> 00:00:03,174
+Ruth: Vuelve a salir alto el disolvente residual.
+
+2
+00:00:03,887 --> 00:00:05,276
+Tom: ¿Cuántos llevamos?
+
+3
+00:00:06,100 --> 00:00:07,883
+Ruth: Diez. Seguidos.
+
+4
+00:00:08,614 --> 00:00:13,404
+Elena: Lote 71. Queda un 5,28 % de disolvente en los sólidos.
+
+5
+00:00:13,487 --> 00:00:17,648
+Ruth: Hay un camión en la puerta. Si se va vacío, perdemos el pedido.
+
+6
+00:00:17,804 --> 00:00:20,657
+Tom: Sin el visto bueno del laboratorio, se va vacío.
+
+7
+00:00:21,503 --> 00:00:24,867
+Elena: Cargamos la torta húmeda. El agitador deshace los grumos.
+
+8
+00:00:24,950 --> 00:00:26,400
+Tom: El disolvente se evapora.
+
+9
+00:00:26,400 --> 00:00:29,127
+Tom: Lo condensamos y lo recogemos en ese depósito.
+
+10
+00:00:29,210 --> 00:00:32,555
+Elena: Calentamos hasta la consigna, enfriamos y descargamos.
+
+11
+00:00:32,638 --> 00:00:34,700
+Maya: ¿Y el laboratorio mide lo que queda?
+
+12
+00:00:34,835 --> 00:00:38,020
+Elena: Un resultado por lote. Tenemos 71.
+
+13
+00:00:38,236 --> 00:00:40,054
+Tom: Prueba con un bosque aleatorio.
+
+14
+00:00:40,054 --> 00:00:43,102
+Tom: A ver qué columnas ayudan a predecir el disolvente.
+
+15
+00:00:44,029 --> 00:00:46,053
+Elena: Ahí. El par del agitador.
+
+16
+00:00:46,634 --> 00:00:49,313
+Tom: El esfuerzo del motor para girar el eje.
+
+17
+00:00:49,511 --> 00:00:51,749
+Elena: Al calentar, lo que destaca es la
+
+18
+00:00:51,749 --> 00:00:54,394
+Elena: variación del par respecto a su media.
+
+19
+00:00:54,764 --> 00:00:58,026
+Tom: Y antes, al deshacer los grumos, destaca el par medio.
+
+20
+00:00:58,873 --> 00:01:00,279
+Maya: ¿Vemos las curvas reales?
+
+21
+00:01:00,279 --> 00:01:03,092
+Maya: Usa un color para cada resultado del laboratorio.
+
+22
+00:01:03,439 --> 00:01:05,098
+Elena: Compara el 34 y el 69.
+
+23
+00:01:05,098 --> 00:01:09,093
+Elena: El de más disolvente tiene mayor par en ambas fases.
+
+24
+00:01:09,176 --> 00:01:10,911
+Tom: Pon los 71.
+
+25
+00:01:11,754 --> 00:01:13,375
+Maya: Se solapan mucho.
+
+26
+00:01:14,134 --> 00:01:16,865
+Elena: Sí. Y el par medio durante el calentamiento,
+
+27
+00:01:16,865 --> 00:01:19,038
+Elena: por sí solo, apenas nos dice nada.
+
+28
+00:01:19,322 --> 00:01:23,262
+Ruth: El conductor pide una respuesta. ¿Es el agitador?
+
+29
+00:01:23,866 --> 00:01:27,478
+Tom: Siempre sale el par. Creo que deberíamos cambiar la velocidad.
+
+30
+00:01:28,629 --> 00:01:29,911
+Maya: ¿Padre?
+
+31
+00:01:30,672 --> 00:01:31,954
+Tom: Dime.
+
+32
+00:01:32,361 --> 00:01:36,060
+Maya: ¿Y si al motor le cuesta más porque la torta venía más húmeda?
+
+33
+00:01:37,254 --> 00:01:39,447
+Tom: ¿Sabemos cuánto disolvente entró?
+
+34
+00:01:39,685 --> 00:01:42,351
+Elena: Solo sabemos cuánto pesaba la torta.
+
+35
+00:01:43,522 --> 00:01:46,085
+Tom: Tiene razón. Podría ser un síntoma.
+
+36
+00:01:46,664 --> 00:01:51,359
+Maya: La IA detecta la correlación. No sabe qué es causa y qué es efecto.
+
+37
+00:01:51,591 --> 00:01:54,709
+Elena: Comprobemos qué entró antes de tocar el accionamiento.
+
+38
+00:01:55,207 --> 00:01:58,229
+Elena: Ruth, retén el producto. No cambiamos la velocidad.
+
+39
+00:01:58,229 --> 00:02:00,955
+Elena: Tampoco vamos a calentar más todos los lotes.
+
+40
+00:02:01,290 --> 00:02:03,860
+Ruth: El camión se va vacío.
+Hemos perdido el pedido.
+
+41
+00:02:03,950 --> 00:02:07,870
+Tom: Si lo detectamos y corregimos en origen,
+ahorramos material, vapor y tiempo.

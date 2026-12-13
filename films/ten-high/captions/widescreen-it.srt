@@ -295,8 +295,9 @@ Elena · Controlliamo la carica prima del motore.
 Elena · Ruth, blocca il prodotto. Nessun cambio di velocità, niente calore extra per tutti.
 
 75
-00:04:43,537 --> 00:04:45,178
-Ruth · Avviso l’autista.
+00:04:43,525 --> 00:04:46,490
+Ruth · Il camion parte vuoto.
+Abbiamo perso l’ordine.
 
 76
 00:04:47,718 --> 00:04:49,614
@@ -335,8 +336,9 @@ Tom · Sai cosa può risparmiare un ingegnere a ogni turno?
 Maya · Il costo del vapore?
 
 85
-00:05:23,090 --> 00:05:26,402
-Tom · Anche. Ma pensa al combustibile che non bruciamo.
+00:05:23,078 --> 00:05:26,460
+Tom · E tempo. Intervenendo a monte,
+evitiamo di allungare i cicli.
 
 86
 00:05:26,559 --> 00:05:30,440

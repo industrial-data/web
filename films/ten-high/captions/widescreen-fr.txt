@@ -74,7 +74,7 @@ Dix lots de suite · Film complet
 04:27   Tom   De la résistance du gâteau aux pales. Et il faut de l’énergie pour évaporer le solvant en plus.
 04:33   Elena   Vérifions la charge avant de toucher au moteur.
 04:36   Elena   Ruth, bloque le produit. On ne change ni la vitesse ni le chauffage de tous les lots.
-04:43   Ruth   Je préviens le chauffeur.
+04:43   Ruth   Le camion repart vide. On a perdu la commande.
 04:47   Ruth   Et pour la relève ?
 04:50   Elena   Le couple peut nous alerter tôt. Affichons sa courbe en salle de contrôle.
 04:54   Tom   Avec les opérateurs, vérifiez l’entraînement et la charge humide. Seul le labo autorise la sortie.
@@ -84,7 +84,7 @@ Dix lots de suite · Film complet
 05:15   Tom   Moi aussi.
 05:17   Tom   Que peut économiser un ingénieur procédés à chaque poste ?
 05:21   Maya   Le coût de la vapeur ?
-05:23   Tom   Aussi. Mais pense au combustible qu’on ne brûle pas.
+05:23   Tom   Et du temps. En corrigeant en amont, on évite de prolonger le séchage.
 05:26   Elena   Et la matière qu’on ne jette pas. C’est le plus gros gain.
 05:31   Maya   Papa, j’ai noté la première règle.
 05:34   Tom   Tu as fait mieux.

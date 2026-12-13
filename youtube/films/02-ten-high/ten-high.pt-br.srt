@@ -295,8 +295,9 @@ Elena · Verifique a carga antes de mexer no motor.
 Elena · Ruth, retenha o produto. Sem mudar a rotação nem aumentar o calor de todos os lotes.
 
 75
-00:04:43,537 --> 00:04:45,205
-Ruth · Vou avisar o motorista.
+00:04:43,525 --> 00:04:46,490
+Ruth · O caminhão sai vazio.
+Perdemos o pedido.
 
 76
 00:04:47,718 --> 00:04:49,614
@@ -335,8 +336,9 @@ Tom · Sabe o que um engenheiro de processos poupa por turno?
 Maya · Gasto com vapor?
 
 85
-00:05:23,090 --> 00:05:26,309
-Tom · Também. Pense no combustível que não queimamos.
+00:05:23,078 --> 00:05:26,460
+Tom · E tempo. Corrigindo na origem,
+não precisamos prolongar a secagem.
 
 86
 00:05:26,559 --> 00:05:30,440

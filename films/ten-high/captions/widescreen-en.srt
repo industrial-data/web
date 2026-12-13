@@ -367,8 +367,9 @@ Elena: Ruth, hold the product. No change to speed.
 Elena: No extra heat across the board.
 
 93
-00:04:43,525 --> 00:04:45,308
-Ruth: I’ll tell the driver.
+00:04:43,525 --> 00:04:46,490
+Ruth: The truck’s leaving empty.
+We’ve lost the order.
 
 94
 00:04:47,706 --> 00:04:49,744
@@ -419,8 +420,9 @@ Tom: You know what a process engineer can save, every shift?
 Maya: Money on steam?
 
 106
-00:05:23,078 --> 00:05:26,439
-Tom: That too. But think about the fuel we don’t have to burn.
+00:05:23,078 --> 00:05:26,460
+Tom: And time. Fix it upstream and
+we could skip the extra drying.
 
 107
 00:05:26,547 --> 00:05:29,097

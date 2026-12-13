@@ -410,8 +410,9 @@ Auch die Heizzeit verlängern
 wir nicht pauschal.
 
 93
-00:04:43,525 --> 00:04:45,308
-Ich sage dem Fahrer Bescheid.
+00:04:43,525 --> 00:04:46,490
+Der Lkw fährt leer zurück.
+Der Auftrag ist weg.
 
 94
 00:04:47,706 --> 00:04:49,744
@@ -469,9 +470,9 @@ Schicht einsparen können?
 Geld für Dampf?
 
 106
-00:05:23,078 --> 00:05:26,439
-Auch. Aber denk an den Brennstoff,
-den wir einsparen.
+00:05:23,078 --> 00:05:26,460
+Und Zeit. Lösen wir’s vor dem Trocknen,
+dauert der Zyklus nicht länger.
 
 107
 00:05:26,547 --> 00:05:29,097

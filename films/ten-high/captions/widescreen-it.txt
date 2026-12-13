@@ -74,7 +74,7 @@ Dieci di fila · Film completo
 04:27   Tom   Dalla resistenza del panello alle pale. E il solvente in più richiede energia per evaporare.
 04:33   Elena   Controlliamo la carica prima del motore.
 04:36   Elena   Ruth, blocca il prodotto. Nessun cambio di velocità, niente calore extra per tutti.
-04:43   Ruth   Avviso l’autista.
+04:43   Ruth   Il camion parte vuoto. Abbiamo perso l’ordine.
 04:47   Ruth   E al prossimo turno?
 04:50   Elena   La coppia può avvisarci in anticipo. Mostriamo la curva sullo schermo del turno.
 04:54   Tom   Verificate con gli operatori la trasmissione e il panello in ingresso. Il rilascio spetta al laboratorio.
@@ -84,7 +84,7 @@ Dieci di fila · Film completo
 05:15   Tom   Anch’io.
 05:17   Tom   Sai cosa può risparmiare un ingegnere a ogni turno?
 05:21   Maya   Il costo del vapore?
-05:23   Tom   Anche. Ma pensa al combustibile che non bruciamo.
+05:23   Tom   E tempo. Intervenendo a monte, evitiamo di allungare i cicli.
 05:26   Elena   E il materiale che non buttiamo. È il risparmio maggiore.
 05:31   Maya   Papà, ho scritto la prima regola.
 05:34   Tom   Hai fatto di meglio.

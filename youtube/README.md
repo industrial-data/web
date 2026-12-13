@@ -21,9 +21,11 @@ Use the [crop preview](preview.jpg) for review. Each banner has its own full-siz
 | Order | Cut | Length | Files |
 | --- | --- | --- | --- |
 | 1 | [Three Points](https://youtu.be/0MdOL_DLfm8) | 4:40 | [Text, covers and subtitles](films/01-three-points/) |
-| 2 | [Ten High](https://youtu.be/_Ut9bPbasGw) | 6:12 | [Text, covers and subtitles](films/02-ten-high/) |
+| 2 | [Ten High](https://youtu.be/6xpbuyHKff4) | 6:12 | [Text, covers and subtitles](films/02-ten-high/) |
 | 3 | [The Fourth Point](https://youtu.be/B-MKXgt9Lk4) | 6:32 | [Text, covers and subtitles](films/03-the-fourth-point/) |
 | Short | [Three Points](https://youtu.be/fZZQzoCFvi4) | 1:57 | [Text, covers and subtitles](films/04-three-points-short/) |
+
+**Ten High** keeps the original picture. Ruth confirms that the truck leaves empty and the order is lost. Tom explains how correcting a problem upstream could avoid extra drying. The [film](films/02-ten-high/) changes two lines at 4:43 and 5:23. The [unlisted Short](films/05-ten-high-short/) uses a shorter ending at 2:01 and 2:04. Both have revised audio and captions in nine languages. Keep the unlisted links in the local upload log.
 
 The [playlist copy](channel/playlist.txt) covers the three films. Feature the first film for new viewers. Link the vertical Short to the full first film. Its story overlaps the first film, so keep it outside the trilogy playlist.
 
@@ -33,7 +35,7 @@ Each `films` folder groups the matching files by language code. Read the first l
 
 ## Blender release
 
-All four videos are **Unlisted**. Studio shows nine published subtitle languages on each video. Use the existing uploads linked above to add audio. The local masters are in `media/upload/`. Each has one English soundtrack, English charts and no burned dialogue. Three films are 1920 × 1080 and the single Short is 1080 × 1920. All run at 24 fps. The matching UTF-8 SRTs are in `films/<cut>/`, including English. The alternate mixes in `media/<cut>/` are audio-only M4As for [YouTube Studio’s multi-language audio controls](https://support.google.com/youtube/answer/13338784?hl=en). The channel currently shows no audio column. Once YouTube grants access, open the existing video in Studio, choose a language, add the matching M4A under Audio and publish the track. Each mix combines character dialogue with the existing music, ambience and effects. The site uses the same video ID across languages.
+The four videos above are **public**. Studio shows nine published subtitle languages on each video. Use the existing uploads linked above to add audio. The local masters are in `media/upload/`. Each has one English soundtrack, English charts and no burned dialogue. Three films are 1920 × 1080 and the single Short is 1080 × 1920. All run at 24 fps. The matching UTF-8 SRTs are in `films/<cut>/`, including English. The alternate mixes in `media/<cut>/` are audio-only M4As for [YouTube Studio’s multi-language audio controls](https://support.google.com/youtube/answer/13338784?hl=en). Each mix combines character dialogue with the existing music, ambience and effects. The site uses the same video ID across languages.
 
 ### Local rebuild
 

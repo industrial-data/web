@@ -80,7 +80,7 @@ Ruth Shaw     /    Directora de planta
 00:04:27,30    Tom Ellis          De la resistencia de la torta a las palas. Y evaporar más disolvente exige más energía.
 00:04:33,22    Elena Marín        Comprobemos qué entró antes de tocar el accionamiento.
 00:04:36,84    Elena Marín        Ruth, retén el producto. No cambiamos la velocidad. Tampoco vamos a calentar más todos los lotes.
-00:04:43,57    Ruth Shaw          Se lo diré al conductor.
+00:04:43,57    Ruth Shaw          El camión se va vacío. Hemos perdido el pedido.
 00:04:47,75    Ruth Shaw          ¿Qué le digo al siguiente turno?
 00:04:50,08    Elena Marín        Quizá podamos detectarlo antes. Pon la curva del par en la pantalla del turno.
 00:04:54,75    Tom Ellis          Revisad con los operarios el accionamiento y la torta de entrada. El laboratorio decide si se libera el lote.
@@ -90,7 +90,7 @@ Ruth Shaw     /    Directora de planta
 00:05:15,22    Tom Ellis          Yo también.
 00:05:17,27    Tom Ellis          ¿Sabes qué puede ahorrar un ingeniero de procesos en cada turno?
 00:05:21,11    Maya Ellis         ¿Dinero en vapor?
-00:05:23,13    Tom Ellis          También. Pero piensa en el combustible que no quemamos.
+00:05:23,08    Tom Ellis          Y tiempo. Si lo corregimos en origen, evitamos alargar el secado.
 00:05:26,59    Elena Marín        Y en el material que no tendremos que tirar. Eso es lo que más importa.
 00:05:31,64    Maya Ellis         Padre, apunté la primera regla.
 00:05:34,48    Tom Ellis          Hiciste algo mejor.

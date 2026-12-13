@@ -80,7 +80,7 @@ Ruth Shaw     /    Plant manager
 00:04:27,30    Tom Ellis          How the cake resists the paddles. And any extra solvent takes energy to evaporate.
 00:04:33,22    Elena Marín        So check what went in before we touch the drive.
 00:04:36,84    Elena Marín        Ruth, hold the product. No change to speed. No extra heat across the board.
-00:04:43,57    Ruth Shaw          I’ll tell the driver.
+00:04:43,57    Ruth Shaw          The truck’s leaving empty. We’ve lost the order.
 00:04:47,75    Ruth Shaw          What do I tell the next shift?
 00:04:50,08    Elena Marín        We’ve got a possible early warning. Put the torque trace on the shift display.
 00:04:54,75    Tom Ellis          Check the drive and the incoming cake with the operators. Keep the lab in charge of release.
@@ -90,7 +90,7 @@ Ruth Shaw     /    Plant manager
 00:05:15,22    Tom Ellis          So did I.
 00:05:17,27    Tom Ellis          You know what a process engineer can save, every shift?
 00:05:21,11    Maya Ellis         Money on steam?
-00:05:23,13    Tom Ellis          That too. But think about the fuel we don’t have to burn.
+00:05:23,08    Tom Ellis          And time. Fix it upstream and we could skip the extra drying.
 00:05:26,59    Elena Marín        And the material we don’t have to throw away. That’s the bigger saving.
 00:05:31,64    Maya Ellis         Dad? I wrote down the first rule.
 00:05:34,48    Tom Ellis          You did better than that.
