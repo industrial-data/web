@@ -56,7 +56,7 @@ function checkFilmGuides(doc, code, slug, short) {
   const folder = path.join(root,'films',slug);
   const guideRow = directory => {
     const readme = path.join(directory,'README.md');
-    const rows = fs.readFileSync(readme,'utf8').split('\n').filter(line => line.startsWith('| ') && line.includes('](https://industrialdata.org/'));
+    const rows = fs.readFileSync(readme,'utf8').split('\n').filter(line => line.startsWith('| ') && line.includes('](https://industrialdata.org/') && line.includes('/films/'));
     assert.equal(rows.length,Object.keys(editions).length, readme);
     const row = rows[Object.keys(editions).indexOf(code)];
     assert(row.includes(']('+film+')'), readme+' missing '+film);
@@ -187,7 +187,7 @@ function inspect(file, width, counts) {
           selector==='video'?'src':'href'),d.URL));
         assert.equal(target('video'),path.join(root,'films/three-points/watch','short'+suffix+'.mp4'));
         const poster = new URL(dialog.querySelector('video').getAttribute('poster'),d.URL);
-        assert.equal(fileURLToPath(poster),path.join(root,'films/three-points/watch','short'+(extra?suffix:'')+'.webp'));
+        assert.equal(fileURLToPath(poster),path.join(root,'films/three-points/watch','short'+suffix+'.webp'));
         checkSubtitles(one('video',dialog),'three-points','short');
         assert.equal(target('.watch-link'),path.join(root,code,'films/three-points/index.html'));
         assert(dialog.querySelector('button').getAttribute('aria-label'));
@@ -211,8 +211,7 @@ function inspect(file, width, counts) {
         checkSubtitles(video,slug,short?'short':'widescreen');
         assert.equal(fileURLToPath(video.src),path.join(root,'films',slug,'watch',name+'.mp4'));
         assert(fs.existsSync(fileURLToPath(video.poster)));
-        const poster = spanish && slug==='three-points' ? name.slice(0,-3) : name;
-        assert.equal(fileURLToPath(video.poster),path.join(root,'films',slug,'watch',poster+'.webp'));
+        assert.equal(fileURLToPath(video.poster),path.join(root,'films',slug,'watch',name+'.webp'));
         assert(video.controls && video.playsInline && !video.autoplay);
         assert.equal(video.preload,'none');
         const filmPage = name => path.join(root,code,'films',name,'index.html');

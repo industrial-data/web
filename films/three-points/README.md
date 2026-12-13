@@ -23,7 +23,7 @@ The original English masters are 1920 × 1080 for the film and 1080 × 1920 for 
 
 ## English soundtrack and dubbing
 
-The English film and Short use ElevenLabs voices, instrumental music and sound effects. The [production files](https://github.com/industrial-data/web/tree/327dc8d978d30839f03d50791e0ca675b61ad1a5b42857b5c7dfb4bd82a4163b/films/three-points#english-soundtrack-and-dubbing) include the mixer and five separate 48 kHz stereo tracks for each edit. For a new dub, replace only the dialogue. Keep the score, plant ambience, scene effects and descending bass hit after “Wait.” The seven existing dubs retain their previous audio.
+The English film and Short use ElevenLabs voices, instrumental music and sound effects. The [production files](https://github.com/industrial-data/web/tree/327dc8d978d30839f03d50791e0ca675b61ad1a5b42857b5c7dfb4bd82a4163b/films/three-points#english-soundtrack-and-dubbing) include the mixer and five separate 48 kHz stereo tracks for each edit. For a new dub, replace only the dialogue. Keep the score, plant ambience, scene effects and descending bass hit after “Wait.” The Spanish editions use this approach. The other six dubs retain their previous audio.
 
 The [Blender versions](https://github.com/industrial-data/web/tree/327dc8d978d30839f03d50791e0ca675b61ad1a5b42857b5c7dfb4bd82a4163b/films/blender/three-points) use the same English mixes as the web players. The editable project and lossless tracks live on the production branch.
 
@@ -126,9 +126,15 @@ French, Italian, Brazilian Portuguese, Japanese, Mandarin Chinese and Hindi use 
 
 ### Tres puntos menos
 
-The [Spanish film](watch/widescreen-es.mp4) has 94 captions. Elena answers «Ya lo veo» in the opening radio exchange. The [Spanish Short](watch/short-es.mp4) has its own script, 54 captions and localized graphics. The research titles stay in their original language. The site build converts the two Spanish SRT files to WebVTT for the original [film](captions/widescreen-es.vtt) and [Short](captions/short-es.vtt).
+The [Spanish film](watch/widescreen-es.mp4) and [Short](watch/short-es.mp4) use the Blender picture with dialogue in Spanish from Spain. They have 98 and 53 open captions respectively. The graphics, titles and credits retain their original English text. The site build converts each Spanish SRT to a WebVTT track for the corresponding English player.
 
-Elena, Tom and Ruth speak Castilian Spanish. Elena’s voice is higher and more expressive, while Ruth speaks in a lower register at a steadier pace. The dry recordings for the [film](source/es/voices.flac) and [Short](source/es/short/voices.flac) contain 70 and 36 lines respectively, in mono at 24 kHz from picture start. Both cuts keep the music and effects of their English originals.
+The [production folder](https://github.com/industrial-data/web/tree/321ff3dee9b63b28aca049e65c82a6e5e2f8fbfbe0d33b2379b2d42aba2c2931/films/blender/three-points/es) includes the masters, editable Blender project, clean video, per-character recordings and timed scripts. The [cast guide](https://github.com/industrial-data/web/tree/321ff3dee9b63b28aca049e65c82a6e5e2f8fbfbe0d33b2379b2d42aba2c2931/films/blender/reparto-es) documents the ElevenLabs voices for Elena, Tom and Ruth. Both edits retain the English music and effects.
+
+For the site, encode the two Spanish masters at 24 fps with two-pass H.264, preset `slow`, animation tuning and a 72-frame GOP. Use 845 kb/s for the film and 1,350 kb/s for the Short. Copy the AAC audio and chapters, set both track languages to `spa` and enable fast start. Extract the two posters from the clean videos at 257.8 s and 83.8 s respectively. Copy the matching SRTs, update the two transcripts from the dialogue CSVs, then run `python3 -B scripts/build_lessons.py` from the repository root.
+
+#### Earlier Spanish edition with Piper dialogue
+
+The following instructions reproduce the previous Spanish picture and soundtrack. Keep those outputs in the work folder to avoid replacing the published Blender editions.
 
 The stereo masters are `work/spanish/out/Tres-puntos-menos.mp4` and `work/spanish/short/out/Tres-puntos-menos-Short.mp4`.
 
