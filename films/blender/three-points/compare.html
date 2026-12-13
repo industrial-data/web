@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Three Points · Picture comparison</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--a:#90e6d9;--fg:#f2f1e9;--muted:#a3b4be;--border:#2a3840;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+body{margin:0;background:#0a1015;color:var(--fg);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(94%,1660px);margin:clamp(20px,4.7vh,54px) auto}
+header,footer,.controls,.modes,.shots,figcaption{display:flex;align-items:center;gap:12px}
+header,footer,figcaption{justify-content:space-between}
+header{margin-bottom:26px;flex-wrap:wrap}
+p,h1,figure{margin:0}
+header p,figcaption,.sub{font:500 11px/1.4 var(--mono);letter-spacing:.108em;text-transform:uppercase}
+header p{color:var(--a)}
+h1{font-size:clamp(32px,3.8vw,52px);font-weight:550;letter-spacing:-.043em;line-height:1.04;margin-top:8px}
+button,a{color:var(--fg);-webkit-tap-highlight-color:transparent}
+button{font:inherit;font-weight:500;cursor:pointer;background:transparent;border:0;border-radius:5px;padding:10px 14px;white-space:nowrap}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+button:hover,.modes button[aria-pressed=true]{background:#26363f}
+.modes{border:1px solid var(--border);padding:3px;border-radius:8px;gap:1px;font-size:14px}
+.modes button[aria-pressed=true]{color:var(--a)}
+#viewer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
+#viewer.single{grid-template-columns:1fr;max-width:min(100%,109vh);margin:auto}
+figure{min-width:0}
+#board a{display:grid;align-items:center;background:#000;aspect-ratio:16/9}
+#board .strip{aspect-ratio:3.05;overflow:hidden}
+#board img{display:block;width:100%;transform:translateY(calc(-33.333333% * var(--panel) - .25%))}
+figcaption{padding:9px 0;color:var(--muted)}
+figcaption strong{font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:normal;text-transform:none;color:var(--fg)}
+figcaption strong:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffbc75;margin-right:8px;vertical-align:2px}
+figure:last-child strong:before{background:var(--a)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;cursor:pointer}
+.controls{margin:16px 0 24px;min-height:48px;gap:8px}
+.controls button{display:grid;place-items:center;min-height:40px;padding:10px}
+svg{display:block;width:18px;height:18px;fill:currentColor}
+#play{background:var(--a);color:#082120;width:46px;height:42px}
+#play:hover{background:#bcf5ec}
+time{font:13px var(--mono);font-variant-numeric:tabular-nums;padding:0 6px}
+#duration,footer,.sub{color:var(--muted)}
+#seek{flex:1;min-width:80px;cursor:pointer;accent-color:var(--a);height:22px}
+section{border-top:1px solid var(--border);padding:21px 0}
+.shots{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:13px}
+.shots button{text-align:left;padding:0 0 7px;overflow:hidden;border:1px solid transparent;letter-spacing:-.01em}
+.shots img{display:block;width:100%;aspect-ratio:2.37;object-fit:cover;margin:0 0 9px}
+.shots button span{display:block;padding:0 9px}
+.shots button small{display:block;color:var(--muted);font:12px var(--mono);padding:4px 9px 0}
+.shots button[aria-current=true]{border-color:#6ebeaf;color:var(--a)}
+footer{flex-wrap:wrap;font-size:13px;border-top:1px solid var(--border);padding:17px 0}
+a{text-underline-offset:3px;text-decoration-color:#75919c}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+#notice{color:#ffbc75}
+.formats{display:flex;align-items:center;gap:18px;margin:0 0 16px}
+.formats a{text-decoration:none;font-size:14px;color:var(--muted);padding:4px 0 6px;border-bottom:2px solid transparent}
+.formats a[aria-current=page]{color:var(--a);border-color:currentColor}
+.formats time{font-size:11px}
+.portrait main{width:min(94%,1060px);margin:clamp(16px,3vh,42px) auto}
+.portrait header{margin-bottom:12px}
+.portrait video{aspect-ratio:9/16}
+.portrait #viewer{grid-template-columns:repeat(2,minmax(0,1fr));max-width:73vh;margin:auto}
+.portrait #viewer.single{grid-template-columns:1fr;max-width:36vh}
+.portrait .controls{max-width:880px;margin:12px auto 16px}
+.portrait .shots img{aspect-ratio:1.55}
+.portrait .shots button{font-size:14px}
+.portrait .shots button span,.portrait .shots button small{padding-left:6px;padding-right:2px}
+@media(max-width:680px){
+ .portrait figcaption{font-size:9px;gap:2px}.portrait figcaption strong{font-size:13px}
+ .portrait .shots{grid-template-columns:repeat(4,1fr)}
+ .portrait .shots button{white-space:normal;align-self:start;font-size:12px}
+ .portrait .shots button span,.portrait .shots button small{padding:3px}
+ .portrait #viewer{gap:7px}.portrait header{gap:10px}
+ .portrait .shots img{margin-bottom:1px}
+}
+@media(max-width:365px){.portrait .shots{grid-template-columns:repeat(2,1fr)}.portrait figcaption{font-size:0}}
+
+[hidden]{display:none!important}
+@media(max-width:1120px){.shots{grid-template-columns:repeat(4,1fr)}.modes button{padding:8px 11px}}
+@media(max-width:560px){.modes{font-size:13px;flex-wrap:wrap}.modes button{padding:8px}.shots{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){
+ main{width:93%}header{margin-bottom:10px}#viewer{grid-template-columns:1fr;gap:4px}
+ .controls{gap:0;margin:10px 0 14px}.controls button{padding:7px}#play{width:36px}
+ time{font-size:12px}figcaption{padding:4px 0}figcaption strong{font-size:14px}
+ .shots{gap:5px;font-size:13px}.shots button span,.shots button small{padding-left:5px;padding-right:2px}
+ #duration{display:none}header p{font-size:10px}footer{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><p>East Quay &nbsp;/&nbsp; Film I &nbsp;·&nbsp; English</p><h1>Three Points</h1></div>
+ <div class="modes" role="group" aria-label="View">
+  <button data-mode="original" aria-pressed="false">Three.js</button>
+  <button data-mode="pair" aria-pressed="true">Side by side</button>
+  <button data-mode="new" aria-pressed="false">Blender</button>
+  <button data-mode="art" aria-pressed="false">Art + Blender</button>
+ </div>
+</header>
+<nav class="formats" aria-label="Film length">
+ <a href="compare.html" aria-current="page">Widescreen <time>04:40</time></a>
+ <a href="compare.html?cut=short">Short <time>01:57</time></a>
+</nav>
+<div id="viewer">
+ <figure id="board" hidden><figcaption><strong>Original artwork</strong> <span></span></figcaption>
+  <a target="_blank" rel="noopener" title="Open the full storyboard"><div class="strip"><img alt=""></div></a>
+ </figure>
+ <figure><figcaption><strong>Three.js</strong> Original</figcaption><video id="reference" aria-label="Original Three.js film" muted playsinline preload="auto"></video></figure>
+ <figure><figcaption><strong>Blender</strong> Cycles</figcaption><video id="master" aria-label="Alternative Blender film" playsinline preload="auto"></video></figure>
+</div>
+<div class="controls">
+ <button id="play" aria-label="Play" title="Play or pause (space)"><svg viewBox="0 0 24 24"><path d="M5 2L22 12 5 22Z"/></svg></button>
+ <button id="prev" title="Previous frame (left arrow)" aria-label="Previous frame"><svg viewBox="0 0 24 24"><path d="M4 4h2v16H4zM20 4L7 12l13 8Z"/></svg></button>
+ <button id="next" title="Next frame (right arrow)" aria-label="Next frame"><svg viewBox="0 0 24 24"><path d="M18 4h2v16h-2zM4 4l13 8-13 8Z"/></svg></button>
+ <time id="now">00:00:00</time><input id="seek" type="range" min="0" max="6719" step="1" value="0" aria-label="Film position in frames"><time id="duration">04:40</time>
+ <button id="sound" title="Mute" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M2 8h5l6-5v18l-6-5H2zM16 7q6 5 0 10v-3q2-2 0-4zm2-5q12 10 0 20v-3q8-7 0-14z"/></svg></button>
+</div>
+<p id="notice" role="status"></p>
+<section><p class="sub">Compare a scene</p><div class="shots"></div></section>
+<footer><span>24 fps &nbsp;·&nbsp; Space to play &nbsp;·&nbsp; ← → to step one frame</span>
+<nav><a href="../../three-points/art/twilight.png">Twilight storyboard</a><a href="Three%20Points.blend">Blender project</a><a id="watch" href="Three%20Points%20-%20Blender.mp4">Watch Blender film</a></nav></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), a=$('#reference'), b=$('#master'), play=$('#play'), seek=$('#seek')
+const portrait=new URLSearchParams(location.search).get('cut')==='short'
+const last=portrait?2807:6719
+if(portrait){
+ document.title='Three Points · Short comparison'
+ document.body.classList.add('portrait')
+ $('.formats a:first-child').removeAttribute('aria-current')
+ $('.formats a:last-child').setAttribute('aria-current','page')
+ $('[data-mode=art]').hidden=true
+ $('#duration').textContent='01:57'
+ $('#watch').href='Three%20Points%20-%20Short.mp4'
+ $('#watch').textContent='Watch Blender Short'
+}
+seek.max=last
+const prefix=portrait?'assets/short-':'assets/'
+a.poster=prefix+'poster-old.jpg'
+b.poster=prefix+'poster-new.jpg'
+a.src='../../three-points/watch/'+(portrait?'short':'widescreen')+'.mp4'
+b.src=$('#watch').href
+const shots=portrait?[[2.5,'Elena'],[7,'East Quay'],[34.75,'Tom'],[56.35,'Sight glass'],[60.75,'Pressure'],[70.5,'Control room'],[77,'Trial result'],[85.4,'Sunrise']]:[[1.9,'East Quay'],[6.15,'Elena'],[37.5,'Tom'],[113.2,'Control room'],[169.7,'Sight glass'],[172.32,'Pressure'],[238.3,'Trial result'],[264.4,'Sunrise']]
+const board=$('#board')
+const artwork=['twilight','control-room','sunrise','notebook','pressure']
+const descriptions=[
+ ['Distillation column','Wet catwalk','Elena at the column'],
+ ['Night shift','Two engineers','Tom in thought'],
+ ['Elena listens','Morning light','Sunrise at East Quay'],
+ ['Notebook','Sight glass','Service road'],
+ ['Pressure gauge','Paper chart','Monitor light']
+]
+// Closest design reference from the earlier cut. All panels are static.
+const boards=[[0,0,0],[3.92,0,2],[8.9,1,0],[12.56,0,2],[15.58,0,0],[20,1,0],
+ [29.33,0,1],[35.41,1,2],[40.31,3,0],[44.35,2,0],[47.52,3,2],[52.12,1,0],
+ [56.65,4,1],[62.45,3,0],[65.86,4,1],[78.67,4,2],[82.28,1,2],[87.92,0,0],
+ [92.76,1,0],[111,1,1],[129.17,1,2],[132.84,2,0],[134.84,4,1],[147.91,1,0],
+ [151.35,1,2],[154.20,4,1],[163.08,0,0],[167.94,3,1],[171.94,4,0],[184.72,4,1],
+ [203.41,0,0],[208.56,1,0],[211.48,4,2],[214.36,3,2],[226.35,2,2],[231.7,1,1],
+ [241.39,2,2],[245.64,3,0],[249.31,2,1],[253.44,2,2],[257.83,0,2],[262.19,2,2],[266.59,0,2],[271.37,2,2]]
+let panel
+function showArt(f){
+ if(board.hidden)return
+ const ref=boards.findLast(([s])=>Math.round(s*24)<=f)
+ if(panel===ref)return
+ panel=ref
+ const [,i,j]=ref,img=board.querySelector('img')
+ const url='../../three-points/art/'+artwork[i]+'.png'
+ if(img.getAttribute('src')!==url)img.src=url
+ board.querySelector('a').href=url
+ board.style.setProperty('--panel',j)
+ board.querySelector('span').textContent=img.alt=descriptions[i][j]
+}
+const fmt=n=>String(n).padStart(2,'0')
+const stamp=f=>fmt(Math.floor(f/1440))+':'+fmt(Math.floor(f/24)%60)
+const frame=()=>Math.min(last,Math.floor(b.currentTime*24+.0001))
+const tiles=shots.map(([time,name],index)=>{
+ const tile=document.createElement('button'), f=Math.round(time*24)
+ tile.innerHTML='<img alt="" src="'+prefix+'shot-'+index+'.jpg"><span>'+name+'</span><small>'+stamp(f)+'</small>'
+ tile.onclick=()=>jump(f)
+ $('.shots').append(tile)
+ return tile
+})
+let dragging=false
+function update(){
+ const f=frame()
+ if(!dragging)seek.value=f
+ showArt(f)
+ $('#now').textContent=stamp(f)+':'+fmt(f%24)
+ seek.setAttribute('aria-valuetext',stamp(f)+' frame '+f%24)
+ const nearest=shots.findLastIndex(([t])=>Math.round(t*24)<=f)
+ tiles.forEach((t,i)=>t.setAttribute('aria-current',i===nearest&&f/24-shots[i][0]<2.2))
+}
+function jump(f){
+ const t=(Math.max(0,Math.min(last,f))+.15)/24
+ b.currentTime=t;a.currentTime=t;a.playbackRate=1
+ update()
+}
+function pause(){a.pause();b.pause();update()}
+async function toggle(){
+ if(!b.paused)return pause()
+ if(b.ended)jump(0)
+ try{
+   a.currentTime=b.currentTime
+   await Promise.all([a.play(),b.play()])
+ }catch(e){if(e.name!=='AbortError'){pause();$('#notice').textContent='Open this file with both local MP4 files available.'}}
+}
+function sync(){
+ if(!b.paused&&!b.seeking&&!a.seeking&&!dragging){
+    const drift=b.currentTime-a.currentTime
+    if(Math.abs(drift)>.08)a.currentTime=b.currentTime
+    else a.playbackRate=Math.abs(drift)>.012?1+drift*.75:1
+ }
+ if(!b.paused)update()
+ requestAnimationFrame(sync)
+}
+for(const type of ['play','pause','ended'])b.addEventListener(type,()=>{
+ const paused=b.paused
+ play.setAttribute('aria-label',paused?'Play':'Pause')
+ play.querySelector('path').setAttribute('d',paused?'M5 2L22 12 5 22Z':'M5 3h5v18H5zM14 3h5v18h-5z')
+ if(paused){a.pause();a.currentTime=b.currentTime;update()}
+})
+for(const el of [a,b])el.onclick=toggle
+play.onclick=toggle
+$('#prev').onclick=()=>{pause();jump(frame()-1)}
+$('#next').onclick=()=>{pause();jump(frame()+1)}
+const sound=$('#sound'),on=sound.querySelector('path').getAttribute('d')
+sound.onclick=()=>{
+ b.muted=!b.muted
+ sound.title=b.muted?'Unmute':'Mute'
+ sound.setAttribute('aria-label',sound.title)
+ sound.querySelector('path').setAttribute('d',b.muted?'M2 8h5l6-5v18l-6-5H2zM15 9l2-2 2 3 2-3 2 2-3 3 3 3-2 2-2-3-2 3-2-2 3-3z':on)
+}
+seek.oninput=()=>jump(Number(seek.value))
+seek.onpointerdown=()=>dragging=true
+window.addEventListener('pointerup',()=>dragging=false)
+window.addEventListener('pointercancel',()=>dragging=false)
+const modes=document.querySelectorAll('[data-mode]')
+modes.forEach(button=>button.onclick=()=>{
+ const view=button.dataset.mode
+ a.parentElement.hidden=view==='new'||view==='art';b.parentElement.hidden=view==='original'
+ board.hidden=view!=='art'
+ showArt(b.currentTime===0&&b.paused?148:frame())
+ $('#viewer').classList.toggle('single',view==='original'||view==='new')
+ modes.forEach(m=>m.setAttribute('aria-pressed',m===button))
+ if(Math.abs(a.currentTime-b.currentTime)>.001)a.currentTime=b.currentTime
+})
+window.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.target===seek)return
+ if(e.code==='Space'&&!e.target.closest('a')){e.preventDefault();toggle()}
+ if(e.code==='ArrowRight'||e.code==='ArrowLeft'){e.preventDefault();pause();jump(frame()+(e.code==='ArrowRight'?1:-1))}
+})
+Promise.all([a,b].map(el=>el.readyState?Promise.resolve():new Promise(resolve=>el.addEventListener('loadedmetadata',resolve,{once:true})))).then(()=>{
+ const seconds=Number(location.hash.slice(1))||0
+ if(seconds>0)jump(Math.round(24*seconds));sync()
+})
+</script>
+</body>
+</html>
