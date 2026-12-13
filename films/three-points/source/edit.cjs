@@ -1,5 +1,7 @@
 const fs=require('fs'),{createCanvas,loadImage,ImageData}=require('@napi-rs/canvas'),{spawn}=require('child_process'),{once}=require('events')
-const W=1920,H=810,CX=960,CY=405,full=1080,F=24,dur=280,px=require.main===module?+(process.env.PX||1):.5,cut=process.argv[2]==='frames'
+// The Blender compositor also runs this editor at full resolution, outside CommonJS.
+const fullSize=typeof module==='undefined'||require.main===module
+const W=1920,H=810,CX=960,CY=405,full=1080,F=24,dur=280,px=fullSize?+(process.env.PX||1):.5,cut=process.argv[2]==='frames'
 const cv=createCanvas(W*px,1080*px),ctx=cv.getContext('2d');let c=ctx
 const cues=require('./cues.json'),data=require("./graph/res.json"),series=require("./graph/series.json"),fit=require("./graph/fit.json")
 const {round,floor,max,min,abs,cos,sin,PI,pow,exp,log,sqrt}=Math,sat=x=>min(1,max(0,x)),mix=(x,y,p)=>x+(y-x)*p,e=t=>sat(t)**2*(3-2*sat(t)),out=x=>1-(1-sat(x))**3,frac=x=>x-floor(x),rand=i=>frac(35719.217*sin(i*31.7+48.19))
@@ -130,7 +132,7 @@ function draw(time,pic,seg){
  scene(fx,x,L)
  if(t>278.65)rect(0,0,W,H,'rgba(0,0,0,'+e((t-278.65)/1.31)+')')
  });back()
- let cue=require.main===module&&cues.find(([a,b])=>t>=a&&t<b)
+ let cue=fullSize&&cues.find(([a,b])=>t>=a&&t<b)
  if(cue){let [a,b,s,msg]=cue;let co=({E:ice,T:gold,M:'#f4d0b6'})[s]
  let name=({E:'ELENA',T:'TOM',M:'RUTH'})[s];let sz=38;c.font='500 '+sz+'px "Inter"';c.letterSpacing='0px'
  let len=min(1590,c.measureText(msg).width)
@@ -325,9 +327,10 @@ function finish(fx,x,L){
  display('Industrial AI gives process engineers',115,273,72)
  display('a faster way to trace problems,',115,366,72)
  display('protect people and cut waste.',115,459,72)
- line(120,584,1803,584,'#b1dae060',1.4)
- mono('A DRAMATIZATION    /    FICTIONAL PLANT AND TRIAL',120,641,24,gold,'left',2)
- color('Based on work by Mowbray et al. (2022) and Vallerio et al. (2026).',120,707,32,gray)
+ line(120,554,1803,554,'#b1dae060',1.4)
+ mono('A DRAMATIZATION    /    FICTIONAL PLANT AND TRIAL',120,606,24,gold,'left',2)
+ color('Based on work by Mowbray et al. (2022) and Vallerio et al. (2026).',120,667,32,gray)
+ color('Distillation column data  ·  Kevin Dunn  ·  OpenMV.net',120,725,32,gray)
  });break
  }
 }

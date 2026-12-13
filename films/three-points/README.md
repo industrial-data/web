@@ -23,9 +23,9 @@ The original English masters are 1920 × 1080 for the film and 1080 × 1920 for 
 
 ## English soundtrack and dubbing
 
-The English film and Short use ElevenLabs voices, instrumental music and sound effects. The [production files](https://github.com/industrial-data/web/tree/327dc8d978d30839f03d50791e0ca675b61ad1a5b42857b5c7dfb4bd82a4163b/films/three-points#english-soundtrack-and-dubbing) include the mixer and five separate 48 kHz stereo tracks for each edit. For a new dub, replace only the dialogue. Keep the score, plant ambience, scene effects and descending bass hit after “Wait.” The Spanish editions use this approach. The other six dubs retain their previous audio.
+The English film and Short use ElevenLabs voices, instrumental music and sound effects. The [production files](https://github.com/industrial-data/web/tree/9cc9b2262f94bb9fa04fb0e3d15d2cb36a3f3e687b63b745ff2eb0dd005ae3d8/films/three-points#english-soundtrack-and-dubbing) include the mixer and five separate 48 kHz stereo tracks for each edit. For a new dub, replace only the dialogue. Keep the score, plant ambience, scene effects and descending bass hit after “Wait.” The Spanish editions use this approach. The other six dubs retain their previous audio.
 
-The [Blender versions](https://github.com/industrial-data/web/tree/327dc8d978d30839f03d50791e0ca675b61ad1a5b42857b5c7dfb4bd82a4163b/films/blender/three-points) use the same English mixes as the web players. The editable project and lossless tracks live on the production branch.
+The [Blender versions](https://github.com/industrial-data/web/tree/9cc9b2262f94bb9fa04fb0e3d15d2cb36a3f3e687b63b745ff2eb0dd005ae3d8/films/blender/three-points) use the same English mixes as the web players. The editable project and lossless tracks live on the production branch.
 
 ## Get the original English files
 
@@ -126,9 +126,9 @@ French, Italian, Brazilian Portuguese, Japanese, Mandarin Chinese and Hindi use 
 
 ### Tres puntos menos
 
-The [Spanish film](watch/widescreen-es.mp4) and [Short](watch/short-es.mp4) use the Blender picture with dialogue in Spanish from Spain. They have 98 and 53 open captions respectively. The graphics, titles and credits retain their original English text. The site build converts each Spanish SRT to a WebVTT track for the corresponding English player.
+The [Spanish film](watch/widescreen-es.mp4) and [Short](watch/short-es.mp4) use the Blender picture with dialogue in Spanish from Spain. They have 98 and 53 open captions respectively. The graphics and titles retain their original English text. The full film closes with Spanish credits, including the distillation data source. The site build converts each Spanish SRT to a WebVTT track for the corresponding English player.
 
-The [production folder](https://github.com/industrial-data/web/tree/321ff3dee9b63b28aca049e65c82a6e5e2f8fbfbe0d33b2379b2d42aba2c2931/films/blender/three-points/es) includes the masters, editable Blender project, clean video, per-character recordings and timed scripts. The [cast guide](https://github.com/industrial-data/web/tree/321ff3dee9b63b28aca049e65c82a6e5e2f8fbfbe0d33b2379b2d42aba2c2931/films/blender/reparto-es) documents the ElevenLabs voices for Elena, Tom and Ruth. Both edits retain the English music and effects.
+The [production folder](https://github.com/industrial-data/web/tree/9cc9b2262f94bb9fa04fb0e3d15d2cb36a3f3e687b63b745ff2eb0dd005ae3d8/films/blender/three-points/es) includes the masters, editable Blender project, clean video, per-character recordings and timed scripts. The [cast guide](https://github.com/industrial-data/web/tree/9cc9b2262f94bb9fa04fb0e3d15d2cb36a3f3e687b63b745ff2eb0dd005ae3d8/films/blender/reparto-es) documents the ElevenLabs voices for Elena, Tom and Ruth. Both edits retain the English music and effects.
 
 For the site, encode the two Spanish masters at 24 fps with two-pass H.264, preset `slow`, animation tuning and a 72-frame GOP. Use 845 kb/s for the film and 1,350 kb/s for the Short. Copy the AAC audio and chapters, set both track languages to `spa` and enable fast start. Extract the two posters from the clean videos at 257.8 s and 83.8 s respectively. Copy the matching SRTs, update the two transcripts from the dialogue CSVs, then run `python3 -B scripts/build_lessons.py` from the repository root.
 
@@ -175,7 +175,7 @@ Tom uses [Davefx](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES
 
 ## Research and credits
 
-The plant, people and trial are fictional. The workbook uses a constructed yield. See [engineering notes](research/Research-notes.txt) for assumptions, data attribution and model limitations. To repeat the numerical checks, run
+The plant, people and trial are fictional. The workbook pairs 253 snapshots from the [Distillation tower dataset on OpenMV.net](https://openmv.net/info/distillation-tower) (contact Kevin Dunn) with a constructed yield. See [engineering notes](research/Research-notes.txt) for assumptions, data attribution and model limitations. To repeat the numerical checks, run
 
 ```sh
 python3 -m pip install -r research/requirements.txt

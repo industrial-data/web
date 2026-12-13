@@ -259,20 +259,20 @@ Ahí. En la primera apenas cambió.
 En la otra, la presión cayó un 8 %.
 
 66
-00:03:00,042 --> 00:03:02,458
-Con una sola lectura no basta.
+00:03:00,042 --> 00:03:02,125
+El árbol nos da una foto fija.
 
 67
-00:03:02,458 --> 00:03:04,417
-¿Cuánto ha cambiado la presión?
+00:03:02,125 --> 00:03:04,417
+Pero la columna es un sistema dinámico.
 
 68
-00:03:04,875 --> 00:03:07,500
-Añadamos la magnitud del cambio, suba o baje.
+00:03:04,875 --> 00:03:07,083
+Podemos usar una red neuronal.
 
 69
-00:03:07,500 --> 00:03:10,167
-Y ajustemos una red neuronal pequeña.
+00:03:07,083 --> 00:03:10,167
+Añadamos la magnitud del cambio de presión.
 
 70
 00:03:10,500 --> 00:03:14,208

@@ -239,20 +239,20 @@ There. On the good run, it barely moved.
 On the other one, it dropped eight percent.
 
 61
-00:03:00,057 --> 00:03:03,273
-So the reading alone misses the part that matters.
+00:03:00,057 --> 00:03:02,364
+Our tree only sees a snapshot.
 
 62
-00:03:03,273 --> 00:03:04,816
-How much did it change?
+00:03:02,364 --> 00:03:04,816
+How do we model a dynamic system?
 
 63
-00:03:04,867 --> 00:03:07,094
-Let’s add the size of that change,
+00:03:04,867 --> 00:03:07,208
+We can use a small neural network.
 
 64
-00:03:07,094 --> 00:03:10,041
-up or down. Then fit a small neural network.
+00:03:07,208 --> 00:03:10,041
+Let’s add the size of that pressure change.
 
 65
 00:03:10,502 --> 00:03:14,759

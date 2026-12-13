@@ -195,17 +195,17 @@ Ahí. En la primera apenas cambió.
 00:02:56.958 --> 00:02:59.708 line:3%
 En la otra, la presión cayó un 8 %.
 
-00:03:00.042 --> 00:03:02.458 line:3%
-Con una sola lectura no basta.
+00:03:00.042 --> 00:03:02.125 line:3%
+El árbol nos da una foto fija.
 
-00:03:02.458 --> 00:03:04.417 line:3%
-¿Cuánto ha cambiado la presión?
+00:03:02.125 --> 00:03:04.417 line:3%
+Pero la columna es un sistema dinámico.
 
-00:03:04.875 --> 00:03:07.500 line:3%
-Añadamos la magnitud del cambio, suba o baje.
+00:03:04.875 --> 00:03:07.083 line:3%
+Podemos usar una red neuronal.
 
-00:03:07.500 --> 00:03:10.167 line:3%
-Y ajustemos una red neuronal pequeña.
+00:03:07.083 --> 00:03:10.167 line:3%
+Añadamos la magnitud del cambio de presión.
 
 00:03:10.500 --> 00:03:14.208 line:3%
 Compárala con la misma red usando solo temperatura y caudal.
