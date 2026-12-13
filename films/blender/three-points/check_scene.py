@@ -1,8 +1,10 @@
 """Blender background QA for the standalone project."""
 
-from pathlib import Path
-import bpy
 import json
+from itertools import pairwise
+from pathlib import Path
+
+import bpy
 
 root = Path(__file__).resolve().parent
 s = bpy.context.scene
@@ -21,8 +23,38 @@ for strip, name in zip(strips, stem_names):
     assert not strip.mute and strip.volume == 1
 assert not s.render.use_sequencer
 
+review = bpy.data.scenes.get("Three Points • Picture review")
+if (root / "Three Points - Blender.mp4").exists():
+    assert review and review.render.use_sequencer and not review.objects
+    assert (review.frame_start, review.frame_end, review.render.fps) == (1, 6720, 24)
+    assert (review.render.resolution_x, review.render.resolution_y) == (1920, 1080)
+    assert sorted(m.frame for m in review.timeline_markers) == sorted(
+        m.frame for m in s.timeline_markers
+    )
+    layers = sorted(review.sequence_editor.strips, key=lambda strip: strip.channel)
+    assert len(layers) == 6 and layers[-1].type == "MOVIE" and layers[-1].channel == 6
+    assert layers[-1].filepath == "//Three Points - Blender.mp4"
+    assert all(strip.frame_start == 1 and strip.frame_duration == 6720 for strip in layers)
+    for source, copy in zip(strips, layers):
+        assert copy.sound == source.sound and copy.channel == source.channel
+        assert not copy.mute and copy.volume == source.volume
+    print("Verified the linked review picture and five shared soundtrack stems")
+
+if (root / "Three Points - Short.mp4").exists():
+    short = bpy.data.scenes["Three Points • Short review"]
+    cuts = json.loads((root / "work/original/source/vertical/cuts.json").read_text())
+    assert (short.frame_start, short.frame_end, short.render.fps) == (1, 2808, 24)
+    assert short.render.use_sequencer and not short.objects
+    assert (short.render.resolution_x, short.render.resolution_y) == (1080, 1920)
+    assert sorted(m.frame for m in short.timeline_markers) == [round(c[0]*24)+1 for c in cuts[:-1]]
+    audio, picture = sorted(short.sequence_editor.strips, key=lambda strip: strip.channel)
+    assert audio.sound.filepath == picture.filepath == "//Three Points - Short.mp4"
+    assert not audio.mute and audio.volume == 1
+    assert all(strip.frame_start == 1 and strip.frame_duration == 2808 for strip in (audio, picture))
+    print("Verified 35 portrait cuts, linked Short picture and English mix")
+
 # A small pan across the +/-180 degree boundary must never spin the camera.
-for row, next_row in zip(edl, edl[1:]):
+for row, next_row in pairwise(edl):
     first = round(row[0] * 24) + 1
     last = round(next_row[0] * 24)
     previous = None
@@ -44,6 +76,7 @@ print(
 # Read the actual characters enabled for rendering, independently of the
 # simulated value. Decode the mechanical angle against the 270 degree scale.
 from math import degrees
+
 from mathutils import Vector
 
 digits = [o for o in s.objects if o.name.startswith("PT701[")]

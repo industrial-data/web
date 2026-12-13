@@ -1,12 +1,14 @@
 """Verify every video timestamp and audio packet. Export player stills and a cut review sheet."""
 
-from pathlib import Path
-from hashlib import sha256
-import av
 import json
-from PIL import Image
-import numpy as np
 from fractions import Fraction
+from hashlib import sha256
+from itertools import pairwise
+from pathlib import Path
+
+import av
+import numpy as np
+from PIL import Image
 
 root = Path(__file__).resolve().parent
 work = root / "work"
@@ -58,6 +60,14 @@ def thumbnails():
                 view.resize((720, 304), Image.Resampling.LANCZOS), (726 * (i % 2), 310 * (i // 2))
             )
     review.save(root / "assets" / "review.jpg", quality=95)
+    models = Image.new("RGB", (1920, 1080), "#010305")
+    with av.open(str(alt)) as movie:
+        for i, t in enumerate([146, 152.75, 188.5, 193]):
+            movie.seek(round(t * 1e6))
+            frame = next(f for f in movie.decode(video=0) if f.time >= t)
+            models.paste(frame.to_image().resize((960, 540), Image.Resampling.LANCZOS),
+                         (960 * (i % 2), 540 * (i // 2)))
+    models.save(root / "assets" / "model-review.jpg", quality=95)
     for name, file in [("old", original), ("new", alt)]:
         with av.open(str(file)) as movie:
             movie.seek(6_000_000)
@@ -73,7 +83,7 @@ def check():
     assert before == after, "Audio payloads, timestamps or chapters changed"
     print("Identical AAC packets", len(after[1]), after[0], after[2], flush=True)
     cuts = [round(row[0] * 24) for row in edl]
-    mids = {(a + b) // 2: i for i, (a, b) in enumerate(zip(cuts, cuts[1:]))}
+    mids = {(a + b) // 2: i for i, (a, b) in enumerate(pairwise(cuts))}
     cues = json.loads((src / "source/cues.json").read_text())
     assert len(cues) == 89
     shots = set()
@@ -97,6 +107,16 @@ def check():
             expected = any(start <= n / 24 < end for start, end, *_ in cues)
             visible = np.count_nonzero(pixels[978:1041, :1920] > 115) > 70
             assert expected == visible, ("Caption timing mismatch", n)
+            # Tom's close-up. No red flags before "Wait", then highlight each
+            # large residual before the bass hit at 152.706 seconds.
+            if n in (152 * 24 + 6, 152 * 24 + 12):
+                chart = f.to_ndarray(format="rgb24")[370:758, 144:582]
+                r, g, b = chart.transpose(2, 0, 1)
+                red = (r > 185) & (g < 116) & (b < 140)
+                if n == 152 * 24 + 6:
+                    assert not red.any(), "Early tree error reveal"
+                else:
+                    check_misses(red)
         assert n == 6719 and len(shots) == 59
         assert min(s for m, s in samples[18:-36]) > 4, "Blank interior video frame"
     work.mkdir(exist_ok=True)
@@ -104,6 +124,24 @@ def check():
     print("Verified 6,720 decoded frames, 24 fps, 59 cuts and 89 caption timings")
     print("File bytes", alt.stat().st_size)
     thumbnails()
+
+
+def check_misses(red, radius=14):
+    data = json.loads((src / "source/graph/res.json").read_text())
+    temp, flow, observed = (np.array(data[key]) for key in "tfy")
+    leaf = np.select([temp >= 66.47194, flow < 371.89801, flow < 507.17065], [0, 1, 2], 3)
+    means = np.bincount(leaf, weights=observed) / np.bincount(leaf)
+    flags = np.abs(observed - means[leaf]) >= 1.8
+    assert flags.sum() == 16
+    x = np.rint((flow - 190) / 420 * red.shape[1]).astype(int)
+    y = np.rint((77 - temp) / 35 * red.shape[0]).astype(int)
+    assert red[y[flags], x[flags]].all(), "Missing tree errors"
+    # Nearby samples can overlap. Bound every red pixel to a flagged point.
+    mask = np.zeros_like(red)
+    for u, v in zip(x[flags], y[flags]):
+        mask[max(0, v-radius):v+radius+1, max(0, u-radius):u+radius+1] = True
+    assert not red[~mask].any(), "Unexpected red flags"
+    print("Verified 16 tree errors on the word Wait")
 
 
 if __name__ == "__main__":

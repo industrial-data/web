@@ -17,7 +17,17 @@ for (const [file,alias] of [
   ['/Library/Fonts/Roboto-Regular.ttf','Inter'], ['/Library/Fonts/Roboto-Bold.ttf','Space Grotesk'],
   ['/System/Library/Fonts/Supplemental/Courier New Bold.ttf','DM Mono']
 ]) if(fs.existsSync(file)) GlobalFonts.registerFromPath(file,alias)
-const {cv, draw, edl} = new Function('require', source.slice(0,end) + '\nreturn {cv,draw,edl}')(resolve)
+// Override only the model inserts, before either editor draws the original captions.
+const layout = portrait ? 'portrait:true, space:stage, display:disp, gold:amber' : 'space, header, display, gold'
+const inserts = `
+  const paint = makeCharts({${layout}, c, data, createCanvas, fade, mono, cap,
+    rect, dot, line, path, glow, zone, ramp, mix, e, out, white, gray, ice, edl})
+  const originalScene = scene
+  scene = (fx,x,L) => { if (!paint(t,fx)) originalScene(fx,x,L) }
+`
+const {cv, draw, edl} = new Function('require', 'makeCharts',
+  source.slice(0,end) + inserts + '\nreturn {cv,draw,edl}'
+)(resolve, require('./model-charts.cjs'))
 
 async function edit() {
   const shot = Number(process.argv[2])
@@ -31,6 +41,8 @@ async function edit() {
     '-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',outputSize,'-r','24','-i','-',
     '-filter_threads','1','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
     '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-an',
+    // Keep MP4 edit-list durations exact even when the last picture is a B-frame.
+    '-movie_timescale','24000',
     '-c:v','libx264','-preset','veryfast','-threads','3','-crf',process.env.CRF || (portrait?'17':'18'),'-g','48','-frames:v',String(last-first),file
   ],{stdio:['pipe','ignore','inherit']})
   const done=once(ff,'close')

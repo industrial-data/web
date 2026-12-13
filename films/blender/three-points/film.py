@@ -128,7 +128,7 @@ if part == "all":
     scene.sync_mode = "AUDIO_SYNC"
     scene.render.filepath = "//work/full/view-"
     scene["edition"] = "English • East Quay I • picture without the final overlays"
-    scene["editor"] = "Add the original graphics and captions with finish.py"
+    scene["editor"] = "Add graphics and captions with finish.py"
     if hasattr(scene, "blendermcp_server_running"):
         scene.blendermcp_server_running = False
 scene.frame_set(144 if part in ("room", "all") else 1)
@@ -140,6 +140,9 @@ for area in bpy.context.screen.areas if bpy.context.screen else []:
         area.spaces.active.shading.show_cavity = True
         area.spaces.active.shading.show_object_outline = False
 bpy.ops.file.pack_all()
+if part == "all":
+    stage.picture_review()
+    stage.short_review()
 dest = ROOT / "Three Points.blend" if part == "all" else WORK / (part + ".blend")
 bpy.ops.wm.save_as_mainfile(filepath=str(dest), compress=True)
 print(

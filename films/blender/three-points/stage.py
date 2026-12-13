@@ -32,6 +32,63 @@ def add_soundtrack():
         strips.new_sound(name, str(stems / filename), channel, 1)
 
 
+def picture_review():
+    """Scrub the finished graphics in Blender without burning them into camera renders."""
+    movie = ROOT / "Three Points - Blender.mp4"
+    if not movie.is_file():
+        return
+    # Share the five packed sounds and copy the cut markers. Keep the 3D sets in
+    # the camera scene only, and use the video stream alone on channel six.
+    review = scene.copy()
+    review.name = "Three Points • Picture review"
+    review.use_fake_user = True
+    review.camera = None
+    for collection in list(review.collection.children):
+        review.collection.children.unlink(collection)
+    review.render.resolution_y = 1080
+    review.render.use_sequencer = True
+    review.render.filepath = "//work/review/view-"
+    review.view_settings.view_transform = "Standard"
+    review.view_settings.look = "None"
+    strip = review.sequence_editor.strips.new_movie("Finished picture", str(movie), 6, 1)
+    assert strip.frame_duration == review.frame_end == 6720
+    strip.filepath = "//" + movie.name
+    review["edition"] = "English • East Quay I • finished picture and captions"
+    review["editor"] = "Rebuild the model graphics with model-charts.cjs and finish.py"
+    review.frame_set(146 * 24 + 1)
+    return review
+
+
+def short_review():
+    """Keep the portrait edit on its own frame clock, with the Short's original mix."""
+    movie = ROOT / "Three Points - Short.mp4"
+    if not movie.is_file():
+        return
+    cuts = json.loads((SRC / "vertical/cuts.json").read_text())
+    review = bpy.data.scenes.new("Three Points • Short review")
+    review.use_fake_user = True
+    review.render.fps = 24
+    review.frame_start = 1
+    review.frame_end = round(cuts[-1][0] * 24)
+    review.render.resolution_x = 1080
+    review.render.resolution_y = 1920
+    review.render.resolution_percentage = 100
+    review.render.use_sequencer = True
+    review.render.filepath = "//work/short-review/view-"
+    review.view_settings.view_transform = "Standard"
+    review.sync_mode = "AUDIO_SYNC"
+    for i, (start, name, *_) in enumerate(cuts[:-1], 1):
+        review.timeline_markers.new(f"{i:02}   {name.upper()}", frame=round(start * 24) + 1)
+    strips = review.sequence_editor_create().strips
+    picture = strips.new_movie("Short picture", str(movie), 2, 1)
+    audio = strips.new_sound("Short English mix", str(movie), 1, 1)
+    assert picture.frame_duration == audio.frame_duration == review.frame_end
+    picture.filepath = audio.sound.filepath = "//" + movie.name
+    review["editor"] = "Rebuild the portrait graphics with short-charts.cjs and short.py"
+    review.frame_set(50 * 24 + 1)
+    return review
+
+
 def frames(i):
     return round(EDL[i][0] * 24) + 1, round(EDL[i + 1][0] * 24)
 

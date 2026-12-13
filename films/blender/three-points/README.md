@@ -19,6 +19,12 @@ Open `compare.html` in a browser from this checkout. Choose **Short** for the ve
 
 The [English Short](../../three-points/watch/short.mp4) has its own dialogue and edit. Its 35 cuts determine the portrait framing. See [the take list](conform.py) for the corresponding widescreen camera and frame offset. Check the call at 00:02, the exchange at 00:34, the sight glass at 00:56, the pressure reading at 01:00 and the gallery at 01:25. Both films use the same characters, objects, lighting rigs and animation.
 
+[![The four regions beneath the tree, red errors on Wait, partial dependence, two-input comparison and forecast](assets/short-model-review.jpg)](assets/short-model-review.jpg)
+
+At 00:46 the tree shares the screen with the four partitions. At 00:50.815 Elena says “Wait.” The 16 large residuals turn red before the bass hit at 00:51.202. The zoom then isolates the two low-flow samples. At 01:01 three partial-dependence plots appear under the network. The next two shots show the two-input surface and the three-input forecast at stable pressure. The [portrait editor](short-charts.cjs) uses the [same fitted models](#model-graphics) as the full film.
+
+In Blender choose **Three Points • Short review** and use **Render Image** or the Video Sequencer preview. This scene opens on the sweet spot at frame 1201 (00:50). Both strips link to the adjacent `Three Points - Short.mp4` for the portrait picture and its own English mix. To refresh the five chart shots with a complete camera and cut cache, run `bash build.sh short 17 18 21 22 23`, `bash build.sh short --join` and `bash build.sh verify-short`.
+
 ## Widescreen
 
 | Time | What to compare |
@@ -27,7 +33,11 @@ The [English Short](../../three-points/watch/short.mp4) has its own dialogue and
 | 00:06 | Elena's hard hat, glasses and helmet-mounted ear cups in the opening radio call |
 | 00:37 | Tom’s gray hair, temple taper and beard |
 | 01:53 | Both engineers turning toward each other in the control room |
+| 02:15–02:28 | The four partitions form next to the tree. Each color links a flow and temperature region to its mean yield. |
+| 02:28–02:43 | The middle band stays lit beside Tom. On “Wait,” 16 large errors turn red before the plot zooms into the December and March samples. |
 | 02:49–02:54 | Sight glass and moving liquid surface, followed by synchronized analog and digital readings |
+| 03:05–03:15 | The network appears beside three partial-dependence curves, then the flow and temperature contours for the two-input comparison. |
+| 03:23–03:28 | The three-input forecast marks the trial conditions on the stable-pressure surface. |
 | 03:58 | Friday's lab result on the monitors |
 | 04:15–04:31 | Elena and Tom on the gallery, then the full column and sunrise at 04:24 |
 
@@ -35,13 +45,25 @@ The [English Short](../../three-points/watch/short.mp4) has its own dialogue and
 
 [![Tom, Elena, the sight glass and the morning gallery](assets/review.jpg)](REFERENCES.md)
 
+### Model graphics
+
+[![The tree beside its four partitions, errors on Wait, partial dependence and the yield surface](assets/model-review.jpg)](assets/model-review.jpg)
+
+In `Three Points.blend`, choose **Three Points • Picture review** and use **Render Image** or the Video Sequencer preview. The review starts at frame 3505 (02:26). Channel 6 links the picture from the adjacent `Three Points - Blender.mp4`. Channels 1–5 use the same packed sounds as the camera scene. Keep the two files together. **Three Points • East Quay** still renders clean camera frames.
+
+[The chart editor](model-charts.cjs) uses all 253 positions and constructed yields from the [film data](../../three-points/source/graph/res.json). [The fitting script](fit_models.py) checks those arrays against the [workbook](../../three-points/research/distillation_tower_noise_paper.xlsx). It applies the film's [metric splits](../../../scripts/column_units.py) before rounding labels. Each residual is the sample yield minus its leaf mean. The red cutoff of 1.8 yield points is twice the scaled median absolute deviation of the residuals, rounded to one decimal. It is a display choice. The December sample misses by −1.89 points and the March sample by +1.12. Their 3.01-point gap compares the two yields.
+
+The [two fitted networks](assets/yield-models.json) follow the [original time split and model settings](../../three-points/research/check_case.py). Each partial-dependence curve averages predictions over the other inputs in the 176 training rows. The pressure axis shows signed changes in workbook units. The network receives the magnitude, so the two sides mirror each other. In both maps the dots show sample locations, color shows predicted yield, and white traces 70%. Shading stops at the convex hull of training locations. The forecast holds pressure-change magnitude at 0.13. See [local fit precision](REFERENCES.md#cross-check-against-the-teaching-case).
+
+The model file is included. To reproduce it, run `python -B fit_models.py` in an environment with the [research dependencies](../../three-points/research/requirements.txt). With the existing camera cache and other finished cuts, rebuild just the affected shots with `bash build.sh edit 28 29 30 31 32 33 39 40 43`, then `bash build.sh edit --join`, `bash build.sh release` and `bash build.sh verify`.
+
 ## What stayed fixed
 
 The English [film and script](../../three-points/README.md) at repository revision `e009ad6` define the picture edit. The [English soundtrack](../../three-points/README.md#english-soundtrack-and-dubbing) uses ElevenLabs for the three voices, instrumental score, scene effects and bass hit after “Wait.” Both cuts retain the existing jaw animation, camera moves and caption windows. The original boards cover an earlier 2:59 cut, so they guide framing, wardrobe, materials and light. The 4:40 film determines the shot order and timing. All animated sets and people are 3D geometry. The reference panels appear only in the comparison player.
 
 Elena and Tom have until Friday to recover three points of yield. The [engineering notes](../../three-points/research/Research-notes.txt) explain why the noise signal gives them a comparison for 23 measured signals across 253 samples, and why two similar samples send them back to the pressure history. The teaching case uses a constructed yield. The sparse pressure observations leave gaps. The model forecasts 70.7% and the scripted trial returns 70.4%. Instrument motion illustrates the story and does not reconstruct the missing plant history.
 
-Each MP4 carries the corresponding English AAC stream, source metadata and any original chapters. The editor runs the original English caption, chart and title functions against the Blender frames. The same text and timing are retained, including on-set instrument labels. The PT 701 digits now follow the needle through the illustrated 8.02% drop. Font rendering varies. This Mac uses local Roboto, DIN Condensed and Courier New substitutes. The original web player and all Three.js editions remain independent of this folder.
+Each MP4 carries the corresponding English AAC stream, source metadata and any original chapters. The editor retains the original English captions, titles and cut times. Each set of model graphics follows its own dialogue cues. The PT 701 digits follow the needle through the illustrated 8.02% drop. Font rendering varies. This Mac uses local Roboto, DIN Condensed and Courier New substitutes. The original web player and all Three.js editions remain independent of this folder.
 
 ## What Blender renders
 

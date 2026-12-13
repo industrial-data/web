@@ -1,14 +1,15 @@
 """Audit the portrait export against the English Short and make the inspection strip."""
 
-from fractions import Fraction
 import json
+from fractions import Fraction
+from itertools import pairwise
 
 import av
 import numpy as np
 from PIL import Image
 
 from conform import cache, root, src, vertical
-from verify import audio
+from verify import audio, check_misses
 
 reference = cache / "original/watch/short.mp4"
 film = root / "Three Points - Short.mp4"
@@ -28,8 +29,10 @@ def dialogue_bar(plane):
 
 def inspect(path):
     markers = [round(row[0] * 24) for row in vertical]
-    mids = {(a + b) // 2: i for i, (a, b) in enumerate(zip(markers, markers[1:]))}
+    mids = {(a + b) // 2: i for i, (a, b) in enumerate(pairwise(markers))}
     picks = {round(t * 24): i for i, t in enumerate((2.5, 34.75, 56.35, 60.75, 85.4))}
+    models = {round(t * 24): i for i, t in enumerate((50, 51.25, 62.875, 65.875, 68))}
+    charts = Image.new("RGB", (len(models) * 409 - 4, 720), "#081018")
     strip = Image.new("RGB", (5 * 274 - 4, 480), "#081018")
     sheet = Image.new("RGB", (7 * 218, 5 * 386), "#081018")
     errors = []
@@ -50,6 +53,19 @@ def inspect(path):
                 strip.paste(
                     f.to_image().resize((270, 480), Image.Resampling.LANCZOS), (picks[n] * 274, 0)
                 )
+            if n in models:
+                charts.paste(
+                    f.to_image().resize((405, 720), Image.Resampling.LANCZOS), (models[n] * 409, 0)
+                )
+            # The Short has its own "Wait" at 50.815 s and larger dots than the close-up.
+            if n in (50 * 24 + 19, 51 * 24):
+                chart = f.to_ndarray(format="rgb24")[744:1118, 211:915]
+                r, g, b = chart.transpose(2, 0, 1)
+                red = (r > 185) & (g < 116) & (b < 140)
+                if n < 51 * 24:
+                    assert not red.any(), "Early Short error reveal"
+                else:
+                    check_misses(red, radius=17)
             plane = np.frombuffer(f.planes[0], dtype=np.uint8).reshape(1920, -1)
             if 5 < n < 2790:
                 assert np.std(plane[140:1600:14, :1080:14]) > 3, ("Blank frame", n)
@@ -59,7 +75,7 @@ def inspect(path):
                 errors.append((n, expected))
         assert n + 1 == 2808 and len(mids) == 35
     assert not errors, ("Caption timing", len(errors), errors[:15])
-    return strip, sheet
+    return strip, sheet, charts
 
 
 def thumbnails():
@@ -89,7 +105,8 @@ def check():
         for field in ("title", "comment"):
             assert a.metadata[field] == b.metadata[field], field
     print("Identical AAC packets", len(before[1]), before[0], flush=True)
-    strip, sheet = inspect(film)
+    strip, sheet, charts = inspect(film)
+    charts.save(root / "assets/short-model-review.jpg", quality=95)
     strip.save(root / "assets/short-review.jpg", quality=95)
     sheet.save(cache / "short-shots.jpg", quality=94)
     thumbnails()
