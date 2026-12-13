@@ -48,7 +48,7 @@ On Maya’s first shift, ten dryer batches in a row have too much residual solve
 
 ### The Fourth Point
 
-Maya’s team designs trials for a new coating on Tom’s last day at the plant. The [production guide](films/the-fourth-point/README.md) explains the research, pilot simulation and rendering workflow.
+Maya’s team designs trials for a new coating on Tom’s last day at the plant. The [English Blender edition](films/the-fourth-point/README.md) follows the team as they use industrial AI to guide new trials and check plant documentation. The guide links to the model, editable project and five separate soundtrack tracks.
 
 ## Research site
 

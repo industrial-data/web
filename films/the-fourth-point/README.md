@@ -17,9 +17,15 @@ Maya Ellis has until six to keep a year of work at East Quay. She has four pilot
 | 简体中文 | [第四个点](https://industrialdata.org/zh/films/the-fourth-point/) | [MP4](watch/widescreen-zh.mp4) · [Transcript](captions/widescreen-zh.txt) · [WebVTT](captions/widescreen-zh.vtt) |
 | हिन्दी | [चौथा बिंदु](https://industrialdata.org/hi/films/the-fourth-point/) | [MP4](watch/widescreen-hi.mp4) · [Transcript](captions/widescreen-hi.txt) · [WebVTT](captions/widescreen-hi.vtt) |
 
+## English Blender edition
+
+The English player and download use the [Blender cut](https://github.com/industrial-data/web/tree/a5de425852bb7f243d99956c100832dc7612acfaa8ff74ad59ac1953ac5c760d/films/blender/the-fourth-point) at 1920 × 1080 and 24 fps. The [project](https://github.com/industrial-data/web/blob/a5de425852bb7f243d99956c100832dc7612acfaa8ff74ad59ac1953ac5c760d/films/blender/the-fourth-point/The%20Fourth%20Point.blend), [five audio tracks](https://github.com/industrial-data/web/tree/a5de425852bb7f243d99956c100832dc7612acfaa8ff74ad59ac1953ac5c760d/films/blender/the-fourth-point/soundtrack) and [rebuild guide](https://github.com/industrial-data/web/blob/a5de425852bb7f243d99956c100832dc7612acfaa8ff74ad59ac1953ac5c760d/films/blender/the-fourth-point/README.md) are on the production branch. The English voices, score and effects use ElevenLabs. The seven optional subtitle tracks named `english-cut-*.vtt` follow this edit. The seven dubbed films retain their own pictures, performances and transcripts.
+
+## Development and earlier editions
+
 The [story treatment](STORY.md) and [two storyboard triptychs](art/prompts.md) document the development of the finale. The [screenplay](source/story.txt) assigns each line to a speaker and gives the following pause in seconds. A is Maya, L is Leo, E is Elena, M is Ruth and T is Tom. The five characters use synthetic voices in all eight languages. The original plant and four returning performers come from [Three Points](../three-points/README.md) and [Ten High](../ten-high/README.md).
 
-The new sets include the archive, pilot station, coating tank, four-place sample rack and passenger ferry. [Three.js](source/sets.cjs) constructs the scenes. The [motion tracks](source/motion.cjs) animate the cast, gauges, archive drawer, sliding key and ferry. Speech energy drives the jaw movements. The production uses simplified facial animation. The artwork guided staging and lighting. All movie shots use animated 3D geometry with composited diagrams and captions. The [poster](watch/widescreen.webp) uses the quay shot.
+The earlier Three.js edition and the dubs use sets that include the archive, pilot station, coating tank, four-place sample rack and passenger ferry. [Three.js](source/sets.cjs) constructs the scenes. The [motion tracks](source/motion.cjs) animate the cast, gauges, archive drawer, sliding key and ferry. Speech energy drives the jaw movements. The production uses simplified facial animation. The artwork guided staging and lighting. All movie shots use animated 3D geometry with composited diagrams and captions. The [English poster](watch/widescreen.webp) shows Maya and Tom on the quay in the Blender film.
 
 ## Review guide
 
@@ -35,29 +41,37 @@ The new sets include the archive, pilot station, coating tank, four-place sample
 | 04:13 | Leo checks the signed brief |
 | 04:35 | Three possible moves and one remaining trial |
 | 05:30 | A key changes hands and Tom takes the ferry |
-| 06:08 | Rosenbrock surface and research credits |
+| 06:08 | Leo’s reply and the role of industrial AI |
+| 06:15 | The coating surface, nine fixed settings and research credits |
 
 ## Which measurements are in the film?
 
 The paper is [All you need is noise — from feature selection to explainable industrial AI](../../papers/noise.pdf#page=10), Mattia Vallerio, Antonio del Rio Chanona and Francisco J. Navarro-Brull, *Digital Chemical Engineering* 18 (2026) 100290. [DOI](https://doi.org/10.1016/j.dche.2026.100290) · [Companion data and notebooks](https://github.com/industrial-data/all-you-need-is-noise/tree/0ec78fd4aa2c0cab0c202f1211190cb835c24a40) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The film adapts the examples, relabels the coded inputs and creates new plots. All people, deadlines, costs, document searches, coating tests and acceptance criteria are fictional.
 
-* The fixed plan uses the study’s 16-run I-optimal response-surface design. Nine locations appear in the X1–X2 projection. Runs with different third coordinates can share a location. The discussion of interactions is a question, and the animated bend is schematic. The classic design and the sequential search use different ranges and response scalings in the underlying source.
-* The 1,000 importance comparisons come from the archived forest fits on this design, each with a fresh random normal input. X2 outranks that input in 940 fits. The random input outranks X2 in 60. The film draws the signed differences in percentage points. Repeated fitting measures variation in the ranking. It creates no extra observations. The network and earlier sensor traces are explanatory illustrations.
-* The study uses nine initial points followed by 91 adaptive trials. The length-scale graphic shows runs 9–50 of one archived probability-of-improvement path, simulation 1, ξ = 0, no response noise, bounds 0.1–10. X3 is intentionally absent from the objective. X3 and the regenerated screening noise serve different roles. Neither a long length scale nor a ranking alone proves irrelevance.
-* The four-point story is a **new simulation**. Only the first three rows of that archived path seed the film’s fit. Flow and temperature stand for X1 and X2 in coded units. The three observations support a provisional ranking conditional on the assumptions below. The successful fourth result is one illustrative outcome, with no claim of a general saving, a global optimum or production readiness.
+### The pilot
 
-| Pilot setting | Flow, X1 | Temperature, X2 | Score | Origin |
-| --- | ---: | ---: | ---: | --- |
-| 1 | −0.444444 | 1.888889 | 0.629324 | Archived seed |
-| 2 | −1.777778 | 2.333333 | 0.802667 | Archived seed |
-| 3 | 1.333333 | 0.111111 | 0.633969 | Archived seed |
-| 4 | −1.777778 | 2.833333 | 0.931599 | Film calculation |
+Elena’s two-factor plan includes four corners, four edge midpoints and four centre runs. Removing three repeats leaves nine settings, including the centre to check curvature. The pilot has enough material for four trials. The team assumes steady operating conditions and calibrated sensors. Without replication, it cannot estimate pure error from the trial data.
 
-[analysis.py](source/analysis.py) fits a two-dimensional Gaussian process with sample-mean centring, a squared-exponential kernel, fixed length scale 1.5, unit variance and diagonal jitter of 10⁻⁸. Pale areas show larger posterior standard deviations in relative units. The model ranks single-coordinate half-steps around the highest observation. A step down in flow falls outside the benchmark domain. The other three forecasts are 0.809472 for higher temperature, 0.782118 for lower temperature and 0.749115 for higher flow. The highest mean selects the next point. The response function is evaluated only after selection in the pilot demonstration.
+The [simulation](https://github.com/industrial-data/web/blob/a5de425852bb7f243d99956c100832dc7612acfaa8ff74ad59ac1953ac5c760d/films/blender/the-fourth-point/experiment.py) adapts the study response for a fictional coating. It rotates and shifts the response relative to the pilot axes and changes the scale. The three starting points span a triangle. The film deliberately illustrates a surface whose high scores fall between the fixed grid settings. A Gaussian process fitted to those three scores predicts 0.76 for the best of three allowed new settings. Trial four returns 0.93. Repeats and neighbouring trials are still needed before scale-up.
 
-The archived active-learning notebook computes the score as `1 / (1 + log10(1 + ((1 − x)² + 100(y − x²)²) / 100))`. The script checks this version against all 100 archived responses, including the scale factor used in the code. The underlying response appears only in the closing reveal. A score of 0.90 is the fictional threshold for further validation. The film keeps production on hold.
+| Pilot trial | Flow, X1 | Temperature, X2 | Simulated score |
+| --- | ---: | ---: | ---: |
+| 1 | −1.10 | +2.88 | 0.628682 |
+| 2 | +0.50 | +0.06 | 0.798575 |
+| 3 | +1.75 | +1.39 | 0.630272 |
+| 4 | +0.50 | +0.67 | 0.933042 |
 
-## Rebuild the English original
+The closing chart shows the [nine fixed settings](https://github.com/industrial-data/web/blob/a5de425852bb7f243d99956c100832dc7612acfaa8ff74ad59ac1953ac5c760d/films/blender/the-fourth-point/assets/fixed-comparison.csv) for comparison. In this example the highest corner scores 0.62 and the centre scores 0.64. A fitted response surface can suggest further trials between these settings. This illustrative result does not establish a general advantage for active learning.
+
+### The two research examples
+
+The separate 16-run study uses 1,000 forest fits with a fresh random column each time. The gold values in the table are examples. The [rankings](https://github.com/industrial-data/web/blob/a5de425852bb7f243d99956c100832dc7612acfaa8ff74ad59ac1953ac5c760d/films/blender/the-fourth-point/assets/noise-ranks.csv) come from the original study. Noise outranks flow in 517 fits, temperature in 60 and the deliberately irrelevant third factor in all 1,000. A real effect can look small if the sampled points miss the sensitive region.
+
+The Gaussian process length scales come from a different simulation with nine starting points. Four pilot trials are too few to judge convergence from those length scales. The [engineering notes](https://github.com/industrial-data/web/blob/a5de425852bb7f243d99956c100832dc7612acfaa8ff74ad59ac1953ac5c760d/films/blender/the-fourth-point/REFERENCES.md) document both analyses and the pilot coordinates.
+
+## Rebuild the earlier Three.js cut
+
+The following steps build the original timing reference and can overwrite the English files. Use a separate checkout for that build. For the current English film use the [Blender instructions](https://github.com/industrial-data/web/blob/a5de425852bb7f243d99956c100832dc7612acfaa8ff74ad59ac1953ac5c760d/films/blender/the-fourth-point/README.md#rebuild-locally).
 
 Keep this directory next to the first two films and retain the [site data extract](../../scripts/figure_data/noise-film.json). The reference build uses Apple Silicon macOS, Xcode Command Line Tools, Python 3.12, Node.js 24 and the locked Node dependencies from the first film. See its [font setup](../three-points/source/es/fonts.cjs) and [Kokoro ONNX v1.0 file checksums](../three-points/README.md). Place the two model files in a separate folder. The working directory contains the large intermediate files and is ignored by Git.
 

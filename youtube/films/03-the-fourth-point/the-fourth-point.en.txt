@@ -2,7 +2,7 @@ The Fourth Point | Which experiment would you run next?
 
 A new coating, no historical data and enough material for four pilot trials. Maya leaves the fourth box blank. How should the first three results change the plan?
 
-This animated story explores active learning and Gaussian processes. The coating project is fictional. Three points from a published benchmark seed the model. The fourth result comes from a new simulation for the film.
+This animated story explores active learning and Gaussian processes. The coating project is fictional. The team uses industrial AI to guide new trials and check plant documentation. The four pilot trials are simulated.
 
 00:00 Tom’s last shift
 01:02 A coating with no history

@@ -201,7 +201,10 @@ def original_player(match, path):
         if not code:
             continue
         filename = f'{kind}-{code}.vtt'
-        if code == 'es' and kind == 'widescreen' and path != 'films/three-points/index.html':
+        if path == 'films/the-fourth-point/index.html' and kind == 'widescreen':
+            # The Blender cut has revised dialogue. Keep the original dubs on their own tracks.
+            filename = f'english-cut-{code}.vtt'
+        elif code == 'es' and kind == 'widescreen' and path != 'films/three-points/index.html':
             # The sequels have dedicated Spanish tracks timed to the English performances.
             filename = Path(path).parent.name.title()+'.es.vtt'
         tracks.append(f'<track kind="subtitles" src="{folder}captions/{filename}" srclang="{tag}" label="{label}">')

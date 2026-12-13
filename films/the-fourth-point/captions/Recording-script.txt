@@ -32,17 +32,17 @@ Tom Ellis     /    Retiring engineer
 00:01:14,11    Leo Grant          Zero.
 00:01:15,92    Elena Marín        So we design the experiments. Here’s one way.
 00:01:18,97    Elena Marín        Across the page, flow. Up the page, temperature.
-00:01:22,49    Elena Marín        Pick the combinations in advance. Cover the edges and the middle.
-00:01:26,70    Leo Grant          Why visit the same spot more than once?
-00:01:29,42    Elena Marín        To check how much the result varies. And look at these corners.
-00:01:33,49    Elena Marín        Does a little more heat help at low flow, but hurt at high flow?
-00:01:37,26    Maya Ellis         An interaction. And the middle tells us if the response bends.
-00:01:41,18    Elena Marín        Exactly. This plan takes sixteen runs.
-00:01:44,76    Tom Ellis          We’re twelve short.
+00:01:22,49    Elena Marín        Vary both across the range to see how they interact.
+00:01:26,70    Leo Grant          Do we need four runs in the middle?
+00:01:29,42    Elena Marín        Usually, yes. That’s how we measure run-to-run variation.
+00:01:33,49    Elena Marín        Our sensors are precise. We just calibrated them.
+00:01:37,26    Maya Ellis         At pilot scale, we’re at steady state. No disturbances.
+00:01:41,18    Elena Marín        Keep one to check curvature. That’s nine.
+00:01:44,76    Tom Ellis          We’re five short.
 00:01:47,23    Maya Ellis         What if we leave the fourth square blank?
 00:01:50,10    Leo Grant          You want to do it in three?
 00:01:51,97    Maya Ellis         I want to choose the fourth after we see the first three.
-00:01:55,66    Maya Ellis         It’s called active learning. We start with three different set points.
+00:01:55,66    Maya Ellis         It’s called active learning. Start with a wide triangle.
 00:01:59,60    Maya Ellis         Fit a rough map. Ask where to try next. Measure it, then draw the map again.
 00:02:04,37    Elena Marín        Good for finding a lead. I’d still want a wider study to understand the process.
 00:02:09,57    Maya Ellis         Agreed. This is development. Production stays on hold.
@@ -56,26 +56,26 @@ Tom Ellis     /    Retiring engineer
 00:02:38,13    Leo Grant          And the pale areas?
 00:02:39,83    Maya Ellis         That’s where the Gaussian process is least certain.
 00:02:42,98    Elena Marín        We could explore. Go somewhere we know very little about.
-00:02:46,35    Maya Ellis         Or exploit what we’ve learned. Try to beat sample two, close to where we took it.
-00:02:51,44    Leo Grant          Hang on. How do we know it hasn’t just learned noise?
+00:02:46,35    Maya Ellis         Or exploit what we know. One trial left. Take the highest forecast.
+00:02:51,44    Leo Grant          Could noise flag a factor we don’t need in that design?
 00:02:55,41    Tom Ellis          We used to have a sensor for that.
 00:02:57,82    Elena Marín        Worst one in the plant.
-00:02:59,72    Tom Ellis          We made it up. Random numbers, right alongside the real readings.
-00:03:04,38    Maya Ellis         We gave it to a random forest. You can give a neural network that same extra input.
-00:03:09,67    Maya Ellis         If its prediction swings when you change a made-up signal, that’s a warning.
+00:02:59,72    Tom Ellis          On the distillation column, we fed in random numbers alongside the real readings.
+00:03:04,38    Maya Ellis         Look at the neural network. Flow and temperature both affect the predicted yield.
+00:03:09,67    Maya Ellis         Change just the noise. The prediction barely moves.
 00:03:14,27    Leo Grant          But with so few readings, couldn’t the fake one look useful by accident?
-00:03:18,67    Elena Marín        It can. Look at this study. Same sixteen runs, a thousand forest fits.
-00:03:23,64    Elena Marín        Fresh random numbers each time. Watch where they land.
+00:03:18,67    Elena Marín        Same sixteen runs. A thousand forest fits, each with a fresh random column.
+00:03:23,64    Elena Marín        That way, we don’t rely on a single chance correlation.
 00:03:27,38    Leo Grant          Sixty times, noise actually beat the second factor.
-00:03:31,06    Maya Ellis         And that’s with sixteen runs. With three, I wouldn’t rule either variable out.
+00:03:31,06    Maya Ellis         If our points miss where flow matters, its effect can look small.
 00:03:36,17    Leo Grant          How do you check that as the map fills in?
 00:03:38,89    Maya Ellis         The model learns a length scale for each input. Put them on comparable scales first.
 00:03:44,08    Elena Marín        A short length means the prediction can change fast in that direction.
-00:03:48,14    Maya Ellis         Look at the dummy input in this longer simulation. Its length shoots up and stays there.
+00:03:48,14    Maya Ellis         Now give the Gaussian process a dummy. Its length scale shoots up.
 00:03:53,56    Leo Grant          So we can move a long way along that axis and barely change the prediction.
-00:03:58,31    Elena Marín        Exactly. If a real setting behaves like that, we’d investigate before spending more trials on it.
-00:04:04,88    Tom Ellis          How long did they spend getting that picture?
-00:04:07,58    Maya Ellis         They started with nine points. We’ve got three. We can rank a few moves, that’s all.
+00:03:58,31    Elena Marín        If a factor keeps tracking the dummy, we check whether it’s worth exploring any further.
+00:04:04,88    Tom Ellis          Four trials. When do you stop?
+00:04:07,58    Maya Ellis         Target met or budget spent. Four runs can’t settle those length scales.
 00:04:13,13    Ruth Shaw          Ten minutes. Can I send them your forecast?
 00:04:16,12    Leo Grant          Wait. I found that page.
 00:04:18,45    Leo Grant          The search picked up the old name for the coating. Cabinet four.
@@ -83,10 +83,10 @@ Tom Ellis     /    Retiring engineer
 00:04:24,22    Leo Grant          Right through the word “measured.” I checked the signed copy.
 00:04:28,14    Leo Grant          They need a measured score by six. A forecast won’t count.
 00:04:32,50    Ruth Shaw          Then we use the last of it. Where?
-00:04:35,58    Maya Ellis         Three moves near sample two. The model likes this one best.
-00:04:39,54    Maya Ellis         Same flow. Temperature up half a step on our scale.
+00:04:35,58    Maya Ellis         Of the three settings, the one near the centre scores highest.
+00:04:39,54    Maya Ellis         Same flow as sample two. More heat.
 00:04:42,92    Elena Marín        I’ve checked the pilot limits with the operator. All three moves are inside.
-00:04:47,75    Leo Grant          It only predicts point eight one. That’s still short.
+00:04:47,75    Leo Grant          Point seven six? That’s below our best.
 00:04:51,90    Maya Ellis         It was never going to tell us how this ends.
 00:04:55,13    Maya Ellis         Elena, run the fourth point.
 00:05:00,91    Ruth Shaw          Maya? They’re on the line.
@@ -110,6 +110,10 @@ Tom Ellis     /    Retiring engineer
 00:05:59,78    Tom Ellis          Up top.
 00:06:02,04    Tom Ellis          I’d like to see the river.
 
-The coating project and pilot trials are fictional. Scores use the Rosenbrock benchmark.
-The paper starts with nine points. The three-point fit and fourth trial are a new illustration.
+00:06:07,67    Closing card
+“I’d still like to check.”    /    Leo Grant, incoming process engineer
+With industrial AI to guide new trials and check plant documentation, engineers can design manufacturing processes that are safe, reliable, and optimized to cut waste and costs.
+
+The coating project and pilot trials are fictional. The fourth trial is simulated.
+The 16-run screening study and the pilot trials use different designs.
 Vallerio, del Rio Chanona & Navarro-Brull (2026) • doi.org/10.1016/j.dche.2026.100290
