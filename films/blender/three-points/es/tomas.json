@@ -1,0 +1,685 @@
+{
+  "locale": "es-ES",
+  "model_id": "eleven_v4",
+  "takes": [
+    {
+      "character": "E",
+      "voice_id": "f9DFWr0Y8aHd6VNMEdTt",
+      "generation_id": "0YS6z2oTswK0AqgCfvt2",
+      "lines": [
+        {
+          "lines": [
+            "P01"
+          ],
+          "prompt": "[concerned] ¿Tom? Soy Elena. Estoy en la columna."
+        },
+        {
+          "lines": [
+            "P03"
+          ],
+          "prompt": "[briskly] Han repetido el análisis."
+        },
+        {
+          "lines": [
+            "P05"
+          ],
+          "prompt": "[tense] 67,14."
+        },
+        {
+          "lines": [
+            "P07"
+          ],
+          "prompt": "[softly] Ya lo veo."
+        },
+        {
+          "lines": [
+            "P10"
+          ],
+          "prompt": "[serious] Y a este nivel perdemos dinero."
+        },
+        {
+          "lines": [
+            "P15"
+          ],
+          "prompt": "[determined] Pues habrá que ponerse a trabajar."
+        },
+        {
+          "lines": [
+            "P17"
+          ],
+          "prompt": "[confident, briskly] Por los datos históricos de la planta. Crucemos cada análisis con los datos de la columna de ese día."
+        },
+        {
+          "lines": [
+            "P19"
+          ],
+          "prompt": "Empecemos por lo más sencillo. Una regresión lineal."
+        }
+      ]
+    },
+    {
+      "character": "E",
+      "voice_id": "f9DFWr0Y8aHd6VNMEdTt",
+      "generation_id": "P3s2ijoaSLo752VqTPO8",
+      "lines": [
+        {
+          "lines": [
+            "P21"
+          ],
+          "prompt": "[animated] Mira el caudal. Hasta aquí, aumentarlo ayuda. Luego perjudica."
+        },
+        {
+          "lines": [
+            "P23"
+          ],
+          "prompt": "Exacto. No es lineal. ¿Y si usamos inteligencia artificial para buscar esas combinaciones?"
+        },
+        {
+          "lines": [
+            "P25"
+          ],
+          "prompt": "[explaining] Aprendizaje automático. Hay una técnica que se llama bosque aleatorio."
+        },
+        {
+          "lines": [
+            "P26"
+          ],
+          "prompt": "Construye cientos de árboles de decisión. Cada uno usa una muestra distinta de los datos."
+        },
+        {
+          "lines": [
+            "P28"
+          ],
+          "prompt": "Sí. Y en muy poco tiempo."
+        },
+        {
+          "lines": [
+            "P30",
+            "S14"
+          ],
+          "prompt": "[thoughtfully] Añade otro sensor."
+        },
+        {
+          "lines": [
+            "P32"
+          ],
+          "prompt": "[wryly] Invéntatelo."
+        },
+        {
+          "lines": [
+            "P33"
+          ],
+          "prompt": "Una columna de números al azar. Sabemos que no aporta información sobre la planta."
+        }
+      ]
+    },
+    {
+      "character": "E",
+      "voice_id": "f9DFWr0Y8aHd6VNMEdTt",
+      "generation_id": "PoDJtdUojzx1RwuhwUqk",
+      "lines": [
+        {
+          "lines": [
+            "P35"
+          ],
+          "prompt": "[excited] Temperatura y caudal. Mira qué diferencia."
+        },
+        {
+          "lines": [
+            "P37",
+            "S20"
+          ],
+          "prompt": "[playfully] Enséñales uno."
+        },
+        {
+          "lines": [
+            "P38"
+          ],
+          "prompt": "[explaining] Un árbol sencillo nos da una pista. Primero, separamos los datos por temperatura."
+        },
+        {
+          "lines": [
+            "P40"
+          ],
+          "prompt": "Un 70,65 % de media."
+        },
+        {
+          "lines": [
+            "P42"
+          ],
+          "prompt": "[urgent] Tom. Espera."
+        },
+        {
+          "lines": [
+            "P43"
+          ],
+          "prompt": "[serious] Estas dos muestras caen en la misma rama."
+        },
+        {
+          "lines": [
+            "P45"
+          ],
+          "prompt": "Y ahí están los tres puntos."
+        },
+        {
+          "lines": [
+            "P48"
+          ],
+          "prompt": "[firmly, briskly] Abre los datos históricos de presión."
+        }
+      ]
+    },
+    {
+      "character": "E",
+      "voice_id": "f9DFWr0Y8aHd6VNMEdTt",
+      "generation_id": "8xw5dugH7MxGXC9mrTLE",
+      "lines": [
+        {
+          "lines": [
+            "P49"
+          ],
+          "prompt": "Ahí. En la primera apenas cambió. En la otra, la presión cayó un 8 %."
+        },
+        {
+          "lines": [
+            "P51"
+          ],
+          "prompt": "[confident] Añadamos la magnitud del cambio, suba o baje. Y ajustemos una red neuronal pequeña."
+        },
+        {
+          "lines": [
+            "P53"
+          ],
+          "prompt": "Dejé las últimas 76 muestras fuera del entrenamiento. Probemos con ellas."
+        },
+        {
+          "lines": [
+            "P55"
+          ],
+          "prompt": "Con la presión estable, el modelo predice un 70,7 % en esta zona."
+        },
+        {
+          "lines": [
+            "P57",
+            "S29"
+          ],
+          "prompt": "[firmly] La planta, no. Una prueba, sí."
+        },
+        {
+          "lines": [
+            "P59"
+          ],
+          "prompt": "Y vigilaremos la pureza, la alimentación y el vapor. Si gastamos más energía, de poco sirve."
+        },
+        {
+          "lines": [
+            "P62"
+          ],
+          "prompt": "[quietly] Adelante."
+        },
+        {
+          "lines": [
+            "P68",
+            "S34"
+          ],
+          "prompt": "[amused] ¿Ajustar correlaciones a los datos? Lo vimos en el primer curso de diseño."
+        }
+      ]
+    },
+    {
+      "character": "E",
+      "voice_id": "f9DFWr0Y8aHd6VNMEdTt",
+      "generation_id": "AdCgS6mm7Hh36yug3lmZ",
+      "lines": [
+        {
+          "lines": [
+            "P70",
+            "S36"
+          ],
+          "prompt": "[warmly, briskly] Y el ingeniero de procesos siempre debe preguntar y tomar decisiones seguras."
+        },
+        {
+          "lines": [
+            "S01"
+          ],
+          "prompt": "[urgent] Tom, el rendimiento de la destilación ha bajado tres puntos."
+        },
+        {
+          "lines": [
+            "S03"
+          ],
+          "prompt": "Dos veces."
+        },
+        {
+          "lines": [
+            "S06"
+          ],
+          "prompt": "Pues manos a la obra."
+        },
+        {
+          "lines": [
+            "S08"
+          ],
+          "prompt": "[briskly] Una regresión lineal."
+        },
+        {
+          "lines": [
+            "S10"
+          ],
+          "prompt": "No es lineal. Probemos con IA."
+        },
+        {
+          "lines": [
+            "S12"
+          ],
+          "prompt": "Aprendizaje automático. Un bosque aleatorio detecta esos patrones."
+        },
+        {
+          "lines": [
+            "S16"
+          ],
+          "prompt": "[wryly] Invéntatelo. Solo ruido."
+        },
+        {
+          "lines": [
+            "S18"
+          ],
+          "prompt": "Temperatura y caudal."
+        }
+      ]
+    },
+    {
+      "character": "E",
+      "voice_id": "f9DFWr0Y8aHd6VNMEdTt",
+      "generation_id": "nTLJi6aekl1WJDFLs6FX",
+      "lines": [
+        {
+          "lines": [
+            "S22"
+          ],
+          "prompt": "[urgent] Espera. Misma rama, datos casi idénticos. Tres puntos de diferencia."
+        },
+        {
+          "lines": [
+            "S24"
+          ],
+          "prompt": "[briskly] Mira la presión. En la segunda cayó un 8 %."
+        },
+        {
+          "lines": [
+            "S26"
+          ],
+          "prompt": "En la prueba, el error bajó un tercio."
+        },
+        {
+          "lines": [
+            "S27"
+          ],
+          "prompt": "Se prevé un 70,7 %."
+        }
+      ]
+    },
+    {
+      "character": "T",
+      "voice_id": "1L0ubPimgT4w6tFx3EmH",
+      "generation_id": "MMS3siHtOKBeTllqOhaD",
+      "lines": [
+        {
+          "lines": [
+            "P02"
+          ],
+          "prompt": "[briskly] ¿Ha llamado el laboratorio?"
+        },
+        {
+          "lines": [
+            "P04"
+          ],
+          "prompt": "¿Y bien?"
+        },
+        {
+          "lines": [
+            "P06"
+          ],
+          "prompt": "Tres puntos menos."
+        },
+        {
+          "lines": [
+            "P12"
+          ],
+          "prompt": "¿Cuándo lo deciden?"
+        },
+        {
+          "lines": [
+            "P14",
+            "S05"
+          ],
+          "prompt": "[quietly] El lunes, mi hija empieza aquí de aprendiz."
+        },
+        {
+          "lines": [
+            "P16"
+          ],
+          "prompt": "[curious] Composición de la alimentación, vapor, reflujo… ¿Por dónde empezamos?"
+        },
+        {
+          "lines": [
+            "P18"
+          ],
+          "prompt": "253 muestras. 23 señales."
+        },
+        {
+          "lines": [
+            "P20"
+          ],
+          "prompt": "[skeptical] La recta apenas se mueve y el rendimiento sube y baja varios puntos."
+        }
+      ]
+    },
+    {
+      "character": "T",
+      "voice_id": "1L0ubPimgT4w6tFx3EmH",
+      "generation_id": "KlWAXrH8IiJ9yqDLOL58",
+      "lines": [
+        {
+          "lines": [
+            "P22"
+          ],
+          "prompt": "Con una sola pendiente, los dos efectos se anulan."
+        },
+        {
+          "lines": [
+            "P24"
+          ],
+          "prompt": "[curious] ¿De qué tipo?"
+        },
+        {
+          "lines": [
+            "P27"
+          ],
+          "prompt": "¿Podemos detectar rectas, curvas e incluso efectos que dependen de otro sensor?"
+        },
+        {
+          "lines": [
+            "P29"
+          ],
+          "prompt": "[puzzled] Cada señal tiene su puntuación. ¿Dónde ponemos el corte?"
+        },
+        {
+          "lines": [
+            "P31",
+            "S15"
+          ],
+          "prompt": "[tired] Elena, son las dos de la mañana."
+        },
+        {
+          "lines": [
+            "P36"
+          ],
+          "prompt": "[dryly] Genial. ¿Y cómo le explico 400 árboles al equipo de turno?"
+        },
+        {
+          "lines": [
+            "P39"
+          ],
+          "prompt": "[thoughtfully] Por debajo de 66,5 grados, gana el caudal intermedio."
+        }
+      ]
+    },
+    {
+      "character": "T",
+      "voice_id": "1L0ubPimgT4w6tFx3EmH",
+      "generation_id": "K9y9OlFUFANBcQerQP1G",
+      "lines": [
+        {
+          "lines": [
+            "P41"
+          ],
+          "prompt": "[pleased] Ahí está el punto óptimo. Voy a avisar al turno."
+        },
+        {
+          "lines": [
+            "P44"
+          ],
+          "prompt": "Medio grado de diferencia y casi el mismo caudal."
+        },
+        {
+          "lines": [
+            "P46"
+          ],
+          "prompt": "[realizing] Dábamos por hecho que la columna siempre estaba en régimen estacionario."
+        },
+        {
+          "lines": [
+            "P47"
+          ],
+          "prompt": "¿Qué pasaba justo antes de que tomaran esas muestras?"
+        },
+        {
+          "lines": [
+            "P50"
+          ],
+          "prompt": "[thoughtfully] Con una sola lectura no basta. [short pause] ¿Cuánto ha cambiado la presión?"
+        },
+        {
+          "lines": [
+            "P52"
+          ],
+          "prompt": "Compárala con la misma red usando solo temperatura y caudal."
+        },
+        {
+          "lines": [
+            "P54"
+          ],
+          "prompt": "[pleased] El error baja más de un tercio."
+        }
+      ]
+    },
+    {
+      "character": "T",
+      "voice_id": "1L0ubPimgT4w6tFx3EmH",
+      "generation_id": "gXDgo0Vg961m56g5Mb0y",
+      "lines": [
+        {
+          "lines": [
+            "P61"
+          ],
+          "prompt": "[nervous] ¿Elena? Llaman del laboratorio."
+        },
+        {
+          "lines": [
+            "P67",
+            "S33"
+          ],
+          "prompt": "[warmly] Ya hacíamos esto mucho antes de llamarlo inteligencia artificial."
+        },
+        {
+          "lines": [
+            "P69"
+          ],
+          "prompt": "[warmly] Ahora buscamos esas relaciones en los datos de toda la planta."
+        },
+        {
+          "lines": [
+            "S02"
+          ],
+          "prompt": "[concerned] ¿Lo han comprobado?"
+        },
+        {
+          "lines": [
+            "S07"
+          ],
+          "prompt": "[curious] 23 sensores. ¿Por dónde empezamos?"
+        },
+        {
+          "lines": [
+            "S09"
+          ],
+          "prompt": "No capta el máximo. Más caudal ayuda y luego perjudica."
+        },
+        {
+          "lines": [
+            "S11"
+          ],
+          "prompt": "¿Qué tipo de IA?"
+        },
+        {
+          "lines": [
+            "S13"
+          ],
+          "prompt": "Los ha puntuado todos. ¿Dónde ponemos el corte?"
+        }
+      ]
+    },
+    {
+      "character": "T",
+      "voice_id": "1L0ubPimgT4w6tFx3EmH",
+      "generation_id": "elSLVYT6Tr8hZZi7uACJ",
+      "lines": [
+        {
+          "lines": [
+            "S19"
+          ],
+          "prompt": "Genial. ¿Cómo explico 400 árboles al equipo de turno?"
+        },
+        {
+          "lines": [
+            "S21"
+          ],
+          "prompt": "[pleased] Temperatura baja, caudal intermedio. Ahí está el óptimo."
+        },
+        {
+          "lines": [
+            "S23"
+          ],
+          "prompt": "[concerned] ¿Estaba la columna en régimen estacionario?"
+        },
+        {
+          "lines": [
+            "S25"
+          ],
+          "prompt": "Añade la magnitud del cambio a la red neuronal."
+        },
+        {
+          "lines": [
+            "S35"
+          ],
+          "prompt": "[warmly] Eso es. Ahora, con la IA industrial, podemos optimizar todo el proceso."
+        }
+      ]
+    },
+    {
+      "character": "M",
+      "voice_id": "jQrhxsqzG6CPKo3ll0w9",
+      "generation_id": "McjKwwvDG5styYbHT9Ls",
+      "lines": [
+        {
+          "lines": [
+            "P08"
+          ],
+          "prompt": "[firmly] Elena, Tom. Cerrad la puerta, por favor."
+        },
+        {
+          "lines": [
+            "P09"
+          ],
+          "prompt": "El rendimiento lleva una semana dando bandazos. Ahora se ha estabilizado."
+        },
+        {
+          "lines": [
+            "P11"
+          ],
+          "prompt": "Necesitamos un 70 % para cubrir costes. Si no lo mantenemos, cierran la planta."
+        },
+        {
+          "lines": [
+            "P13"
+          ],
+          "prompt": "[firmly] El viernes. Puedo conseguiros una prueba."
+        },
+        {
+          "lines": [
+            "P56",
+            "S28"
+          ],
+          "prompt": "[skeptical] ¿Te jugarías la planta a esa cifra?"
+        },
+        {
+          "lines": [
+            "P60"
+          ],
+          "prompt": "[decisively] Autorizo la prueba."
+        }
+      ]
+    },
+    {
+      "character": "M",
+      "voice_id": "jQrhxsqzG6CPKo3ll0w9",
+      "generation_id": "pWouuAs7yM2A31VKNksR",
+      "lines": [
+        {
+          "lines": [
+            "P63"
+          ],
+          "prompt": "[measured] Tres turnos seguidos. Rendimiento medio del 70,4 %."
+        },
+        {
+          "lines": [
+            "P64"
+          ],
+          "prompt": "Pureza en regla. Menos alimentación y vapor por tonelada."
+        },
+        {
+          "lines": [
+            "P66",
+            "S32"
+          ],
+          "prompt": "[warmly] Cancelado. Dile a tu hija que nos vemos el lunes."
+        },
+        {
+          "lines": [
+            "S04"
+          ],
+          "prompt": "[firmly] Si el viernes no mantenemos el 70 %, cierran la planta."
+        },
+        {
+          "lines": [
+            "S30"
+          ],
+          "prompt": "[pleased] 70,4 %. Pureza en regla y menos vapor por tonelada."
+        }
+      ]
+    },
+    {
+      "character": "T",
+      "voice_id": "1L0ubPimgT4w6tFx3EmH",
+      "generation_id": "jRI4eEL5E1DgHXcJzWOb",
+      "lines": [
+        {
+          "lines": [
+            "P34"
+          ],
+          "prompt": "[curious] Entrena el bosque de nuevo. ¿Qué señales superan al ruido?"
+        },
+        {
+          "lines": [
+            "S17"
+          ],
+          "prompt": "[briskly] Otra vez. ¿Qué señales superan al ruido?"
+        },
+        {
+          "lines": [
+            "P58"
+          ],
+          "prompt": "[serious, clearly] Revisaremos las oscilaciones de presión con los operadores. Siempre dentro de los límites autorizados."
+        },
+        {
+          "lines": [
+            "P65",
+            "S31"
+          ],
+          "prompt": "[concerned, slowly] ¿Y el cierre?"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "series": "East Quay",
+  "locale": "es-ES",
+  "provider": "ElevenLabs",
+  "model_id": "eleven_v4",
+  "tool": "creative_generate_speech",
+  "generations_count": 1,
+  "characters": {
+    "E": {
+      "character": "Elena Marín",
+      "voice": "Amaia",
+      "voice_id": "f9DFWr0Y8aHd6VNMEdTt",
+      "accent": "Español de España neutro",
+      "direction": "Joven y cercana. Ágil al explicar los datos. Directa al interrumpir a Tom.",
+      "reference": "elena.flac",
+      "render_name": "Amaia - Fast-spoken and Juvenile"
+    },
+    "T": {
+      "character": "Tom Ellis",
+      "voice": "JIRMoronta Pro",
+      "voice_id": "1L0ubPimgT4w6tFx3EmH",
+      "accent": "Español de España neutro",
+      "direction": "Veterano, cálido y conversacional. Humor seco. Baja la voz al hablar de su hija.",
+      "reference": "tom.flac",
+      "render_name": "Roger - Calm, Clear and Neutral"
+    },
+    "M": {
+      "character": "Ruth Shaw",
+      "voice": "Natalia - Direct and Polished",
+      "voice_id": "jQrhxsqzG6CPKo3ll0w9",
+      "accent": "Español de España neutro",
+      "direction": "Directora de planta. Dicción precisa, ritmo sereno y firme. Se suaviza al dar la noticia final.",
+      "reference": "ruth.flac",
+      "render_name": "Natalia - Direct and Polished"
+    }
+  }
+}

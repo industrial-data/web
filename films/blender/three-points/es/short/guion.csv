@@ -1,0 +1,37 @@
+Toma,Entrada (s),Salida (s),ID,Personaje,Tratamiento,Texto
+1,0.230,3.250,E,Elena Marín,Radio,"Tom, el rendimiento de la destilación ha bajado tres puntos."
+2,3.446,4.441,T,Tom Ellis,Radio,¿Lo han comprobado?
+3,4.736,5.471,E,Elena Marín,Radio,Dos veces.
+4,5.819,9.690,M,Ruth Shaw,Sala,"Si el viernes no mantenemos el 70 %, cierran la planta."
+5,10.191,12.749,T,Tom Ellis,Sala,"El lunes, mi hija empieza aquí de aprendiz."
+6,13.327,14.682,E,Elena Marín,Sala,Pues manos a la obra.
+7,15.126,17.407,T,Tom Ellis,Sala,23 sensores. ¿Por dónde empezamos?
+8,17.611,18.825,E,Elena Marín,Sala,Una regresión lineal.
+9,19.208,22.199,T,Tom Ellis,Sala,No capta el máximo. Más caudal ayuda y luego perjudica.
+10,22.340,24.375,E,Elena Marín,Sala,No es lineal. Probemos con IA.
+11,24.541,25.526,T,Tom Ellis,Sala,¿Qué tipo de IA?
+12,25.988,29.766,E,Elena Marín,Sala,Aprendizaje automático. Un bosque aleatorio detecta esos patrones.
+13,30.014,32.533,T,Tom Ellis,Sala,Los ha puntuado todos. ¿Dónde ponemos el corte?
+14,32.719,34.033,E,Elena Marín,Sala,Añade otro sensor.
+15,34.150,35.925,T,Tom Ellis,Sala,"Elena, son las dos de la mañana."
+16,36.038,38.006,E,Elena Marín,Sala,Invéntatelo. Solo ruido.
+17,38.200,40.311,T,Tom Ellis,Sala,Otra vez. ¿Qué señales superan al ruido?
+18,40.532,41.865,E,Elena Marín,Sala,Temperatura y caudal.
+19,42.463,46.096,T,Tom Ellis,Sala,Genial. ¿Cómo explico 400 árboles al equipo de turno?
+20,46.320,47.261,E,Elena Marín,Sala,Enséñales uno.
+21,47.528,50.597,T,Tom Ellis,Sala,"Temperatura baja, caudal intermedio. Ahí está el óptimo."
+22,50.725,54.921,E,Elena Marín,Sala,"Espera. Misma rama, datos casi idénticos. Tres puntos de diferencia."
+23,55.143,57.308,T,Tom Ellis,Sala,¿Estaba la columna en régimen estacionario?
+24,57.580,60.787,E,Elena Marín,Sala,Mira la presión. En la segunda cayó un 8 %.
+25,61.042,63.552,T,Tom Ellis,Sala,Añade la magnitud del cambio a la red neuronal.
+26,64.050,66.288,E,Elena Marín,Sala,"En la prueba, el error bajó un tercio."
+27,66.744,69.217,E,Elena Marín,Sala,"Se prevé un 70,7 %."
+28,69.701,71.762,M,Ruth Shaw,Sala,¿Te jugarías la planta a esa cifra?
+29,72.020,74.147,E,Elena Marín,Sala,"La planta, no. Una prueba, sí."
+30,74.658,78.619,M,Ruth Shaw,Sala,"70,4 %. Pureza en regla y menos vapor por tonelada."
+31,78.921,79.919,T,Tom Ellis,Sala,¿Y el cierre?
+32,80.700,83.311,M,Ruth Shaw,Sala,Cancelado. Dile a tu hija que nos vemos el lunes.
+33,83.938,87.594,T,Tom Ellis,Sala,Ya hacíamos esto mucho antes de llamarlo inteligencia artificial.
+34,87.798,91.773,E,Elena Marín,Sala,¿Ajustar correlaciones a los datos? Lo vimos en el primer curso de diseño.
+35,91.954,97.183,T,Tom Ellis,Sala,"Eso es. Ahora, con la IA industrial, podemos optimizar todo el proceso."
+36,97.419,101.501,E,Elena Marín,Sala,Y el ingeniero de procesos siempre debe preguntar y tomar decisiones seguras.

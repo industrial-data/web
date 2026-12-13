@@ -1,0 +1,71 @@
+Toma,Entrada (s),Salida (s),ID,Personaje,Tratamiento,Texto
+1,1.500,4.007,E,Elena Marín,Radio,¿Tom? Soy Elena. Estoy en la columna.
+2,4.932,6.018,T,Tom Ellis,Radio,¿Ha llamado el laboratorio?
+3,6.503,7.685,E,Elena Marín,Radio,Han repetido el análisis.
+4,8.162,8.652,T,Tom Ellis,Radio,¿Y bien?
+5,9.610,11.302,E,Elena Marín,Radio,"67,14."
+6,11.991,13.017,T,Tom Ellis,Radio,Tres puntos menos.
+7,14.478,15.265,E,Elena Marín,Radio,Ya lo veo.
+8,20.088,22.371,M,Ruth Shaw,Sala,"Elena, Tom. Cerrad la puerta, por favor."
+9,23.186,26.866,M,Ruth Shaw,Sala,El rendimiento lleva una semana dando bandazos. Ahora se ha estabilizado.
+10,27.324,28.974,E,Elena Marín,Sala,Y a este nivel perdemos dinero.
+11,29.471,34.672,M,Ruth Shaw,Sala,"Necesitamos un 70 % para cubrir costes. Si no lo mantenemos, cierran la planta."
+12,35.496,36.405,T,Tom Ellis,Sala,¿Cuándo lo deciden?
+13,37.317,39.569,M,Ruth Shaw,Sala,El viernes. Puedo conseguiros una prueba.
+14,40.586,43.144,T,Tom Ellis,Sala,"El lunes, mi hija empieza aquí de aprendiz."
+15,44.411,45.873,E,Elena Marín,Sala,Pues habrá que ponerse a trabajar.
+16,47.841,51.723,T,Tom Ellis,Sala,"Composición de la alimentación, vapor, reflujo… ¿Por dónde empezamos?"
+17,52.137,57.282,E,Elena Marín,Sala,Por los datos históricos de la planta. Crucemos cada análisis con los datos de la columna de ese día.
+18,58.229,61.828,T,Tom Ellis,Sala,253 muestras. 23 señales.
+19,62.535,65.155,E,Elena Marín,Sala,Empecemos por lo más sencillo. Una regresión lineal.
+20,66.727,70.708,T,Tom Ellis,Sala,La recta apenas se mueve y el rendimiento sube y baja varios puntos.
+21,71.935,76.086,E,Elena Marín,Sala,"Mira el caudal. Hasta aquí, aumentarlo ayuda. Luego perjudica."
+22,76.644,79.500,T,Tom Ellis,Sala,"Con una sola pendiente, los dos efectos se anulan."
+23,80.209,85.499,E,Elena Marín,Sala,Exacto. No es lineal. ¿Y si usamos inteligencia artificial para buscar esas combinaciones?
+24,86.108,86.925,T,Tom Ellis,Sala,¿De qué tipo?
+25,88.021,92.150,E,Elena Marín,Sala,Aprendizaje automático. Hay una técnica que se llama bosque aleatorio.
+26,92.689,97.859,E,Elena Marín,Sala,Construye cientos de árboles de decisión. Cada uno usa una muestra distinta de los datos.
+27,98.401,103.250,T,Tom Ellis,Sala,"¿Podemos detectar rectas, curvas e incluso efectos que dependen de otro sensor?"
+28,104.092,105.882,E,Elena Marín,Sala,Sí. Y en muy poco tiempo.
+29,107.135,110.345,T,Tom Ellis,Sala,Cada señal tiene su puntuación. ¿Dónde ponemos el corte?
+30,111.106,112.570,E,Elena Marín,Sala,Añade otro sensor.
+31,112.858,114.756,T,Tom Ellis,Sala,"Elena, son las dos de la mañana."
+32,115.135,116.168,E,Elena Marín,Sala,Invéntatelo.
+33,116.927,121.370,E,Elena Marín,Sala,Una columna de números al azar. Sabemos que no aporta información sobre la planta.
+34,121.764,124.691,T,Tom Ellis,Sala,Entrena el bosque de nuevo. ¿Qué señales superan al ruido?
+35,125.967,128.750,E,Elena Marín,Sala,Temperatura y caudal. Mira qué diferencia.
+36,129.190,132.820,T,Tom Ellis,Sala,Genial. ¿Y cómo le explico 400 árboles al equipo de turno?
+37,133.367,134.308,E,Elena Marín,Sala,Enséñales uno.
+38,135.096,139.706,E,Elena Marín,Sala,"Un árbol sencillo nos da una pista. Primero, separamos los datos por temperatura."
+39,140.154,144.157,T,Tom Ellis,Sala,"Por debajo de 66,5 grados, gana el caudal intermedio."
+40,144.894,147.661,E,Elena Marín,Sala,"Un 70,65 % de media."
+41,148.096,150.815,T,Tom Ellis,Sala,Ahí está el punto óptimo. Voy a avisar al turno.
+42,151.682,152.697,E,Elena Marín,Sala,Tom. Espera.
+43,154.264,156.559,E,Elena Marín,Sala,Estas dos muestras caen en la misma rama.
+44,157.096,160.137,T,Tom Ellis,Sala,Medio grado de diferencia y casi el mismo caudal.
+45,160.547,162.104,E,Elena Marín,Sala,Y ahí están los tres puntos.
+46,163.256,166.876,T,Tom Ellis,Sala,Dábamos por hecho que la columna siempre estaba en régimen estacionario.
+47,168.150,171.014,T,Tom Ellis,Sala,¿Qué pasaba justo antes de que tomaran esas muestras?
+48,171.990,173.603,E,Elena Marín,Sala,Abre los datos históricos de presión.
+49,174.440,179.386,E,Elena Marín,Sala,"Ahí. En la primera apenas cambió. En la otra, la presión cayó un 8 %."
+50,180.118,184.102,T,Tom Ellis,Sala,Con una sola lectura no basta. ¿Cuánto ha cambiado la presión?
+51,184.928,189.824,E,Elena Marín,Sala,"Añadamos la magnitud del cambio, suba o baje. Y ajustemos una red neuronal pequeña."
+52,190.563,193.863,T,Tom Ellis,Sala,Compárala con la misma red usando solo temperatura y caudal.
+53,195.021,199.239,E,Elena Marín,Sala,Dejé las últimas 76 muestras fuera del entrenamiento. Probemos con ellas.
+54,200.790,202.741,T,Tom Ellis,Sala,El error baja más de un tercio.
+55,203.496,208.049,E,Elena Marín,Sala,"Con la presión estable, el modelo predice un 70,7 % en esta zona."
+56,208.710,210.771,M,Ruth Shaw,Sala,¿Te jugarías la planta a esa cifra?
+57,211.600,213.841,E,Elena Marín,Sala,"La planta, no. Una prueba, sí."
+58,214.518,220.084,T,Tom Ellis,Sala,Revisaremos las oscilaciones de presión con los operadores. Siempre dentro de los límites autorizados.
+59,220.557,225.616,E,Elena Marín,Sala,"Y vigilaremos la pureza, la alimentación y el vapor. Si gastamos más energía, de poco sirve."
+60,227.421,228.559,M,Ruth Shaw,Sala,Autorizo la prueba.
+61,232.214,234.195,T,Tom Ellis,Sala,¿Elena? Llaman del laboratorio.
+62,235.106,235.848,E,Elena Marín,Sala,Adelante.
+63,237.314,241.365,M,Ruth Shaw,Sala,"Tres turnos seguidos. Rendimiento medio del 70,4 %."
+64,241.805,245.041,M,Ruth Shaw,Sala,Pureza en regla. Menos alimentación y vapor por tonelada.
+65,245.956,246.954,T,Tom Ellis,Sala,¿Y el cierre?
+66,248.884,251.542,M,Ruth Shaw,Sala,Cancelado. Dile a tu hija que nos vemos el lunes.
+67,253.773,257.427,T,Tom Ellis,Sala,Ya hacíamos esto mucho antes de llamarlo inteligencia artificial.
+68,258.025,261.999,E,Elena Marín,Sala,¿Ajustar correlaciones a los datos? Lo vimos en el primer curso de diseño.
+69,262.392,265.800,T,Tom Ellis,Sala,Ahora buscamos esas relaciones en los datos de toda la planta.
+70,266.776,270.858,E,Elena Marín,Sala,Y el ingeniero de procesos siempre debe preguntar y tomar decisiones seguras.
