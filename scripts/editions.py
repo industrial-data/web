@@ -68,6 +68,9 @@ class Edition:
         return key
 
     def resource(self, url, path):
+        if url == 'https://policies.google.com/privacy?hl=en':
+            language = 'zh-CN' if self.code == 'zh' else self.tag
+            return f'https://policies.google.com/privacy?hl={language}'
         if self.code == 'es':
             return spanish.resource(url,path)
         if url.startswith(('https:', 'http:', '#')) or url.split('#')[0].endswith('.html'):
@@ -221,11 +224,14 @@ def local_players(html, path, code, edition, videos):
     folder = f'../../../films/{slug}/' if code else ''
     url = f'https://www.youtube.com/watch?v={video}'
     length = {'three-points':'1:57','ten-high':'2:08','the-fourth-point':'2:19'}[slug]
+    # Reuse the film's translated notice beside its short, with a distinct accessible description.
+    notice = re.search(r'<p class="video-privacy" id="video-privacy">.*?</p>', html)[0]
+    notice = notice.replace('id="video-privacy"', 'id="short-privacy"')
     card = (f'<aside class="episode-short"><div class="movie">'
-            f'<a class="play" data-youtube="{video}"{captioned} aria-label="{label}" href="{url}">'
+            f'<a class="play" aria-describedby="short-privacy" data-youtube="{video}"{captioned} aria-label="{label}" href="{url}">'
             f'<img src="{folder}watch/short{suffix}.webp" loading="lazy" alt=""></a></div>'
             f'<div><h2>{label}</h2><div class="movie-meta"><span>{length}</span>'
-            f'<a href="{url}">YouTube ↗</a></div></div></aside>')
+            f'<a href="{url}">YouTube ↗</a></div>{notice}</div></aside>')
     return html.replace('</main>',card+'</main>')
 
 

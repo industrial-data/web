@@ -229,11 +229,13 @@ def build():
     home_path.write_text(home)
     skip = re.search(r'<a class="skip".*?</a>', home)[0]
     header = skip + shared_header(home, '../../')
-    credits = ROOT/'credits.html'
-    credits.write_text(re.sub(r'<header>.*?</header>', shared_header(home, './'), credits.read_text(), flags=re.S))
     home_footer = re.search(r'<footer>.*?</footer>', home, re.S)[0]
     footer = home_footer.replace('href="./', 'href="../../')
-    paths = ['index.html', 'credits.html', 'films/index.html']
+    paths = ['index.html', 'credits.html', 'privacy.html', 'films/index.html']
+    for name in ('credits.html', 'privacy.html'):
+        page = ROOT/name
+        source = re.sub(r'<header>.*?</header>', shared_header(home, './'), page.read_text(), flags=re.S)
+        page.write_text(re.sub(r'<footer>.*?</footer>', home_footer, source, flags=re.S))
     collection = ROOT/'films/index.html'
     nav = shared_header(home, '../').replace('class="films"', 'class="films" aria-current="page"')
     collection_page = replace_block(collection.read_text(), 'site-header', skip + nav)
@@ -250,6 +252,7 @@ def build():
         dest.mkdir(exist_ok=True)
         hub = ROOT/'publications'/f'{paper}.html'
         source = re.sub(r'<header>.*?</header>', shared_header(home, '../'), hub.read_text(), flags=re.S)
+        source = re.sub(r'<footer>.*?</footer>', home_footer.replace('href="./', 'href="../'), source, flags=re.S)
         featured = {'batch':'2.2','noise':'2','review':'1'}[paper]
         source = replace_block(source,'lessons',reading_path(paper)+render_film(paper, sections))
         source = replace_block(source,'section-guide',render_figure(paper, featured, '../')+contents(paper,sections))

@@ -556,6 +556,10 @@ html:not(:lang(en),:lang(es)) .actions { flex-wrap:wrap }
 .episode-short .movie { flex:0 1 264px; aspect-ratio:9/16; margin:0 }
 .episode-short h2 { margin:0; font-size:clamp(20px,3vw,26px) }
 .episode-short .movie-meta { margin-bottom:0; gap:8px 18px }
+.episode-short > div + div { flex:1 1 240px }
+.short .video-privacy,.video-privacy { margin:12px 0 0; color:var(--muted); font-size:14px; line-height:1.45; text-wrap:pretty }
+.video-privacy a { color:var(--teal); white-space:nowrap }
+.video-privacy a:hover,footer a:hover { color:var(--accent) }
 .movie .play[data-captioned] { grid-template-rows:72% 28% }
 .episode-short .movie .play,.short .movie .play[data-captioned] { grid-template-rows:54% 46% }
 .episode-short .movie .play::before { width:52px; height:52px }

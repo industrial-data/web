@@ -10,7 +10,7 @@ const { JSDOM } = require('jsdom');
 
 const root = path.resolve(__dirname, '..');
 const trilogy = ['three-points', 'ten-high', 'the-fourth-point'];
-const originals = ['index.html', 'credits.html', 'films/index.html', ...trilogy.map(slug=>'films/'+slug+'/index.html'), ...fs.readdirSync(path.join(root, 'publications'), {recursive:true})
+const originals = ['index.html', 'credits.html', 'privacy.html', 'films/index.html', ...trilogy.map(slug=>'films/'+slug+'/index.html'), ...fs.readdirSync(path.join(root, 'publications'), {recursive:true})
   .filter(name => name.endsWith('.html')).map(name => 'publications/' + name)];
 const editions = {'':'en', es:'es', fr:'fr', it:'it', 'pt-br':'pt-BR', ja:'ja', zh:'zh-Hans', hi:'hi', de:'de'};
 const videos = require('./i18n/youtube.json');
@@ -151,6 +151,9 @@ function inspect(file, width, counts) {
     assert(!invalid, file + ' invalid output ' + invalid?.[0]);
   }
   function checkPlayer(link, slug, kind) {
+    const notice = d.getElementById(link.getAttribute('aria-describedby'));
+    assert(notice?.matches('.video-privacy') && notice.textContent.includes('YouTube'), file);
+    assert.equal(one('a', notice).href, one('footer a[href$="privacy.html"]').href, file);
     const id = link.dataset.youtube;
     assert.match(id, /^[a-zA-Z0-9_-]{11}$/);
     const key=slug+(kind==='short'?'-short':'');
@@ -170,6 +173,15 @@ function inspect(file, width, counts) {
       const downloads = '.short-transcript, a[href*="captions/"], a[href*=".srt"]';
       assert(!one(downloads), file + ' exposes a transcript or SRT link');
       assert.equal(d.documentElement.lang, editions[code]);
+      const privacy = one('footer a[href$="privacy.html"]');
+      assert.equal(fileURLToPath(privacy.href), path.join(root,code,'privacy.html'), file);
+      if (original === 'privacy.html') {
+        assert.equal(one('h1').textContent, privacy.textContent);
+        assert.match(one('main').textContent, /Google Analytics/);
+        assert.match(one('main').textContent, /YouTube/);
+        const language = code === 'zh' ? 'zh-CN' : editions[code];
+        assert.equal(one('main a[rel="noreferrer"]').href, 'https://policies.google.com/privacy?hl='+language);
+      }
       assert.equal(all('a.language').length, Object.keys(editions).length-1);
       const films = one('.navlinks .films');
       check(films);
