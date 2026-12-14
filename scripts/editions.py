@@ -75,8 +75,6 @@ class Edition:
         target = normpath(join(dirname(path), url.split('?v=',1)[0]))
         if target.startswith(('assets/film-stills/', 'assets/narration/')):
             target = join(dirname(target), self.code+'-'+Path(target).name)
-        if target.endswith('captions/Recording-script.txt'):
-            target = join(dirname(target),f'widescreen-{self.code}.txt')
         return relpath(target,join(self.code,dirname(path)))
 
     def prepare_film(self, scenes):
@@ -196,29 +194,6 @@ def menu(code, path):
             + '<div>'+''.join(links)+'</div></details>')
 
 
-def caption_downloads(html, path, code, edition):
-    """Offer the exact SRT used by YouTube, even before a visitor loads the player."""
-    if path == 'index.html':
-        folder = '../films/three-points/captions/' if code else 'films/three-points/captions/'
-        script = {'': 'Short-recording-script.txt', 'es': 'Guion-Short-es.txt'}.get(code, f'short-{code}.txt')
-        label = edition.translate('Read the transcript') if code else 'Read the transcript'
-        link = f'<span class="short-transcript"><a href="{folder}{script}">{label}</a> · '
-        kind = 'short'
-        target = r'<a class="watch-link".*?</a>'
-        end = '</span>'
-    elif path.startswith('films/'):
-        slug = path.split('/')[1]
-        folder = f'../../../films/{slug}/captions/' if code else 'captions/'
-        kind = 'widescreen'
-        link = end = ''
-        target = r'<a href="https://www.youtube.com/watch[^"]+">YouTube ↗</a>'
-    else:
-        return html
-    lang = code or 'en'
-    link += f'<a href="{folder}{kind}-{lang}.srt" download>SRT</a>' + end
-    return re.sub(target, lambda m: m[0] + link, html, count=1)
-
-
 def local_players(html, path, code, edition, videos):
     """Use one verified release per language for links, posters and click-to-play embeds."""
     english = videos['en']
@@ -250,8 +225,7 @@ def local_players(html, path, code, edition, videos):
             f'<a class="play" data-youtube="{video}"{captioned} aria-label="{label}" href="{url}">'
             f'<img src="{folder}watch/short{suffix}.webp" loading="lazy" alt=""></a></div>'
             f'<div><h2>{label}</h2><div class="movie-meta"><span>{length}</span>'
-            f'<a href="{url}">YouTube ↗</a>'
-            f'<a href="{folder}captions/short-{code or "en"}.srt" download>SRT</a></div></div></aside>')
+            f'<a href="{url}">YouTube ↗</a></div></div></aside>')
     return html.replace('</main>',card+'</main>')
 
 
@@ -259,7 +233,7 @@ def build_editions(root, paths, base):
     videos = json.loads((CATALOG/'youtube.json').read_text())
     ids = [v for titles in videos.values() for v in titles.values()]
     assert len(set(ids)) == len(ids) and all(re.fullmatch(r'[A-Za-z0-9_-]{11}', v) for v in ids)
-    # Keep website downloads byte-identical to the files submitted to Studio.
+    # Preserve existing caption URLs for anyone who saved a direct link.
     for folder in sorted((root/'youtube/films').glob('[0-9][0-9]-*')):
         slug = folder.name[3:]
         destination = root/'films'/slug.removesuffix('-short')/'captions'
@@ -283,8 +257,7 @@ def build_editions(root, paths, base):
         # The homepage and article hubs are also input templates for the next build.
         clean = re.sub(r'<details class="languages">.*?</details>|<a class="language"[^>]*>.*?</a>'
                        r'|<link rel="alternate" hreflang="[^"]+"[^>]*>'
-                       r'|<track kind="subtitles"[^>]*>|<span class="short-transcript">.*?</span>'
-                       r'|<a href="captions/[^"]+-en\.srt[^"]*" download>SRT</a>', '', source, flags=re.S)
+                       r'|<track kind="subtitles"[^>]*>', '', source, flags=re.S)
         depth = '../' * len(Path(path).parent.parts)
         urls = {key:base + join(key,path).removesuffix('index.html') for key in LANGUAGES}
         links = ''.join(f'<link rel="alternate" hreflang="{LANGUAGES[key][0]}" href="{url}">'
@@ -305,7 +278,6 @@ def build_editions(root, paths, base):
                     assets = ['spanish'] if code=='es' else ['labels-'+code, 'locale']
                     scripts = ''.join(f'<script defer src="../{depth}assets/{name}.js"></script>' for name in assets)
                     html = html.replace('</head>',scripts+'</head>')
-            html = caption_downloads(html, path, code, edition)
             html = local_players(html, path, code, edition, videos)
             html = html.replace('</head>',links+'</head>').replace('</nav>', menu(code,path)+'</nav>')
             dest = root/code/path

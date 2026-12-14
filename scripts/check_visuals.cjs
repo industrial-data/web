@@ -164,6 +164,8 @@ function inspect(file, width, counts) {
   try {
     if (width === 275) {
       checkLinks(d, filename);
+      const downloads = '.short-transcript, a[href*="captions/"], a[href*=".srt"]';
+      assert(!one(downloads), file + ' exposes a transcript or SRT link');
       assert.equal(d.documentElement.lang, editions[code]);
       assert.equal(all('a.language').length, Object.keys(editions).length-1);
       const films = one('.navlinks .films');
@@ -175,6 +177,7 @@ function inspect(file, width, counts) {
       assert.equal(fileURLToPath(films.href), path.join(root,code,'index.html'));
       if (original !== 'index.html') {
         const dialog = one('#short-player').content.querySelector('dialog.short-screen');
+        assert(!one(downloads, dialog), file + ' exposes a download in the Short dialog');
         checkPlayer(dialog.querySelector('.play'),'three-points','short');
         const target = selector => fileURLToPath(new URL(dialog.querySelector(selector).getAttribute('href'),d.URL));
         assert.equal(target('.watch-link'),path.join(root,code,'films/three-points/index.html'));
@@ -197,22 +200,18 @@ function inspect(file, width, counts) {
         checkFilmGuides(d,code,slug,short);
         checkPlayer(one('.movie .play'),slug,kind);
         assert(!one('.movie video, .movie iframe'));
-        const captions = one(short ? '.short-transcript a[download]' : '.movie-meta a[download]');
-        const subtitle = kind+'-'+(code || 'en')+'.srt';
-        assert.equal(fileURLToPath(captions.href),path.join(root,'films',slug,'captions',subtitle));
-        const fileHash = createHash('sha256').update(fs.readFileSync(fileURLToPath(captions.href))).digest('hex');
-        assert.equal(new URL(captions.href).searchParams.get('v'),fileHash.slice(0,12));
         const filmPage = name => path.join(root,code,'films',name,'index.html');
         if (short) {
-          const transcript = extra ? 'short-'+code+'.txt' : spanish ? 'Guion-Short-es.txt' : 'Short-recording-script.txt';
-          assert.equal(fileURLToPath(one('.short-transcript a').href),path.join(root,'films',slug,'captions',transcript));
           assert.equal(fileURLToPath(one('.watch-link').href),filmPage('three-points'));
           for(const later of trilogy.slice(1)) assert(!one('a[href*="films/'+later+'/"]'));
         } else {
-          assert.equal(one('.movie-meta a[href^="https://www.youtube.com/"]').href,one('.movie .play').href);
-          assert.equal(fileURLToPath(one('.movie-meta a:not([download])').href),
-            path.join(root,'films',slug,'captions',extra?'widescreen-'+code+'.txt':spanish?'Guion-es.txt':'Recording-script.txt'));
           if (!code || videos[code]?.[slug+'-short']) checkPlayer(one('.episode-short .play'),slug,'short');
+          const metadata = all('.movie-meta');
+          const players = all('.movie .play');
+          assert.equal(metadata.length, players.length);
+          metadata.forEach((row, i) => {
+            assert.deepEqual(all('a', row).map(a => a.href), [players[i].href], file);
+          });
           const episode = trilogy.indexOf(slug);
           if (episode < trilogy.length-1) {
             assert.equal(fileURLToPath(one('.watch-link').href),filmPage(trilogy[episode+1]));

@@ -56,12 +56,7 @@ def resource(url, path):
     target = normpath(join(dirname(path), url))
     if target.startswith('assets/film-stills/'):
         target = target.replace('film-stills/', 'film-stills/es-')
-    localized = {
-        'films/three-points/captions/Recording-script.txt': 'films/three-points/captions/Guion-es.txt',
-        'films/ten-high/captions/Recording-script.txt': 'films/ten-high/captions/Guion-es.txt',
-        'films/the-fourth-point/captions/Recording-script.txt': 'films/the-fourth-point/captions/Guion-es.txt',
-    }
-    return relpath(localized.get(target, target), join('es', dirname(path)))
+    return relpath(target, join('es', dirname(path)))
 
 
 def write_labels(root):

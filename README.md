@@ -33,7 +33,7 @@ The website pairs three narrated two-minute summaries with interactive charts an
 | हिन्दी | [Home](https://industrialdata.org/hi/) | [Short](https://industrialdata.org/hi/#short) | [तीन अंक](https://industrialdata.org/hi/films/three-points/) | [लगातार दस बैच](https://industrialdata.org/hi/films/ten-high/) | [चौथा बिंदु](https://industrialdata.org/hi/films/the-fourth-point/) |
 | Deutsch | [Startseite](https://industrialdata.org/de/) | [Short](https://industrialdata.org/de/#short) | [Drei Prozentpunkte](https://industrialdata.org/de/films/three-points/) | [Zehnmal zu hoch](https://industrialdata.org/de/films/ten-high/) | [Der vierte Punkt](https://industrialdata.org/de/films/the-fourth-point/) |
 
-The language menu keeps you on the same guide, lesson, film or credits page. With JavaScript enabled, it also keeps your place in the section. The YouTube player loads on demand. Localized pages play the matching dub with translated graphics and burned-in captions. You can also download the SRT or read the transcript.
+The language menu keeps you on the same guide, lesson, film or credits page. With JavaScript enabled, it also keeps your place in the section. The YouTube player loads on demand. Localized pages play the matching dub with translated graphics and burned-in captions.
 
 ## East Quay films
 
@@ -124,4 +124,4 @@ npm install --prefix "$test_dir" jsdom@31.2.0
 NODE_PATH="$test_dir/node_modules" node scripts/check_visuals.cjs main
 ```
 
-The check exercises all nine languages, charts, scenario controls, chapter seeking and fallback images at two simulated widths. It also checks the strings that the Three.js summaries draw on their textures. It checks language links, subtitle tracks, local links and fragments. It checks the language table against the film pages and verifies the links to the posters, transcripts and captions. Inspect video playback, the rendered WebGL scenes and responsive layout separately in a browser.
+The check exercises all nine languages, charts, scenario controls, chapter seeking and fallback images at two simulated widths. It also checks the strings that the Three.js summaries draw on their textures. It checks language links, subtitle tracks, local links and fragments. It checks the language table against the film pages and verifies that the players and posters match each language and that no transcript or SRT links appear. Inspect video playback, the rendered WebGL scenes and responsive layout separately in a browser.
