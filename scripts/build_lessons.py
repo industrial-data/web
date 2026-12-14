@@ -1,6 +1,7 @@
 """Render publication lessons as plain HTML for GitHub Pages. Run with Python 3."""
 from dataclasses import dataclass
 from editions import LANGUAGES, build_editions
+from film_pages import releases
 from datetime import date
 from section_figure import render_figure
 from paper_films import render_film
@@ -248,13 +249,19 @@ def build():
     collection = ROOT/'films/index.html'
     nav = shared_block(home, 'header', '../').replace('class="films"', 'class="films" aria-current="page"')
     collection_page = replace_block(with_survey(collection.read_text(), '../'), 'site-header', skip + nav)
-    collection.write_text(replace_block(collection_page, 'site-footer', shared_block(home, 'footer', '../')))
-    for film in ('three-points', 'ten-high', 'the-fourth-point'):
+    cards = []
+    for film, card, episode, description in releases():
+        cards.append(card)
         path = f'films/{film}/index.html'
         movie = ROOT/path
         movie_page = replace_block(with_survey(movie.read_text(), '../../'), 'site-header', header)
+        movie_page = re.sub(r'<meta name="description" content="[^"]*">',
+                            f'<meta name="description" content="{description}">', movie_page)
+        movie_page = replace_block(movie_page, 'episode', episode)
         movie.write_text(replace_block(movie_page, 'site-footer', footer))
         paths.append(path)
+    collection_page = replace_block(collection_page, 'film-list', '\n'.join(cards))
+    collection.write_text(replace_block(collection_page, 'site-footer', shared_block(home, 'footer', '../')))
     for paper in TITLES:
         rows = (ROOT/'scripts/sections'/f'{paper}.txt').read_text().splitlines()
         sections = [Section(*row.split('|')) for row in rows if row.strip()]

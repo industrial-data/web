@@ -8,7 +8,7 @@ These six covers use stills from the Blender productions, the [channel mark](../
 
 Use the individual JPGs below. The preview is a contact sheet. Studio showed the saved custom thumbnails on all ten existing uploads after reloading their editors on 14 December 2026.
 
-| Cut and JPG | Thumbnail text | Verified in Studio |
+| Cut and JPG | Thumbnail text | Original visibility before the [release pause](../README.md#video-releases) |
 | --- | --- | --- |
 | [01 · Three Points](01-three-points.jpg) | HIT 70%<br>OR SHUT DOWN | Public film |
 | [02 · Ten High](02-ten-high.jpg) | 71 BATCHES.<br>1 MISSING INPUT. | Public film |

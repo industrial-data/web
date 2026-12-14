@@ -18,6 +18,8 @@ Use the [crop preview](preview.jpg) for review. Each banner has its own full-siz
 
 ## Video releases
 
+On 14 December 2026 we paused the sequels for a staggered release. Studio confirmed **Private** for all 18 sequel films and 25 sequel Shorts, including seven earlier copies. The English *Three Points* film and Short stayed public, with eight unlisted dubs of each available through the site. For the next release, match the film and Short by [video ID](../scripts/i18n/youtube.json) and follow the [website release steps](../README.md#releasing-the-next-film). Older copies can have identical titles.
+
 | Order | Cut | Length | Files |
 | --- | --- | --- | --- |
 | 1 | [Three Points](https://youtu.be/0MdOL_DLfm8) | 4:40 | [Thumbnail](thumbnails/01-three-points.jpg) · [Copy and captions](films/01-three-points/) |

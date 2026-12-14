@@ -201,6 +201,9 @@ def local_players(html, path, code, edition, videos):
     """Use one verified release per language for links, posters and click-to-play embeds."""
     english = videos['en']
     localized = videos.get(code, {})
+    if code:
+        # Localized widescreen posters already use the branded covers.
+        html = html.replace('watch/cover.webp', f'watch/widescreen-{code}.webp')
     for slug, original in english.items():
         if original not in html:
             continue
@@ -211,7 +214,7 @@ def local_players(html, path, code, edition, videos):
         if code:
             kind = 'short' if slug.endswith('-short') else 'widescreen'
             html = html.replace(f'watch/{kind}.webp', f'watch/{kind}-{code}.webp')
-    if not path.startswith('films/') or path == 'films/index.html':
+    if not path.startswith('films/') or path == 'films/index.html' or 'data-youtube=' not in html:
         return html
     slug = path.split('/')[1]
     short = slug + '-short'

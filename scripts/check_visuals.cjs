@@ -10,10 +10,15 @@ const { JSDOM } = require('jsdom');
 
 const root = path.resolve(__dirname, '..');
 const trilogy = ['three-points', 'ten-high', 'the-fourth-point'];
+const { released, films: catalog } = require('./films/release.json');
+assert.deepEqual(catalog.map(film=>film.slug), trilogy);
+assert(Number.isInteger(released) && released >= 1 && released <= trilogy.length);
 const originals = ['index.html', 'credits.html', 'privacy.html', 'films/index.html', ...trilogy.map(slug=>'films/'+slug+'/index.html'), ...fs.readdirSync(path.join(root, 'publications'), {recursive:true})
   .filter(name => name.endsWith('.html')).map(name => 'publications/' + name)];
 const editions = {'':'en', es:'es', fr:'fr', it:'it', 'pt-br':'pt-BR', ja:'ja', zh:'zh-Hans', hi:'hi', de:'de'};
 const videos = require('./i18n/youtube.json');
+const withheld = Object.values(videos).flatMap(ids => trilogy.slice(released)
+  .flatMap(slug => [ids[slug], ids[slug+'-short']])).filter(Boolean);
 const pages = Object.keys(editions).flatMap(code => originals.map(name => code ? code+'/'+name : name));
 const base = process.argv[2];
 const ids = new Map(), links = [], observations = new Map();
@@ -165,8 +170,20 @@ function inspect(file, width, counts) {
       for (const id of link.getAttribute('aria-labelledby').split(' ')) check(d.getElementById(id));
     } else assert(link.getAttribute('aria-label'));
     const url = new URL(link.querySelector('img').getAttribute('src'),d.URL);
-    assert.equal(fileURLToPath(url),path.join(root,'films',slug,'watch',kind+(code?'-'+code:'')+'.webp'));
+    const poster = collection && !code ? 'cover.webp' : kind+(code?'-'+code:'')+'.webp';
+    assert.equal(fileURLToPath(url),path.join(root,'films',slug,'watch',poster));
     assert.equal(url.searchParams.get('v'),createHash('sha256').update(fs.readFileSync(fileURLToPath(url))).digest('hex').slice(0,12));
+  }
+  function checkPreview(container, slug) {
+    assert(!one('.screening, .play, .movie-meta, .episode-short, iframe, video, time, [data-youtube]', container), file);
+    check(one('.film-subscribe',container));
+    const cover = new URL(one('img',container).src);
+    const poster = code ? 'widescreen-'+code+'.webp' : 'cover.webp';
+    assert.equal(fileURLToPath(cover), path.join(root,'films',slug,'watch',poster));
+    assert.equal(cover.searchParams.get('v'),createHash('sha256').update(fs.readFileSync(cover)).digest('hex').slice(0,12));
+    const label = one('.film-preview span, .film-announcement small', container);
+    check(label);
+    assert.equal(label.textContent.trim()==='Coming soon', !code, file);
   }
   try {
     if (width === 275) {
@@ -190,6 +207,11 @@ function inspect(file, width, counts) {
         'https://www.youtube.com/@Industrial_Data?sub_confirmation=1'
       ], file);
       assert(!one('[src*="substack.com"], footer iframe, footer form'), file);
+      for (const id of withheld) assert(!html.includes(id), file+' exposes '+id);
+      for (const link of all('.film-subscribe')) {
+        assert.equal(link.href, subscriptions[1].href, file);
+        assert.equal(link.textContent, subscriptions[1].textContent, file);
+      }
       const hasSurvey = original === 'index.html' || original.startsWith('films/') ||
         /^publications\/[^/]+\.html$/.test(original);
       const forms = all('[href*="forms.cloud.microsoft"], [src*="forms.cloud.microsoft"]');
@@ -241,10 +263,15 @@ function inspect(file, width, counts) {
         assert.equal(items.length, trilogy.length);
         for (const [i,slug] of trilogy.entries()) {
           const article = items[i];
-          const target = fileURLToPath(one('.film-info', article).href);
-          assert.equal(target, path.join(root,code,'films',slug,'index.html'));
+          const target = path.join(root,code,'films',slug,'index.html');
           const detail = fs.readFileSync(target, 'utf8');
           assert.equal(one('h2', article).textContent, detail.match(/<h1>(.*?)<\/h1>/)[1]);
+          if (i >= released) {
+            checkPreview(article, slug);
+            assert(!one('.film-info',article));
+            continue;
+          }
+          assert.equal(fileURLToPath(one('.film-info', article).href),target);
           assert.equal(one('time', article).textContent, detail.match(/class="movie-meta"><span>(.*?)<\/span>/)[1]);
           checkPlayer(one('.screening',article),slug,'widescreen');
         }
@@ -253,12 +280,17 @@ function inspect(file, width, counts) {
         const slug = short ? 'three-points' : original.split('/')[1];
         const kind = short ? 'short' : 'widescreen';
         checkFilmGuides(d,code,slug,short);
-        checkPlayer(one('.movie .play'),slug,kind);
+        const episode = trilogy.indexOf(slug);
+        if (episode < released) checkPlayer(one('.movie .play'),slug,kind);
         assert(!one('.movie video, .movie iframe'));
         const filmPage = name => path.join(root,code,'films',name,'index.html');
         if (short) {
           assert.equal(fileURLToPath(one('.watch-link').href),filmPage('three-points'));
           for(const later of trilogy.slice(1)) assert(!one('a[href*="films/'+later+'/"]'));
+        } else if (episode >= released) {
+          checkPreview(one('main'),slug);
+          assert(!one('.watch-link, a[href*="youtube.com/watch"]'), file);
+          assert.equal(one('.back').href,films.href);
         } else {
           if (!code || videos[code]?.[slug+'-short']) checkPlayer(one('.episode-short .play'),slug,'short');
           const metadata = all('.movie-meta');
@@ -267,11 +299,11 @@ function inspect(file, width, counts) {
           metadata.forEach((row, i) => {
             assert.deepEqual(all('a', row).map(a => a.href), [players[i].href], file);
           });
-          const episode = trilogy.indexOf(slug);
-          if (episode < trilogy.length-1) {
+          if (episode < released-1) {
             assert.equal(fileURLToPath(one('.watch-link').href),filmPage(trilogy[episode+1]));
             assert(one('link[href*="assets/movie.css"]'));
           } else assert(!one('.watch-link'));
+          assert.equal(Boolean(one('.next-release .film-subscribe')), episode === released-1 && released < trilogy.length);
           if (episode > 0) {
             assert.equal(fileURLToPath(one('.back').href),filmPage(trilogy[episode-1]));
           }

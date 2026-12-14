@@ -1,0 +1,26 @@
+{
+  "released": 1,
+  "films": [
+    {
+      "slug": "three-points",
+      "title": "Three Points",
+      "duration": "4:40",
+      "summary": "Yield has dropped three points. Elena and Tom have until Friday to find out why.",
+      "description": "Watch Three Points, a 4-minute film about two process engineers trying to recover three points of distillation yield before Friday."
+    },
+    {
+      "slug": "ten-high",
+      "title": "Ten High",
+      "duration": "6:12",
+      "summary": "Ten batches in a row contain too much solvent. On her first day, Maya questions her father’s decision.",
+      "description": "On her first shift at East Quay, Maya spots a flaw in the way the team compares dryer batches. Watch the sequel to Three Points."
+    },
+    {
+      "slug": "the-fourth-point",
+      "title": "The Fourth Point",
+      "duration": "6:32",
+      "summary": "Maya has enough material for four trials. She plans the first three and leaves the last box blank.",
+      "description": "Four pilot trials, no historical data and a decision due at six. Watch The Fourth Point, the final film in the East Quay trilogy."
+    }
+  ]
+}

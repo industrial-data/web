@@ -129,8 +129,11 @@ async function make() {
     const ctx = (short ? tall : wide)(k % 3, ...pair, mark)
     const file = path.join(dir,names[k] + '.jpg')
     const info = await sharp(ctx.canvas.toBuffer('image/png')).jpeg({quality:92, chromaSubsampling:'4:4:4'}).toFile(file)
-    // The first four English players use original film stills instead of covers.
-    if(lang || k >= 4){
+    // Keep English listing covers separate from the original playback stills.
+    if(!lang && !short){
+      const cover = path.join(__dirname, '../films', slugs[k], 'watch/cover.webp')
+      await sharp(file).resize(1440).webp({quality:84}).toFile(cover)
+    } else if(lang || k >= 4){
       const suffix = lang ? '-' + lang : ''
       const poster=path.join(__dirname,'../films',slugs[k%3],'watch',(short?'short':'widescreen')+suffix+'.webp')
       await sharp(file).resize(short?720:1440).webp({quality:84}).toFile(poster)
