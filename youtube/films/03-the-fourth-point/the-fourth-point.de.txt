@@ -14,12 +14,12 @@ Der Animationsfilm zeigt aktives Lernen und Gaußprozesse. Das Beschichtungsproj
 05:30 Mit der Fähre nach Hause
 
 Forschung und Daten
-https://industrialdata.org/films/the-fourth-point/
-https://industrialdata.org/publications/noise.html#illustrated-guide
+https://industrialdata.org/de/films/the-fourth-point/
+https://industrialdata.org/de/publications/noise.html#illustrated-guide
 
 Vallerio, del Rio Chanona & Navarro-Brull (2026)  https://doi.org/10.1016/j.dche.2026.100290
 CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
-https://industrialdata.org/credits.html
+https://industrialdata.org/de/credits.html
 
 Alle drei Filme und die Daten
-https://industrialdata.org/
+https://industrialdata.org/de/

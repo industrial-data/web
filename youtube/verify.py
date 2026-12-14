@@ -46,7 +46,8 @@ if __name__=="__main__":
     parser.add_argument("--video",action="store_true")
     parser.add_argument("--complete",action="store_true",help="Require every alternate mix")
     args=parser.parse_args()
-    assert len(list((MEDIA/"upload").glob("*.mp4")))==4
+    # The portrait sequels are built and checked separately by shorts.py.
+    assert all((MEDIA/"upload"/f"{cut}.mp4").is_file() for cut in CUTS)
     for cut,duration in CUTS.items():
         name=cut[3:]
         file=MEDIA/"upload"/f"{cut}.mp4"

@@ -19,7 +19,7 @@ The website pairs three narrated two-minute summaries with interactive charts an
 
 ## Watch in your language
 
-**English is the original language** of the site, research guides and East Quay films. The seven localizations share the same page structure. Choose a language below to open the live site or go straight to a film.
+**English is the original language** of the site, research guides and East Quay films. The eight localizations share the same page structure. Choose a language below to open the live site or go straight to a film.
 
 | Language | Site | Short · 1:57 | Film I · 4:40 | Film II · 6:12 | Film III · 6:32 |
 | --- | --- | --- | --- | --- | --- |
@@ -31,12 +31,13 @@ The website pairs three narrated two-minute summaries with interactive charts an
 | 日本語 | [Home](https://industrialdata.org/ja/) | [Short](https://industrialdata.org/ja/#short) | [３ポイント](https://industrialdata.org/ja/films/three-points/) | [１０バッチ連続](https://industrialdata.org/ja/films/ten-high/) | [４つ目の点](https://industrialdata.org/ja/films/the-fourth-point/) |
 | 简体中文 | [Home](https://industrialdata.org/zh/) | [Short](https://industrialdata.org/zh/#short) | [三个百分点](https://industrialdata.org/zh/films/three-points/) | [连续十批超标](https://industrialdata.org/zh/films/ten-high/) | [第四个点](https://industrialdata.org/zh/films/the-fourth-point/) |
 | हिन्दी | [Home](https://industrialdata.org/hi/) | [Short](https://industrialdata.org/hi/#short) | [तीन अंक](https://industrialdata.org/hi/films/three-points/) | [लगातार दस बैच](https://industrialdata.org/hi/films/ten-high/) | [चौथा बिंदु](https://industrialdata.org/hi/films/the-fourth-point/) |
+| Deutsch | [Startseite](https://industrialdata.org/de/) | [Short](https://industrialdata.org/de/#short) | [Drei Prozentpunkte](https://industrialdata.org/de/films/three-points/) | [Zehnmal zu hoch](https://industrialdata.org/de/films/ten-high/) | [Der vierte Punkt](https://industrialdata.org/de/films/the-fourth-point/) |
 
-The language menu keeps you on the same guide, lesson, film or credits page. With JavaScript enabled, it also keeps your place in the section. The YouTube player loads on demand. Localized pages request captions in the page language. You can also download the SRT or read the transcript.
+The language menu keeps you on the same guide, lesson, film or credits page. With JavaScript enabled, it also keeps your place in the section. The YouTube player loads on demand. Localized pages play the matching dub with translated graphics and burned-in captions. You can also download the SRT or read the transcript.
 
 ## East Quay films
 
-Each production guide links to the Blender sources, artwork and film research. The [YouTube package](youtube/) holds nine sets of titles, descriptions and captions, including German for YouTube.
+Each production guide links to the Blender sources, artwork and film research. The [YouTube package](youtube/) holds titles, descriptions and captions in nine languages for the three films and their Shorts. The [thumbnail guide](youtube/thumbnails/) shows the six original covers and their localized editions, the original film frames and the source of each number.
 
 ### Three Points
 
@@ -58,15 +59,15 @@ The homepage and article navigation follow the review, the September 2022 chapte
 
 ## Languages and translations
 
-English pages live at the root, with no language prefix. Localized pages mirror those paths under `es/`, `fr/`, `it/`, `pt-br/`, `ja/`, `zh/` and `hi/`. Each page has a canonical URL, alternate links and a sitemap entry. Each of the four cuts has one YouTube ID shared by all eight pages and a local WebP poster.
+English pages live at the root, with no language prefix. Localized pages mirror those paths under `es/`, `fr/`, `it/`, `pt-br/`, `ja/`, `zh/`, `hi/` and `de/`. Each page has a canonical URL, alternate links and a sitemap entry. The language-specific video IDs live in scripts/i18n/youtube.json. Each film page pairs a feature with its Short and uses local WebP posters.
 
-Edit the English sources first. Update the matching English keys in the [Spanish catalogs](scripts/es/) and the [other six catalogs](scripts/i18n/). Run `python3 -B scripts/build_lessons.py` with Python 3.9 or later to regenerate the localized pages, menus, client dictionaries and asset hashes. Keep the original papers, source identifiers, measurements and model inputs intact. The six catalogs under `scripts/i18n/` use machine-assisted translation with manual edits, including rewritten dialogue. Have a fluent subject specialist review new translations before publication.
+Edit the English sources first. Update the matching English keys in the [Spanish catalogs](scripts/es/) and the [other seven catalogs](scripts/i18n/). Run `python3 -B scripts/build_lessons.py` with Python 3.9 or later to regenerate the localized pages, menus, client dictionaries and asset hashes. Keep the original papers, source identifiers, measurements and model inputs intact. The seven catalogs under `scripts/i18n/` use machine-assisted translation with manual edits, including rewritten dialogue. Have a fluent subject specialist review new translations before publication.
 
 The keys in `scripts/i18n/runtime.json` cover interactive figures and exercises. For a new scenario, add the complete English observation with its computed values and translate it in each catalog. Unknown strings fall back to English. The visual tests check the results against the English data and observations.
 
 ### Film production
 
-The [Blender projects](films/blender/) contain the cast, camera animation, edit decisions, artwork references and ElevenLabs mixes. The first film also has an independent portrait edit. The [YouTube kit](youtube/) uses a single English picture per cut and separate language tracks. The [archive branch](https://github.com/industrial-data/web/tree/codex/archive-threejs) preserves the older Three.js film production and its localized renders. The interactive paper summaries still use their own web graphics.
+The [Blender projects](films/blender/) contain the cast, camera animation, edit decisions, artwork references and ElevenLabs mixes. The first film also has an independent portrait edit. The [YouTube kit](youtube/) includes a [localized release workflow](youtube/LOCALIZATION.md) for all six cuts. The [archive branch](https://github.com/industrial-data/web/tree/codex/archive-threejs) preserves the older Three.js film production and its localized renders. The interactive paper summaries still use their own web graphics.
 
 ## GitHub Pages
 
@@ -107,7 +108,7 @@ The noise film uses the archived oil-mixture PCA, I-optimal response-surface des
 Browsers without WebGL play the captions alongside a still for each scene. With reduced motion enabled, the player holds each scene at the same eight-second position while the recording and captions continue. After changing a visual, refresh its WebP in `assets/film-stills/` by capturing the animation canvas eight seconds into that scene.
 
 
-The three original English MP3 recordings in `assets/narration/` use Kokoro v1.0’s American English Heart voice. Each file runs for two minutes, with spoken captions timed to each scene. The recording drives the animation clock during playback.
+The German summaries use the local Piper de_DE-thorsten-high voice. The three original English MP3 recordings in `assets/narration/` use Kokoro v1.0’s American English Heart voice. Each file runs for two minutes, with spoken captions timed to each scene. The recording drives the animation clock during playback.
 
 To re-record after editing captions, install `kokoro-onnx==0.5.0` and `imageio-ffmpeg` in a local Python 3.12 environment. Download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) into a directory outside the site. Run `python scripts/record_narration.py /path/to/that/directory`, optionally adding `--paper batch`, `--paper noise` or `--paper review`. Rebuild the pages with `python scripts/build_lessons.py` to update the visible captions and transcripts.
 
@@ -123,4 +124,4 @@ npm install --prefix "$test_dir" jsdom@31.2.0
 NODE_PATH="$test_dir/node_modules" node scripts/check_visuals.cjs main
 ```
 
-The check exercises all eight languages, charts, scenario controls, chapter seeking and fallback images at two simulated widths. It also checks the strings that the Three.js summaries draw on their textures. It checks language links, subtitle tracks, local links and fragments. It checks the language table against the film pages and verifies the links to the posters, transcripts and captions. Inspect video playback, the rendered WebGL scenes and responsive layout separately in a browser.
+The check exercises all nine languages, charts, scenario controls, chapter seeking and fallback images at two simulated widths. It also checks the strings that the Three.js summaries draw on their textures. It checks language links, subtitle tracks, local links and fragments. It checks the language table against the film pages and verifies the links to the posters, transcripts and captions. Inspect video playback, the rendered WebGL scenes and responsive layout separately in a browser.

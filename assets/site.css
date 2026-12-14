@@ -553,3 +553,16 @@ html:not(:lang(en),:lang(es)) .actions { flex-wrap:wrap }
   .short-transcript { font-size:13px }
   footer>.wrap { flex-wrap:wrap; gap:12px }
 }
+
+.episode-short { display:flex; flex-wrap:wrap; align-items:center; gap:clamp(16px,4vw,48px); margin:36px 0; padding:24px; background:#edf5f2; border-radius:14px }
+.episode-short .movie { flex:0 1 264px; aspect-ratio:9/16; margin:0 }
+.episode-short h2 { margin:0; font-size:clamp(20px,3vw,26px) }
+.episode-short .movie-meta { margin-bottom:0; gap:8px 18px }
+.movie .play[data-captioned] { grid-template-rows:72% 28% }
+.episode-short .movie .play,.short .movie .play[data-captioned] { grid-template-rows:54% 46% }
+.episode-short .movie .play::before { width:52px; height:52px }
+@media (max-width:560px) { .episode-short { justify-content:center; padding:14px } }
+:lang(de):is(h1,h2,h3,p,li,a,label,button,summary,th,td) { hyphens:auto; overflow-wrap:anywhere }
+@media (max-width:375px) {
+  .short:lang(de) h2 { font-size:clamp(18px,6.6vw,24px) }
+}

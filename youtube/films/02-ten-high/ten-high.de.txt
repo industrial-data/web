@@ -13,11 +13,11 @@ Die Messreihen und Laborwerte stammen aus 71 Trocknerchargen. Die Figuren und di
 04:47 Die Schichtübergabe
 
 Forschung und Daten
-https://industrialdata.org/films/ten-high/
-https://industrialdata.org/publications/batch.html#illustrated-guide
+https://industrialdata.org/de/films/ten-high/
+https://industrialdata.org/de/publications/batch.html#illustrated-guide
 
 Arzac-Garmendia et al. (2022)  https://arxiv.org/abs/2209.09660
 García-Muñoz et al. (2003)  https://doi.org/10.1021/ie0300023
 
 Alle drei Filme und die Daten
-https://industrialdata.org/
+https://industrialdata.org/de/

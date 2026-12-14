@@ -1,0 +1,57 @@
+Drei Prozentpunkte · Kurzfilm
+
+00:00   Tom, die Ausbeute ist
+00:01   um drei Prozentpunkte gesunken.
+00:03   Hat das Labor nachgeprüft?
+00:04   Zweimal.
+00:05   Halten wir bis Freitag keine 70 Prozent,
+00:07   machen sie das Werk dicht.
+00:10   Meine Tochter fängt Montag
+00:11   hier als Azubi an.
+00:13   Dann los.
+00:15   23 Sensoren. Wo fangen wir an?
+00:17   Mit einer linearen Regression.
+00:19   Die verfehlt das Maximum.
+00:20   Mehr Durchfluss hilft nur anfangs.
+00:22   Das ist nichtlinear. Probieren wir KI.
+00:24   Was für eine KI?
+00:25   Maschinelles Lernen.
+00:27   Ein Random Forest erkennt solche Muster schnell.
+00:29   Aber er bewertet jeden Sensor.
+00:31   Wo ist die Grenze?
+00:32   Nimm noch einen dazu.
+00:34   Elena, es ist zwei Uhr nachts.
+00:35   Erfinde einen. Nur Zufallsrauschen.
+00:38   Noch mal. Was schlägt das Rauschen?
+00:40   Temperatur und Durchfluss liegen vorn.
+00:42   Prima. Wie erkläre ich
+00:44   der Schicht 400 Bäume?
+00:46   Zeig ihnen einen.
+00:47   Temperatur tief, Durchfluss mittel.
+00:49   Das ist unser Optimum.
+00:50   Warte. Derselbe Ast,
+00:52   fast identische Messwerte.
+00:53   Drei Prozentpunkte Unterschied.
+00:55   Lief die Kolonne wirklich stationär?
+00:57   Schau auf den Druck.
+00:58   Beim schlechten Lauf fiel er um acht Prozent.
+01:00   Nimm den Betrag der Änderung
+01:02   ins neuronale Netz auf.
+01:03   Im Test sank der Fehler um ein Drittel.
+01:06   Das Modell erwartet 70,7 Prozent.
+01:09   Würdest du das Werk darauf verwetten?
+01:11   Nein. Einen Versuch schon.
+01:14   Drei Schichten.
+01:15   70,4 Prozent.
+01:16   Im Soll. Weniger Dampf pro Tonne.
+01:18   Und die Stilllegung?
+01:20   Abgesagt.
+01:21   Sag deiner Tochter, wir sehen uns Montag.
+01:23   Das haben wir schon gemacht,
+01:25   bevor es jemand KI nannte.
+01:27   Korrelationen an Daten anpassen?
+01:29   Das hatten wir im ersten Auslegungskurs.
+01:31   Dieselbe Idee. Mit industrieller KI
+01:34   optimieren wir jetzt den ganzen Prozess.
+01:37   Wir als Verfahrenstechniker müssen
+01:39   nachfragen und sicher entscheiden.

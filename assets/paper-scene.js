@@ -31,7 +31,7 @@ function createPaperScene(paper, s) {
   function text(parent, value, x, y, height=.32, color=pale, align=.5) {
     if (window.SiteLanguage) {
       value = window.SiteLanguage.label(String(value));
-      if (!value.startsWith('DOI') && /^(fr|it|pt)/.test(document.documentElement.lang)) {
+      if (!value.startsWith('DOI') && /^(fr|it|pt|de)/.test(document.documentElement.lang)) {
         value = value.replace(/(\d)\.(\d)/g,'$1,$2');
       }
     } else if (window.Spanish) {

@@ -1,0 +1,552 @@
+1
+00:00:01,748 --> 00:00:03,275
+Du brauchst den Schlüssel.
+
+2
+00:00:03,463 --> 00:00:04,883
+Für welchen Schrank?
+
+3
+00:00:05,051 --> 00:00:06,343
+Für alle.
+
+4
+00:00:06,891 --> 00:00:09,673
+Die KI durchsucht alle
+eingescannten Akten,
+
+5
+00:00:09,673 --> 00:00:12,108
+Tom. Ich kann da alles finden.
+
+6
+00:00:12,436 --> 00:00:14,944
+Findest du die Seite mit dem Kaffeefleck?
+
+7
+00:00:16,162 --> 00:00:19,438
+Maya, die Besprechung wurde
+vorgezogen. Auf sechs.
+
+8
+00:00:19,586 --> 00:00:20,878
+Heute?
+
+9
+00:00:21,206 --> 00:00:24,802
+Heute. Sonst geht die neue
+Beschichtung an ein anderes Werk.
+
+10
+00:00:25,100 --> 00:00:27,416
+Da steckt ein Jahr Arbeit
+des Pilotteams drin.
+
+11
+00:00:27,874 --> 00:00:30,830
+Ich weiß. Sie fragen schon,
+wen wir versetzen können.
+
+12
+00:00:35,378 --> 00:00:37,974
+Siehst du den Tank? 40.000 Liter.
+
+13
+00:00:38,332 --> 00:00:41,992
+Ein Fehler und wir zahlen
+für die Entsorgung der ganzen Charge.
+
+14
+00:00:42,140 --> 00:00:45,054
+Maya, du leitest den Betrieb.
+Was brauchst du?
+
+15
+00:00:45,342 --> 00:00:48,167
+Die Pilotanlage.
+Der große Tank bleibt leer.
+
+16
+00:00:48,795 --> 00:00:52,689
+Gut. Leo, du übernimmst von Tom.
+Arbeite mit Elena.
+
+17
+00:00:52,997 --> 00:00:54,823
+Bis sechs bin ich noch da.
+
+18
+00:00:54,931 --> 00:00:58,335
+Dann mach dich nützlich.
+Wie viel Material haben wir?
+
+19
+00:00:58,783 --> 00:01:01,632
+Genug für vier kleine Versuche.
+Mehr nicht.
+
+20
+00:01:02,520 --> 00:01:05,092
+Können wir mit alten
+Anlagendaten trainieren?
+
+21
+00:01:05,270 --> 00:01:08,595
+Bei der Destillationskolonne
+hatten wir Messwerte aus Jahren.
+
+22
+00:01:08,678 --> 00:01:11,079
+Und beim Trockner 71 Chargen.
+
+23
+00:01:11,197 --> 00:01:13,684
+Wie oft haben wir diese
+Beschichtung hergestellt?
+
+24
+00:01:14,062 --> 00:01:15,344
+Noch nie.
+
+25
+00:01:15,872 --> 00:01:18,807
+Also planen wir die Versuche.
+Zum Beispiel so.
+
+26
+00:01:18,925 --> 00:01:22,265
+Waagerecht der Durchfluss,
+senkrecht die Temperatur.
+
+27
+00:01:22,443 --> 00:01:26,508
+Beides variieren,
+um Wechselwirkungen zu erkennen.
+
+28
+00:01:26,657 --> 00:01:29,250
+Brauchen wir vier Versuche in der Mitte?
+
+29
+00:01:29,368 --> 00:01:33,241
+Normalerweise ja. So messen
+wir die Streuung zwischen den Versuchen.
+
+30
+00:01:33,439 --> 00:01:37,078
+Unsere Sensoren sind präzise
+und frisch kalibriert.
+
+31
+00:01:37,216 --> 00:01:40,942
+Die Pilotanlage läuft stationär.
+Keine Störungen.
+
+32
+00:01:41,130 --> 00:01:43,937
+Einen behalten wir,
+um die Krümmung zu prüfen. Macht neun.
+
+33
+00:01:44,715 --> 00:01:46,199
+Uns fehlen fünf.
+
+34
+00:01:47,187 --> 00:01:49,553
+Was, wenn wir das vierte Feld frei lassen?
+
+35
+00:01:50,051 --> 00:01:51,812
+Nur drei Versuche?
+
+36
+00:01:51,920 --> 00:01:55,116
+Ich will den vierten erst nach
+den ersten drei festlegen.
+
+37
+00:01:55,614 --> 00:01:57,154
+Das heißt aktives Lernen.
+
+38
+00:01:57,154 --> 00:01:59,464
+Wir beginnen mit einem großen Dreieck.
+
+39
+00:01:59,552 --> 00:02:01,832
+Karte schätzen. Wo testen wir weiter?
+
+40
+00:02:01,832 --> 00:02:03,995
+Dort messen und die Karte neu zeichnen.
+
+41
+00:02:04,323 --> 00:02:06,741
+Gut, um einen Ansatz zu finden.
+Zum Verständnis
+
+42
+00:02:06,741 --> 00:02:09,284
+des Prozesses bräuchte
+ich eine breitere Studie.
+
+43
+00:02:09,522 --> 00:02:13,081
+Einverstanden. Wir entwickeln noch.
+Die Produktion bleibt gesperrt.
+
+44
+00:02:13,529 --> 00:02:17,807
+Das Gremium will mindestens 0,9 Punkte.
+Ihr habt bis sechs.
+
+45
+00:02:19,395 --> 00:02:21,647
+Erste Probe. 0,63.
+
+46
+00:02:22,235 --> 00:02:24,128
+Zweite. 0,80.
+
+47
+00:02:24,716 --> 00:02:26,712
+Dritte. Wieder 0,63.
+
+48
+00:02:27,600 --> 00:02:31,559
+Drei Viertel des Materials sind weg.
+Wir machen Rückschritte.
+
+49
+00:02:32,077 --> 00:02:33,641
+Zeig mir die Karte.
+
+50
+00:02:34,099 --> 00:02:37,796
+Jeder Punkt ist eine Messung.
+Die Fläche dazwischen ist geschätzt.
+
+51
+00:02:38,084 --> 00:02:39,696
+Und die hellen Stellen?
+
+52
+00:02:39,784 --> 00:02:42,608
+Da ist der Gaußprozess am unsichersten.
+
+53
+00:02:42,936 --> 00:02:46,148
+Wir könnten einen wenig
+bekannten Bereich erkunden.
+
+54
+00:02:46,306 --> 00:02:48,054
+Oder nutzen, was wir wissen.
+
+55
+00:02:48,054 --> 00:02:51,026
+Noch ein Versuch.
+Wir nehmen die höchste Prognose.
+
+56
+00:02:51,394 --> 00:02:54,478
+Zeigt Rauschen,
+welche Faktoren im Plan unnötig sind?
+
+57
+00:02:55,366 --> 00:02:57,464
+Dafür hatten wir mal einen Sensor.
+
+58
+00:02:57,772 --> 00:02:59,320
+Den schlechtesten im Werk.
+
+59
+00:02:59,668 --> 00:03:04,139
+An der Kolonne haben wir die Messdaten
+um Zufallszahlen ergänzt.
+
+60
+00:03:04,337 --> 00:03:06,199
+Sieh dir das neuronale Netz an.
+
+61
+00:03:06,199 --> 00:03:09,489
+Durchfluss und Temperatur beeinflussen
+die vorhergesagte Ausbeute.
+
+62
+00:03:09,627 --> 00:03:11,898
+Ändere nur das Rauschen.
+
+63
+00:03:11,898 --> 00:03:13,942
+Die Vorhersage ändert sich kaum.
+
+64
+00:03:14,220 --> 00:03:15,713
+Aber bei so wenigen Messwerten
+
+65
+00:03:15,713 --> 00:03:18,520
+könnte der erfundene Sensor
+doch zufällig nützlich wirken?
+
+66
+00:03:18,618 --> 00:03:20,491
+Dieselben 16 Versuche.
+
+67
+00:03:20,491 --> 00:03:23,473
+1.000 Random Forests,
+jedes Mal mit neuen Zufallszahlen.
+
+68
+00:03:23,591 --> 00:03:27,080
+So verlassen wir uns nicht
+auf eine einzige zufällige Korrelation.
+
+69
+00:03:27,328 --> 00:03:30,796
+60-mal schlug das Rauschen
+sogar den zweiten Faktor.
+
+70
+00:03:31,014 --> 00:03:33,451
+Fehlen Punkte, wo der Durchfluss zählt,
+
+71
+00:03:33,451 --> 00:03:35,650
+kann sein Einfluss klein erscheinen.
+
+72
+00:03:36,118 --> 00:03:38,754
+Wie überprüft ihr das,
+wenn mehr Punkte dazukommen?
+
+73
+00:03:38,842 --> 00:03:41,689
+Das Modell lernt für jede
+Eingangsgröße eine Längenskala.
+
+74
+00:03:41,689 --> 00:03:43,931
+Zuerst machen wir die Skalen vergleichbar.
+
+75
+00:03:44,029 --> 00:03:46,019
+Bei kurzer Längenskala kann sich
+
+76
+00:03:46,019 --> 00:03:48,009
+die Prognose in dieser
+Richtung rasch ändern.
+
+77
+00:03:48,097 --> 00:03:51,062
+Gib dem Gaußprozess jetzt
+eine Scheinvariable.
+
+78
+00:03:51,062 --> 00:03:53,315
+Ihre Längenskala schießt hoch.
+
+79
+00:03:53,513 --> 00:03:55,731
+Wir können also auf dieser
+Achse weit gehen,
+
+80
+00:03:55,731 --> 00:03:58,133
+ohne dass sich die Vorhersage
+merklich ändert.
+
+81
+00:03:58,261 --> 00:04:01,117
+Verhält sich ein Faktor immer
+wie die Scheinvariable,
+
+82
+00:04:01,117 --> 00:04:04,417
+prüfen wir, ob sich weitere
+Versuche damit lohnen.
+
+83
+00:04:04,835 --> 00:04:07,343
+Vier Versuche. Wann hört ihr auf?
+
+84
+00:04:07,531 --> 00:04:10,187
+Wenn das Ziel erreicht
+oder das Budget weg ist.
+
+85
+00:04:10,187 --> 00:04:12,278
+Vier Versuche reichen
+für die Längenskalen nicht.
+
+86
+00:04:13,086 --> 00:04:15,743
+Zehn Minuten. Kann ich ihnen
+eure Prognose schicken?
+
+87
+00:04:16,071 --> 00:04:17,897
+Warte. Ich habe die Seite gefunden.
+
+88
+00:04:18,405 --> 00:04:22,321
+Die Suche fand den alten Namen
+der Beschichtung. Schrank vier.
+
+89
+00:04:22,539 --> 00:04:23,852
+Kaffeefleck?
+
+90
+00:04:24,170 --> 00:04:27,638
+Genau auf „gemessen“. Ich hab
+die unterschriebene Fassung geprüft.
+
+91
+00:04:28,096 --> 00:04:31,884
+Sie brauchen bis sechs einen Messwert.
+Eine Prognose zählt nicht.
+
+92
+00:04:32,452 --> 00:04:34,960
+Dann nehmen wir den Rest. Wo?
+
+93
+00:04:35,528 --> 00:04:39,367
+Von den drei Einstellungen
+liegt die nahe der Mitte vorn.
+
+94
+00:04:39,495 --> 00:04:42,639
+Gleicher Durchfluss
+wie bei Probe zwei. Mehr Wärme.
+
+95
+00:04:42,877 --> 00:04:45,727
+Ich habe die Grenzwerte
+mit dem Anlagenfahrer geprüft.
+
+96
+00:04:45,727 --> 00:04:47,390
+Alle drei liegen im Rahmen.
+
+97
+00:04:47,698 --> 00:04:50,974
+0,76? Unter unserem Bestwert?
+
+98
+00:04:51,852 --> 00:04:54,595
+Wie es ausgeht,
+konnte uns das Modell nie sagen.
+
+99
+00:04:55,083 --> 00:04:57,235
+Elena, fahr den vierten Punkt an.
+
+100
+00:05:00,863 --> 00:05:02,795
+Maya? Sie sind am Telefon.
+
+101
+00:05:03,943 --> 00:05:05,763
+Gib dem Labor eine Minute.
+
+102
+00:05:08,291 --> 00:05:09,860
+0,93.
+
+103
+00:05:10,548 --> 00:05:12,005
+Lies mir das noch mal vor.
+
+104
+00:05:12,293 --> 00:05:15,654
+Probe vier. 0,93. Vom Labor bestätigt.
+
+105
+00:05:16,352 --> 00:05:18,967
+Wir behalten das Projekt.
+Ich rufe das Team an.
+
+106
+00:05:19,535 --> 00:05:21,019
+Und der große Tank?
+
+107
+00:05:21,277 --> 00:05:23,137
+Noch leer. Erst wiederholen wir.
+
+108
+00:05:23,137 --> 00:05:25,637
+Dann prüfen wir,
+was zu beiden Seiten passiert.
+
+109
+00:05:25,835 --> 00:05:28,599
+Ich trage den neuen Wert
+für morgen in die Karte ein.
+
+110
+00:05:29,667 --> 00:05:31,428
+Tom? Ich nehme den Schlüssel.
+
+111
+00:05:32,276 --> 00:05:34,251
+Ich dachte, du findest alles.
+
+112
+00:05:34,729 --> 00:05:36,746
+Klar. Ich sehe lieber nach.
+
+113
+00:05:38,704 --> 00:05:41,536
+38 Jahre. Wie fühlt sich der Ruhestand an?
+
+114
+00:05:42,148 --> 00:05:45,065
+Ich hatte Angst, ich hätte vergessen,
+euch etwas zu sagen.
+
+115
+00:05:45,065 --> 00:05:47,250
+Dann habe ich euch drei
+heute arbeiten sehen.
+
+116
+00:05:47,418 --> 00:05:48,420
+Und jetzt?
+
+117
+00:05:48,630 --> 00:05:50,754
+Jetzt denke ich an die Fähre.
+
+118
+00:05:51,302 --> 00:05:53,297
+Jeden Abend saß ich unten,
+
+119
+00:05:53,297 --> 00:05:55,666
+an der Tür. Ich wollte als Erster raus.
+
+120
+00:05:56,434 --> 00:05:58,831
+Und wo sitzt du heute Abend?
+
+121
+00:05:59,729 --> 00:06:01,011
+Oben.
+
+122
+00:06:01,353 --> 00:06:03,708
+Ich genieße in Ruhe die Aussicht.
+
+123
+00:06:04,023 --> 00:06:07,205
+Wo verbringen deine Mutter
+und ich wohl den Ruhestand?

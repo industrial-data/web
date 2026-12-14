@@ -1,0 +1,175 @@
+1
+00:00:00,170 --> 00:00:02,766
+Maya: See that tank? Forty thousand litres.
+
+2
+00:00:03,124 --> 00:00:06,784
+Maya: One bad guess and we could be paying to dispose of the whole lot.
+
+3
+00:00:06,932 --> 00:00:09,846
+Ruth: You’re leading operations, Maya. What do you need?
+
+4
+00:00:10,134 --> 00:00:12,959
+Maya: The pilot rig. Keep the big tank empty.
+
+5
+00:00:13,681 --> 00:00:17,085
+Elena: Then make yourself useful. How much material have we got?
+
+6
+00:00:17,533 --> 00:00:20,382
+Tom: Enough for four small trials. That’s it.
+
+7
+00:00:21,114 --> 00:00:23,601
+Maya: How many times have we made this coating?
+
+8
+00:00:23,979 --> 00:00:25,261
+Leo: Zero.
+
+9
+00:00:25,729 --> 00:00:28,095
+Maya: What if we leave the fourth square blank?
+
+10
+00:00:28,593 --> 00:00:30,354
+Leo: You want to do it in three?
+
+11
+00:00:30,462 --> 00:00:33,658
+Maya: I want to choose the fourth after we see the first three.
+
+12
+00:00:34,156 --> 00:00:35,696
+Maya: It’s called active learning.
+
+13
+00:00:35,696 --> 00:00:38,006
+Maya: Start with a wide triangle.
+
+14
+00:00:38,094 --> 00:00:40,374
+Maya: Fit a rough map. Ask where to try next.
+
+15
+00:00:40,374 --> 00:00:42,537
+Maya: Measure it, then draw the map again.
+
+16
+00:00:43,279 --> 00:00:47,557
+Ruth: The panel wants a score of point nine or better. You have until six.
+
+17
+00:00:49,145 --> 00:00:51,397
+Leo: First sample. Point six three.
+
+18
+00:00:51,985 --> 00:00:53,878
+Elena: Second. Point eight zero.
+
+19
+00:00:54,466 --> 00:00:56,462
+Leo: Third. Point six three again.
+
+20
+00:00:57,350 --> 00:01:01,309
+Tom: We’ve used three quarters of our material. We’re going backwards.
+
+21
+00:01:01,827 --> 00:01:03,391
+Maya: Show me the map.
+
+22
+00:01:03,849 --> 00:01:07,546
+Maya: Each pin is a measurement. The surface between them is a guess.
+
+23
+00:01:07,834 --> 00:01:09,446
+Leo: And the pale areas?
+
+24
+00:01:09,534 --> 00:01:12,358
+Maya: That’s where the Gaussian process is least certain.
+
+25
+00:01:12,686 --> 00:01:15,898
+Elena: We could explore. Go somewhere we know very little about.
+
+26
+00:01:16,056 --> 00:01:17,804
+Maya: Or exploit what we know.
+
+27
+00:01:17,804 --> 00:01:20,776
+Maya: One trial left. Take the highest forecast.
+
+28
+00:01:21,660 --> 00:01:24,168
+Ruth: Then we use the last of it. Where?
+
+29
+00:01:24,736 --> 00:01:28,575
+Maya: Of the three settings, the one near the centre scores highest.
+
+30
+00:01:28,703 --> 00:01:31,847
+Maya: Same flow as sample two. More heat.
+
+31
+00:01:32,085 --> 00:01:34,935
+Elena: I’ve checked the pilot limits with the operator.
+
+32
+00:01:34,935 --> 00:01:36,598
+Elena: All three moves are inside.
+
+33
+00:01:36,906 --> 00:01:40,182
+Leo: Point seven six? That’s below our best.
+
+34
+00:01:41,060 --> 00:01:43,803
+Maya: It was never going to tell us how this ends.
+
+35
+00:01:44,291 --> 00:01:46,443
+Maya: Elena, run the fourth point.
+
+36
+00:01:50,071 --> 00:01:52,003
+Ruth: Maya? They’re on the line.
+
+37
+00:01:53,151 --> 00:01:54,971
+Maya: Give the lab a minute.
+
+38
+00:01:57,499 --> 00:01:59,068
+Leo: Point nine three.
+
+39
+00:01:59,756 --> 00:02:01,213
+Elena: Read it back to me.
+
+40
+00:02:01,501 --> 00:02:04,862
+Leo: Sample four. Point nine three. Lab confirmed.
+
+41
+00:02:05,560 --> 00:02:08,175
+Ruth: We keep the project. I’ll call the team.
+
+42
+00:02:08,743 --> 00:02:10,227
+Tom: And the big tank?
+
+43
+00:02:10,485 --> 00:02:12,345
+Maya: Still empty. First we repeat it.
+
+44
+00:02:12,345 --> 00:02:14,845
+Maya: Then we check what happens on either side.

@@ -1,0 +1,125 @@
+Der vierte Punkt · Ganzer Film
+
+00:01   Du brauchst den Schlüssel.
+00:03   Für welchen Schrank?
+00:05   Für alle.
+00:06   Die KI durchsucht alle eingescannten Akten,
+00:09   Tom. Ich kann da alles finden.
+00:12   Findest du die Seite mit dem Kaffeefleck?
+00:16   Maya, die Besprechung wurde vorgezogen. Auf sechs.
+00:19   Heute?
+00:21   Heute. Sonst geht die neue Beschichtung an ein anderes Werk.
+00:25   Da steckt ein Jahr Arbeit des Pilotteams drin.
+00:27   Ich weiß. Sie fragen schon, wen wir versetzen können.
+00:35   Siehst du den Tank? 40.000 Liter.
+00:38   Ein Fehler und wir zahlen für die Entsorgung der ganzen Charge.
+00:42   Maya, du leitest den Betrieb. Was brauchst du?
+00:45   Die Pilotanlage. Der große Tank bleibt leer.
+00:48   Gut. Leo, du übernimmst von Tom. Arbeite mit Elena.
+00:52   Bis sechs bin ich noch da.
+00:54   Dann mach dich nützlich. Wie viel Material haben wir?
+00:58   Genug für vier kleine Versuche. Mehr nicht.
+01:02   Können wir mit alten Anlagendaten trainieren?
+01:05   Bei der Destillationskolonne hatten wir Messwerte aus Jahren.
+01:08   Und beim Trockner 71 Chargen.
+01:11   Wie oft haben wir diese Beschichtung hergestellt?
+01:14   Noch nie.
+01:15   Also planen wir die Versuche. Zum Beispiel so.
+01:18   Waagerecht der Durchfluss, senkrecht die Temperatur.
+01:22   Beides variieren, um Wechselwirkungen zu erkennen.
+01:26   Brauchen wir vier Versuche in der Mitte?
+01:29   Normalerweise ja. So messen wir die Streuung zwischen den Versuchen.
+01:33   Unsere Sensoren sind präzise und frisch kalibriert.
+01:37   Die Pilotanlage läuft stationär. Keine Störungen.
+01:41   Einen behalten wir, um die Krümmung zu prüfen. Macht neun.
+01:44   Uns fehlen fünf.
+01:47   Was, wenn wir das vierte Feld frei lassen?
+01:50   Nur drei Versuche?
+01:51   Ich will den vierten erst nach den ersten drei festlegen.
+01:55   Das heißt aktives Lernen.
+01:57   Wir beginnen mit einem großen Dreieck.
+01:59   Karte schätzen. Wo testen wir weiter?
+02:01   Dort messen und die Karte neu zeichnen.
+02:04   Gut, um einen Ansatz zu finden. Zum Verständnis
+02:06   des Prozesses bräuchte ich eine breitere Studie.
+02:09   Einverstanden. Wir entwickeln noch. Die Produktion bleibt gesperrt.
+02:13   Das Gremium will mindestens 0,9 Punkte. Ihr habt bis sechs.
+02:19   Erste Probe. 0,63.
+02:22   Zweite. 0,80.
+02:24   Dritte. Wieder 0,63.
+02:27   Drei Viertel des Materials sind weg. Wir machen Rückschritte.
+02:32   Zeig mir die Karte.
+02:34   Jeder Punkt ist eine Messung. Die Fläche dazwischen ist geschätzt.
+02:38   Und die hellen Stellen?
+02:39   Da ist der Gaußprozess am unsichersten.
+02:42   Wir könnten einen wenig bekannten Bereich erkunden.
+02:46   Oder nutzen, was wir wissen.
+02:48   Noch ein Versuch. Wir nehmen die höchste Prognose.
+02:51   Zeigt Rauschen, welche Faktoren im Plan unnötig sind?
+02:55   Dafür hatten wir mal einen Sensor.
+02:57   Den schlechtesten im Werk.
+02:59   An der Kolonne haben wir die Messdaten um Zufallszahlen ergänzt.
+03:04   Sieh dir das neuronale Netz an.
+03:06   Durchfluss und Temperatur beeinflussen die vorhergesagte Ausbeute.
+03:09   Ändere nur das Rauschen.
+03:11   Die Vorhersage ändert sich kaum.
+03:14   Aber bei so wenigen Messwerten
+03:15   könnte der erfundene Sensor doch zufällig nützlich wirken?
+03:18   Dieselben 16 Versuche.
+03:20   1.000 Random Forests, jedes Mal mit neuen Zufallszahlen.
+03:23   So verlassen wir uns nicht auf eine einzige zufällige Korrelation.
+03:27   60-mal schlug das Rauschen sogar den zweiten Faktor.
+03:31   Fehlen Punkte, wo der Durchfluss zählt,
+03:33   kann sein Einfluss klein erscheinen.
+03:36   Wie überprüft ihr das, wenn mehr Punkte dazukommen?
+03:38   Das Modell lernt für jede Eingangsgröße eine Längenskala.
+03:41   Zuerst machen wir die Skalen vergleichbar.
+03:44   Bei kurzer Längenskala kann sich
+03:46   die Prognose in dieser Richtung rasch ändern.
+03:48   Gib dem Gaußprozess jetzt eine Scheinvariable.
+03:51   Ihre Längenskala schießt hoch.
+03:53   Wir können also auf dieser Achse weit gehen,
+03:55   ohne dass sich die Vorhersage merklich ändert.
+03:58   Verhält sich ein Faktor immer wie die Scheinvariable,
+04:01   prüfen wir, ob sich weitere Versuche damit lohnen.
+04:04   Vier Versuche. Wann hört ihr auf?
+04:07   Wenn das Ziel erreicht oder das Budget weg ist.
+04:10   Vier Versuche reichen für die Längenskalen nicht.
+04:13   Zehn Minuten. Kann ich ihnen eure Prognose schicken?
+04:16   Warte. Ich habe die Seite gefunden.
+04:18   Die Suche fand den alten Namen der Beschichtung. Schrank vier.
+04:22   Kaffeefleck?
+04:24   Genau auf „gemessen“. Ich hab die unterschriebene Fassung geprüft.
+04:28   Sie brauchen bis sechs einen Messwert. Eine Prognose zählt nicht.
+04:32   Dann nehmen wir den Rest. Wo?
+04:35   Von den drei Einstellungen liegt die nahe der Mitte vorn.
+04:39   Gleicher Durchfluss wie bei Probe zwei. Mehr Wärme.
+04:42   Ich habe die Grenzwerte mit dem Anlagenfahrer geprüft.
+04:45   Alle drei liegen im Rahmen.
+04:47   0,76? Unter unserem Bestwert?
+04:51   Wie es ausgeht, konnte uns das Modell nie sagen.
+04:55   Elena, fahr den vierten Punkt an.
+05:00   Maya? Sie sind am Telefon.
+05:03   Gib dem Labor eine Minute.
+05:08   0,93.
+05:10   Lies mir das noch mal vor.
+05:12   Probe vier. 0,93. Vom Labor bestätigt.
+05:16   Wir behalten das Projekt. Ich rufe das Team an.
+05:19   Und der große Tank?
+05:21   Noch leer. Erst wiederholen wir.
+05:23   Dann prüfen wir, was zu beiden Seiten passiert.
+05:25   Ich trage den neuen Wert für morgen in die Karte ein.
+05:29   Tom? Ich nehme den Schlüssel.
+05:32   Ich dachte, du findest alles.
+05:34   Klar. Ich sehe lieber nach.
+05:38   38 Jahre. Wie fühlt sich der Ruhestand an?
+05:42   Ich hatte Angst, ich hätte vergessen, euch etwas zu sagen.
+05:45   Dann habe ich euch drei heute arbeiten sehen.
+05:47   Und jetzt?
+05:48   Jetzt denke ich an die Fähre.
+05:51   Jeden Abend saß ich unten,
+05:53   an der Tür. Ich wollte als Erster raus.
+05:56   Und wo sitzt du heute Abend?
+05:59   Oben.
+06:01   Ich genieße in Ruhe die Aussicht.
+06:04   Wo verbringen deine Mutter und ich wohl den Ruhestand?

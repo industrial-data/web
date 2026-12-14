@@ -1,0 +1,74 @@
+{
+  "en": {
+    "three-points": "0MdOL_DLfm8",
+    "ten-high": "6xpbuyHKff4",
+    "the-fourth-point": "B-MKXgt9Lk4",
+    "three-points-short": "fZZQzoCFvi4",
+    "ten-high-short": "mct9CAwcz-4",
+    "the-fourth-point-short": "tIlu0shCM8E"
+  },
+  "es": {
+    "three-points-short": "pYJJbEx6e2o",
+    "three-points": "QAwiDHJ4s9k",
+    "ten-high-short": "bUPoRoJyEhk",
+    "ten-high": "3ylNFhEyeBU",
+    "the-fourth-point": "RnyexClEF0M",
+    "the-fourth-point-short": "VTzqXcWOf58"
+  },
+  "fr": {
+    "three-points-short": "OLPNIkQQA3g",
+    "ten-high-short": "hWOu-B71Prg",
+    "three-points": "zfj4WfYiCPU",
+    "ten-high": "P8VsL9eiAbs",
+    "the-fourth-point-short": "TnUmUneKaE8",
+    "the-fourth-point": "P4YxZitre8Y"
+  },
+  "de": {
+    "ten-high-short": "hIeihqc8UEI",
+    "three-points": "Nmd3oJ-bl9Y",
+    "three-points-short": "e070GED0bFU",
+    "ten-high": "26hfE0YxBaE",
+    "the-fourth-point": "4C6Xaa-VPBM",
+    "the-fourth-point-short": "E0bKzeLOVUw"
+  },
+  "it": {
+    "ten-high-short": "l-9GwYhz8Nw",
+    "three-points": "MQ5LVvbNJA8",
+    "three-points-short": "9or7U1rgh2E",
+    "the-fourth-point-short": "TPxhp9VyNUM",
+    "ten-high": "Nib3btJZdDE",
+    "the-fourth-point": "9srJE-0I_H4"
+  },
+  "hi": {
+    "ten-high-short": "k_-mNPU1dJo",
+    "three-points": "SrVgGz6Y99Q",
+    "ten-high": "MzlejhoQtJ4",
+    "the-fourth-point": "L-E33V4Z2Xo",
+    "three-points-short": "eqmUrIIrKXI",
+    "the-fourth-point-short": "PaZzHutEJfA"
+  },
+  "ja": {
+    "ten-high-short": "BKZgUVazQdQ",
+    "three-points": "ZxuZRJmAWdE",
+    "three-points-short": "qAEGNmsUcLw",
+    "ten-high": "619nNWd5ozM",
+    "the-fourth-point": "A2v0z424ALs",
+    "the-fourth-point-short": "DxtYQkucw-E"
+  },
+  "pt-br": {
+    "three-points-short": "XPup8YaQXhA",
+    "ten-high-short": "EvHesw938wc",
+    "three-points": "xYVNKRi2bFk",
+    "ten-high": "2MYXxoO5phI",
+    "the-fourth-point-short": "3jL5ODEqWFo",
+    "the-fourth-point": "DCa95hTiu2M"
+  },
+  "zh": {
+    "ten-high-short": "e5hfPaOOj84",
+    "three-points": "fsE3oXNSGOE",
+    "ten-high": "b2FB042mfw8",
+    "the-fourth-point": "zAA7kCqEKWw",
+    "three-points-short": "zDkADvoH0eg",
+    "the-fourth-point-short": "zxG4YsmA2T0"
+  }
+}

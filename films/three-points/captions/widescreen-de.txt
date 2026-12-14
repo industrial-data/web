@@ -1,0 +1,91 @@
+Drei Prozentpunkte · Ganzer Film
+
+00:01   Tom? Hier ist Elena, oben an der Kolonne.
+00:04   Hat das Labor angerufen?
+00:06   Zweimal gemessen.
+00:08   Und?
+00:09   67,14.
+00:11   Drei Prozentpunkte weniger.
+00:14   Ich weiß.
+00:20   Elena, Tom. Macht bitte die Tür zu.
+00:23   Eine Woche schwankte die Ausbeute. Jetzt ist sie stabil.
+00:27   Aber so machen wir Verlust.
+00:29   Ab 70 Prozent decken wir die Kosten.
+00:31   Wenn wir das nicht halten, schließen sie das Werk.
+00:35   Wann entscheiden sie?
+00:37   Freitag. Einen Versuch kann ich euch verschaffen.
+00:40   Meine Tochter fängt hier am Montag ihre Ausbildung an.
+00:44   Dann legen wir los.
+00:47   Zulaufzusammensetzung, Dampf, Rücklauf. Wo anfangen?
+00:52   Im Datenarchiv. Wir ordnen jedem Laborwert
+00:54   den Zustand der Kolonne an diesem Tag zu.
+00:58   253 Proben. 23 Signale.
+01:02   Fangen wir mit linearer Regression an.
+01:06   Die Gerade ist fast waagerecht.
+01:08   Die Ausbeute schwankt um mehrere Prozentpunkte.
+01:11   Beim Durchfluss hilft mehr nur bis hier. Dann schadet es.
+01:16   Bei einer Geraden heben sich die Effekte also auf.
+01:20   Genau. Das ist nichtlinear. Könnten wir
+01:23   mit KI nach solchen Zusammenhängen suchen?
+01:26   Was für eine KI?
+01:27   Maschinelles Lernen. Ein Verfahren
+01:29   dafür heißt Random Forest.
+01:32   Es erstellt Hunderte kleine Entscheidungsbäume.
+01:35   Jeder nutzt eine andere Stichprobe.
+01:38   Damit finden wir Geraden, Kurven
+01:41   und sogar Effekte, die von einem anderen Sensor abhängen?
+01:44   Richtig. Und das ziemlich schnell.
+01:47   Jedes Signal hat einen Wert. Wo ziehen wir die Grenze?
+01:51   Nimm noch einen Sensor dazu.
+01:52   Elena, es ist zwei Uhr nachts.
+01:55   Erfinde einen.
+01:56   Einfach eine Spalte mit Zufallszahlen.
+01:58   Über die Anlage kann die uns nichts sagen.
+02:01   Noch mal rechnen. Was schlägt das Rauschen?
+02:05   Temperatur und Durchfluss. Schau dir den Vorsprung an.
+02:09   Toll. Wie erkläre ich der Schicht 400 Bäume?
+02:13   Zeig ihnen einen.
+02:15   Ein einfacherer Baum zeigt, wo wir suchen müssen.
+02:17   Zuerst teilen wir die Daten nach Temperatur auf.
+02:20   Unter 66,5 Grad ist der mittlere Durchfluss am besten.
+02:24   Im Schnitt 70,65 Prozent.
+02:28   Das ist unser Optimum. Ich rufe die Schicht an.
+02:31   Tom, warte.
+02:34   Diese beiden Proben liegen auf demselben Ast.
+02:37   Ein halbes Grad Unterschied. Fast gleicher Durchfluss.
+02:40   Da sind die drei Prozentpunkte.
+02:43   Wir haben bei jeder Probe angenommen,
+02:45   die Kolonne sei im stationären Zustand.
+02:48   Was passierte kurz vor der Probenahme?
+02:51   Zeig mir den Druckverlauf.
+02:54   Da. Beim guten Lauf blieb der Druck fast gleich.
+02:56   Beim anderen fiel er um acht Prozent.
+03:00   Unser Baum sieht nur eine Momentaufnahme.
+03:02   Wie modellieren wir ein dynamisches System?
+03:04   Mit einem kleinen neuronalen Netz.
+03:07   Nehmen wir den Betrag der Druckänderung dazu.
+03:10   Zum Vergleich dasselbe Netz nur mit Temperatur und Durchfluss.
+03:14   Die letzten 76 Proben habe ich
+03:17   zurückgehalten. Testen wir damit.
+03:20   Der Fehler ist um mehr als ein Drittel gesunken.
+03:23   Bei stabilem Druck sagt das Modell
+03:25   in diesem Bereich 70,7 Prozent voraus.
+03:28   Würdest du das Werk auf diese Zahl verwetten?
+03:31   Nein. Einen Versuch schon.
+03:34   Zuerst klären wir die Druckschwankungen mit der Schicht.
+03:37   Wir bleiben innerhalb der freigegebenen Grenzen.
+03:40   Und messen Reinheit, Zulauf und Dampf.
+03:42   Wenn wir mehr Energie verbrauchen, ist nichts gewonnen.
+03:47   Der Versuch ist genehmigt.
+03:52   Elena? Das Labor ist dran.
+03:55   Ich höre.
+03:57   Drei Schichten in Folge. Ausbeute im Schnitt 70,4 Prozent.
+04:01   Reinheit im Soll. Weniger Zulauf und Dampf pro Tonne.
+04:05   Und die Stilllegung?
+04:08   Abgesagt. Sag deiner Tochter, wir sehen uns Montag.
+04:13   Weißt du, das haben wir schon gemacht, bevor es KI hieß.
+04:17   Korrelationen an Daten anpassen?
+04:19   Das hatten wir im ersten Auslegungskurs.
+04:22   Heute suchen wir im ganzen Werk nach solchen Zusammenhängen.
+04:26   Und wir als Verfahrenstechniker müssen
+04:28   nachfragen und sicher entscheiden.

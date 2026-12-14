@@ -1,0 +1,6054 @@
+{
+ "languages": [
+  "es",
+  "fr",
+  "it",
+  "pt-br",
+  "ja",
+  "zh",
+  "hi",
+  "de"
+ ],
+ "labels": {
+  "DISTILLATION / SUNDAY 23.48": [
+   "DESTILACIÓN / DOMINGO 23:48",
+   "DISTILLATION / DIMANCHE 23:48",
+   "DISTILLAZIONE / DOMENICA 23:48",
+   "DESTILAÇÃO / DOMINGO 23:48",
+   "蒸留 / 日曜 23:48",
+   "蒸馏 / 周日 23:48",
+   "आसवन / रविवार 23:48",
+   "DESTILLATION / SONNTAG 23:48"
+  ],
+  "PROCESS ENGINEER": [
+   "INGENIERA DE PROCESOS",
+   "INGÉNIEURE PROCÉDÉS",
+   "INGEGNERA DI PROCESSO",
+   "ENGENHEIRA DE PROCESSOS",
+   "プロセス技術者",
+   "工艺工程师",
+   "प्रक्रिया इंजीनियर",
+   "VERFAHRENSINGENIEURIN"
+  ],
+  "THREE POINTS": [
+   "Tres puntos menos",
+   "Trois points",
+   "Tre punti",
+   "Três pontos",
+   "３ポイント",
+   "三个百分点",
+   "तीन अंक",
+   "Drei Prozentpunkte"
+  ],
+  "PLANT MANAGER / OFF CAMERA": [
+   "DIRECTORA DE PLANTA / FUERA DE CAMPO",
+   "DIRECTRICE / HORS CHAMP",
+   "DIRETTRICE / FUORI CAMPO",
+   "GERENTE / FORA DE CENA",
+   "工場長 / 声のみ",
+   "厂长 / 画外音",
+   "संयंत्र प्रबंधक / परदे के बाहर",
+   "BETRIEBSLEITERIN / AUS DEM OFF"
+  ],
+  "EAST QUAY / UNIT 07": [
+   "EAST QUAY / UNIDAD 07",
+   "EAST QUAY / UNITÉ 07",
+   "EAST QUAY / UNITÀ 07",
+   "EAST QUAY / UNIDADE 07",
+   "EAST QUAY / 第07設備",
+   "EAST QUAY / 07 单元",
+   "EAST QUAY / इकाई 07",
+   "EAST QUAY / ANLAGE 07"
+  ],
+  "Yield has settled below break-even": [
+   "El rendimiento ya no cubre los costes",
+   "Le rendement reste sous le seuil de rentabilité",
+   "La resa resta sotto la soglia di pareggio",
+   "O rendimento segue abaixo do ponto de equilíbrio",
+   "収率は損益分岐点を下回ったまま",
+   "收率持续低于盈亏平衡点",
+   "उपज लागत वसूली की सीमा से नीचे है",
+   "Die Ausbeute liegt unter der Gewinnschwelle"
+  ],
+  "LAST 7 DAYS": [
+   "ÚLTIMOS 7 DÍAS",
+   "7 DERNIERS JOURS",
+   "ULTIMI 7 GIORNI",
+   "ÚLTIMOS 7 DIAS",
+   "過去7日間",
+   "最近 7 天",
+   "पिछले 7 दिन",
+   "LETZTE 7 TAGE"
+  ],
+  "BREAK-EVEN": [
+   "UMBRAL DE RENTABILIDAD",
+   "SEUIL DE RENTABILITÉ",
+   "PAREGGIO",
+   "EQUILÍBRIO",
+   "損益分岐点",
+   "盈亏平衡",
+   "लागत वसूली",
+   "GEWINNSCHWELLE"
+  ],
+  "MON": [
+   "LUN",
+   "LUN.",
+   "LUN",
+   "SEG",
+   "月",
+   "周一",
+   "सोम",
+   "MO"
+  ],
+  "SUN": [
+   "DOM",
+   "DIM.",
+   "DOM",
+   "DOM",
+   "日",
+   "周日",
+   "रवि",
+   "SO"
+  ],
+  "LATEST SAMPLE": [
+   "ÚLTIMA MUESTRA",
+   "DERNIER ÉCHANTILLON",
+   "ULTIMO CAMPIONE",
+   "ÚLTIMA AMOSTRA",
+   "最新試料",
+   "最新样本",
+   "नवीनतम नमूना",
+   "LETZTE PROBE"
+  ],
+  "FRIDAY / CLOSURE DECISION": [
+   "VIERNES / DECISIÓN DE CIERRE",
+   "VENDREDI / DÉCISION DE FERMETURE",
+   "VENERDÌ / DECISIONE SULLA CHIUSURA",
+   "SEXTA / DECISÃO SOBRE O FECHAMENTO",
+   "金曜 / 閉鎖の判断",
+   "周五 / 决定是否关停",
+   "शुक्रवार / बंदी का फ़ैसला",
+   "FREITAG / ENTSCHEIDUNG ÜBER DIE STILLLEGUNG"
+  ],
+  "Minimum yield to cover costs": [
+   "Rendimiento mínimo para cubrir costes",
+   "Rendement minimal pour couvrir les coûts",
+   "Resa minima per coprire i costi",
+   "Rendimento mínimo para cobrir custos",
+   "費用を賄える最低収率",
+   "收回成本所需的最低收率",
+   "लागत वसूलने के लिए न्यूनतम उपज",
+   "Kostendeckende Mindestausbeute"
+  ],
+  "ONE TRIAL REMAINS": [
+   "QUEDA UNA PRUEBA",
+   "IL RESTE UN ESSAI",
+   "RESTA UNA PROVA",
+   "RESTA UM TESTE",
+   "試験は残り1回",
+   "还剩一次试验",
+   "एक परीक्षण शेष",
+   "NOCH EIN VERSUCH"
+  ],
+  "SENIOR PROCESS ENGINEER": [
+   "INGENIERO SÉNIOR DE PROCESOS",
+   "INGÉNIEUR PROCÉDÉS SENIOR",
+   "INGEGNERE DI PROCESSO SENIOR",
+   "ENGENHEIRO DE PROCESSOS SÊNIOR",
+   "主任プロセス技術者",
+   "高级工艺工程师",
+   "वरिष्ठ प्रक्रिया इंजीनियर",
+   "LEITENDER VERFAHRENSINGENIEUR"
+  ],
+  "UNIT 07 / PROCESS SIGNALS": [
+   "UNIDAD 07 / SEÑALES DE PROCESO",
+   "UNITÉ 07 / SIGNAUX DU PROCÉDÉ",
+   "UNITÀ 07 / SEGNALI DI PROCESSO",
+   "UNIDADE 07 / SINAIS DO PROCESSO",
+   "第07設備 / プロセス信号",
+   "07 单元 / 工艺信号",
+   "इकाई 07 / प्रक्रिया संकेत",
+   "ANLAGE 07 / PROZESSSIGNALE"
+  ],
+  "Feed composition": [
+   "Composición de entrada",
+   "Composition de la charge",
+   "Composizione della carica",
+   "Composição da carga",
+   "原料組成",
+   "进料组成",
+   "फ़ीड की संरचना",
+   "Zulaufzusammensetzung"
+  ],
+  "Flow": [
+   "Caudal",
+   "Débit",
+   "Portata",
+   "Vazão",
+   "流量",
+   "流量",
+   "प्रवाह",
+   "Durchfluss"
+  ],
+  "Temperature": [
+   "Temperatura",
+   "Température",
+   "Temperatura",
+   "Temperatura",
+   "温度",
+   "温度",
+   "तापमान",
+   "Temperatur"
+  ],
+  "Pressure": [
+   "Presión",
+   "Écart de",
+   "Variazione",
+   "Variação de",
+   "圧力",
+   "压力",
+   "दाब में",
+   "Druck"
+  ],
+  "DATA / PLANT HISTORIAN": [
+   "DATOS / HISTÓRICO DE PLANTA",
+   "DONNÉES / HISTORIQUE DE L’USINE",
+   "DATI / ARCHIVIO D’IMPIANTO",
+   "DADOS / HISTÓRICO DA PLANTA",
+   "データ / プラント履歴",
+   "数据 / 工厂历史记录",
+   "डेटा / संयंत्र का रिकॉर्ड",
+   "DATEN / PROZESSARCHIV"
+  ],
+  "Match every lab result to its process readings": [
+   "Cada análisis se vincula a los datos del proceso",
+   "Associer chaque analyse aux mesures du procédé",
+   "Abbinare ogni analisi alle misure di processo",
+   "Associar cada análise às leituras do processo",
+   "各分析結果を工程の測定値と結び付ける",
+   "将每次化验结果与工艺读数配对",
+   "हर जाँच को प्रक्रिया के मापों से जोड़ें",
+   "Laborwerte den Prozessmessungen zuordnen"
+  ],
+  "253 SAMPLES × 23 SIGNALS": [
+   "253 MUESTRAS × 23 SEÑALES",
+   "253 ÉCHANTILLONS × 23 SIGNAUX",
+   "253 CAMPIONI × 23 SEGNALI",
+   "253 AMOSTRAS × 23 SINAIS",
+   "253試料 × 23信号",
+   "253 个样本 × 23 个信号",
+   "253 नमूने × 23 संकेत",
+   "253 PROBEN × 23 SIGNALE"
+  ],
+  "The first fit": [
+   "El primer ajuste",
+   "Premier ajustement",
+   "Prima stima",
+   "Primeiro ajuste",
+   "最初の当てはめ",
+   "首次拟合",
+   "पहला फ़िट",
+   "Das erste Modell"
+  ],
+  "LINEAR REGRESSION": [
+   "REGRESIÓN LINEAL",
+   "RÉGRESSION LINÉAIRE",
+   "REGRESSIONE LINEARE",
+   "REGRESSÃO LINEAR",
+   "線形回帰",
+   "线性回归",
+   "रैखिक प्रतिगमन",
+   "LINEARE REGRESSION"
+  ],
+  "REGRESSION / COOLER SAMPLES": [
+   "REGRESIÓN / MUESTRAS A BAJA TEMPERATURA",
+   "RÉGRESSION / BASSES TEMPÉRATURES",
+   "REGRESSIONE / CAMPIONI PIÙ FREDDI",
+   "REGRESSÃO / AMOSTRAS MAIS FRIAS",
+   "回帰 / 低温試料",
+   "回归 / 低温样本",
+   "प्रतिगमन / ठंडे नमूने",
+   "REGRESSION / KÜHLERE PROBEN"
+  ],
+  "A straight line misses the peak": [
+   "Una recta no capta el máximo",
+   "La droite manque le pic",
+   "La retta non coglie il picco",
+   "A reta não capta o pico",
+   "直線ではピークを見逃す",
+   "直线错过峰值",
+   "सीधी रेखा शिखर नहीं पकड़ पाती",
+   "Eine Gerade verfehlt das Maximum"
+  ],
+  "YIELD (%)": [
+   "RENDIMIENTO (%)",
+   "RENDEMENT (%)",
+   "RESA (%)",
+   "RENDIMENTO (%)",
+   "収率（%）",
+   "收率（%）",
+   "उपज (%)",
+   "AUSBEUTE (%)"
+  ],
+  "FLOW / STANDARD m³/h": [
+   "CAUDAL / m³/h ESTÁNDAR",
+   "DÉBIT / std m³/h",
+   "PORTATA / std m³/h",
+   "VAZÃO / std m³/h",
+   "流量 / 標準 m³/h",
+   "流量 / 标准 m³/h",
+   "प्रवाह दर / मानक m³/h",
+   "DURCHFLUSS / Nm³/h"
+  ],
+  "LINEAR FIT": [
+   "AJUSTE LINEAL",
+   "AJUSTEMENT LINÉAIRE",
+   "STIMA LINEARE",
+   "AJUSTE LINEAR",
+   "直線近似",
+   "线性拟合",
+   "रैखिक फ़िट",
+   "LINEARES MODELL"
+  ],
+  "Flow helps, then hurts": [
+   "El caudal primero ayuda y luego perjudica",
+   "Le débit aide, puis pénalise",
+   "La portata prima aiuta, poi penalizza",
+   "A vazão primeiro ajuda, depois atrapalha",
+   "流量を増すと収率は上がり、やがて下がる",
+   "增加流量，收率先升后降",
+   "प्रवाह बढ़ने पर उपज पहले बढ़ती फिर घटती है",
+   "Mehr Durchfluss hilft nur anfangs"
+  ],
+  "CURVED FIT": [
+   "AJUSTE CURVO",
+   "COURBE AJUSTÉE",
+   "CURVA STIMATA",
+   "AJUSTE CURVO",
+   "曲線近似",
+   "曲线拟合",
+   "वक्र फ़िट",
+   "KURVENANPASSUNG"
+  ],
+  "DATA SCIENCE / MACHINE LEARNING": [
+   "CIENCIA DE DATOS / APRENDIZAJE AUTOMÁTICO",
+   "SCIENCE DES DONNÉES / APPRENTISSAGE AUTOMATIQUE",
+   "SCIENZA DEI DATI / APPRENDIMENTO AUTOMATICO",
+   "CIÊNCIA DE DADOS / APRENDIZADO DE MÁQUINA",
+   "データ科学 / 機械学習",
+   "数据科学 / 机器学习",
+   "डेटा विज्ञान / मशीन लर्निंग",
+   "DATA SCIENCE / MASCHINELLES LERNEN"
+  ],
+  "Random forest": [
+   "Bosque aleatorio",
+   "Forêt aléatoire",
+   "Foresta casuale",
+   "Floresta aleatória",
+   "ランダムフォレスト",
+   "随机森林",
+   "रैंडम फ़ॉरेस्ट",
+   "Random Forest"
+  ],
+  "400 decision trees": [
+   "400 árboles de decisión",
+   "400 arbres de décision",
+   "400 alberi decisionali",
+   "400 árvores de decisão",
+   "400本の決定木",
+   "400 棵决策树",
+   "400 निर्णय वृक्ष",
+   "400 Entscheidungsbäume"
+  ],
+  "MACHINE LEARNING / RANDOM FOREST": [
+   "APRENDIZAJE AUTOMÁTICO / BOSQUE ALEATORIO",
+   "APPRENTISSAGE AUTOMATIQUE / FORÊT ALÉATOIRE",
+   "APPRENDIMENTO AUTOMATICO / FORESTA CASUALE",
+   "APRENDIZADO DE MÁQUINA / FLORESTA ALEATÓRIA",
+   "機械学習 / ランダムフォレスト",
+   "机器学习 / 随机森林",
+   "मशीन लर्निंग / रैंडम फ़ॉरेस्ट",
+   "MASCHINELLES LERNEN / RANDOM FOREST"
+  ],
+  "Each tree sees a different sample": [
+   "Cada árbol ve una muestra distinta",
+   "Chaque arbre reçoit un échantillon différent",
+   "Ogni albero riceve un campione diverso",
+   "Cada árvore recebe uma amostra diferente",
+   "木ごとに異なる標本を使う",
+   "每棵树使用不同的样本",
+   "हर वृक्ष को अलग नमूना मिलता है",
+   "Jeder Baum sieht eine andere Stichprobe"
+  ],
+  "400 TREES": [
+   "400 ÁRBOLES",
+   "400 ARBRES",
+   "400 ALBERI",
+   "400 ÁRVORES",
+   "400本の木",
+   "400 棵树",
+   "400 वृक्ष",
+   "400 BÄUME"
+  ],
+  "Screen for straight lines, curves and interactions": [
+   "Detectar rectas, curvas e interacciones",
+   "Repérer droites, courbes et interactions",
+   "Cercare rette, curve e interazioni",
+   "Buscar retas, curvas e interações",
+   "直線・曲線・交互作用を調べる",
+   "筛查直线、曲线和交互作用",
+   "रेखाएँ, वक्र और अंतःक्रियाएँ जाँचें",
+   "Geraden, Kurven und Wechselwirkungen erkennen"
+  ],
+  "RANDOM FOREST / FEATURE IMPORTANCE": [
+   "BOSQUE ALEATORIO / IMPORTANCIA DE VARIABLES",
+   "FORÊT ALÉATOIRE / IMPORTANCE DES VARIABLES",
+   "FORESTA CASUALE / IMPORTANZA DELLE VARIABILI",
+   "FLORESTA ALEATÓRIA / IMPORTÂNCIA DAS VARIÁVEIS",
+   "ランダムフォレスト / 特徴量重要度",
+   "随机森林 / 特征重要性",
+   "रैंडम फ़ॉरेस्ट / चरों का महत्व",
+   "RANDOM FOREST / MERKMALSWICHTIGKEIT"
+  ],
+  "Every sensor gets a score": [
+   "Cada sensor recibe una puntuación",
+   "Une note pour chaque capteur",
+   "Un punteggio per ogni sensore",
+   "Uma pontuação para cada sensor",
+   "各センサーを採点",
+   "为每个传感器评分",
+   "हर सेंसर को एक स्कोर",
+   "Jeder Sensor erhält eine Bewertung"
+  ],
+  "23 MEASURED": [
+   "23 SEÑALES MEDIDAS",
+   "23 MESURES",
+   "23 MISURE",
+   "23 MEDIÇÕES",
+   "実測23項目",
+   "23 项实测",
+   "23 माप",
+   "23 MESSSIGNALE"
+  ],
+  "Where do we stop?": [
+   "¿Dónde ponemos el límite?",
+   "Où s’arrêter ?",
+   "Dove fermarsi?",
+   "Onde parar?",
+   "どこで区切る？",
+   "在哪里划线？",
+   "कहाँ रुकें?",
+   "Wo ziehen wir die Grenze?"
+  ],
+  "NEGATIVE CONTROL": [
+   "CONTROL NEGATIVO",
+   "TÉMOIN NÉGATIF",
+   "CONTROLLO NEGATIVO",
+   "CONTROLE NEGATIVO",
+   "陰性対照",
+   "阴性对照",
+   "ऋणात्मक नियंत्रण",
+   "NEGATIVKONTROLLE"
+  ],
+  "One sensor that measures nothing": [
+   "Un sensor que no mide nada",
+   "Un capteur qui ne mesure rien",
+   "Un sensore che non misura nulla",
+   "Um sensor que não mede nada",
+   "何も測らないセンサー",
+   "什么都不测的传感器",
+   "एक सेंसर जो कुछ नहीं मापता",
+   "Ein Sensor, der nichts misst"
+  ],
+  "SYNTHETIC NOISE": [
+   "RUIDO SINTÉTICO",
+   "BRUIT SYNTHÉTIQUE",
+   "RUMORE SINTETICO",
+   "RUÍDO SINTÉTICO",
+   "人工ノイズ",
+   "合成噪声",
+   "कृत्रिम शोर",
+   "SYNTHETISCHES RAUSCHEN"
+  ],
+  "TEMP 01": [
+   "TEMP. 01",
+   "TEMP. 01",
+   "TEMP. 01",
+   "TEMP. 01",
+   "温度 01",
+   "温度 01",
+   "ताप 01",
+   "TEMP. 01"
+  ],
+  "FLOW 01": [
+   "CAUDAL 01",
+   "DÉBIT 01",
+   "PORTATA 01",
+   "VAZÃO 01",
+   "流量 01",
+   "流量 01",
+   "प्रवाह 01",
+   "DURCHFLUSS 01"
+  ],
+  "FAKE": [
+   "FICTICIO",
+   "FAUX",
+   "FITTIZIO",
+   "FICTÍCIO",
+   "架空",
+   "虚拟",
+   "नकली",
+   "FIKTIV"
+  ],
+  "253 RANDOM NUMBERS": [
+   "253 NÚMEROS ALEATORIOS",
+   "253 NOMBRES ALÉATOIRES",
+   "253 NUMERI CASUALI",
+   "253 NÚMEROS ALEATÓRIOS",
+   "253個の乱数",
+   "253 个随机数",
+   "253 यादृच्छिक संख्याएँ",
+   "253 ZUFALLSZAHLEN"
+  ],
+  "Where does the fake sensor rank?": [
+   "¿En qué puesto queda el sensor ficticio?",
+   "Quel rang pour le faux capteur ?",
+   "Come si classifica il sensore fittizio?",
+   "Onde fica o sensor fictício no ranking?",
+   "架空のセンサーは何位？",
+   "虚拟传感器排第几？",
+   "नकली सेंसर का स्थान क्या है?",
+   "Wo landet der fiktive Sensor?"
+  ],
+  "23 MEASURED + 1 FAKE": [
+   "23 REALES + 1 FICTICIO",
+   "23 MESURES + 1 FAUX",
+   "23 MISURE + 1 FITTIZIO",
+   "23 MEDIDOS + 1 FICTÍCIO",
+   "実測23＋架空1",
+   "23 项实测＋1 项虚拟",
+   "23 माप + 1 नकली",
+   "23 ECHTE + 1 FIKTIVER SENSOR"
+  ],
+  "Noise": [
+   "Ruido",
+   "Bruit",
+   "Rumore",
+   "Ruído",
+   "ノイズ",
+   "噪声",
+   "शोर",
+   "Rauschen"
+  ],
+  "Temperature + flow": [
+   "Temperatura + caudal",
+   "Température + débit",
+   "Temperatura + portata",
+   "Temperatura + vazão",
+   "温度＋流量",
+   "温度＋流量",
+   "तापमान + प्रवाह",
+   "Temperatur + Durchfluss"
+  ],
+  "Two signals stand out": [
+   "Destacan dos señales",
+   "Deux signaux ressortent",
+   "Due segnali spiccano",
+   "Dois sinais se destacam",
+   "2つの信号が突出",
+   "两个信号脱颖而出",
+   "दो संकेत सबसे आगे",
+   "Zwei Signale fallen auf"
+  ],
+  "ONE DECISION TREE": [
+   "UN ÁRBOL DE DECISIÓN",
+   "UN ARBRE DE DÉCISION",
+   "UN ALBERO DECISIONALE",
+   "UMA ÁRVORE DE DECISÃO",
+   "1本の決定木",
+   "一棵决策树",
+   "एक निर्णय वृक्ष",
+   "EIN ENTSCHEIDUNGSBAUM"
+  ],
+  "Where is average yield highest?": [
+   "¿Dónde es mayor el rendimiento medio?",
+   "Où le rendement moyen est-il maximal ?",
+   "Dove si ha la resa media più alta?",
+   "Onde o rendimento médio é maior?",
+   "平均収率が最も高いのは？",
+   "哪里平均收率最高？",
+   "औसत उपज कहाँ सबसे अधिक है?",
+   "Wo ist die mittlere Ausbeute am höchsten?"
+  ],
+  "253 SAMPLES / MEAN YIELD": [
+   "253 MUESTRAS / RENDIMIENTO MEDIO",
+   "253 ÉCHANTILLONS / RENDEMENT MOYEN",
+   "253 CAMPIONI / RESA MEDIA",
+   "253 AMOSTRAS / RENDIMENTO MÉDIO",
+   "253試料 / 平均収率",
+   "253个样本 / 平均收率",
+   "253 नमूने / औसत उपज",
+   "253 PROBEN / MITTLERE AUSBEUTE"
+  ],
+  "Below 66.5 °C": [
+   "Menos de 66,5 °C",
+   "Sous 66,5 °C",
+   "Sotto 66,5 °C",
+   "Abaixo de 66,5 °C",
+   "66.5 °C未満",
+   "低于 66.5 °C",
+   "66.5 °C से कम",
+   "unter 66,5 °C"
+  ],
+  "66.5 °C and up": [
+   "Desde 66,5 °C",
+   "66,5 °C et plus",
+   "Da 66,5 °C",
+   "A partir de 66,5 °C",
+   "66.5 °C以上",
+   "66.5 °C及以上",
+   "66.5 °C या अधिक",
+   "Ab 66,5 °C"
+  ],
+  "20 samples": [
+   "20 muestras",
+   "20 échantillons",
+   "20 campioni",
+   "20 amostras",
+   "20試料",
+   "20个样本",
+   "20 नमूने",
+   "20 Proben"
+  ],
+  "Flow (std m³/h)": [
+   "Caudal (std m³/h)",
+   "Débit (std m³/h)",
+   "Portata (std m³/h)",
+   "Vazão (std m³/h)",
+   "流量 (標準 m³/h)",
+   "流量 (标准 m³/h)",
+   "प्रवाह (मानक m³/h)",
+   "Durchfluss (Nm³/h)"
+  ],
+  "137 samples": [
+   "137 muestras",
+   "137 échantillons",
+   "137 campioni",
+   "137 amostras",
+   "137試料",
+   "137个样本",
+   "137 नमूने",
+   "137 Proben"
+  ],
+  "72 samples": [
+   "72 muestras",
+   "72 échantillons",
+   "72 campioni",
+   "72 amostras",
+   "72試料",
+   "72个样本",
+   "72 नमूने",
+   "72 Proben"
+  ],
+  "24 samples": [
+   "24 muestras",
+   "24 échantillons",
+   "24 campioni",
+   "24 amostras",
+   "24試料",
+   "24个样本",
+   "24 नमूने",
+   "24 Proben"
+  ],
+  "SWEET SPOT": [
+   "Zona óptima",
+   "Zone optimale",
+   "Zona ottimale",
+   "Faixa ideal",
+   "最適な範囲",
+   "最佳区间",
+   "सर्वोत्तम सीमा",
+   "Optimaler Bereich"
+  ],
+  "THE SWEET SPOT": [
+   "Zona óptima",
+   "Zone optimale",
+   "Zona ottimale",
+   "Faixa ideal",
+   "最適な範囲",
+   "最佳区间",
+   "सर्वोत्तम सीमा",
+   "Optimaler Bereich"
+  ],
+  "70.65% mean yield": [
+   "Rendimiento medio 70,65 %",
+   "Rendement moyen 70,65 %",
+   "Resa media 70,65%",
+   "Rendimento médio 70,65%",
+   "平均収率 70.65%",
+   "平均收率 70.65%",
+   "औसत उपज 70.65%",
+   "Mittlere Ausbeute 70,65 %"
+  ],
+  "TREE / 16 LARGE ERRORS": [
+   "ÁRBOL / 16 ERRORES GRANDES",
+   "ARBRE / 16 ERREURS IMPORTANTES",
+   "ALBERO / 16 ERRORI GRAVI",
+   "ÁRVORE / 16 ERROS GRANDES",
+   "決定木 / 大きな誤差16件",
+   "决策树 / 16个大误差",
+   "वृक्ष / 16 बड़ी त्रुटियाँ",
+   "BAUM / 16 GROSSE FEHLER"
+  ],
+  "Off by 1.8 points or more": [
+   "Error de 1,8 puntos o más",
+   "Écart d’au moins 1,8 point",
+   "Scarto di almeno 1,8 punti",
+   "Erro de 1,8 ponto ou mais",
+   "誤差1.8ポイント以上",
+   "误差至少1.8个百分点",
+   "1.8 अंक या अधिक की त्रुटि",
+   "Fehler ab 1,8 Prozentpunkten"
+  ],
+  "THE EXCEPTION": [
+   "LA EXCEPCIÓN",
+   "L’EXCEPTION",
+   "L’ECCEZIONE",
+   "A EXCEÇÃO",
+   "例外",
+   "例外",
+   "अपवाद",
+   "DIE AUSNAHME"
+  ],
+  "Two samples in the same branch": [
+   "Dos muestras de la misma rama",
+   "Deux échantillons de la même branche",
+   "Due campioni nello stesso ramo",
+   "Duas amostras no mesmo ramo",
+   "同じ枝にある2試料",
+   "同一分支上的两个样本",
+   "एक ही शाखा में दो नमूने",
+   "Zwei Proben im selben Zweig"
+  ],
+  "LOW FLOW / MEAN 69.03%": [
+   "CAUDAL BAJO / MEDIA 69,03 %",
+   "FAIBLE DÉBIT / MOYENNE 69,03 %",
+   "BASSA PORTATA / MEDIA 69,03%",
+   "VAZÃO BAIXA / MÉDIA 69,03%",
+   "低流量 / 平均69.03%",
+   "低流量 / 平均69.03%",
+   "कम प्रवाह / औसत 69.03%",
+   "GERINGER DURCHFLUSS / MITTEL 69,03 %"
+  ],
+  "12 MAR 2017": [
+   "12 MAR 2017",
+   "12 MARS 2017",
+   "12 MAR 2017",
+   "12 MAR 2017",
+   "2017年3月12日",
+   "2017年3月12日",
+   "12 मार्च 2017",
+   "12 MÄR 2017"
+  ],
+  "09 DEC 2016": [
+   "09 DIC 2016",
+   "09 DÉC. 2016",
+   "09 DIC 2016",
+   "09 DEZ 2016",
+   "2016年12月9日",
+   "2016年12月9日",
+   "9 दिसंबर 2016",
+   "09 DEZ 2016"
+  ],
+  "MAR": [
+   "MAR",
+   "MARS",
+   "MAR",
+   "MAR",
+   "3月",
+   "3月",
+   "मार्च",
+   "MÄR"
+  ],
+  "DEC": [
+   "DIC",
+   "DÉC.",
+   "DIC",
+   "DEZ",
+   "12月",
+   "12月",
+   "दिसंबर",
+   "DEZ"
+  ],
+  "Yield": [
+   "Rendimiento",
+   "Rendement",
+   "Resa",
+   "Rendimento",
+   "収率",
+   "收率",
+   "उपज",
+   "Ausbeute"
+  ],
+  "3.01 yield points": [
+   "3,01 puntos de diferencia",
+   "3,01 points d’écart",
+   "Scarto di 3,01 punti",
+   "Diferença de 3,01 pontos",
+   "収率差3.01ポイント",
+   "相差3.01个百分点",
+   "3.01 अंक का अंतर",
+   "3,01 Prozentpunkte Abstand"
+  ],
+  "Was the column steady?": [
+   "¿Estaba estable la columna?",
+   "La colonne était-elle stable ?",
+   "La colonna era stabile?",
+   "A coluna estava estável?",
+   "蒸留塔は定常状態だったか？",
+   "蒸馏塔当时稳定吗？",
+   "क्या कॉलम स्थिर था?",
+   "War die Kolonne im stationären Zustand?"
+  ],
+  "WEDNESDAY / 02.37": [
+   "MIÉRCOLES / 02:37",
+   "MERCREDI / 02:37",
+   "MERCOLEDÌ / 02:37",
+   "QUARTA / 02:37",
+   "水曜 / 02:37",
+   "周三 / 02:37",
+   "बुधवार / 02:37",
+   "MITTWOCH / 02:37"
+  ],
+  "PRESSURE HISTORY / TWO SNAPSHOTS": [
+   "HISTÓRICO DE PRESIÓN / DOS MOMENTOS",
+   "HISTORIQUE DE PRESSION / DEUX INSTANTS",
+   "STORICO PRESSIONE / DUE ISTANTI",
+   "HISTÓRICO DE PRESSÃO / DOIS MOMENTOS",
+   "圧力履歴 / 2つの時点",
+   "压力历史 / 两个时刻",
+   "दाब का रिकॉर्ड / दो क्षण",
+   "DRUCKVERLAUF / ZWEI ZEITPUNKTE"
+  ],
+  "What changed before the sample?": [
+   "¿Qué cambió antes de tomar la muestra?",
+   "Qu’est-ce qui a changé avant le prélèvement ?",
+   "Cosa è cambiato prima del prelievo?",
+   "O que mudou antes da coleta?",
+   "採取前に何が変わった？",
+   "取样前发生了什么变化？",
+   "नमूना लेने से पहले क्या बदला?",
+   "Was änderte sich vor der Probenahme?"
+  ],
+  "PREVIOUS READING = 100%": [
+   "LECTURA ANTERIOR = 100 %",
+   "MESURE PRÉCÉDENTE = 100 %",
+   "LETTURA PRECEDENTE = 100%",
+   "LEITURA ANTERIOR = 100%",
+   "前回の値＝100%",
+   "前次读数 = 100%",
+   "पिछला माप = 100%",
+   "VORHERIGER MESSWERT = 100 %"
+  ],
+  "12 MAR 2017 / 70.15% YIELD": [
+   "12 MAR 2017 / 70,15 % DE RENDIMIENTO",
+   "12 MARS 2017 / RENDEMENT 70,15 %",
+   "12 MAR 2017 / RESA 70,15%",
+   "12 MAR 2017 / RENDIMENTO 70,15%",
+   "2017年3月12日 / 収率70.15%",
+   "2017年3月12日 / 收率 70.15%",
+   "12 मार्च 2017 / उपज 70.15%",
+   "12 MÄR 2017 / 70,15 % AUSBEUTE"
+  ],
+  "10 MAR": [
+   "10 MAR",
+   "10 MARS",
+   "10 MAR",
+   "10 MAR",
+   "3月10日",
+   "3月10日",
+   "10 मार्च",
+   "10 MÄR"
+  ],
+  "12 MAR": [
+   "12 MAR",
+   "12 MARS",
+   "12 MAR",
+   "12 MAR",
+   "3月12日",
+   "3月12日",
+   "12 मार्च",
+   "12 MÄR"
+  ],
+  "09 DEC 2016 / 67.14% YIELD": [
+   "09 DIC 2016 / 67,14 % DE RENDIMIENTO",
+   "09 DÉC. 2016 / RENDEMENT 67,14 %",
+   "09 DIC 2016 / RESA 67,14%",
+   "09 DEZ 2016 / RENDIMENTO 67,14%",
+   "2016年12月9日 / 収率67.14%",
+   "2016年12月9日 / 收率 67.14%",
+   "9 दिसंबर 2016 / उपज 67.14%",
+   "09 DEZ 2016 / 67,14 % AUSBEUTE"
+  ],
+  "02 DEC": [
+   "02 DIC",
+   "02 DÉC.",
+   "02 DIC",
+   "02 DEZ",
+   "12月2日",
+   "12月2日",
+   "2 दिसंबर",
+   "02 DEZ"
+  ],
+  "09 DEC": [
+   "09 DIC",
+   "09 DÉC.",
+   "09 DIC",
+   "09 DEZ",
+   "12月9日",
+   "12月9日",
+   "9 दिसंबर",
+   "09 DEZ"
+  ],
+  "NEW INPUT • PRESSURE CHANGE | P(now) − P(previous) |": [
+   "NUEVA VARIABLE • CAMBIO ABSOLUTO DE PRESIÓN",
+   "NOUVELLE ENTRÉE • VARIATION DE PRESSION | P(actuelle) − P(précédente) |",
+   "NUOVO INGRESSO • VARIAZIONE DI PRESSIONE | P(ora) − P(prima) |",
+   "NOVA ENTRADA • VARIAÇÃO DE PRESSÃO | P(atual) − P(anterior) |",
+   "新しい入力 • 圧力変化 | P(今回) − P(前回) |",
+   "新输入 • 压力变化 | P(当前) − P(前次) |",
+   "नया इनपुट • दाब में बदलाव | P(अब) − P(पहले) |",
+   "NEUE EINGABE • ABSOLUTE DRUCKÄNDERUNG"
+  ],
+  "NEURAL NETWORK / YIELD MODEL": [
+   "RED NEURONAL / MODELO DE RENDIMIENTO",
+   "RÉSEAU DE NEURONES / RENDEMENT",
+   "RETE NEURALE / MODELLO DI RESA",
+   "REDE NEURAL / MODELO DE RENDIMENTO",
+   "ニューラルネットワーク / 収率モデル",
+   "神经网络 / 收率模型",
+   "तंत्रिका नेटवर्क / उपज मॉडल",
+   "NEURONALES NETZ / AUSBEUTEMODELL"
+  ],
+  "How does each input change predicted yield?": [
+   "¿Cómo afecta cada variable a la predicción?",
+   "Quel est l’effet de chaque variable sur le rendement prévu ?",
+   "Come cambia la resa prevista con ogni variabile?",
+   "Como cada variável afeta o rendimento previsto?",
+   "各入力は予測収率にどう影響する？",
+   "各输入如何影响预测收率？",
+   "हर इनपुट से अनुमानित उपज कैसे बदलती है?",
+   "Wie beeinflusst jede Eingabe die vorhergesagte Ausbeute?"
+  ],
+  "5 HIDDEN NEURONS": [
+   "5 NEURONAS OCULTAS",
+   "5 NEURONES CACHÉS",
+   "5 NEURONI NASCOSTI",
+   "5 NEURÔNIOS OCULTOS",
+   "隠れニューロン5個",
+   "5 个隐藏神经元",
+   "5 छिपे न्यूरॉन",
+   "5 VERDECKTE NEURONEN"
+  ],
+  "|Δ pressure|": [
+   "Δ de presión",
+   "|Δ pression|",
+   "|Δ pressione|",
+   "|Δ pressão|",
+   "|Δ圧力|",
+   "|Δ压力|",
+   "|Δ दाब|",
+   "Δ Druck"
+  ],
+  "PARTIAL DEPENDENCE": [
+   "DEPENDENCIA PARCIAL",
+   "DÉPENDANCE PARTIELLE",
+   "DIPENDENZA PARZIALE",
+   "DEPENDÊNCIA PARCIAL",
+   "部分依存",
+   "部分依赖",
+   "आंशिक निर्भरता",
+   "PARTIELLE ABHÄNGIGKEIT"
+  ],
+  "MEAN PREDICTED YIELD": [
+   "PREDICCIÓN MEDIA",
+   "RENDEMENT PRÉDIT MOYEN",
+   "RESA MEDIA PREVISTA",
+   "RENDIMENTO MÉDIO PREVISTO",
+   "平均予測収率",
+   "平均预测收率",
+   "औसत अनुमानित उपज",
+   "MITTLERE PROGNOSE"
+  ],
+  "Compare with temperature and flow alone": [
+   "Comparación con temperatura y caudal solamente",
+   "Comparer avec la température et le débit seuls",
+   "Confronto con temperatura e portata da sole",
+   "Comparar com apenas temperatura e vazão",
+   "温度と流量だけの場合と比較",
+   "与只用温度和流量的模型对比",
+   "केवल तापमान और प्रवाह से तुलना करें",
+   "Vergleich mit Temperatur und Durchfluss allein"
+  ],
+  "253 samples": [
+   "253 muestras",
+   "253 échantillons",
+   "253 campioni",
+   "253 amostras",
+   "253試料",
+   "253个样本",
+   "253 नमूने",
+   "253 Proben"
+  ],
+  "70% yield": [
+   "70 % de rendimiento",
+   "70 % de rendement",
+   "Resa del 70%",
+   "Rendimento de 70%",
+   "収率70%",
+   "收率70%",
+   "70% उपज",
+   "70 % Ausbeute"
+  ],
+  "TIME-ORDERED TEST / 176 TRAINING SAMPLES": [
+   "PRUEBA CRONOLÓGICA / 176 MUESTRAS DE ENTRENAMIENTO",
+   "TEST CHRONOLOGIQUE / 176 EXEMPLES D’ENTRAÎNEMENT",
+   "TEST CRONOLOGICO / 176 CAMPIONI DI ADDESTRAMENTO",
+   "TESTE TEMPORAL / 176 AMOSTRAS DE TREINO",
+   "時系列テスト / 学習用176件",
+   "按时间测试 / 176 个训练样本",
+   "समय क्रम में परीक्षण / 176 प्रशिक्षण नमूने",
+   "ZEITLICHER TEST / 176 TRAININGSPROBEN"
+  ],
+  "How well did the models predict yield?": [
+   "¿Con qué precisión predijeron el rendimiento?",
+   "Quelle précision pour la prévision du rendement ?",
+   "Quanto è precisa la previsione della resa?",
+   "Com que precisão os modelos previram o rendimento?",
+   "収率の予測はどれだけ正確だった？",
+   "模型的收率预测有多准？",
+   "मॉडलों ने उपज का कितना सटीक अनुमान लगाया?",
+   "Wie gut sagen die Modelle die Ausbeute voraus?"
+  ],
+  "76 LATER SAMPLES": [
+   "76 MUESTRAS POSTERIORES",
+   "76 ÉCHANTILLONS ULTÉRIEURS",
+   "76 CAMPIONI SUCCESSIVI",
+   "76 AMOSTRAS POSTERIORES",
+   "その後の76件",
+   "后续 76 个样本",
+   "बाद के 76 नमूने",
+   "76 SPÄTERE PROBEN"
+  ],
+  "LAB": [
+   "LAB.",
+   "LABO",
+   "LAB",
+   "LAB",
+   "分析室",
+   "化验室",
+   "लैब",
+   "LABOR"
+  ],
+  "TEMPERATURE + FLOW": [
+   "TEMPERATURA + CAUDAL",
+   "TEMPÉRATURE + DÉBIT",
+   "TEMPERATURA + PORTATA",
+   "TEMPERATURA + VAZÃO",
+   "温度＋流量",
+   "温度＋流量",
+   "तापमान + प्रवाह",
+   "TEMPERATUR + DURCHFLUSS"
+  ],
+  "SAMPLES IN TIME ORDER": [
+   "MUESTRAS EN ORDEN CRONOLÓGICO",
+   "ÉCHANTILLONS PAR ORDRE CHRONOLOGIQUE",
+   "CAMPIONI IN ORDINE CRONOLOGICO",
+   "AMOSTRAS EM ORDEM CRONOLÓGICA",
+   "試料を時系列順に表示",
+   "按时间排列的样本",
+   "समय के क्रम में नमूने",
+   "PROBEN IN ZEITLICHER REIHENFOLGE"
+  ],
+  "PREDICTION ERROR": [
+   "ERROR DE PREDICCIÓN",
+   "Erreur de prévision",
+   "Errore di previsione",
+   "Erro de previsão",
+   "予測誤差",
+   "预测误差",
+   "पूर्वानुमान त्रुटि",
+   "PROGNOSEFEHLER"
+  ],
+  "RMSE / YIELD POINTS": [
+   "RMSE / PUNTOS DE RENDIMIENTO",
+   "RMSE / POINTS DE RENDEMENT",
+   "RMSE / PUNTI DI RESA",
+   "RMSE / PONTOS DE RENDIMENTO",
+   "RMSE / 収率のポイント",
+   "RMSE / 收率百分点",
+   "RMSE / उपज अंक",
+   "RMSE / PROZENTPUNKTE"
+  ],
+  "2 INPUTS": [
+   "2 ENTRADAS",
+   "2 ENTRÉES",
+   "2 INGRESSI",
+   "2 ENTRADAS",
+   "入力2つ",
+   "2 个输入",
+   "2 इनपुट",
+   "2 EINGABEN"
+  ],
+  "3 INPUTS": [
+   "3 ENTRADAS",
+   "3 ENTRÉES",
+   "3 INGRESSI",
+   "3 ENTRADAS",
+   "入力3つ",
+   "3 个输入",
+   "3 इनपुट",
+   "3 EINGABEN"
+  ],
+  "MODEL WITH PRESSURE CHANGE": [
+   "MODELO CON CAMBIO DE PRESIÓN",
+   "MODÈLE AVEC VARIATION DE PRESSION",
+   "MODELLO CON VARIAZIONE DI PRESSIONE",
+   "MODELO COM VARIAÇÃO DE PRESSÃO",
+   "圧力変化を含むモデル",
+   "包含压力变化的模型",
+   "दाब में बदलाव वाला मॉडल",
+   "MODELL MIT DRUCKÄNDERUNG"
+  ],
+  "35.3% lower": [
+   "Un 35,3 % menos",
+   "BAISSE DE 35,3 %",
+   "35,3% IN MENO",
+   "35,3% MENOR",
+   "35.3%減",
+   "降低 35.3%",
+   "35.3% कम",
+   "35,3 % niedriger"
+  ],
+  "MODEL FORECAST / STABLE PRESSURE": [
+   "PREDICCIÓN / PRESIÓN ESTABLE",
+   "PRÉVISION DU MODÈLE / PRESSION STABLE",
+   "PREVISIONE DEL MODELLO / PRESSIONE STABILE",
+   "PREVISÃO DO MODELO / PRESSÃO ESTÁVEL",
+   "モデル予測 / 圧力安定",
+   "模型预测 / 压力稳定",
+   "मॉडल का पूर्वानुमान / स्थिर दाब",
+   "MODELLPROGNOSE / STABILER DRUCK"
+  ],
+  "Where does the model predict 70% or more?": [
+   "¿Dónde se prevé un 70 % o más?",
+   "Où le modèle prévoit-il au moins 70 % ?",
+   "Dove il modello prevede almeno il 70%?",
+   "Onde o modelo prevê 70% ou mais?",
+   "予測収率が70%以上になるのは？",
+   "哪里预测收率能达到70%以上？",
+   "कहाँ अनुमानित उपज 70% या अधिक है?",
+   "Wo sagt das Modell mindestens 70 % voraus?"
+  ],
+  "PREDICTED YIELD": [
+   "RENDIMIENTO PREVISTO",
+   "RENDEMENT PRÉDIT",
+   "RESA PREVISTA",
+   "RENDIMENTO PREVISTO",
+   "予測収率",
+   "预测收率",
+   "अनुमानित उपज",
+   "PROGNOSTIZIERTE AUSBEUTE"
+  ],
+  "BREAK-EVEN 70.0%": [
+   "UMBRAL DE RENTABILIDAD 70,0 %",
+   "SEUIL DE RENTABILITÉ 70,0 %",
+   "PAREGGIO 70,0%",
+   "EQUILÍBRIO 70,0%",
+   "損益分岐点70.0%",
+   "盈亏平衡点 70.0%",
+   "लागत वसूली 70.0%",
+   "GEWINNSCHWELLE 70,0 %"
+  ],
+  "THURSDAY / TRIAL REVIEW": [
+   "JUEVES / REVISIÓN DE LA PRUEBA",
+   "JEUDI / EXAMEN DE L’ESSAI",
+   "GIOVEDÌ / ESAME DELLA PROVA",
+   "QUINTA / REVISÃO DO TESTE",
+   "木曜 / 試験の検討",
+   "周四 / 试验评审",
+   "गुरुवार / परीक्षण समीक्षा",
+   "DONNERSTAG / VERSUCHSBESPRECHUNG"
+  ],
+  "One monitored trial": [
+   "Una prueba supervisada",
+   "Un essai surveillé",
+   "Una prova monitorata",
+   "Um teste monitorado",
+   "監視下で1回の試験",
+   "一次受监控的试验",
+   "निगरानी में एक परीक्षण",
+   "Ein überwachter Versuch"
+  ],
+  "Review pressure swings with the crew": [
+   "Revisar las oscilaciones de presión con el equipo",
+   "Étudier les variations de pression avec l’équipe",
+   "Esaminare le oscillazioni di pressione con la squadra",
+   "Rever as oscilações de pressão com a equipe",
+   "チームで圧力変動を確認",
+   "和班组一起检查压力波动",
+   "टीम के साथ दाब का उतार-चढ़ाव जाँचें",
+   "Druckschwankungen mit dem Team besprechen"
+  ],
+  "Stay within approved operating limits": [
+   "Respetar los límites de operación autorizados",
+   "Respecter les limites d’exploitation approuvées",
+   "Rispettare i limiti operativi approvati",
+   "Respeitar os limites operacionais aprovados",
+   "承認された運転範囲を守る",
+   "遵守批准的操作限值",
+   "स्वीकृत परिचालन सीमाओं के भीतर रहें",
+   "Zugelassene Betriebsgrenzen einhalten"
+  ],
+  "Verify product purity": [
+   "Verificar la pureza del producto",
+   "Vérifier la pureté du produit",
+   "Verificare la purezza del prodotto",
+   "Verificar a pureza do produto",
+   "製品の純度を確認",
+   "核实产品纯度",
+   "उत्पाद की शुद्धता जाँचें",
+   "Produktreinheit prüfen"
+  ],
+  "Track feed and steam per tonne": [
+   "Medir la alimentación y el vapor por tonelada",
+   "Suivre la charge et la vapeur par tonne",
+   "Misurare carica e vapore per tonnellata",
+   "Monitorar carga e vapor por tonelada",
+   "トン当たりの原料と蒸気を記録",
+   "跟踪每吨产品的进料与蒸汽用量",
+   "प्रति टन फ़ीड और भाप दर्ज करें",
+   "Einsatzstoff und Dampf je Tonne erfassen"
+  ],
+  "FRIDAY": [
+   "VIERNES",
+   "VENDREDI",
+   "VENERDÌ",
+   "SEXTA-FEIRA",
+   "金曜日",
+   "周五",
+   "शुक्रवार",
+   "FREITAG"
+  ],
+  "EAST QUAY / 06.12": [
+   "EAST QUAY / 06:12",
+   "EAST QUAY / 06:12",
+   "EAST QUAY / 06:12",
+   "EAST QUAY / 06:12",
+   "EAST QUAY / 06:12",
+   "EAST QUAY / 06:12",
+   "EAST QUAY / 06:12",
+   "EAST QUAY / 06:12"
+  ],
+  "TRIAL RESULT / THREE SHIFTS": [
+   "RESULTADO / TRES TURNOS",
+   "RÉSULTAT DE L’ESSAI / TROIS QUARTS",
+   "RISULTATO DELLA PROVA / TRE TURNI",
+   "RESULTADO DO TESTE / TRÊS TURNOS",
+   "試験結果 / 3交代分",
+   "试验结果 / 三个班次",
+   "परीक्षण का नतीजा / तीन पालियाँ",
+   "VERSUCHSERGEBNIS / DREI SCHICHTEN"
+  ],
+  "On spec. Less feed and steam per tonne.": [
+   "Cumple las especificaciones. Menos alimentación y vapor por tonelada.",
+   "Conforme. Moins de charge et de vapeur par tonne.",
+   "Conforme. Meno carica e vapore per tonnellata.",
+   "Dentro da especificação. Menos carga e vapor por tonelada.",
+   "規格内。トン当たりの原料と蒸気が減少。",
+   "符合规格。每吨进料和蒸汽用量下降。",
+   "मानक पूरे। प्रति टन कम फ़ीड और भाप।",
+   "Spezifikation erfüllt. Weniger Rohstoff und Dampf je Tonne."
+  ],
+  "Industrial AI gives process engineers": [
+   "La IA industrial ayuda a los ingenieros de procesos",
+   "L’IA industrielle aide les ingénieurs procédés",
+   "L’IA industriale aiuta gli ingegneri di processo",
+   "A IA industrial ajuda os engenheiros de processos",
+   "産業用AIでプロセス技術者は",
+   "工业人工智能帮助工艺工程师",
+   "औद्योगिक एआई से प्रक्रिया इंजीनियर",
+   "Industrielle KI hilft Verfahrenstechnikern,"
+  ],
+  "a faster way to trace problems,": [
+   "a encontrar antes las causas de los problemas,",
+   "à trouver plus vite les causes des pannes,",
+   "a individuare prima le cause dei problemi,",
+   "a encontrar mais rápido as causas das falhas,",
+   "問題の原因を早く突き止め、",
+   "更快地找出问题根源，",
+   "समस्याओं की वजह जल्दी खोजते हैं,",
+   "Ursachen schneller zu finden, Menschen"
+  ],
+  "protect people and cut waste.": [
+   "proteger a las personas y reducir los residuos.",
+   "protéger les personnes et réduire les pertes.",
+   "proteggere le persone e ridurre gli sprechi.",
+   "proteger as pessoas e reduzir o desperdício.",
+   "人を守り、無駄を減らせます。",
+   "保护人员安全并减少浪费。",
+   "लोगों की रक्षा करते हैं और बर्बादी घटाते हैं।",
+   "zu schützen und Abfälle zu reduzieren."
+  ],
+  "A DRAMATIZATION / FICTIONAL PLANT AND TRIAL": [
+   "DRAMATIZACIÓN / PLANTA Y PRUEBA FICTICIAS",
+   "FICTION / USINE ET ESSAI FICTIFS",
+   "DRAMMATIZZAZIONE / IMPIANTO E PROVA DI FANTASIA",
+   "DRAMATIZAÇÃO / FÁBRICA E TESTE FICTÍCIOS",
+   "再現ドラマ / 工場と試験は架空です",
+   "剧情演绎 / 工厂和试验均属虚构",
+   "नाट्य रूपांतरण / संयंत्र व परीक्षण काल्पनिक हैं",
+   "SPIELFILM / ANLAGE UND VERSUCH SIND FIKTIV"
+  ],
+  "Based on work by Mowbray et al. (2022) and Vallerio et al. (2026).": [
+   "Basada en trabajos de Mowbray et al. (2022) y Vallerio et al. (2026).",
+   "D’après Mowbray et al. (2022) et Vallerio et al. (2026).",
+   "Dagli studi di Mowbray et al. (2022) e Vallerio et al. (2026).",
+   "Com base em Mowbray et al. (2022) e Vallerio et al. (2026).",
+   "Mowbray ら（2022）と Vallerio ら（2026）の研究に基づく。",
+   "根据 Mowbray 等（2022）和 Vallerio 等（2026）的研究改编。",
+   "Mowbray व अन्य (2022) और Vallerio व अन्य (2026) के शोध पर आधारित।",
+   "Nach Arbeiten von Mowbray et al. (2022) und Vallerio et al. (2026)."
+  ],
+  "Distillation column data · Kevin Dunn · OpenMV.net": [
+   "Datos de la columna de destilación · Kevin Dunn · OpenMV.net",
+   "Données de la colonne de distillation · Kevin Dunn · OpenMV.net",
+   "Dati della colonna di distillazione · Kevin Dunn · OpenMV.net",
+   "Dados da coluna de destilação · Kevin Dunn · OpenMV.net",
+   "蒸留塔のデータ · Kevin Dunn · OpenMV.net",
+   "精馏塔数据 · Kevin Dunn · OpenMV.net",
+   "आसवन स्तंभ के आँकड़े · Kevin Dunn · OpenMV.net",
+   "Daten der Destillationskolonne · Kevin Dunn · OpenMV.net"
+  ],
+  "DISTILLATION / UNIT 07": [
+   "DESTILACIÓN / UNIDAD 07",
+   "DISTILLATION / UNITÉ 07",
+   "DISTILLAZIONE / UNITÀ 07",
+   "DESTILAÇÃO / UNIDADE 07",
+   "蒸留 / 第07設備",
+   "蒸馏 / 07 单元",
+   "आसवन / इकाई 07",
+   "DESTILLATION / ANLAGE 07"
+  ],
+  "YIELD DOWN": [
+   "RENDIMIENTO",
+   "RENDEMENT EN BAISSE",
+   "RESA IN CALO",
+   "QUEDA NO RENDIMENTO",
+   "収率低下",
+   "收率下降",
+   "उपज में गिरावट",
+   "AUSBEUTE"
+  ],
+  "3 POINTS": [
+   "−3 PUNTOS",
+   "3 POINTS",
+   "3 PUNTI",
+   "3 PONTOS",
+   "3ポイント",
+   "3 个百分点",
+   "3 अंक",
+   "−3 PROZENTPUNKTE"
+  ],
+  "EAST QUAY / NIGHT SHIFT": [
+   "EAST QUAY / TURNO DE NOCHE",
+   "EAST QUAY / ÉQUIPE DE NUIT",
+   "EAST QUAY / TURNO DI NOTTE",
+   "EAST QUAY / TURNO DA NOITE",
+   "EAST QUAY / 夜勤",
+   "EAST QUAY / 夜班",
+   "EAST QUAY / रात की पाली",
+   "EAST QUAY / NACHTSCHICHT"
+  ],
+  "LAB CONFIRMED": [
+   "CONFIRMADO POR EL LABORATORIO",
+   "CONFIRMÉ AU LABO",
+   "CONFERMA DEL LAB",
+   "CONFIRMADO NO LAB",
+   "分析で確認済み",
+   "化验已确认",
+   "जाँच से पुष्टि",
+   "VOM LABOR BESTÄTIGT"
+  ],
+  "FRIDAY DEADLINE": [
+   "PLAZO HASTA EL VIERNES",
+   "ÉCHÉANCE VENDREDI",
+   "ENTRO VENERDÌ",
+   "PRAZO ATÉ SEXTA",
+   "期限は金曜",
+   "周五截止",
+   "शुक्रवार तक",
+   "FRIST BIS FREITAG"
+  ],
+  "BREAK-EVEN YIELD": [
+   "UMBRAL DE RENTABILIDAD",
+   "SEUIL DE RENTABILITÉ",
+   "RESA DI PAREGGIO",
+   "PONTO DE EQUILÍBRIO",
+   "損益分岐の収率",
+   "盈亏平衡收率",
+   "लागत वसूली की उपज",
+   "GEWINNSCHWELLE"
+  ],
+  "OR SHUTDOWN": [
+   "O CERRAMOS",
+   "SINON, FERMETURE",
+   "O SI CHIUDE",
+   "OU FECHAMOS",
+   "未達なら閉鎖",
+   "否则关停",
+   "वरना बंदी",
+   "ODER STILLLEGUNG"
+  ],
+  "PLANT HISTORIAN": [
+   "HISTÓRICO DE PLANTA",
+   "HISTORIQUE DE L’USINE",
+   "ARCHIVIO D’IMPIANTO",
+   "HISTÓRICO DA PLANTA",
+   "プラント履歴",
+   "工厂历史数据",
+   "संयंत्र का रिकॉर्ड",
+   "PROZESSARCHIV"
+  ],
+  "23 sensors": [
+   "23 sensores",
+   "23 capteurs",
+   "23 sensori",
+   "23 sensores",
+   "センサー23個",
+   "23 个传感器",
+   "23 सेंसर",
+   "23 Sensoren"
+  ],
+  "One straight line": [
+   "Una sola recta",
+   "Une seule droite",
+   "Una sola retta",
+   "Uma única reta",
+   "1本の直線",
+   "一条直线",
+   "एक सीधी रेखा",
+   "Eine Gerade"
+  ],
+  "YIELD": [
+   "RENDIMIENTO",
+   "RENDEMENT",
+   "RESA",
+   "RENDIMENTO",
+   "収率",
+   "收率",
+   "उपज",
+   "AUSBEUTE"
+  ],
+  "FLOW / std m³/h": [
+   "CAUDAL / m³/h en cond. estándar",
+   "DÉBIT / std m³/h",
+   "PORTATA / std m³/h",
+   "VAZÃO / std m³/h",
+   "流量 / 標準 m³/h",
+   "流量 / 标准 m³/h",
+   "प्रवाह दर / मानक m³/h",
+   "DURCHFLUSS / Nm³/h"
+  ],
+  "The missed peak": [
+   "No capta el máximo",
+   "Le pic manqué",
+   "Il picco ignorato",
+   "O pico que escapou",
+   "見逃したピーク",
+   "错过的峰值",
+   "छूटा हुआ शिखर",
+   "Das verfehlte Maximum"
+  ],
+  "PEAK": [
+   "MÁXIMO",
+   "PIC",
+   "PICCO",
+   "PICO",
+   "ピーク",
+   "峰值",
+   "शिखर",
+   "MAXIMUM"
+  ],
+  "MACHINE LEARNING": [
+   "APRENDIZAJE AUTOMÁTICO",
+   "APPRENTISSAGE AUTOMATIQUE",
+   "APPRENDIMENTO AUTOMATICO",
+   "APRENDIZADO DE MÁQUINA",
+   "機械学習",
+   "机器学习",
+   "मशीन लर्निंग",
+   "MASCHINELLES LERNEN"
+  ],
+  "SENSOR IMPORTANCE": [
+   "IMPORTANCIA DE LOS SENSORES",
+   "IMPORTANCE DES CAPTEURS",
+   "IMPORTANZA DEI SENSORI",
+   "IMPORTÂNCIA DOS SENSORES",
+   "センサーの重要度",
+   "传感器重要性",
+   "सेंसर का महत्व",
+   "SENSORWICHTIGKEIT"
+  ],
+  "SIGNAL 24": [
+   "SEÑAL 24",
+   "SIGNAL 24",
+   "SEGNALE 24",
+   "SINAL 24",
+   "信号 24",
+   "信号 24",
+   "संकेत 24",
+   "SIGNAL 24"
+  ],
+  "A fake sensor": [
+   "Un sensor inventado",
+   "Un faux capteur",
+   "Un sensore fittizio",
+   "Um sensor fictício",
+   "架空のセンサー",
+   "虚拟传感器",
+   "एक नकली सेंसर",
+   "Ein fiktiver Sensor"
+  ],
+  "RANDOM NUMBERS": [
+   "NÚMEROS AL AZAR",
+   "NOMBRES ALÉATOIRES",
+   "NUMERI CASUALI",
+   "NÚMEROS ALEATÓRIOS",
+   "乱数",
+   "随机数",
+   "यादृच्छिक संख्याएँ",
+   "ZUFALLSZAHLEN"
+  ],
+  "Beat the noise": [
+   "¿Qué supera al ruido?",
+   "Dépasser le bruit",
+   "Superare il rumore",
+   "Superar o ruído",
+   "ノイズを超える",
+   "超过噪声",
+   "शोर से आगे",
+   "Besser als Rauschen"
+  ],
+  "Two clear leaders": [
+   "Dos destacan",
+   "Deux en tête",
+   "Due in testa",
+   "Dois se destacam",
+   "突出した2つ",
+   "两项明显领先",
+   "दो सबसे आगे",
+   "Zwei klare Favoriten"
+  ],
+  "SHIFT BRIEFING": [
+   "REUNIÓN DE TURNO",
+   "RÉUNION D’ÉQUIPE",
+   "RIUNIONE DI TURNO",
+   "REUNIÃO DE TURNO",
+   "勤務前の打合せ",
+   "班前会",
+   "पाली की बैठक",
+   "SCHICHTBESPRECHUNG"
+  ],
+  "400 trees?": [
+   "¿400 árboles?",
+   "400 arbres ?",
+   "400 alberi?",
+   "400 árvores?",
+   "木が400本？",
+   "400 棵树？",
+   "400 वृक्ष?",
+   "400 Bäume?"
+  ],
+  "DECISION TREE": [
+   "ÁRBOL DE DECISIÓN",
+   "ARBRE DE DÉCISION",
+   "ALBERO DECISIONALE",
+   "ÁRVORE DE DECISÃO",
+   "決定木",
+   "决策树",
+   "निर्णय वृक्ष",
+   "ENTSCHEIDUNGSBAUM"
+  ],
+  "16 large errors": [
+   "16 errores grandes",
+   "16 erreurs importantes",
+   "16 errori gravi",
+   "16 erros grandes",
+   "大きな誤差16件",
+   "16个大误差",
+   "16 बड़ी त्रुटियाँ",
+   "16 große Fehler"
+  ],
+  "Off by 1.8 yield points or more": [
+   "Error de 1,8 puntos o más",
+   "Écart d’au moins 1,8 point",
+   "Scarto di almeno 1,8 punti",
+   "Erro de 1,8 ponto ou mais",
+   "誤差1.8ポイント以上",
+   "误差至少1.8个百分点",
+   "1.8 अंक या अधिक की त्रुटि",
+   "Fehler ab 1,8 Prozentpunkten"
+  ],
+  "SAME LOW-FLOW BRANCH": [
+   "MISMA RAMA DE CAUDAL BAJO",
+   "MÊME BRANCHE À FAIBLE DÉBIT",
+   "STESSO RAMO A BASSA PORTATA",
+   "MESMO RAMO DE BAIXA VAZÃO",
+   "同じ低流量の枝",
+   "同一低流量分支",
+   "कम प्रवाह की एक ही शाखा",
+   "GLEICHER ZWEIG / GERINGER DURCHFLUSS"
+  ],
+  "3.01 yield points apart": [
+   "3,01 puntos de diferencia",
+   "3,01 points d’écart",
+   "Scarto di 3,01 punti",
+   "Diferença de 3,01 pontos",
+   "収率差3.01ポイント",
+   "相差3.01个百分点",
+   "3.01 अंक का अंतर",
+   "3,01 Prozentpunkte Abstand"
+  ],
+  "ONE ASSUMPTION": [
+   "UNA HIPÓTESIS",
+   "UNE HYPOTHÈSE",
+   "UN’IPOTESI",
+   "UMA HIPÓTESE",
+   "1つの仮定",
+   "一个假设",
+   "एक धारणा",
+   "EINE ANNAHME"
+  ],
+  "Steady state?": [
+   "¿Régimen estacionario?",
+   "Régime stable ?",
+   "Regime stazionario?",
+   "Regime permanente?",
+   "定常状態？",
+   "稳态？",
+   "स्थिर अवस्था?",
+   "Stationärer Zustand?"
+  ],
+  "PRESSURE / REPLAY": [
+   "PRESIÓN / HISTÓRICO",
+   "PRESSION / HISTORIQUE",
+   "PRESSIONE / STORICO",
+   "PRESSÃO / HISTÓRICO",
+   "圧力 / 再生",
+   "压力 / 回放",
+   "दाब / पिछला रिकॉर्ड",
+   "DRUCK / RÜCKBLICK"
+  ],
+  "Previous sample": [
+   "Muestra anterior",
+   "Mesure précédente",
+   "Campione precedente",
+   "Amostra anterior",
+   "前回の試料",
+   "上一个样本",
+   "पिछला नमूना",
+   "Vorherige Probe"
+  ],
+  "NEURAL NETWORK": [
+   "RED NEURONAL",
+   "RÉSEAU DE NEURONES",
+   "RETE NEURALE",
+   "REDE NEURAL",
+   "ニューラルネットワーク",
+   "神经网络",
+   "तंत्रिका नेटवर्क",
+   "NEURONALES NETZ"
+  ],
+  "MEAN YIELD": [
+   "RENDIMIENTO MEDIO",
+   "RENDEMENT MOYEN",
+   "RESA MEDIA",
+   "RENDIMENTO MÉDIO",
+   "平均収率",
+   "平均收率",
+   "औसत उपज",
+   "MITTLERE AUSBEUTE"
+  ],
+  "76 HELD-OUT SAMPLES": [
+   "76 MUESTRAS DE PRUEBA",
+   "76 ÉCHANTILLONS DE TEST",
+   "76 CAMPIONI DI TEST",
+   "76 AMOSTRAS DE TESTE",
+   "テスト用76件",
+   "76 个留出样本",
+   "76 अलग रखे नमूने",
+   "76 TESTPROBEN"
+  ],
+  "WITH PRESSURE CHANGE": [
+   "CON EL CAMBIO DE PRESIÓN",
+   "AVEC VARIATION DE PRESSION",
+   "CON VARIAZIONE DI PRESSIONE",
+   "COM VARIAÇÃO DE PRESSÃO",
+   "圧力変化を含む",
+   "加入压力变化",
+   "दाब में बदलाव सहित",
+   "MIT DRUCKÄNDERUNG"
+  ],
+  "35.3% lower error": [
+   "Un 35,3 % menos de error",
+   "Erreur réduite de 35,3 %",
+   "Errore ridotto del 35,3%",
+   "Erro 35,3% menor",
+   "誤差35.3%減",
+   "误差降低35.3%",
+   "त्रुटि में 35.3% की कमी",
+   "35,3 % weniger Fehler"
+  ],
+  "MODEL FORECAST": [
+   "PREDICCIÓN DEL MODELO",
+   "PRÉVISION DU MODÈLE",
+   "PREVISIONE DEL MODELLO",
+   "PREVISÃO DO MODELO",
+   "モデル予測",
+   "模型预测",
+   "मॉडल का पूर्वानुमान",
+   "MODELLPROGNOSE"
+  ],
+  "STABLE PRESSURE": [
+   "PRESIÓN ESTABLE",
+   "PRESSION STABLE",
+   "PRESSIONE STABILE",
+   "PRESSÃO ESTÁVEL",
+   "圧力安定",
+   "压力稳定",
+   "स्थिर दाब",
+   "STABILER DRUCK"
+  ],
+  "53 °C / 420 std m³/h": [
+   "53 °C / 420 std m³/h",
+   "53 °C / 420 std m³/h",
+   "53 °C / 420 std m³/h",
+   "53 °C / 420 std m³/h",
+   "53 °C / 420 std m³/h",
+   "53 °C / 420 std m³/h",
+   "53 °C / 420 std m³/h",
+   "53 °C / 420 std m³/h"
+  ],
+  "FRIDAY / TRIAL RESULTS": [
+   "VIERNES / RESULTADOS DE LA PRUEBA",
+   "VENDREDI / RÉSULTATS DE L’ESSAI",
+   "VENERDÌ / ESITO DELLA PROVA",
+   "SEXTA / RESULTADOS DO TESTE",
+   "金曜 / 試験結果",
+   "周五 / 试验结果",
+   "शुक्रवार / परीक्षण के नतीजे",
+   "FREITAG / VERSUCHSERGEBNISSE"
+  ],
+  "TRIAL YIELD": [
+   "RENDIMIENTO MEDIO / TRES TURNOS",
+   "RENDEMENT DE L’ESSAI",
+   "RESA DELLA PROVA",
+   "RENDIMENTO DO TESTE",
+   "試験収率",
+   "试验收率",
+   "परीक्षण की उपज",
+   "AUSBEUTE IM VERSUCH"
+  ],
+  "Above target": [
+   "Objetivo superado",
+   "Objectif dépassé",
+   "Oltre l’obiettivo",
+   "Acima da meta",
+   "目標超過",
+   "超过目标",
+   "लक्ष्य से अधिक",
+   "Ziel übertroffen"
+  ],
+  "EAST QUAY / FRIDAY": [
+   "EAST QUAY / VIERNES",
+   "EAST QUAY / VENDREDI",
+   "EAST QUAY / VENERDÌ",
+   "EAST QUAY / SEXTA",
+   "EAST QUAY / 金曜",
+   "EAST QUAY / 周五",
+   "EAST QUAY / शुक्रवार",
+   "EAST QUAY / FREITAG"
+  ],
+  "Shutdown cancelled": [
+   "Cierre cancelado",
+   "Fermeture annulée",
+   "Chiusura annullata",
+   "Fechamento cancelado",
+   "閉鎖を撤回",
+   "取消关停",
+   "बंदी रद्द",
+   "Stilllegung abgesagt"
+  ],
+  "PROCESS ENGINEERING": [
+   "INGENIERÍA DE PROCESOS",
+   "GÉNIE DES PROCÉDÉS",
+   "INGEGNERIA DI PROCESSO",
+   "ENGENHARIA DE PROCESSOS",
+   "プロセス工学",
+   "过程工程",
+   "प्रक्रिया अभियांत्रिकी",
+   "VERFAHRENSTECHNIK"
+  ],
+  "+ INDUSTRIAL AI": [
+   "+ IA INDUSTRIAL",
+   "+ IA INDUSTRIELLE",
+   "+ IA INDUSTRIALE",
+   "+ IA INDUSTRIAL",
+   "＋ 産業用AI",
+   "＋ 工业人工智能",
+   "+ औद्योगिक एआई",
+   "+ INDUSTRIELLE KI"
+  ],
+  "AN INDUSTRIAL AI FILM": [
+   "UNA PELÍCULA SOBRE IA INDUSTRIAL",
+   "UN FILM SUR L’IA INDUSTRIELLE",
+   "UN FILM SULL’IA INDUSTRIALE",
+   "UM FILME SOBRE IA INDUSTRIAL",
+   "産業用AIを描く映画",
+   "一部关于工业人工智能的影片",
+   "औद्योगिक एआई पर एक फ़िल्म",
+   "EIN FILM ÜBER INDUSTRIELLE KI"
+  ],
+  "Industrial AI gives": [
+   "Con la IA industrial,",
+   "L’IA industrielle aide",
+   "L’IA industriale aiuta",
+   "A IA industrial ajuda",
+   "産業用AIを使えば",
+   "工业人工智能",
+   "औद्योगिक एआई से",
+   "Mit industrieller KI"
+  ],
+  "process engineers a": [
+   "los ingenieros de procesos",
+   "les ingénieurs à",
+   "gli ingegneri a",
+   "os engenheiros a",
+   "プロセス技術者は",
+   "帮助工艺工程师",
+   "प्रक्रिया इंजीनियर",
+   "finden Ingenieure"
+  ],
+  "faster way to trace": [
+   "pueden detectar antes",
+   "repérer plus vite",
+   "individuare prima",
+   "identificar falhas",
+   "原因を早く突き止め、",
+   "更快地查找原因，",
+   "जल्दी वजह खोजते हैं,",
+   "Ursachen schneller,"
+  ],
+  "problems, protect": [
+   "los fallos, proteger a las",
+   "les causes, protéger",
+   "i guasti, tutelare",
+   "mais cedo, proteger",
+   "人を守り、",
+   "保护人员安全，",
+   "लोगों की रक्षा करते हैं",
+   "schützen Menschen"
+  ],
+  "people and cut waste.": [
+   "personas y reducir pérdidas.",
+   "et moins gaspiller.",
+   "le persone e ridurre gli sprechi.",
+   "pessoas e reduzir perdas.",
+   "無駄を減らせます。",
+   "减少浪费。",
+   "और बर्बादी घटाते हैं।",
+   "und vermeiden Abfall."
+  ],
+  "FICTIONAL PLANT AND TRIAL": [
+   "LA PLANTA Y LA PRUEBA SON FICTICIAS",
+   "USINE ET ESSAI FICTIFS",
+   "IMPIANTO E PROVA DI FANTASIA",
+   "FÁBRICA E TESTE FICTÍCIOS",
+   "工場と試験は架空です",
+   "工厂与试验均属虚构",
+   "संयंत्र और परीक्षण काल्पनिक हैं",
+   "FIKTIVE ANLAGE UND FIKTIVER VERSUCH"
+  ],
+  "The research": [
+   "Los estudios",
+   "Les études",
+   "Gli studi",
+   "Os estudos",
+   "参考研究",
+   "研究文献",
+   "शोध",
+   "Die Forschung"
+  ],
+  "Industrial data science – a review": [
+   "Industrial data science – a review",
+   "Industrial data science – a review",
+   "Industrial data science – a review",
+   "Industrial data science – a review",
+   "Industrial data science – a review",
+   "Industrial data science – a review",
+   "Industrial data science – a review",
+   "Industrial data science – a review"
+  ],
+  "of machine learning applications": [
+   "of machine learning applications",
+   "of machine learning applications",
+   "of machine learning applications",
+   "of machine learning applications",
+   "of machine learning applications",
+   "of machine learning applications",
+   "of machine learning applications",
+   "of machine learning applications"
+  ],
+  "for chemical and process industries": [
+   "for chemical and process industries",
+   "for chemical and process industries",
+   "for chemical and process industries",
+   "for chemical and process industries",
+   "for chemical and process industries",
+   "for chemical and process industries",
+   "for chemical and process industries",
+   "for chemical and process industries"
+  ],
+  "All you need is noise — from": [
+   "All you need is noise — from",
+   "All you need is noise — from",
+   "All you need is noise — from",
+   "All you need is noise — from",
+   "All you need is noise — from",
+   "All you need is noise — from",
+   "All you need is noise — from",
+   "All you need is noise — from"
+  ],
+  "feature selection to explainable": [
+   "feature selection to explainable",
+   "feature selection to explainable",
+   "feature selection to explainable",
+   "feature selection to explainable",
+   "feature selection to explainable",
+   "feature selection to explainable",
+   "feature selection to explainable",
+   "feature selection to explainable"
+  ],
+  "industrial AI": [
+   "industrial AI",
+   "industrial AI",
+   "industrial AI",
+   "industrial AI",
+   "industrial AI",
+   "industrial AI",
+   "industrial AI",
+   "industrial AI"
+  ],
+  "EAST QUAY / MAIN GATE": [
+   "EAST QUAY / ENTRADA PRINCIPAL",
+   "EAST QUAY / ENTRÉE",
+   "EAST QUAY / INGRESSO",
+   "EAST QUAY / PORTARIA",
+   "EAST QUAY / 正門",
+   "EAST QUAY / 正门",
+   "EAST QUAY / मुख्य द्वार",
+   "EAST QUAY / HAUPTTOR"
+  ],
+  "Monday": [
+   "Lunes",
+   "Lundi",
+   "Lunedì",
+   "Segunda-feira",
+   "月曜日",
+   "周一",
+   "सोमवार",
+   "Montag"
+  ],
+  "08.00 / FIRST SHIFT": [
+   "08:00 / PRIMER TURNO",
+   "08:00 / PREMIER QUART",
+   "08:00 / PRIMO TURNO",
+   "08:00 / PRIMEIRO TURNO",
+   "08:00 / 初勤務",
+   "08:00 / 第一个班次",
+   "08:00 / पहली पाली",
+   "08:00 / ERSTE SCHICHT"
+  ],
+  "PLANT MANAGER / RADIO": [
+   "DIRECTORA DE PLANTA / RADIO",
+   "DIRECTRICE / RADIO",
+   "DIRETTRICE / RADIO",
+   "GERENTE / RÁDIO",
+   "工場長 / 無線",
+   "厂长 / 对讲机",
+   "संयंत्र प्रबंधक / रेडियो",
+   "BETRIEBSLEITERIN / FUNK"
+  ],
+  "Batch dryer": [
+   "Secador por lotes",
+   "Sécheur discontinu",
+   "Essiccatore discontinuo",
+   "Secador em batelada",
+   "回分乾燥機",
+   "间歇式干燥机",
+   "बैच ड्रायर",
+   "Chargentrockner"
+  ],
+  "EAST QUAY / SOLIDS": [
+   "EAST QUAY / SÓLIDOS",
+   "EAST QUAY / SOLIDES",
+   "EAST QUAY / SOLIDI",
+   "EAST QUAY / SÓLIDOS",
+   "EAST QUAY / 固形物",
+   "EAST QUAY / 固体",
+   "EAST QUAY / ठोस पदार्थ",
+   "EAST QUAY / FESTSTOFFE"
+  ],
+  "EAST QUAY / FILM II": [
+   "EAST QUAY / PELÍCULA II",
+   "EAST QUAY / FILM II",
+   "EAST QUAY / FILM II",
+   "EAST QUAY / FILME II",
+   "EAST QUAY / 第2作",
+   "EAST QUAY / 第二部",
+   "EAST QUAY / फ़िल्म 2",
+   "EAST QUAY / FILM II"
+  ],
+  "TEN HIGH": [
+   "DIEZ SEGUIDOS",
+   "DIX LOTS DE SUITE",
+   "DIECI DI FILA",
+   "DEZ SEGUIDOS",
+   "１０バッチ連続",
+   "连续十批超标",
+   "लगातार दस बैच",
+   "ZEHNMAL ZU HOCH"
+  ],
+  "A SEQUEL TO THREE POINTS": [
+   "CONTINUACIÓN DE TRES PUNTOS MENOS",
+   "LA SUITE DE TROIS POINTS",
+   "IL SEGUITO DI TRE PUNTI",
+   "CONTINUAÇÃO DE TRÊS PONTOS",
+   "『３ポイント』の続編",
+   "《三个百分点》续集",
+   "तीन अंक की अगली कड़ी",
+   "FORTSETZUNG VON DREI PROZENTPUNKTEN"
+  ],
+  "Dispatch": [
+   "Expediciones",
+   "Expédition",
+   "Spedizioni",
+   "Expedição",
+   "出荷",
+   "发运",
+   "प्रेषण",
+   "Versand"
+  ],
+  "AWAITING LAB RELEASE": [
+   "PENDIENTE DEL LABORATORIO",
+   "ATTENTE DU FEU VERT DU LABO",
+   "IN ATTESA DEL VIA LIBERA DEL LAB",
+   "AGUARDANDO LIBERAÇÃO DO LABORATÓRIO",
+   "分析室の承認待ち",
+   "等待化验室放行",
+   "प्रयोगशाला की मंज़ूरी का इंतज़ार",
+   "LABORFREIGABE AUSSTEHEND"
+  ],
+  "FIRST DAY / APPRENTICE": [
+   "PRIMER DÍA / APRENDIZ",
+   "PREMIER JOUR / APPRENTIE",
+   "PRIMO GIORNO / APPRENDISTA",
+   "PRIMEIRO DIA / APRENDIZ",
+   "初日 / 実習生",
+   "第一天 / 学徒",
+   "पहला दिन / प्रशिक्षु",
+   "ERSTER TAG / AUSZUBILDENDE"
+  ],
+  "DRYER / ILLUSTRATIVE CUTAWAY": [
+   "SECADOR / CORTE ILUSTRATIVO",
+   "SÉCHEUR / COUPE SCHÉMATIQUE",
+   "ESSICCATORE / SEZIONE SCHEMATICA",
+   "SECADOR / CORTE ILUSTRATIVO",
+   "乾燥機 / 断面模式図",
+   "干燥机 / 剖面示意图",
+   "ड्रायर / आंतरिक दृश्य",
+   "TROCKNER / SCHEMATISCHER SCHNITT"
+  ],
+  "Solvent recovery": [
+   "Recuperación del disolvente",
+   "Récupération du solvant",
+   "Recupero del solvente",
+   "Recuperação de solvente",
+   "溶媒回収",
+   "溶剂回收",
+   "विलायक की पुनर्प्राप्ति",
+   "Lösemittelrückgewinnung"
+  ],
+  "VAPOUR / CONDENSER / RECEIVER": [
+   "VAPOR / CONDENSADOR / DEPÓSITO",
+   "VAPEUR / CONDENSEUR / RÉSERVOIR",
+   "VAPORE / CONDENSATORE / SERBATOIO",
+   "VAPOR / CONDENSADOR / TANQUE",
+   "蒸気 / 凝縮器 / 受槽",
+   "蒸气 / 冷凝器 / 接收罐",
+   "वाष्प / संघनित्र / संग्रह टैंक",
+   "DAMPF / KONDENSATOR / SAMMELBEHÄLTER"
+  ],
+  "Deagglomeration": [
+   "Desaglomeración",
+   "Désagglomération",
+   "Disaggregazione",
+   "Desaglomeração",
+   "解砕",
+   "解聚",
+   "ढेले तोड़ना",
+   "Desagglomerieren"
+  ],
+  "Heating": [
+   "Calentamiento",
+   "Chauffage",
+   "Riscaldamento",
+   "Aquecimento",
+   "加熱",
+   "加热",
+   "गर्म करना",
+   "Aufheizen"
+  ],
+  "Cooling": [
+   "Enfriamiento",
+   "Refroidissement",
+   "Raffreddamento",
+   "Resfriamento",
+   "冷却",
+   "冷却",
+   "ठंडा करना",
+   "Abkühlen"
+  ],
+  "EAST QUAY / LABORATORY": [
+   "EAST QUAY / LABORATORIO",
+   "EAST QUAY / LABORATOIRE",
+   "EAST QUAY / LABORATORIO",
+   "EAST QUAY / LABORATÓRIO",
+   "EAST QUAY / 分析室",
+   "EAST QUAY / 化验室",
+   "EAST QUAY / प्रयोगशाला",
+   "EAST QUAY / LABOR"
+  ],
+  "FINAL ASSAY / %": [
+   "ANÁLISIS FINAL / %",
+   "ANALYSE FINALE / %",
+   "ANALISI FINALE / %",
+   "ANÁLISE FINAL / %",
+   "最終分析 / %",
+   "最终化验 / %",
+   "अंतिम जाँच / %",
+   "ENDANALYSE / %"
+  ],
+  "Solvent left in the solids": [
+   "Disolvente residual en los sólidos",
+   "Solvant résiduel dans les solides",
+   "Solvente rimasto nei solidi",
+   "Solvente restante nos sólidos",
+   "固形物中の残留溶媒",
+   "固体中的残留溶剂",
+   "ठोस में बचा विलायक",
+   "Restlösemittel im Feststoff"
+  ],
+  "BATCH": [
+   "LOTE",
+   "LOT",
+   "LOTTO",
+   "LOTE",
+   "バッチ",
+   "批次",
+   "बैच",
+   "CHARGE"
+  ],
+  "10 in a row": [
+   "Diez seguidos",
+   "10 de suite",
+   "10 di fila",
+   "10 seguidos",
+   "10回連続",
+   "连续 10 批",
+   "लगातार 10",
+   "Zehn in Folge"
+  ],
+  "HIGH SOLVENT": [
+   "EXCESO DE DISOLVENTE",
+   "TAUX ÉLEVÉ",
+   "SOLVENTE ALTO",
+   "TEOR ALTO",
+   "溶媒量過多",
+   "溶剂含量高",
+   "अधिक विलायक",
+   "ZU VIEL LÖSEMITTEL"
+  ],
+  "DRYER TEMPERATURE / °C": [
+   "TEMPERATURA DEL SECADOR / °C",
+   "TEMPÉRATURE DU SÉCHEUR / °C",
+   "TEMPERATURA ESSICCATORE / °C",
+   "TEMPERATURA DO SECADOR / °C",
+   "乾燥機温度 / °C",
+   "干燥机温度 / °C",
+   "ड्रायर का तापमान / °C",
+   "TROCKNERTEMPERATUR / °C"
+  ],
+  "ELAPSED TIME / MIN": [
+   "TIEMPO TRANSCURRIDO / MIN",
+   "TEMPS ÉCOULÉ / MIN",
+   "TEMPO TRASCORSO / MIN",
+   "TEMPO DECORRIDO / MIN",
+   "経過時間 / 分",
+   "已用时间 / 分钟",
+   "बीता समय / मिनट",
+   "VERSTRICHENE ZEIT / MIN"
+  ],
+  "Seventy-one runs on the clock": [
+   "Los 71 lotes según el tiempo transcurrido",
+   "Les 71 lots en temps réel",
+   "Durate effettive dei 71 lotti",
+   "Tempo real de 71 lotes",
+   "71バッチの実時間",
+   "71 个批次的实际时长",
+   "71 बैचों का वास्तविक समय",
+   "71 Chargen im Zeitverlauf"
+  ],
+  "BATCH RECORDS / PHASE EVENTS": [
+   "REGISTRO DE LOTES / CAMBIOS DE FASE",
+   "HISTORIQUE DES LOTS / CHANGEMENTS DE PHASE",
+   "DATI DEI LOTTI / CAMBI DI FASE",
+   "REGISTROS DOS LOTES / MUDANÇAS DE FASE",
+   "バッチ記録 / 工程切替",
+   "批次记录 / 阶段切换",
+   "बैच रिकॉर्ड / चरण परिवर्तन",
+   "CHARGENPROTOKOLLE / PHASENWECHSEL"
+  ],
+  "Three batches, three different durations": [
+   "Tres lotes con tres duraciones distintas",
+   "Trois lots, trois durées différentes",
+   "Tre lotti, tre durate diverse",
+   "Três lotes, três durações diferentes",
+   "3バッチで所要時間が違う",
+   "三个批次，三种时长",
+   "तीन बैच, तीन अलग अवधियाँ",
+   "Drei Chargen mit unterschiedlicher Dauer"
+  ],
+  "BATCH 12": [
+   "Lote 12",
+   "Lot 12",
+   "Lotto 12",
+   "Lote 12",
+   "バッチ12",
+   "批次12",
+   "बैच 12",
+   "CHARGE 12"
+  ],
+  "Break up": [
+   "Desagregar",
+   "Fragmenter",
+   "Disgregare",
+   "Desagregar",
+   "解砕",
+   "解聚",
+   "तोड़ना",
+   "Zerteilen"
+  ],
+  "Heat": [
+   "Calentar",
+   "Chauffer",
+   "Scaldare",
+   "Aquecer",
+   "加熱",
+   "加热",
+   "तापन",
+   "Heizen"
+  ],
+  "Cool": [
+   "Enfriar",
+   "Refroidir",
+   "Raffreddare",
+   "Resfriar",
+   "冷却",
+   "冷却",
+   "शीतलन",
+   "Kühlen"
+  ],
+  "BATCH 71": [
+   "Lote 71",
+   "Lot 71",
+   "Lotto 71",
+   "Lote 71",
+   "バッチ71",
+   "批次71",
+   "बैच 71",
+   "CHARGE 71"
+  ],
+  "Break up cake": [
+   "Deshacer grumos",
+   "Briser le gâteau",
+   "Frantumare il panello",
+   "Quebrar a torta",
+   "ケーキ解砕",
+   "打散滤饼",
+   "केक तोड़ना",
+   "Kuchen zerteilen"
+  ],
+  "BATCH 34": [
+   "Lote 34",
+   "Lot 34",
+   "Lotto 34",
+   "Lote 34",
+   "バッチ34",
+   "批次34",
+   "बैच 34",
+   "CHARGE 34"
+  ],
+  "Minute 70 falls in three different phases": [
+   "En el minuto 70, cada lote está en una fase distinta",
+   "À la minute 70, trois phases différentes",
+   "Al minuto 70, tre fasi diverse",
+   "No minuto 70, três fases diferentes",
+   "70分時点では3つの異なる工程",
+   "第 70 分钟，三个不同阶段",
+   "70वें मिनट में तीन अलग-अलग चरण",
+   "Minute 70 liegt in drei verschiedenen Phasen"
+  ],
+  "AUTOMATION TRIGGERS": [
+   "SEÑALES DE CAMBIO",
+   "DÉCLENCHEURS AUTOMATIQUES",
+   "SEGNALI AUTOMATICI",
+   "GATILHOS DA AUTOMAÇÃO",
+   "自動切替信号",
+   "自动触发信号",
+   "स्वचालित संकेत",
+   "STEUERUNGSSIGNALE"
+  ],
+  "Line up the phase changes": [
+   "Alinear los cambios de fase",
+   "Aligner les changements de phase",
+   "Allineare i cambi di fase",
+   "Alinhar as mudanças de fase",
+   "工程の切替点をそろえる",
+   "对齐阶段切换点",
+   "चरण बदलने के बिंदु मिलाएँ",
+   "Die Phasenwechsel zur Deckung bringen"
+  ],
+  "Each phase runs from 0 to 100% of its own duration": [
+   "Cada fase va del 0 al 100 % de su propia duración",
+   "Chaque phase va de 0 à 100 % de sa propre durée",
+   "Ogni fase va da 0 al 100% della propria durata",
+   "Cada fase vai de 0 a 100% da própria duração",
+   "各工程の所要時間を0～100%で表す",
+   "将每个阶段按自身时长换算为 0 至 100%",
+   "हर चरण की अपनी अवधि 0 से 100% तक है",
+   "Jede Phase läuft von 0 bis 100 % ihrer eigenen Dauer"
+  ],
+  "31 POSITIONS PER PHASE": [
+   "31 PUNTOS POR FASE",
+   "31 POSITIONS PAR PHASE",
+   "31 POSIZIONI PER FASE",
+   "31 POSIÇÕES POR FASE",
+   "各工程31点",
+   "每阶段 31 个位置",
+   "हर चरण में 31 बिंदु",
+   "31 PUNKTE JE PHASE"
+  ],
+  "Same phase, same point in the cycle": [
+   "Misma fase, mismo punto del ciclo",
+   "Même phase, même point du cycle",
+   "Stessa fase, stesso punto del ciclo",
+   "Mesma fase, mesmo ponto do ciclo",
+   "同じ工程、同じ進み具合",
+   "同一阶段，同一进度",
+   "समान चरण, चक्र में समान बिंदु",
+   "Gleiche Phase, gleicher Punkt im Zyklus"
+  ],
+  "ACTUAL DURATIONS RETAINED SEPARATELY": [
+   "LAS DURACIONES REALES SE CONSERVAN POR SEPARADO",
+   "DURÉES RÉELLES CONSERVÉES À PART",
+   "DURATE REALI CONSERVATE A PARTE",
+   "DURAÇÕES REAIS GUARDADAS À PARTE",
+   "実際の所要時間は別に保存",
+   "实际时长单独保留",
+   "वास्तविक अवधियाँ अलग रखी गईं",
+   "TATSÄCHLICHE DAUER GETRENNT AUFGEZEICHNET"
+  ],
+  "BATCH 71 / ORIGINAL READINGS": [
+   "LOTE 71 / MEDIDAS ORIGINALES",
+   "LOT 71 / MESURES BRUTES",
+   "LOTTO 71 / LETTURE ORIGINALI",
+   "LOTE 71 / LEITURAS ORIGINAIS",
+   "バッチ71 / 元の測定値",
+   "批次 71 / 原始读数",
+   "बैच 71 / मूल माप",
+   "CHARGE 71 / ORIGINALMESSWERTE"
+  ],
+  "Dryer temperature by phase": [
+   "Temperatura del secador por fase",
+   "Température du sécheur par phase",
+   "Temperatura dell’essiccatore per fase",
+   "Temperatura do secador por fase",
+   "工程別の乾燥機温度",
+   "各阶段的干燥机温度",
+   "चरण के अनुसार ड्रायर का तापमान",
+   "Trocknertemperatur nach Phase"
+  ],
+  "3 phases × 5 statistics = 15 inputs": [
+   "3 fases × 5 estadísticos = 15 variables",
+   "3 phases × 5 statistiques = 15 entrées",
+   "3 fasi × 5 statistiche = 15 ingressi",
+   "3 fases × 5 estatísticas = 15 entradas",
+   "3工程 × 5統計量 ＝ 15入力",
+   "3 个阶段 × 5 个统计量 = 15 个输入",
+   "3 चरण × 5 आँकड़े = 15 इनपुट",
+   "3 Phasen × 5 Kennzahlen = 15 Eingaben"
+  ],
+  "Phase": [
+   "Fase",
+   "Phase",
+   "Fase",
+   "Fase",
+   "工程",
+   "阶段",
+   "चरण",
+   "Phase"
+  ],
+  "Elapsed time": [
+   "Tiempo transcurrido",
+   "Temps écoulé",
+   "Tempo trascorso",
+   "Tempo decorrido",
+   "経過時間",
+   "已用时间",
+   "बीता समय",
+   "Verstrichene Zeit"
+  ],
+  "0–46 min · 43 readings": [
+   "0-46 min · 43 lecturas",
+   "0–46 min · 43 mesures",
+   "0–46 min · 43 letture",
+   "0–46 min · 43 leituras",
+   "0～46分 · 43点",
+   "0–46 分钟 · 43 次读数",
+   "0–46 मिनट · 43 माप",
+   "0–46 min · 43 Messwerte"
+  ],
+  "47–75 min · 29 readings": [
+   "47-75 min · 29 lecturas",
+   "47–75 min · 29 mesures",
+   "47–75 min · 29 letture",
+   "47–75 min · 29 leituras",
+   "47～75分 · 29点",
+   "47–75 分钟 · 29 次读数",
+   "47–75 मिनट · 29 माप",
+   "47–75 min · 29 Messwerte"
+  ],
+  "76–111 min · 36 readings": [
+   "76-111 min · 36 lecturas",
+   "76–111 min · 36 mesures",
+   "76–111 min · 36 letture",
+   "76–111 min · 36 leituras",
+   "76～111分 · 36点",
+   "76–111 分钟 · 36 次读数",
+   "76–111 मिनट · 36 माप",
+   "76–111 min · 36 Messwerte"
+  ],
+  "Average": [
+   "Media",
+   "Moyenne",
+   "Media",
+   "Média",
+   "平均",
+   "均值",
+   "औसत",
+   "Mittelwert"
+  ],
+  "Minimum": [
+   "Mínimo",
+   "Minimum",
+   "Minimo",
+   "Mínimo",
+   "最小",
+   "最小值",
+   "न्यूनतम",
+   "Minimum"
+  ],
+  "Maximum": [
+   "Máximo",
+   "Maximum",
+   "Massimo",
+   "Máximo",
+   "最大",
+   "最大值",
+   "अधिकतम",
+   "Maximum"
+  ],
+  "Std. deviation": [
+   "Desv. típica",
+   "Écart type",
+   "Dev. standard",
+   "Desvio padrão",
+   "標準偏差",
+   "标准差",
+   "मानक विचलन",
+   "Standardabw."
+  ],
+  "SD ÷ average": [
+   "DT ÷ media",
+   "Écart type ÷ moyenne",
+   "Dev. std ÷ media",
+   "Desvio ÷ média",
+   "標準偏差 ÷ 平均",
+   "标准差 ÷ 均值",
+   "मा. विचलन ÷ औसत",
+   "SD ÷ Mittelwert"
+  ],
+  "PHASE SUMMARIES / MODEL INPUTS": [
+   "RESUMEN POR FASE / VARIABLES DEL MODELO",
+   "RÉSUMÉS PAR PHASE / ENTRÉES DU MODÈLE",
+   "SINTESI PER FASE / INGRESSI DEL MODELLO",
+   "RESUMOS POR FASE / ENTRADAS DO MODELO",
+   "工程別集計 / モデル入力",
+   "阶段汇总 / 模型输入",
+   "चरण का सार / मॉडल इनपुट",
+   "KENNZAHLEN JE PHASE / MODELLEINGABEN"
+  ],
+  "10 SIGNALS × 3 PHASES × 5 STATISTICS": [
+   "10 SEÑALES × 3 FASES × 5 ESTADÍSTICOS",
+   "10 SIGNAUX × 3 PHASES × 5 STATISTIQUES",
+   "10 SEGNALI × 3 FASI × 5 STATISTICHE",
+   "10 SINAIS × 3 FASES × 5 ESTATÍSTICAS",
+   "10信号 × 3工程 × 5統計量",
+   "10 个信号 × 3 个阶段 × 5 个统计量",
+   "10 संकेत × 3 चरण × 5 आँकड़े",
+   "10 SIGNALE × 3 PHASEN × 5 KENNZAHLEN"
+  ],
+  "One row for every batch": [
+   "Una fila por lote",
+   "Une ligne par lot",
+   "Una riga per lotto",
+   "Uma linha por lote",
+   "1バッチにつき1行",
+   "每批一行",
+   "हर बैच की एक पंक्ति",
+   "Eine Zeile pro Charge"
+  ],
+  "LAB / %": [
+   "LAB / %",
+   "LABO / %",
+   "LAB / %",
+   "LAB / %",
+   "分析室 / %",
+   "化验 / %",
+   "लैब / %",
+   "LABOR / %"
+  ],
+  "71 BATCHES": [
+   "71 LOTES",
+   "71 LOTS",
+   "71 LOTTI",
+   "71 LOTES",
+   "71バッチ",
+   "71 个批次",
+   "71 बैच",
+   "71 CHARGEN"
+  ],
+  "150 columns": [
+   "150 columnas",
+   "150 colonnes",
+   "150 colonne",
+   "150 colunas",
+   "150列",
+   "150 列",
+   "150 स्तंभ",
+   "150 Spalten"
+  ],
+  "RANDOM FOREST / FIRST PASS": [
+   "BOSQUE ALEATORIO / PRIMER AJUSTE",
+   "FORÊT ALÉATOIRE / PREMIER ESSAI",
+   "FORESTA CASUALE / PRIMA ANALISI",
+   "FLORESTA ALEATÓRIA / PRIMEIRA ANÁLISE",
+   "ランダムフォレスト / 初回",
+   "随机森林 / 首轮",
+   "रैंडम फ़ॉरेस्ट / पहला दौर",
+   "RANDOM FOREST / ERSTER DURCHLAUF"
+  ],
+  "600 TREES": [
+   "600 ÁRBOLES",
+   "600 ARBRES",
+   "600 ALBERI",
+   "600 ÁRVORES",
+   "600本の木",
+   "600 棵树",
+   "600 वृक्ष",
+   "600 BÄUME"
+  ],
+  "Which summaries help predict solvent?": [
+   "¿Qué variables ayudan a predecir el disolvente residual?",
+   "Quelles variables prédisent la teneur en solvant ?",
+   "Quali statistiche aiutano a prevedere il solvente?",
+   "Quais estatísticas ajudam a prever o teor de solvente?",
+   "どの統計量が溶媒量の予測に役立つ？",
+   "哪些统计量有助于预测溶剂含量？",
+   "किन आँकड़ों से विलायक का अनुमान लगता है?",
+   "Welche Kennzahlen sagen den Lösemittelgehalt voraus?"
+  ],
+  "RANK BY MODEL IMPORTANCE / LINEAR SCALE": [
+   "ORDEN DE IMPORTANCIA EN EL MODELO / ESCALA LINEAL",
+   "CLASSEMENT PAR IMPORTANCE / ÉCHELLE LINÉAIRE",
+   "ORDINE DI IMPORTANZA / SCALA LINEARE",
+   "ORDEM DE IMPORTÂNCIA / ESCALA LINEAR",
+   "重要度順位 / 線形目盛",
+   "重要性排名 / 线性刻度",
+   "महत्व का क्रम / रैखिक पैमाना",
+   "NACH WICHTIGKEIT IM MODELL / LINEARE SKALA"
+  ],
+  "Last week, at the column": [
+   "La semana pasada, en la columna",
+   "La semaine dernière, à la colonne",
+   "La settimana scorsa, alla colonna",
+   "Semana passada, na coluna",
+   "先週、蒸留塔で",
+   "上周，在蒸馏塔旁",
+   "पिछले हफ़्ते, कॉलम पर",
+   "Letzte Woche an der Kolonne"
+  ],
+  "THREE POINTS / THE NOISE TEST": [
+   "TRES PUNTOS MENOS / LA PRUEBA DEL RUIDO",
+   "TROIS POINTS / TEST DU BRUIT",
+   "TRE PUNTI / TEST DEL RUMORE",
+   "TRÊS PONTOS / TESTE DO RUÍDO",
+   "３ポイント / ノイズ検定",
+   "三个百分点 / 噪声检验",
+   "तीन अंक / शोर परीक्षण",
+   "DREI PROZENTPUNKTE / DER RAUSCHTEST"
+  ],
+  "SYNTHETIC SENSOR / NEGATIVE CONTROL": [
+   "SENSOR SINTÉTICO / CONTROL NEGATIVO",
+   "CAPTEUR SYNTHÉTIQUE / TÉMOIN NÉGATIF",
+   "SENSORE ARTIFICIALE / CONTROLLO NEGATIVO",
+   "SENSOR SINTÉTICO / CONTROLE NEGATIVO",
+   "人工センサー / 陰性対照",
+   "合成传感器 / 阴性对照",
+   "कृत्रिम सेंसर / ऋणात्मक नियंत्रण",
+   "SYNTHETISCHER SENSOR / NEGATIVKONTROLLE"
+  ],
+  "Give the noise the same test": [
+   "La misma prueba para el ruido",
+   "Soumettre le bruit au même test",
+   "Sottoporre il rumore allo stesso test",
+   "Aplicar o mesmo teste ao ruído",
+   "ノイズも同じ方法で検証",
+   "对噪声做同样的测试",
+   "शोर का भी वही परीक्षण करें",
+   "Derselbe Test für das Rauschen"
+  ],
+  "5 statistics × 3 phases = 15 noise columns": [
+   "5 estadísticos × 3 fases = 15 columnas de ruido",
+   "5 statistiques × 3 phases = 15 colonnes de bruit",
+   "5 statistiche × 3 fasi = 15 colonne di rumore",
+   "5 estatísticas × 3 fases = 15 colunas de ruído",
+   "5統計量 × 3工程 ＝ ノイズ15列",
+   "5 个统计量 × 3 个阶段 = 15 列噪声",
+   "5 आँकड़े × 3 चरण = शोर के 15 स्तंभ",
+   "5 Kennzahlen × 3 Phasen = 15 Rauschspalten"
+  ],
+  "RANDOM FOREST / WITH NOISE": [
+   "BOSQUE ALEATORIO / CON RUIDO",
+   "FORÊT ALÉATOIRE / AVEC BRUIT",
+   "FORESTA CASUALE / CON RUMORE",
+   "FLORESTA ALEATÓRIA / COM RUÍDO",
+   "ランダムフォレスト / ノイズあり",
+   "随机森林 / 加入噪声",
+   "रैंडम फ़ॉरेस्ट / शोर सहित",
+   "RANDOM FOREST / MIT RAUSCHEN"
+  ],
+  "SHARE OF MODEL IMPORTANCE": [
+   "IMPORTANCIA RELATIVA",
+   "PART DE L’IMPORTANCE TOTALE",
+   "QUOTA DI IMPORTANZA NEL MODELLO",
+   "PARCELA DA IMPORTÂNCIA NO MODELO",
+   "重要度の割合",
+   "模型重要性占比",
+   "मॉडल में महत्व का हिस्सा",
+   "RELATIVE WICHTIGKEIT IM MODELL"
+  ],
+  "What beats random numbers?": [
+   "¿Qué señales superan al ruido?",
+   "Qu’est-ce qui dépasse le hasard ?",
+   "Cosa supera i numeri casuali?",
+   "O que supera os números aleatórios?",
+   "乱数を上回るのは？",
+   "哪些指标超过随机数？",
+   "यादृच्छिक संख्याओं से क्या आगे है?",
+   "Was schlägt die Zufallszahlen?"
+  ],
+  "VARIATION = STANDARD DEVIATION / 150 PROCESS + 15 NOISE FEATURES": [
+   "VARIACIÓN = DESVIACIÓN TÍPICA / 150 VARIABLES DE PROCESO + 15 DE RUIDO",
+   "VARIATION = ÉCART TYPE / 150 VARIABLES DE PROCÉDÉ + 15 DE BRUIT",
+   "VARIAZIONE = DEVIAZIONE STANDARD / 150 VARIABILI DI PROCESSO + 15 DI RUMORE",
+   "VARIAÇÃO = DESVIO PADRÃO / 150 VARIÁVEIS DE PROCESSO + 15 DE RUÍDO",
+   "変動＝標準偏差 / 工程150項目＋ノイズ15項目",
+   "波动 = 标准差 / 150 个工艺特征＋15 个噪声特征",
+   "बदलाव = मानक विचलन / 150 प्रक्रिया चर + 15 शोर चर",
+   "STREUUNG = STANDARDABWEICHUNG / 150 PROZESS- UND 15 RAUSCHMERKMALE"
+  ],
+  "Strongest noise feature": [
+   "Mayor valor del ruido",
+   "Bruit le mieux classé",
+   "Rumore più rilevante",
+   "Ruído mais importante",
+   "最上位のノイズ",
+   "排名最高的噪声特征",
+   "सर्वोच्च शोर चर",
+   "Stärkstes Rauschmerkmal"
+  ],
+  "Speed variation": [
+   "Variación de las rpm",
+   "Variation de vitesse",
+   "Variazione di velocità",
+   "Variação da rotação",
+   "回転数の変動",
+   "转速波动",
+   "गति में बदलाव",
+   "Drehzahlstreuung"
+  ],
+  "Torque variation": [
+   "Variación del par",
+   "Variation du couple",
+   "Variazione di coppia",
+   "Variação do torque",
+   "トルクの変動",
+   "转矩波动",
+   "टॉर्क में बदलाव",
+   "Drehmomentstreuung"
+  ],
+  "Mean speed": [
+   "Velocidad media",
+   "Vitesse moyenne",
+   "Velocità media",
+   "Rotação média",
+   "平均回転数",
+   "平均转速",
+   "औसत गति",
+   "Mittlere Drehzahl"
+  ],
+  "Speed variation / mean": [
+   "Variación de las rpm / media",
+   "Variation vitesse / moyenne",
+   "Var. velocità / media",
+   "Var. rotação / média",
+   "回転数の変動 / 平均",
+   "转速波动 / 均值",
+   "गति में बदलाव / औसत",
+   "Drehzahlstreuung / Mittelwert"
+  ],
+  "Mean torque": [
+   "Par medio",
+   "Couple moyen",
+   "Coppia media",
+   "Torque médio",
+   "平均トルク",
+   "平均转矩",
+   "औसत टॉर्क",
+   "Mittleres Drehmoment"
+  ],
+  "Torque variation / mean": [
+   "Variación del par / media",
+   "Variation couple / moyenne",
+   "Var. coppia / media",
+   "Var. torque / média",
+   "トルクの変動 / 平均",
+   "转矩波动 / 均值",
+   "टॉर्क में बदलाव / औसत",
+   "Drehmomentstreuung / Mittelwert"
+  ],
+  "Agitator torque": [
+   "Par del agitador",
+   "Couple de l’agitateur",
+   "Coppia dell’agitatore",
+   "Torque do agitador",
+   "撹拌機のトルク",
+   "搅拌器转矩",
+   "विलोडक का टॉर्क",
+   "Drehmoment des Rührwerks"
+  ],
+  "TWISTING MOMENT / N·m": [
+   "MOMENTO TORSOR / N·m",
+   "MOMENT DE TORSION / N·m",
+   "MOMENTO TORCENTE / N·m",
+   "MOMENTO TORSOR / N·m",
+   "ねじりモーメント / N·m",
+   "扭矩 / N·m",
+   "बलाघूर्ण / N·m",
+   "DREHMOMENT / N·m"
+  ],
+  "02 / HEATING": [
+   "02 / CALENTAMIENTO",
+   "02 / CHAUFFAGE",
+   "02 / RISCALDAMENTO",
+   "02 / AQUECIMENTO",
+   "02 / 加熱",
+   "02 / 加热",
+   "02 / तापन",
+   "02 / AUFHEIZEN"
+  ],
+  "relative to the mean": [
+   "respecto a la media",
+   "par rapport à la moyenne",
+   "rispetto alla media",
+   "em relação à média",
+   "平均に対する比",
+   "相对于均值",
+   "औसत के सापेक्ष",
+   "bezogen auf den Mittelwert"
+  ],
+  "Standard deviation ÷ mean": [
+   "Desviación típica ÷ media",
+   "Écart type ÷ moyenne",
+   "Deviazione standard ÷ media",
+   "Desvio padrão ÷ média",
+   "標準偏差 ÷ 平均",
+   "标准差 ÷ 均值",
+   "मानक विचलन ÷ औसत",
+   "Standardabweichung ÷ Mittelwert"
+  ],
+  "01 / DEAGGLOMERATION": [
+   "01 / DESAGLOMERACIÓN",
+   "01 / DÉSAGGLOMÉRATION",
+   "01 / DISAGGREGAZIONE",
+   "01 / DESAGLOMERAÇÃO",
+   "01 / 解砕",
+   "01 / 解聚",
+   "01 / ढेले तोड़ना",
+   "01 / DESAGGLOMERIEREN"
+  ],
+  "ALIGNED TORQUE / N·m": [
+   "PAR DEL AGITADOR ALINEADO / N·m",
+   "COUPLE ALIGNÉ / N·m",
+   "COPPIA ALLINEATA / N·m",
+   "TORQUE ALINHADO / N·m",
+   "整列後のトルク / N·m",
+   "对齐后的转矩 / N·m",
+   "संरेखित टॉर्क / N·m",
+   "SYNCHRONISIERTES DREHMOMENT / N·m"
+  ],
+  "PHASE AVERAGES BELOW": [
+   "MEDIAS POR FASE AL PIE",
+   "MOYENNES PAR PHASE CI-DESSOUS",
+   "MEDIE PER FASE IN BASSO",
+   "MÉDIAS POR FASE ABAIXO",
+   "下段は工程別平均",
+   "下方为各阶段均值",
+   "नीचे चरणों के औसत",
+   "PHASENMITTELWERTE UNTEN"
+  ],
+  "Two batches, side by side": [
+   "Comparación de dos lotes",
+   "Deux lots côte à côte",
+   "Due lotti a confronto",
+   "Dois lotes lado a lado",
+   "2バッチを比較",
+   "两个批次并排比较",
+   "दो बैचों की तुलना",
+   "Zwei Chargen im Vergleich"
+  ],
+  "FINAL SOLVENT 4.30%": [
+   "DISOLVENTE FINAL 4,30 %",
+   "SOLVANT FINAL 4,30 %",
+   "SOLVENTE FINALE 4,30%",
+   "SOLVENTE FINAL 4,30%",
+   "最終溶媒量 4.30%",
+   "最终溶剂含量 4.30%",
+   "अंतिम विलायक 4.30%",
+   "RESTLÖSEMITTEL 4,30 %"
+  ],
+  "BATCH 69": [
+   "Lote 69",
+   "Lot 69",
+   "Lotto 69",
+   "Lote 69",
+   "バッチ69",
+   "批次69",
+   "बैच 69",
+   "CHARGE 69"
+  ],
+  "FINAL SOLVENT 5.50%": [
+   "DISOLVENTE FINAL 5,50 %",
+   "SOLVANT FINAL 5,50 %",
+   "SOLVENTE FINALE 5,50%",
+   "SOLVENTE FINAL 5,50%",
+   "最終溶媒量 5.50%",
+   "最终溶剂含量 5.50%",
+   "अंतिम विलायक 5.50%",
+   "RESTLÖSEMITTEL 5,50 %"
+  ],
+  "FINAL SOLVENT": [
+   "DISOLVENTE FINAL",
+   "SOLVANT FINAL",
+   "SOLVENTE FINALE",
+   "SOLVENTE FINAL",
+   "最終溶媒量",
+   "最终溶剂含量",
+   "अंतिम विलायक",
+   "RESTLÖSEMITTEL"
+  ],
+  "The pattern has exceptions": [
+   "El patrón tiene excepciones",
+   "La tendance a ses exceptions",
+   "La tendenza ha delle eccezioni",
+   "Há exceções à tendência",
+   "傾向には例外がある",
+   "这一规律也有例外",
+   "इस रुझान के अपवाद भी हैं",
+   "Es gibt Ausnahmen"
+  ],
+  "HEATING / 71 BATCHES": [
+   "CALENTAMIENTO / 71 LOTES",
+   "CHAUFFAGE / 71 LOTS",
+   "RISCALDAMENTO / 71 LOTTI",
+   "AQUECIMENTO / 71 LOTES",
+   "加熱 / 71バッチ",
+   "加热 / 71 个批次",
+   "तापन / 71 बैच",
+   "AUFHEIZEN / 71 CHARGEN"
+  ],
+  "PEARSON CORRELATION": [
+   "CORRELACIÓN DE PEARSON",
+   "CORRÉLATION DE PEARSON",
+   "CORRELAZIONE DI PEARSON",
+   "CORRELAÇÃO DE PEARSON",
+   "ピアソン相関",
+   "皮尔逊相关",
+   "पियर्सन सहसंबंध",
+   "PEARSON-KORRELATION"
+  ],
+  "Mean torque alone misses the relationship": [
+   "El par medio por sí solo no revela la relación",
+   "Le couple moyen seul masque la relation",
+   "La sola coppia media non rivela il legame",
+   "O torque médio sozinho não revela a relação",
+   "平均トルクだけでは関係が見えない",
+   "单看平均转矩无法发现关联",
+   "केवल औसत टॉर्क से संबंध नहीं दिखता",
+   "Das mittlere Drehmoment allein zeigt den Zusammenhang nicht"
+  ],
+  "MEAN TORQUE / N·m": [
+   "PAR MEDIO / N·m",
+   "COUPLE MOYEN / N·m",
+   "COPPIA MEDIA / N·m",
+   "TORQUE MÉDIO / N·m",
+   "平均トルク / N·m",
+   "平均转矩 / N·m",
+   "औसत टॉर्क / N·m",
+   "MITTLERES DREHMOMENT / N·m"
+  ],
+  "FINAL SOLVENT / %": [
+   "DISOLVENTE FINAL / %",
+   "SOLVANT FINAL / %",
+   "SOLVENTE FINALE / %",
+   "SOLVENTE FINAL / %",
+   "最終溶媒量 / %",
+   "最终溶剂含量 / %",
+   "अंतिम विलायक / %",
+   "RESTLÖSEMITTEL / %"
+  ],
+  "Almost no linear trend": [
+   "Tendencia lineal casi nula",
+   "Presque aucune tendance linéaire",
+   "Quasi nessuna tendenza lineare",
+   "Quase nenhuma tendência linear",
+   "直線的な傾向はほぼない",
+   "几乎没有线性趋势",
+   "लगभग कोई रैखिक रुझान नहीं",
+   "Fast kein linearer Trend"
+  ],
+  "CLOSED-LOOP CONTROL / ILLUSTRATION": [
+   "CONTROL EN LAZO CERRADO / EJEMPLO",
+   "RÉGULATION EN BOUCLE FERMÉE / EXEMPLE",
+   "CONTROLLO IN ANELLO CHIUSO / ESEMPIO",
+   "CONTROLE EM MALHA FECHADA / EXEMPLO",
+   "閉ループ制御 / 例",
+   "闭环控制 / 示例",
+   "बंद लूप नियंत्रण / उदाहरण",
+   "REGELKREIS / SCHEMA"
+  ],
+  "TEMPERATURE CONTROL": [
+   "CONTROL DE TEMPERATURA",
+   "RÉGULATION DE TEMPÉRATURE",
+   "CONTROLLO TEMPERATURA",
+   "CONTROLE DE TEMPERATURA",
+   "温度制御",
+   "温度控制",
+   "तापमान नियंत्रण",
+   "TEMPERATURREGELUNG"
+  ],
+  "Which came first?": [
+   "¿Qué ocurrió primero?",
+   "Qu’est-il arrivé en premier ?",
+   "Cosa è successo prima?",
+   "O que veio primeiro?",
+   "どちらが先？",
+   "哪个先发生？",
+   "पहले क्या हुआ?",
+   "Was kam zuerst?"
+  ],
+  "Cake cools": [
+   "La torta se enfría",
+   "Le gâteau refroidit",
+   "Il panello si raffredda",
+   "A torta esfria",
+   "ケーキが冷える",
+   "滤饼冷却",
+   "केक ठंडा हुआ",
+   "Kuchen kühlt ab"
+  ],
+  "Below target": [
+   "Por debajo de la consigna",
+   "Sous la consigne",
+   "Sotto il valore fissato",
+   "Abaixo da meta",
+   "目標値未満",
+   "低于目标",
+   "लक्ष्य से कम",
+   "Unter Sollwert"
+  ],
+  "Controller": [
+   "Regulador",
+   "Régulateur",
+   "Regolatore",
+   "Controlador",
+   "調節器",
+   "控制器",
+   "नियंत्रक",
+   "Regler"
+  ],
+  "Calls for more heat": [
+   "Pide más calor",
+   "Demande plus de chaleur",
+   "Richiede più calore",
+   "Pede mais calor",
+   "加熱を要求",
+   "要求增加供热",
+   "अधिक गर्मी की माँग",
+   "Fordert mehr Wärme an"
+  ],
+  "Jacket": [
+   "Camisa",
+   "Double enveloppe",
+   "Camicia",
+   "Camisa",
+   "ジャケット",
+   "夹套",
+   "जैकेट",
+   "Heizmantel"
+  ],
+  "Supplies heat": [
+   "Aporta calor",
+   "Apporte la chaleur",
+   "Fornisce calore",
+   "Fornece calor",
+   "熱を供給",
+   "供热",
+   "गर्मी देती है",
+   "Führt Wärme zu"
+  ],
+  "MEASURE TEMPERATURE AGAIN": [
+   "VOLVER A MEDIR LA TEMPERATURA",
+   "MESURER À NOUVEAU LA TEMPÉRATURE",
+   "MISURARE DI NUOVO LA TEMPERATURA",
+   "MEDIR A TEMPERATURA NOVAMENTE",
+   "温度を再測定",
+   "再次测温",
+   "फिर तापमान मापें",
+   "TEMPERATUR ERNEUT MESSEN"
+  ],
+  "A cold batch can prompt the controller to add heat.": [
+   "Si la torta se enfría, el regulador puede pedir más calor.",
+   "Un lot froid peut amener le régulateur à chauffer davantage.",
+   "Un lotto freddo può indurre il regolatore a fornire più calore.",
+   "Um lote frio pode levar o controlador a aumentar o aquecimento.",
+   "バッチが冷えると、調節器が加熱を強めることがある。",
+   "物料温度偏低时，控制器可能增加供热。",
+   "बैच ठंडा हो तो नियंत्रक गर्मी बढ़ा सकता है।",
+   "Bei einer kalten Charge kann der Regler mehr Wärme anfordern."
+  ],
+  "The recipe also changes several signals together.": [
+   "La receta también cambia varias señales a la vez.",
+   "La recette modifie aussi plusieurs signaux à la fois.",
+   "Anche la ricetta modifica più segnali insieme.",
+   "A receita também altera vários sinais ao mesmo tempo.",
+   "運転手順も複数の信号を同時に変える。",
+   "工艺配方也会同时改变多个信号。",
+   "विधि भी कई संकेतों को एक साथ बदलती है।",
+   "Auch die Rezeptur verändert mehrere Signale zugleich."
+  ],
+  "SHIFT HANDOVER / PROPOSED MONITOR": [
+   "RELEVO DE TURNO / PROPUESTA DE SEGUIMIENTO",
+   "RELÈVE / SUIVI PROPOSÉ",
+   "CAMBIO TURNO / MONITORAGGIO PROPOSTO",
+   "TROCA DE TURNO / MONITORAMENTO PROPOSTO",
+   "引き継ぎ / 監視案",
+   "交接班 / 监测方案",
+   "पाली हस्तांतरण / निगरानी प्रस्ताव",
+   "SCHICHTÜBERGABE / VORSCHLAG ZUR ÜBERWACHUNG"
+  ],
+  "BATCH 71 / REPLAY": [
+   "LOTE 71 / REPRODUCCIÓN",
+   "LOT 71 / RELECTURE",
+   "LOTTO 71 / RIPRODUZIONE",
+   "LOTE 71 / REPRODUÇÃO",
+   "バッチ71 / 再生",
+   "批次 71 / 回放",
+   "बैच 71 / पुनः प्रदर्शन",
+   "CHARGE 71 / RÜCKBLICK"
+  ],
+  "Test the warning before relying on it": [
+   "Validar el aviso antes de confiar en él",
+   "Tester l’alerte avant de s’y fier",
+   "Verificare l’avviso prima di fidarsi",
+   "Testar o alerta antes de confiar nele",
+   "警報を頼る前に検証する",
+   "先验证预警，再决定是否采信",
+   "चेतावनी पर भरोसे से पहले उसे जाँचें",
+   "Das Warnsignal vor dem Einsatz prüfen"
+  ],
+  "TORQUE / N·m • LABORATORY RELEASE REQUIRED": [
+   "PAR / N·m • EL LABORATORIO DEBE AUTORIZAR LA SALIDA",
+   "COUPLE / N·m • ACCORD DU LABORATOIRE REQUIS",
+   "COPPIA / N·m • SERVE IL VIA LIBERA DEL LABORATORIO",
+   "TORQUE / N·m • EXIGE LIBERAÇÃO DO LABORATÓRIO",
+   "トルク / N·m • 分析室の承認が必要",
+   "转矩 / N·m • 须经化验室放行",
+   "टॉर्क / N·m • प्रयोगशाला की मंज़ूरी ज़रूरी",
+   "DREHMOMENT / N·m • LABORFREIGABE ERFORDERLICH"
+  ],
+  "OPERATIONS / TRIAL PLAN": [
+   "OPERACIONES / PLAN DE ENSAYO",
+   "EXPLOITATION / PLAN D’ESSAI",
+   "ESERCIZIO / PIANO DI PROVA",
+   "OPERAÇÕES / PLANO DE TESTE",
+   "運転 / 試験計画",
+   "运行 / 试验计划",
+   "संचालन / परीक्षण योजना",
+   "BETRIEB / VERSUCHSPLAN"
+  ],
+  "PENDING APPROVAL": [
+   "PENDIENTE DE APROBACIÓN",
+   "EN ATTENTE D’ACCORD",
+   "IN ATTESA DI APPROVAZIONE",
+   "AGUARDANDO APROVAÇÃO",
+   "承認待ち",
+   "待批准",
+   "मंज़ूरी लंबित",
+   "GENEHMIGUNG AUSSTEHEND"
+  ],
+  "One supervised trial": [
+   "Un ensayo supervisado",
+   "Un essai encadré",
+   "Una prova sotto supervisione",
+   "Um teste supervisionado",
+   "監督下で1回の試験",
+   "一次受监督的试验",
+   "देखरेख में एक परीक्षण",
+   "Ein überwachter Versuch"
+  ],
+  "Stay within the approved operating limits.": [
+   "Respetar los límites de operación aprobados.",
+   "Respecter les limites d’exploitation approuvées",
+   "Rispettare i limiti operativi approvati",
+   "Respeitar os limites operacionais aprovados",
+   "承認された運転範囲を守る",
+   "遵守批准的操作限值",
+   "स्वीकृत परिचालन सीमाओं के भीतर रहें",
+   "Genehmigte Betriebsgrenzen einhalten."
+  ],
+  "Measure residual solvent in the solids.": [
+   "Medir el disolvente residual en los sólidos.",
+   "Mesurer le solvant résiduel dans les solides.",
+   "Misurare il solvente residuo nei solidi.",
+   "Medir o solvente residual nos sólidos.",
+   "固形物中の残留溶媒を測定。",
+   "测量固体中的残留溶剂。",
+   "ठोस में बचा विलायक मापें।",
+   "Restlösemittel im Feststoff messen."
+  ],
+  "Track steam and waste per tonne.": [
+   "Registrar el vapor y los residuos por tonelada.",
+   "Suivre la vapeur et les déchets par tonne.",
+   "Registrare vapore e scarti per tonnellata.",
+   "Monitorar vapor e resíduos por tonelada.",
+   "トン当たりの蒸気と廃棄物を記録。",
+   "跟踪每吨蒸汽用量和废物量。",
+   "प्रति टन भाप और कचरा दर्ज करें।",
+   "Dampfverbrauch und Abfall pro Tonne erfassen."
+  ],
+  "END OF SHIFT": [
+   "FIN DEL TURNO",
+   "FIN DE QUART",
+   "FINE TURNO",
+   "FIM DO TURNO",
+   "勤務終了",
+   "下班",
+   "पाली समाप्त",
+   "SCHICHTENDE"
+  ],
+  "TEN HIGH / EAST QUAY / II": [
+   "DIEZ SEGUIDOS / EAST QUAY / II",
+   "DIX LOTS DE SUITE / EAST QUAY / II",
+   "DIECI DI FILA / EAST QUAY / II",
+   "DEZ SEGUIDOS / EAST QUAY / II",
+   "１０バッチ連続 / EAST QUAY / II",
+   "连续十批超标 / EAST QUAY / II",
+   "लगातार दस बैच / EAST QUAY / II",
+   "ZEHNMAL ZU HOCH / EAST QUAY / II"
+  ],
+  "AI can find a correlation.": [
+   "La IA detecta correlaciones.",
+   "L’IA peut repérer une corrélation.",
+   "L’IA può trovare una correlazione.",
+   "A IA pode identificar uma correlação.",
+   "AIは相関を見つけられる。",
+   "人工智能可以发现相关性。",
+   "एआई सहसंबंध खोज सकता है।",
+   "KI kann eine Korrelation erkennen."
+  ],
+  "Is it a cause or a consequence?": [
+   "¿Es causa o consecuencia?",
+   "Cause ou conséquence ?",
+   "È una causa o una conseguenza?",
+   "É causa ou consequência?",
+   "原因か、結果か？",
+   "是原因还是结果？",
+   "कारण या परिणाम?",
+   "Ist sie Ursache oder Folge?"
+  ],
+  "Process engineers use first principles to decide what is safe to test.": [
+   "Los ingenieros aplican la física del proceso para diseñar pruebas seguras.",
+   "Les ingénieurs s’appuient sur les lois physiques pour choisir des essais sûrs.",
+   "Gli ingegneri usano i principi fisici per decidere quali prove sono sicure.",
+   "Os engenheiros usam princípios físicos para decidir o que testar com segurança.",
+   "技術者は物理の基本原理から、安全に試せることを判断する。",
+   "工艺工程师根据基本物理原理判断哪些试验可以安全进行。",
+   "इंजीनियर मूल भौतिक नियमों से तय करते हैं कि कौन सा परीक्षण सुरक्षित है।",
+   "Verfahrensingenieure prüfen anhand physikalischer Gesetze, was sich sicher testen lässt."
+  ],
+  "Reducing waste saves money. More importantly, it protects the environment.": [
+   "Reducir los residuos ahorra dinero y, sobre todo, protege el medio ambiente.",
+   "Réduire les déchets économise de l’argent et surtout protège l’environnement.",
+   "Ridurre gli sprechi fa risparmiare e soprattutto protegge l’ambiente.",
+   "Reduzir o desperdício economiza dinheiro e, principalmente, protege o ambiente.",
+   "廃棄を減らせば費用を抑えられ、何より環境を守れる。",
+   "减少浪费能节省成本，更重要的是保护环境。",
+   "बर्बादी घटाने से पैसे बचते हैं और सबसे अहम, पर्यावरण की रक्षा होती है।",
+   "Weniger Abfall spart Geld und schützt vor allem die Umwelt."
+  ],
+  "A DRAMATIZATION / 71 RECORDED BATCHES": [
+   "DRAMATIZACIÓN / 71 LOTES REALES",
+   "FICTION / 71 LOTS ENREGISTRÉS",
+   "DRAMMATIZZAZIONE / 71 LOTTI REGISTRATI",
+   "DRAMATIZAÇÃO / 71 LOTES REGISTRADOS",
+   "再現ドラマ / 71バッチの記録",
+   "剧情演绎 / 71 个批次的记录",
+   "नाट्य रूपांतरण / 71 दर्ज बैच",
+   "SPIELFILM / 71 AUFGEZEICHNETE CHARGEN"
+  ],
+  "The crew and trial decision are fictional. The dryer cutaway illustrates the process.": [
+   "Los personajes y el ensayo son ficticios. El corte del secador ilustra el proceso.",
+   "L’équipe et la décision sont fictives. La coupe du sécheur illustre le procédé.",
+   "Squadra e decisione sono di fantasia. La sezione dell’essiccatore illustra il processo.",
+   "A equipe e a decisão são fictícias. O corte do secador ilustra o processo.",
+   "登場人物と試験の判断は架空です。乾燥機の断面は説明用です。",
+   "班组和试验决定均属虚构。干燥机剖面仅用于说明工艺。",
+   "टीम और परीक्षण का निर्णय काल्पनिक हैं। ड्रायर का चित्र प्रक्रिया समझाता है।",
+   "Team und Versuchsentscheidung sind fiktiv. Der Schnitt zeigt den Trocknungsvorgang."
+  ],
+  "01 / PRINCIPAL REFERENCE / ROYAL SOCIETY OF CHEMISTRY": [
+   "01 / REFERENCIA PRINCIPAL / ROYAL SOCIETY OF CHEMISTRY",
+   "01 / RÉFÉRENCE PRINCIPALE / ROYAL SOCIETY OF CHEMISTRY",
+   "01 / FONTE PRINCIPALE / ROYAL SOCIETY OF CHEMISTRY",
+   "01 / REFERÊNCIA PRINCIPAL / ROYAL SOCIETY OF CHEMISTRY",
+   "01 / 主な参考文献 / ROYAL SOCIETY OF CHEMISTRY",
+   "01 / 主要参考文献 / 英国皇家化学学会",
+   "01 / मुख्य संदर्भ / ROYAL SOCIETY OF CHEMISTRY",
+   "01 / HAUPTQUELLE / ROYAL SOCIETY OF CHEMISTRY"
+  ],
+  "Industrial Data Science for Batch Reactor": [
+   "Industrial Data Science for Batch Reactor",
+   "Industrial Data Science for Batch Reactor",
+   "Industrial Data Science for Batch Reactor",
+   "Industrial Data Science for Batch Reactor",
+   "Industrial Data Science for Batch Reactor",
+   "Industrial Data Science for Batch Reactor",
+   "Industrial Data Science for Batch Reactor",
+   "Industrial Data Science for Batch Reactor"
+  ],
+  "Monitoring and Fault Detection": [
+   "Monitoring and Fault Detection",
+   "Monitoring and Fault Detection",
+   "Monitoring and Fault Detection",
+   "Monitoring and Fault Detection",
+   "Monitoring and Fault Detection",
+   "Monitoring and Fault Detection",
+   "Monitoring and Fault Detection",
+   "Monitoring and Fault Detection"
+  ],
+  "I. Imanol Arzac, Mattia Vallerio, Carlos Perez-Galvan and Francisco J. Navarro-Brull": [
+   "I. Imanol Arzac, Mattia Vallerio, Carlos Perez-Galvan and Francisco J. Navarro-Brull",
+   "I. Imanol Arzac, Mattia Vallerio, Carlos Perez-Galvan and Francisco J. Navarro-Brull",
+   "I. Imanol Arzac, Mattia Vallerio, Carlos Perez-Galvan and Francisco J. Navarro-Brull",
+   "I. Imanol Arzac, Mattia Vallerio, Carlos Perez-Galvan and Francisco J. Navarro-Brull",
+   "I. Imanol Arzac, Mattia Vallerio, Carlos Perez-Galvan and Francisco J. Navarro-Brull",
+   "I. Imanol Arzac, Mattia Vallerio, Carlos Perez-Galvan and Francisco J. Navarro-Brull",
+   "I. Imanol Arzac, Mattia Vallerio, Carlos Perez-Galvan and Francisco J. Navarro-Brull",
+   "I. Imanol Arzac, Mattia Vallerio, Carlos Perez-Galvan and Francisco J. Navarro-Brull"
+  ],
+  "Machine Learning and Hybrid Modelling for Reaction Engineering · Chapter 15 · 2023": [
+   "Machine Learning and Hybrid Modelling for Reaction Engineering · Chapter 15 · 2023",
+   "Machine Learning and Hybrid Modelling for Reaction Engineering · Chapter 15 · 2023",
+   "Machine Learning and Hybrid Modelling for Reaction Engineering · Chapter 15 · 2023",
+   "Machine Learning and Hybrid Modelling for Reaction Engineering · Chapter 15 · 2023",
+   "Machine Learning and Hybrid Modelling for Reaction Engineering · Chapter 15 · 2023",
+   "Machine Learning and Hybrid Modelling for Reaction Engineering · Chapter 15 · 2023",
+   "Machine Learning and Hybrid Modelling for Reaction Engineering · Chapter 15 · 2023",
+   "Machine Learning and Hybrid Modelling for Reaction Engineering · Chapter 15 · 2023"
+  ],
+  "02 / PREPRINT / FIGURE 8": [
+   "02 / PREPUBLICACIÓN / FIGURA 8",
+   "02 / PRÉPUBLICATION / FIGURE 8",
+   "02 / PRESTAMPA / FIGURA 8",
+   "02 / PRÉ-PUBLICAÇÃO / FIGURA 8",
+   "02 / プレプリント / 図8",
+   "02 / 预印本 / 图 8",
+   "02 / पूर्वप्रकाशन / चित्र 8",
+   "02 / PREPRINT / ABBILDUNG 8"
+  ],
+  "Industrial Data Science for Batch Manufacturing Processes": [
+   "Industrial Data Science for Batch Manufacturing Processes",
+   "Industrial Data Science for Batch Manufacturing Processes",
+   "Industrial Data Science for Batch Manufacturing Processes",
+   "Industrial Data Science for Batch Manufacturing Processes",
+   "Industrial Data Science for Batch Manufacturing Processes",
+   "Industrial Data Science for Batch Manufacturing Processes",
+   "Industrial Data Science for Batch Manufacturing Processes",
+   "Industrial Data Science for Batch Manufacturing Processes"
+  ],
+  "03 / INDUSTRIAL DRYER DATA / SALVADOR GARCÍA-MUÑOZ ET AL.": [
+   "03 / DATOS DEL SECADOR INDUSTRIAL / SALVADOR GARCÍA-MUÑOZ ET AL.",
+   "03 / DONNÉES DU SÉCHEUR INDUSTRIEL / SALVADOR GARCÍA-MUÑOZ ET AL.",
+   "03 / DATI DELL’ESSICCATORE INDUSTRIALE / SALVADOR GARCÍA-MUÑOZ ET AL.",
+   "03 / DADOS DO SECADOR INDUSTRIAL / SALVADOR GARCÍA-MUÑOZ ET AL.",
+   "03 / 工業用乾燥機データ / SALVADOR GARCÍA-MUÑOZ ほか",
+   "03 / 工业干燥机数据 / SALVADOR GARCÍA-MUÑOZ 等",
+   "03 / औद्योगिक ड्रायर के आँकड़े / SALVADOR GARCÍA-MUÑOZ व अन्य",
+   "03 / INDUSTRIELLE TROCKNERDATEN / SALVADOR GARCÍA-MUÑOZ ET AL."
+  ],
+  "Troubleshooting of an Industrial Batch Process Using Multivariate Methods": [
+   "Troubleshooting of an Industrial Batch Process Using Multivariate Methods",
+   "Troubleshooting of an Industrial Batch Process Using Multivariate Methods",
+   "Troubleshooting of an Industrial Batch Process Using Multivariate Methods",
+   "Troubleshooting of an Industrial Batch Process Using Multivariate Methods",
+   "Troubleshooting of an Industrial Batch Process Using Multivariate Methods",
+   "Troubleshooting of an Industrial Batch Process Using Multivariate Methods",
+   "Troubleshooting of an Industrial Batch Process Using Multivariate Methods",
+   "Troubleshooting of an Industrial Batch Process Using Multivariate Methods"
+  ],
+  "04 / BATCH ALIGNMENT / SALVADOR GARCÍA-MUÑOZ ET AL.": [
+   "04 / ALINEACIÓN DE LOTES / SALVADOR GARCÍA-MUÑOZ ET AL.",
+   "04 / ALIGNEMENT DES LOTS / SALVADOR GARCÍA-MUÑOZ ET AL.",
+   "04 / ALLINEAMENTO DEI LOTTI / SALVADOR GARCÍA-MUÑOZ ET AL.",
+   "04 / ALINHAMENTO DOS LOTES / SALVADOR GARCÍA-MUÑOZ ET AL.",
+   "04 / バッチの整列 / SALVADOR GARCÍA-MUÑOZ ほか",
+   "04 / 批次对齐 / SALVADOR GARCÍA-MUÑOZ 等",
+   "04 / बैच संरेखण / SALVADOR GARCÍA-MUÑOZ व अन्य",
+   "04 / CHARGENSYNCHRONISIERUNG / SALVADOR GARCÍA-MUÑOZ ET AL."
+  ],
+  "Experiences in batch trajectory alignment for pharmaceutical process": [
+   "Experiences in batch trajectory alignment for pharmaceutical process",
+   "Experiences in batch trajectory alignment for pharmaceutical process",
+   "Experiences in batch trajectory alignment for pharmaceutical process",
+   "Experiences in batch trajectory alignment for pharmaceutical process",
+   "Experiences in batch trajectory alignment for pharmaceutical process",
+   "Experiences in batch trajectory alignment for pharmaceutical process",
+   "Experiences in batch trajectory alignment for pharmaceutical process",
+   "Experiences in batch trajectory alignment for pharmaceutical process"
+  ],
+  "improvement through multivariate latent variable modelling": [
+   "improvement through multivariate latent variable modelling",
+   "improvement through multivariate latent variable modelling",
+   "improvement through multivariate latent variable modelling",
+   "improvement through multivariate latent variable modelling",
+   "improvement through multivariate latent variable modelling",
+   "improvement through multivariate latent variable modelling",
+   "improvement through multivariate latent variable modelling",
+   "improvement through multivariate latent variable modelling"
+  ],
+  "Dryer records from pyphi via industrial-data/predictor-explainer": [
+   "Datos del secador de pyphi vía industrial-data/predictor-explainer",
+   "Données du sécheur de pyphi via industrial-data/predictor-explainer",
+   "Dati dell’essiccatore da pyphi tramite industrial-data/predictor-explainer",
+   "Dados do secador de pyphi via industrial-data/predictor-explainer",
+   "乾燥機記録は pyphi より取得（industrial-data/predictor-explainer 経由）",
+   "干燥机记录来自 pyphi，取自 industrial-data/predictor-explainer",
+   "ड्रायर के आँकड़े pyphi से, industrial-data/predictor-explainer द्वारा",
+   "Trocknerdaten aus pyphi über industrial-data/predictor-explainer"
+  ],
+  "Noise screening · Vallerio, del Rio Chanona and Navarro-Brull · 10.1016/j.dche.2026.100290": [
+   "Filtro de ruido · Vallerio, del Rio Chanona y Navarro-Brull · 10.1016/j.dche.2026.100290",
+   "Test du bruit · Vallerio, del Rio Chanona et Navarro-Brull · 10.1016/j.dche.2026.100290",
+   "Test del rumore · Vallerio, del Rio Chanona e Navarro-Brull · 10.1016/j.dche.2026.100290",
+   "Teste de ruído · Vallerio, del Rio Chanona e Navarro-Brull · 10.1016/j.dche.2026.100290",
+   "ノイズ検定 · Vallerio、del Rio Chanona、Navarro-Brull · 10.1016/j.dche.2026.100290",
+   "噪声筛选 · Vallerio、del Rio Chanona 和 Navarro-Brull · 10.1016/j.dche.2026.100290",
+   "शोर परीक्षण · Vallerio, del Rio Chanona और Navarro-Brull · 10.1016/j.dche.2026.100290",
+   "Rauschtest · Vallerio, del Rio Chanona und Navarro-Brull · 10.1016/j.dche.2026.100290"
+  ],
+  "EAST QUAY / YEARS LATER": [
+   "EAST QUAY / AÑOS DESPUÉS",
+   "EAST QUAY / DES ANNÉES PLUS TARD",
+   "EAST QUAY / ANNI DOPO",
+   "EAST QUAY / ANOS DEPOIS",
+   "EAST QUAY / 数年後",
+   "EAST QUAY / 多年后",
+   "EAST QUAY / वर्षों बाद",
+   "EAST QUAY / JAHRE SPÄTER"
+  ],
+  "INCOMING PROCESS ENGINEER": [
+   "NUEVO INGENIERO DE PROCESOS",
+   "NOUVEL INGÉNIEUR PROCÉDÉS",
+   "NUOVO INGEGNERE DI PROCESSO",
+   "NOVO ENGENHEIRO DE PROCESSOS",
+   "新任プロセス技術者",
+   "新任工艺工程师",
+   "नए प्रक्रिया इंजीनियर",
+   "NEUER VERFAHRENSINGENIEUR"
+  ],
+  "LAST SHIFT / 38 YEARS AT EAST QUAY": [
+   "ÚLTIMO TURNO / 38 AÑOS EN EAST QUAY",
+   "DERNIER QUART / 38 ANS À EAST QUAY",
+   "ULTIMO TURNO / 38 ANNI A EAST QUAY",
+   "ÚLTIMO TURNO / 38 ANOS EM EAST QUAY",
+   "最後の勤務 / EAST QUAYで38年",
+   "最后一个班次 / 在 EAST QUAY 工作 38 年",
+   "अंतिम पाली / EAST QUAY में 38 वर्ष",
+   "LETZTE SCHICHT / 38 JAHRE BEI EAST QUAY"
+  ],
+  "PLANT MANAGER": [
+   "DIRECTORA DE PLANTA",
+   "DIRECTRICE DE L’USINE",
+   "DIRETTRICE D’IMPIANTO",
+   "GERENTE DA FÁBRICA",
+   "工場長",
+   "厂长",
+   "संयंत्र प्रबंधक",
+   "BETRIEBSLEITERIN"
+  ],
+  "OPERATIONS LEAD": [
+   "RESPONSABLE DE OPERACIONES",
+   "RESPONSABLE D’EXPLOITATION",
+   "RESPONSABILE OPERAZIONI",
+   "LÍDER DE OPERAÇÕES",
+   "運転責任者",
+   "运行主管",
+   "संचालन प्रमुख",
+   "BETRIEBSLEITUNG"
+  ],
+  "SENIOR ENGINEER": [
+   "INGENIERA SÉNIOR",
+   "INGÉNIEURE SENIOR",
+   "INGEGNERA SENIOR",
+   "ENGENHEIRA SÊNIOR",
+   "主任技術者",
+   "高级工程师",
+   "वरिष्ठ इंजीनियर",
+   "LEITENDE INGENIEURIN"
+  ],
+  "THE FOURTH POINT": [
+   "EL CUARTO PUNTO",
+   "Le quatrième point",
+   "Il quarto punto",
+   "O quarto ponto",
+   "４つ目の点",
+   "第四个点",
+   "चौथा बिंदु",
+   "DER VIERTE PUNKT"
+  ],
+  "Four pilot trials": [
+   "Cuatro ensayos piloto",
+   "Quatre essais pilotes",
+   "Quattro prove pilota",
+   "Quatro testes piloto",
+   "パイロット試験4回",
+   "四次中试",
+   "चार पायलट परीक्षण",
+   "Vier Pilotversuche"
+  ],
+  "MATERIAL REMAINING / NEW COATING": [
+   "MATERIAL DISPONIBLE / NUEVO RECUBRIMIENTO",
+   "MATIÈRE RESTANTE / NOUVEAU REVÊTEMENT",
+   "MATERIALE RESIDUO / NUOVO RIVESTIMENTO",
+   "MATERIAL RESTANTE / NOVO REVESTIMENTO",
+   "原料残量 / 新コーティング",
+   "剩余材料 / 新涂层",
+   "शेष सामग्री / नई कोटिंग",
+   "RESTMATERIAL / NEUE BESCHICHTUNG"
+  ],
+  "The distillation column": [
+   "La columna de destilación",
+   "La colonne de distillation",
+   "La colonna di distillazione",
+   "A coluna de destilação",
+   "蒸留塔",
+   "蒸馏塔",
+   "आसवन कॉलम",
+   "Die Destillationskolonne"
+  ],
+  "253 RECORDED DATES": [
+   "253 FECHAS REGISTRADAS",
+   "253 DATES ENREGISTRÉES",
+   "253 DATE REGISTRATE",
+   "253 DATAS REGISTRADAS",
+   "記録日数253日",
+   "253 个记录日期",
+   "253 दर्ज तिथियाँ",
+   "253 MESSZEITPUNKTE"
+  ],
+  "01 / DESIGN OF EXPERIMENTS": [
+   "01 / DISEÑO DE EXPERIMENTOS",
+   "01 / PLANS D’EXPÉRIENCES",
+   "01 / PIANIFICAZIONE DEGLI ESPERIMENTI",
+   "01 / PLANEJAMENTO DE EXPERIMENTOS",
+   "01 / 実験計画法",
+   "01 / 试验设计",
+   "01 / प्रयोग योजना",
+   "01 / STATISTISCHE VERSUCHSPLANUNG"
+  ],
+  "12 RUNS / 9 SETTINGS": [
+   "12 ENSAYOS / 9 AJUSTES",
+   "12 ESSAIS / 9 RÉGLAGES",
+   "12 PROVE / 9 IMPOSTAZIONI",
+   "12 ENSAIOS / 9 AJUSTES",
+   "試験12回／条件9組",
+   "12次试验／9组条件",
+   "12 प्रयोग / 9 सेटिंग",
+   "12 VERSUCHE / 9 EINSTELLUNGEN"
+  ],
+  "A two-factor quadratic response surface": [
+   "Superficie de respuesta cuadrática de dos factores",
+   "Surface de réponse quadratique à deux facteurs",
+   "Superficie di risposta quadratica a due fattori",
+   "Superfície de resposta quadrática de dois fatores",
+   "2因子の二次応答曲面",
+   "双因素二次响应面",
+   "दो कारकों की द्विघात प्रतिक्रिया सतह",
+   "Quadratische Wirkungsfläche mit zwei Faktoren"
+  ],
+  "Low": [
+   "Bajo",
+   "Bas",
+   "Basso",
+   "Baixo",
+   "低",
+   "低",
+   "कम",
+   "Niedrig"
+  ],
+  "Mid": [
+   "Medio",
+   "Moyen",
+   "Medio",
+   "Médio",
+   "中",
+   "中",
+   "मध्यम",
+   "Mittel"
+  ],
+  "High": [
+   "Alto",
+   "Haut",
+   "Alto",
+   "Alto",
+   "高",
+   "高",
+   "अधिक",
+   "Hoch"
+  ],
+  "FLOW / X1": [
+   "CAUDAL / X1",
+   "DÉBIT / X1",
+   "PORTATA / X1",
+   "VAZÃO / X1",
+   "流量 / X1",
+   "流量 / X1",
+   "प्रवाह / X1",
+   "DURCHFLUSS / X1"
+  ],
+  "TEMPERATURE / X2": [
+   "TEMPERATURA / X2",
+   "TEMPÉRATURE / X2",
+   "TEMPERATURA / X2",
+   "TEMPERATURA / X2",
+   "温度 / X2",
+   "温度 / X2",
+   "तापमान / X2",
+   "TEMPERATUR / X2"
+  ],
+  "8 OUTER RUNS + 4 CENTRE RUNS": [
+   "8 ENSAYOS EXTERIORES + 4 CENTRALES",
+   "8 ESSAIS EN PÉRIPHÉRIE + 4 AU CENTRE",
+   "8 PROVE ESTERNE + 4 CENTRALI",
+   "8 ENSAIOS EXTERNOS + 4 CENTRAIS",
+   "外周8回＋中心4回",
+   "外围8次＋中心4次",
+   "किनारों पर 8 + केंद्र में 4 प्रयोग",
+   "8 RANDVERSUCHE + 4 IM ZENTRUM"
+  ],
+  "COVER THE RANGE": [
+   "CUBRIR EL INTERVALO",
+   "COUVRIR LE DOMAINE",
+   "COPRIRE L’INTERVALLO",
+   "COBRIR A FAIXA",
+   "範囲を網羅",
+   "覆盖整个范围",
+   "पूरी सीमा जाँचें",
+   "BEREICH ABDECKEN"
+  ],
+  "4 corners": [
+   "4 esquinas",
+   "4 coins",
+   "4 vertici",
+   "4 cantos",
+   "四隅",
+   "4个角点",
+   "4 कोने",
+   "4 Ecken"
+  ],
+  "4 edge midpoints": [
+   "4 puntos medios",
+   "4 milieux de côté",
+   "4 punti medi",
+   "4 pontos médios",
+   "各辺の中点4か所",
+   "4条边的中点",
+   "4 भुजाओं के मध्य बिंदु",
+   "4 Kantenmitten"
+  ],
+  "4 centre runs": [
+   "4 ensayos centrales",
+   "4 essais centraux",
+   "4 prove centrali",
+   "4 ensaios centrais",
+   "中心で4回",
+   "中心点4次",
+   "केंद्र पर 4 प्रयोग",
+   "4 im Zentrum"
+  ],
+  "Does heat have the same": [
+   "¿Tiene el calor el mismo",
+   "La chaleur a-t-elle le même",
+   "Il calore ha lo stesso",
+   "O calor tem o mesmo",
+   "流量が違っても",
+   "两种流量下",
+   "क्या दोनों प्रवाहों पर",
+   "Wirkt Wärme bei beiden"
+  ],
+  "effect at both flows?": [
+   "efecto a ambos caudales?",
+   "effet aux deux débits ?",
+   "effetto alle due portate?",
+   "efeito nas duas vazões?",
+   "熱の効果は同じか？",
+   "加热效果相同吗？",
+   "गर्मी का असर एक सा है?",
+   "Durchflüssen gleich?"
+  ],
+  "REPEATABILITY": [
+   "REPETIBILIDAD",
+   "RÉPÉTABILITÉ",
+   "RIPETIBILITÀ",
+   "REPETIBILIDADE",
+   "反復性",
+   "重复性",
+   "पुनरावृत्ति",
+   "WIEDERHOLBARKEIT"
+  ],
+  "Four centre runs": [
+   "Cuatro ensayos centrales",
+   "Quatre essais au centre",
+   "Quattro prove al centro",
+   "Quatro ensaios no centro",
+   "中心点で4回試験",
+   "中心点试验4次",
+   "केंद्र पर चार प्रयोग",
+   "Vier Versuche im Zentrum"
+  ],
+  "Hold both settings fixed.": [
+   "Mantener fijos ambos ajustes.",
+   "Garder les deux réglages fixes.",
+   "Mantenere fisse le impostazioni.",
+   "Manter os dois ajustes fixos.",
+   "両方の条件を固定。",
+   "固定两个设定值。",
+   "दोनों सेटिंग स्थिर रखें।",
+   "Beide Einstellungen beibehalten."
+  ],
+  "Compare the scores.": [
+   "Comparar las puntuaciones.",
+   "Comparer les scores.",
+   "Confrontare i punteggi.",
+   "Comparar as pontuações.",
+   "スコアを比較。",
+   "比较评分。",
+   "स्कोर की तुलना करें।",
+   "Ergebnisse vergleichen."
+  ],
+  "Estimate run-to-run scatter.": [
+   "Estimar la dispersión entre ensayos.",
+   "Estimer la dispersion entre essais.",
+   "Stimare la dispersione tra prove.",
+   "Estimar a dispersão entre ensaios.",
+   "試験間のばらつきを推定。",
+   "估计试验间的离散程度。",
+   "प्रयोगों के बीच फैलाव आँकें।",
+   "Streuung zwischen Versuchen schätzen."
+  ],
+  "PILOT SCALE / STEADY STATE": [
+   "ESCALA PILOTO / RÉGIMEN ESTACIONARIO",
+   "PILOTE / RÉGIME PERMANENT",
+   "SCALA PILOTA / REGIME STAZIONARIO",
+   "ESCALA PILOTO / REGIME PERMANENTE",
+   "パイロット規模／定常状態",
+   "中试规模／稳态",
+   "पायलट स्तर / स्थिर अवस्था",
+   "PILOTANLAGE / STATIONÄRER ZUSTAND"
+  ],
+  "Precise sensors": [
+   "Sensores precisos",
+   "Capteurs précis",
+   "Sensori precisi",
+   "Sensores precisos",
+   "高精度センサー",
+   "高精度传感器",
+   "सटीक सेंसर",
+   "Präzise Sensoren"
+  ],
+  "Fresh calibration": [
+   "Calibración reciente",
+   "Étalonnage récent",
+   "Taratura recente",
+   "Calibração recente",
+   "校正直後",
+   "刚完成校准",
+   "हाल में अंशांकन",
+   "Frisch kalibriert"
+  ],
+  "No disturbances": [
+   "Sin perturbaciones",
+   "Sans perturbations",
+   "Nessun disturbo",
+   "Sem perturbações",
+   "外乱なし",
+   "无扰动",
+   "कोई बाधा नहीं",
+   "Keine Störungen"
+  ],
+  "Low scatter is assumed.": [
+   "Se supone poca dispersión.",
+   "Faible dispersion supposée.",
+   "Si presume poca dispersione.",
+   "Supõe-se pouca dispersão.",
+   "ばらつきは小さいと仮定。",
+   "假设波动很小。",
+   "कम फैलाव माना गया है।",
+   "Geringe Streuung angenommen."
+  ],
+  "12 PLANNED − 3 REPEATS": [
+   "12 PREVISTOS − 3 REPETICIONES",
+   "12 ESSAIS PRÉVUS − 3 RÉPÉTITIONS",
+   "12 PREVISTE − 3 RIPETIZIONI",
+   "12 PREVISTOS − 3 REPETIÇÕES",
+   "計画12回 − 反復3回",
+   "计划12次 − 3次重复",
+   "12 नियोजित − 3 दोहराव",
+   "12 GEPLANT − 3 WIEDERHOLUNGEN"
+  ],
+  "Keep one to check curvature.": [
+   "Dejar uno para comprobar la curvatura.",
+   "En garder un pour vérifier la courbure.",
+   "Una al centro per verificare la curvatura.",
+   "Manter um para verificar a curvatura.",
+   "曲率を調べるため1回残す。",
+   "保留一次以检查曲率。",
+   "वक्रता जाँचने के लिए एक रखें।",
+   "Ein Versuch bleibt, um die Krümmung zu prüfen."
+  ],
+  "in plan": [
+   "previstos",
+   "prévus",
+   "previste",
+   "previstos",
+   "計画",
+   "计划",
+   "नियोजित",
+   "geplant"
+  ],
+  "available": [
+   "disponibles",
+   "disponibles",
+   "disponibili",
+   "disponíveis",
+   "実施可能",
+   "可用",
+   "उपलब्ध",
+   "verfügbar"
+  ],
+  "short": [
+   "faltan",
+   "manquants",
+   "mancanti",
+   "faltam",
+   "不足",
+   "还缺",
+   "कम",
+   "fehlen"
+  ],
+  "9 RUNS / NO REPEATS": [
+   "9 ENSAYOS / SIN REPETICIONES",
+   "9 ESSAIS / SANS RÉPÉTITION",
+   "9 PROVE / SENZA RIPETIZIONI",
+   "9 ENSAIOS / SEM REPETIÇÕES",
+   "9回／反復なし",
+   "9次试验／无重复",
+   "9 प्रयोग / कोई दोहराव नहीं",
+   "9 VERSUCHE / OHNE WIEDERHOLUNG"
+  ],
+  "8 OUTER RUNS + 1 CENTRE RUN": [
+   "8 ENSAYOS EXTERIORES + 1 CENTRAL",
+   "8 ESSAIS EN PÉRIPHÉRIE + 1 AU CENTRE",
+   "8 PROVE ESTERNE + 1 CENTRALE",
+   "8 ENSAIOS EXTERNOS + 1 CENTRAL",
+   "外周8回＋中心1回",
+   "外围8次＋中心1次",
+   "किनारों पर 8 + केंद्र में 1 प्रयोग",
+   "8 RANDVERSUCHE + 1 IM ZENTRUM"
+  ],
+  "02 / ACTIVE LEARNING": [
+   "02 / APRENDIZAJE ACTIVO",
+   "02 / APPRENTISSAGE ACTIF",
+   "02 / APPRENDIMENTO ATTIVO",
+   "02 / APRENDIZADO ATIVO",
+   "02 / 能動学習",
+   "02 / 主动学习",
+   "02 / सक्रिय अधिगम",
+   "02 / AKTIVES LERNEN"
+  ],
+  "PILOT / FOUR TRIALS": [
+   "PLANTA PILOTO / CUATRO ENSAYOS",
+   "PILOTE / QUATRE ESSAIS",
+   "PILOTA / QUATTRO PROVE",
+   "PILOTO / QUATRO TESTES",
+   "パイロット / 4回の試験",
+   "中试 / 四次试验",
+   "पायलट / चार परीक्षण",
+   "PILOTANLAGE / VIER VERSUCHE"
+  ],
+  "Keep the fourth trial in reserve": [
+   "Reservar el cuarto ensayo",
+   "Garder le quatrième essai en réserve",
+   "Tenere in riserva la quarta prova",
+   "Reservar o quarto ensaio",
+   "4回目の条件は保留",
+   "预留第四次试验",
+   "चौथा प्रयोग बचाकर रखें",
+   "Den vierten Versuch offenlassen"
+  ],
+  "PLANNED SETTINGS": [
+   "AJUSTES PREVISTOS",
+   "RÉGLAGES PRÉVUS",
+   "IMPOSTAZIONI PREVISTE",
+   "AJUSTES PREVISTOS",
+   "計画条件",
+   "计划条件",
+   "नियोजित सेटिंग",
+   "GEPLANTE EINSTELLUNGEN"
+  ],
+  "Measure three settings.": [
+   "Medir con tres ajustes.",
+   "Tester trois réglages.",
+   "Misurare tre configurazioni.",
+   "Medir em três condições.",
+   "3条件で測定。",
+   "测量三组条件。",
+   "तीन सेटिंग पर मापें।",
+   "Drei Einstellungen messen."
+  ],
+  "Fit a rough map.": [
+   "Trazar un mapa aproximado.",
+   "Tracer une carte provisoire.",
+   "Creare una mappa provvisoria.",
+   "Traçar um mapa aproximado.",
+   "大まかな地図を作る。",
+   "绘制粗略分布图。",
+   "मोटा नक्शा बनाएँ।",
+   "Grobe Karte erstellen."
+  ],
+  "Choose the next trial.": [
+   "Elegir el siguiente ensayo.",
+   "Choisir l’essai suivant.",
+   "Scegliere la prossima prova.",
+   "Escolher o próximo ensaio.",
+   "次の試験を選ぶ。",
+   "选择下一次试验。",
+   "अगला प्रयोग चुनें।",
+   "Nächsten Versuch auswählen."
+  ],
+  "Measure it and refit.": [
+   "Medir y reajustar el modelo.",
+   "Mesurer et réajuster.",
+   "Misurare e aggiornare il modello.",
+   "Medir e reajustar.",
+   "測定して再推定。",
+   "测量并重新拟合。",
+   "मापें और मॉडल फिर फ़िट करें।",
+   "Messen und Modell anpassen."
+  ],
+  "0.90 or higher": [
+   "0,90 o más",
+   "0,90 ou plus",
+   "Almeno 0,90",
+   "0,90 ou mais",
+   "0.90以上",
+   "至少 0.90",
+   "0.90 या अधिक",
+   "0,90 oder mehr"
+  ],
+  "PILOT REVIEW / 18.00": [
+   "EVALUACIÓN DEL ENSAYO PILOTO / 18:00",
+   "BILAN DU PILOTE / 18:00",
+   "VERIFICA PILOTA / 18:00",
+   "AVALIAÇÃO DO PILOTO / 18:00",
+   "パイロット評価 / 18:00",
+   "中试评审 / 18:00",
+   "पायलट समीक्षा / 18:00",
+   "AUSWERTUNG / 18:00"
+  ],
+  "SAMPLE 01": [
+   "Muestra 01",
+   "Échantillon 01",
+   "Campione 01",
+   "Amostra 01",
+   "試料 01",
+   "样品 01",
+   "नमूना 01",
+   "Probe 01"
+  ],
+  "SCORE 0.63": [
+   "PUNTUACIÓN 0,63",
+   "SCORE 0,63",
+   "PUNTEGGIO 0,63",
+   "NOTA 0,63",
+   "スコア 0.63",
+   "评分 0.63",
+   "स्कोर 0.63",
+   "WERT 0,63"
+  ],
+  "SAMPLE 02": [
+   "Muestra 02",
+   "Échantillon 02",
+   "Campione 02",
+   "Amostra 02",
+   "試料 02",
+   "样品 02",
+   "नमूना 02",
+   "Probe 02"
+  ],
+  "SCORE 0.80": [
+   "PUNTUACIÓN 0,80",
+   "SCORE 0,80",
+   "PUNTEGGIO 0,80",
+   "NOTA 0,80",
+   "スコア 0.80",
+   "评分 0.80",
+   "स्कोर 0.80",
+   "WERT 0,80"
+  ],
+  "SAMPLE 03": [
+   "Muestra 03",
+   "Échantillon 03",
+   "Campione 03",
+   "Amostra 03",
+   "試料 03",
+   "样品 03",
+   "नमूना 03",
+   "Probe 03"
+  ],
+  "ONE TRIAL LEFT": [
+   "QUEDA UN ENSAYO",
+   "UN ESSAI RESTANT",
+   "RESTA UNA PROVA",
+   "RESTA UM ENSAIO",
+   "残り1回",
+   "还剩一次试验",
+   "एक प्रयोग बाक़ी",
+   "NOCH EIN VERSUCH"
+  ],
+  "BEST 0.80 / TARGET 0.90": [
+   "MÁXIMO 0,80 / META 0,90",
+   "MAX. 0,80 / OBJECTIF 0,90",
+   "MAX 0,80 / OBIETTIVO 0,90",
+   "MÁX. 0,80 / META 0,90",
+   "最高 0.80 / 目標 0.90",
+   "最佳 0.80 / 目标 0.90",
+   "सर्वोच्च 0.80 / लक्ष्य 0.90",
+   "BESTWERT 0,80 / ZIEL 0,90"
+  ],
+  "PILOT / FILM SIMULATION": [
+   "PLANTA PILOTO / SIMULACIÓN DE LA PELÍCULA",
+   "PILOTE / SIMULATION DU FILM",
+   "PILOTA / SIMULAZIONE DEL FILM",
+   "PILOTO / SIMULAÇÃO DO FILME",
+   "パイロット / 劇中シミュレーション",
+   "中试 / 影片模拟",
+   "पायलट / फ़िल्म का अनुकरण",
+   "PILOTANLAGE / SIMULATION IM FILM"
+  ],
+  "GAUSSIAN PROCESS / ESTIMATE": [
+   "PROCESO GAUSSIANO / ESTIMACIÓN",
+   "PROCESSUS GAUSSIEN / ESTIMATION",
+   "PROCESSO GAUSSIANO / STIMA",
+   "PROCESSO GAUSSIANO / ESTIMATIVA",
+   "ガウス過程 / 推定",
+   "高斯过程 / 估计",
+   "गाउसीय प्रक्रिया / अनुमान",
+   "GAUSS-PROZESS / SCHÄTZUNG"
+  ],
+  "Three measurements, one rough map": [
+   "Tres medidas y un mapa provisional",
+   "Trois mesures, une carte approximative",
+   "Tre misure, una mappa approssimativa",
+   "Três medições, um mapa aproximado",
+   "3つの測定値から描く概略図",
+   "三次测量，一张粗略的图",
+   "तीन माप, एक मोटा नक्शा",
+   "Drei Messungen, eine grobe Karte"
+  ],
+  "MEASURED SCORE": [
+   "VALOR MEDIDO",
+   "SCORE MESURÉ",
+   "PUNTEGGIO MISURATO",
+   "NOTA MEDIDA",
+   "実測スコア",
+   "实测得分",
+   "मापा गया स्कोर",
+   "MESSWERT"
+  ],
+  "X1 FLOW": [
+   "X1 CAUDAL",
+   "X1 DÉBIT",
+   "X1 PORTATA",
+   "X1 VAZÃO",
+   "X1 流量",
+   "X1 流量",
+   "X1 प्रवाह",
+   "X1 DURCHFLUSS"
+  ],
+  "X2 TEMPERATURE": [
+   "X2 TEMPERATURA",
+   "X2 TEMPÉRATURE",
+   "X2 TEMPERATURA",
+   "X2 TEMPERATURA",
+   "X2 温度",
+   "X2 温度",
+   "X2 तापमान",
+   "X2 TEMPERATUR"
+  ],
+  "Where the model is least certain": [
+   "Zonas de mayor incertidumbre",
+   "Où le modèle est le moins sûr",
+   "Dove il modello è meno sicuro",
+   "Onde o modelo tem maior incerteza",
+   "モデルが最も不確かな場所",
+   "模型最不确定的区域",
+   "जहाँ मॉडल सबसे कम निश्चित है",
+   "Wo das Modell am unsichersten ist"
+  ],
+  "PALE AREAS": [
+   "ZONAS CLARAS",
+   "ZONES CLAIRES",
+   "ZONE CHIARE",
+   "ÁREAS CLARAS",
+   "淡い領域",
+   "浅色区域",
+   "हल्के क्षेत्र",
+   "HELLE FLÄCHEN"
+  ],
+  "Greater": [
+   "Mayor",
+   "Plus grande",
+   "Maggiore",
+   "Maior",
+   "より大きな",
+   "更大的",
+   "अधिक",
+   "Größere"
+  ],
+  "uncertainty": [
+   "incertidumbre",
+   "incertitude",
+   "incertezza",
+   "incerteza",
+   "不確かさ",
+   "不确定性",
+   "अनिश्चितता",
+   "Unsicherheit"
+  ],
+  "Far from a pin": [
+   "Lejos de las medidas",
+   "Loin des repères",
+   "Lontano dai punti",
+   "Longe dos marcadores",
+   "測定点から遠い",
+   "远离标记点",
+   "चिह्न से दूर",
+   "Fern der Messpunkte"
+  ],
+  "EXPLORE HERE": [
+   "EXPLORAR AQUÍ",
+   "EXPLORER ICI",
+   "ESPLORARE QUI",
+   "EXPLORAR AQUI",
+   "ここを探索",
+   "探索这里",
+   "यहाँ खोजें",
+   "HIER ERKUNDEN"
+  ],
+  "Exploit the best forecast available": [
+   "Aprovechar la mejor predicción disponible",
+   "Exploiter la meilleure prévision",
+   "Sfruttare la migliore previsione",
+   "Usar a melhor previsão disponível",
+   "最も高い予測値を活用",
+   "利用当前最佳预测",
+   "सर्वश्रेष्ठ अनुमान का लाभ लें",
+   "Die beste verfügbare Prognose nutzen"
+  ],
+  "TRIAL 4 / PROPOSED": [
+   "ENSAYO 4 / PROPUESTA",
+   "ESSAI 4 / PROPOSITION",
+   "PROVA 4 / PROPOSTA",
+   "ENSAIO 4 / PROPOSTA",
+   "試験4／候補",
+   "试验4／提议",
+   "प्रयोग 4 / प्रस्ताव",
+   "VERSUCH 4 / VORSCHLAG"
+  ],
+  "One trial left": [
+   "Queda un ensayo",
+   "Un essai restant",
+   "Resta una prova",
+   "Resta um ensaio",
+   "残り1回",
+   "还剩一次试验",
+   "एक प्रयोग बचा है",
+   "Noch ein Versuch"
+  ],
+  "Highest mean": [
+   "Mayor media",
+   "Meilleure moyenne",
+   "Media più alta",
+   "Maior média",
+   "平均が最高",
+   "均值最高",
+   "सबसे अधिक औसत",
+   "Höchster Mittelwert"
+  ],
+  "of three options": [
+   "de tres opciones",
+   "des trois options",
+   "tra tre opzioni",
+   "entre três opções",
+   "3候補の中で",
+   "三个选项中",
+   "तीन विकल्पों में",
+   "der drei Optionen"
+  ],
+  "FORECAST ONLY": [
+   "SOLO PREDICCIÓN",
+   "PRÉVISION SEULE",
+   "SOLO PREVISIONE",
+   "SÓ PREVISÃO",
+   "予測のみ",
+   "仅为预测",
+   "केवल अनुमान",
+   "NUR PROGNOSE"
+  ],
+  "03 / RESPONSE SURFACE DESIGN": [
+   "03 / DISEÑO DE SUPERFICIE DE RESPUESTA",
+   "03 / PLAN DE SURFACE DE RÉPONSE",
+   "03 / DISEGNO A SUPERFICIE DI RISPOSTA",
+   "03 / PLANEJAMENTO DE SUPERFÍCIE DE RESPOSTA",
+   "03／応答曲面計画",
+   "03／响应面设计",
+   "03 / प्रतिक्रिया सतह डिज़ाइन",
+   "03 / WIRKUNGSFLÄCHENPLAN"
+  ],
+  "SCREENING / A SEPARATE STUDY": [
+   "CRIBADO / ESTUDIO INDEPENDIENTE",
+   "CRIBLAGE / AUTRE ÉTUDE",
+   "SELEZIONE / STUDIO SEPARATO",
+   "TRIAGEM / OUTRO ESTUDO",
+   "選別／別の研究",
+   "筛选／另一项研究",
+   "चयन / अलग अध्ययन",
+   "VORAUSWAHL / SEPARATE STUDIE"
+  ],
+  "Which factors earn their place?": [
+   "¿Qué factores merece la pena conservar?",
+   "Quels facteurs retenir ?",
+   "Quali fattori tenere?",
+   "Quais fatores manter?",
+   "残すべき因子は？",
+   "应保留哪些因素？",
+   "कौन से कारक रखें?",
+   "Welche Faktoren sind relevant?"
+  ],
+  "Irrelevant factor": [
+   "Factor irrelevante",
+   "Facteur non pertinent",
+   "Fattore irrilevante",
+   "Fator irrelevante",
+   "無関係な因子",
+   "无关因素",
+   "अप्रासंगिक कारक",
+   "Irrelevanter Faktor"
+  ],
+  "Random noise": [
+   "Ruido aleatorio",
+   "Bruit aléatoire",
+   "Rumore casuale",
+   "Ruído aleatório",
+   "ランダムノイズ",
+   "随机噪声",
+   "यादृच्छिक शोर",
+   "Zufallsrauschen"
+  ],
+  "COMPARE EACH FACTOR WITH A RANDOM REFERENCE": [
+   "COMPARAR CADA FACTOR CON UNA REFERENCIA ALEATORIA",
+   "COMPARER CHAQUE FACTEUR À UNE RÉFÉRENCE ALÉATOIRE",
+   "CONFRONTARE OGNI FATTORE CON UN RIFERIMENTO CASUALE",
+   "COMPARAR CADA FATOR COM UMA REFERÊNCIA ALEATÓRIA",
+   "各因子を乱数の基準と比較",
+   "将每个因素与随机基准比较",
+   "हर कारक की तुलना यादृच्छिक मान से करें",
+   "JEDEN FAKTOR MIT EINER ZUFALLSGRÖSSE VERGLEICHEN"
+  ],
+  "03 / A REFERENCE FOR CHANCE": [
+   "03 / EL AZAR COMO REFERENCIA",
+   "03 / UN REPÈRE POUR LE HASARD",
+   "03 / UN RIFERIMENTO PER IL CASO",
+   "03 / REFERÊNCIA PARA O ACASO",
+   "03 / 偶然の基準",
+   "03 / 随机参照",
+   "03 / संयोग का संदर्भ",
+   "03 / DER ZUFALL ALS MASSSTAB"
+  ],
+  "DISTILLATION COLUMN / RECALL": [
+   "COLUMNA DE DESTILACIÓN / REPASO",
+   "COLONNE DE DISTILLATION / RAPPEL",
+   "COLONNA DI DISTILLAZIONE / RIEPILOGO",
+   "COLUNA DE DESTILAÇÃO / REVISÃO",
+   "蒸留塔／振り返り",
+   "蒸馏塔／回顾",
+   "आसवन स्तंभ / पुनरावलोकन",
+   "RÜCKBLICK / DESTILLATIONSKOLONNE"
+  ],
+  "What does a fake sensor measure?": [
+   "¿Qué mide un sensor ficticio?",
+   "Que mesure un faux capteur ?",
+   "Cosa misura un sensore fittizio?",
+   "O que um sensor fictício mede?",
+   "架空のセンサーは何を測る？",
+   "虚拟传感器测量什么？",
+   "नकली सेंसर क्या मापता है?",
+   "Was misst ein fiktiver Sensor?"
+  ],
+  "Random input": [
+   "Entrada aleatoria",
+   "Entrée aléatoire",
+   "Ingresso casuale",
+   "Entrada aleatória",
+   "ランダム入力",
+   "随机输入",
+   "यादृच्छिक इनपुट",
+   "Zufallseingabe"
+  ],
+  "ILLUSTRATIVE SIGNALS": [
+   "SEÑALES DE EJEMPLO",
+   "SIGNAUX ILLUSTRATIFS",
+   "SEGNALI DI ESEMPIO",
+   "SINAIS ILUSTRATIVOS",
+   "信号例",
+   "示意信号",
+   "उदाहरण संकेत",
+   "BEISPIELSIGNALE"
+  ],
+  "NEURAL NETWORK / ILLUSTRATION": [
+   "RED NEURONAL / EJEMPLO",
+   "RÉSEAU NEURONAL / EXEMPLE",
+   "RETE NEURALE / ESEMPIO",
+   "REDE NEURAL / EXEMPLO",
+   "ニューラルネット／例",
+   "神经网络／示例",
+   "न्यूरल नेटवर्क / उदाहरण",
+   "NEURONALES NETZ / BEISPIEL"
+  ],
+  "What does the network do with noise?": [
+   "¿Qué hace la red con el ruido?",
+   "Que fait le réseau du bruit ?",
+   "Cosa fa la rete con il rumore?",
+   "O que a rede faz com o ruído?",
+   "ネットはノイズをどう扱う？",
+   "网络如何处理噪声？",
+   "नेटवर्क शोर का क्या करता है?",
+   "Was macht das Netz mit Rauschen?"
+  ],
+  "INPUTS": [
+   "ENTRADAS",
+   "ENTRÉES",
+   "INGRESSI",
+   "ENTRADAS",
+   "入力",
+   "输入",
+   "इनपुट",
+   "EINGABEN"
+  ],
+  "HIDDEN": [
+   "OCULTA",
+   "COUCHE CACHÉE",
+   "NASCOSTO",
+   "OCULTA",
+   "隠れ層",
+   "隐藏层",
+   "छिपी परत",
+   "VERDECKT"
+  ],
+  "OUTPUT": [
+   "SALIDA",
+   "SORTIE",
+   "USCITA",
+   "SAÍDA",
+   "出力",
+   "输出",
+   "आउटपुट",
+   "AUSGABE"
+  ],
+  "Pressure change": [
+   "Cambio de presión",
+   "Variation de pression",
+   "Variazione di pressione",
+   "Variação da pressão",
+   "圧力変化",
+   "压力变化",
+   "दबाव परिवर्तन",
+   "Druckänderung"
+  ],
+  "Δ pressure": [
+   "Δ presión",
+   "Δ pression",
+   "Δ pressione",
+   "Δ pressão",
+   "Δ 圧力",
+   "Δ 压力",
+   "Δ दबाव",
+   "Δ Druck"
+  ],
+  "Vary one input at a time.": [
+   "Variar una entrada cada vez.",
+   "Faire varier une entrée à la fois.",
+   "Variare un ingresso alla volta.",
+   "Variar uma entrada por vez.",
+   "入力を1つずつ変化させる。",
+   "每次只改变一个输入。",
+   "एक बार में एक इनपुट बदलें।",
+   "Jeweils eine Eingabe verändern."
+  ],
+  "Here, changing noise barely moves yield.": [
+   "Aquí, el ruido apenas cambia el rendimiento.",
+   "Ici, le bruit change à peine le rendement.",
+   "Qui il rumore cambia appena la resa.",
+   "Aqui o ruído quase não altera o rendimento.",
+   "ここではノイズで収率はほぼ変わらない。",
+   "这里噪声几乎不影响收率。",
+   "यहाँ शोर से उपज बहुत कम बदलती है।",
+   "Hier beeinflusst Rauschen die Ausbeute kaum."
+  ],
+  "SEPARATE STUDY / RESPONSE SURFACE DESIGN": [
+   "ESTUDIO INDEPENDIENTE / DISEÑO DE SUPERFICIE DE RESPUESTA",
+   "AUTRE ÉTUDE / PLAN DE SURFACE DE RÉPONSE",
+   "STUDIO SEPARATO / SUPERFICIE DI RISPOSTA",
+   "OUTRO ESTUDO / SUPERFÍCIE DE RESPOSTA",
+   "別の研究／応答曲面計画",
+   "另一项研究／响应面设计",
+   "अलग अध्ययन / प्रतिक्रिया सतह डिज़ाइन",
+   "SEPARATE STUDIE / WIRKUNGSFLÄCHENPLAN"
+  ],
+  "1,000 RANDOM FOREST FITS": [
+   "1.000 AJUSTES DEL BOSQUE ALEATORIO",
+   "1 000 AJUSTEMENTS DE FORÊT ALÉATOIRE",
+   "1.000 MODELLI A FORESTA CASUALE",
+   "1.000 AJUSTES DA FLORESTA ALEATÓRIA",
+   "ランダムフォレストを1,000回学習",
+   "随机森林拟合1,000次",
+   "रैंडम फ़ॉरेस्ट के 1,000 फ़िट",
+   "1.000 RANDOM-FOREST-MODELLE"
+  ],
+  "One fresh random column per fit": [
+   "Una columna aleatoria nueva en cada ajuste",
+   "Une nouvelle colonne aléatoire à chaque ajustement",
+   "Una nuova colonna casuale per ogni modello",
+   "Uma nova coluna aleatória por ajuste",
+   "学習ごとに乱数列を更新",
+   "每次拟合更换随机数列",
+   "हर फ़िट में नया यादृच्छिक कॉलम",
+   "Je Modell eine neue Zufallsspalte"
+  ],
+  "SAME 16 RUNS / FIXED SETTINGS AND SCORES": [
+   "LOS MISMOS 16 ENSAYOS / AJUSTES Y PUNTUACIONES FIJOS",
+   "MÊMES 16 ESSAIS / RÉGLAGES ET SCORES FIXES",
+   "STESSE 16 PROVE / IMPOSTAZIONI E PUNTEGGI FISSI",
+   "MESMOS 16 ENSAIOS / AJUSTES E NOTAS FIXOS",
+   "同じ16試験／条件とスコアは固定",
+   "相同的16次试验／条件和评分固定",
+   "वही 16 प्रयोग / सेटिंग और स्कोर स्थिर",
+   "GLEICHE 16 VERSUCHE / FESTE EINSTELLUNGEN UND WERTE"
+  ],
+  "Run": [
+   "Ensayo",
+   "Essai",
+   "Prova",
+   "Ensaio",
+   "試験",
+   "试验",
+   "प्रयोग",
+   "Versuch"
+  ],
+  "Score": [
+   "Puntuación",
+   "Score",
+   "Punteggio",
+   "Nota",
+   "スコア",
+   "评分",
+   "स्कोर",
+   "Wert"
+  ],
+  "FIT 1 / 1,000": [
+   "AJUSTE 1 / 1.000",
+   "AJUSTEMENT 1 / 1 000",
+   "MODELLO 1 / 1.000",
+   "AJUSTE 1 / 1.000",
+   "学習 1 / 1,000",
+   "拟合 1 / 1,000",
+   "फ़िट 1 / 1,000",
+   "MODELL 1 / 1.000"
+  ],
+  "RUNS 5–9 OF 16 / CODED LEVELS": [
+   "ENSAYOS 5–9 DE 16 / NIVELES CODIFICADOS",
+   "ESSAIS 5 À 9 SUR 16 / NIVEAUX CODÉS",
+   "PROVE 5–9 SU 16 / LIVELLI CODIFICATI",
+   "ENSAIOS 5–9 DE 16 / NÍVEIS CODIFICADOS",
+   "16回中5〜9回目／符号化水準",
+   "16次中的第5至9次／编码水平",
+   "16 में से प्रयोग 5–9 / कोडित स्तर",
+   "VERSUCHE 5–9 VON 16 / KODIERTE STUFEN"
+  ],
+  "16 NEW RANDOM VALUES PER FIT / EXAMPLE DRAWS": [
+   "16 VALORES ALEATORIOS NUEVOS POR AJUSTE / EJEMPLOS",
+   "16 NOUVELLES VALEURS ALÉATOIRES PAR AJUSTEMENT / EXEMPLES",
+   "16 NUOVI VALORI CASUALI PER MODELLO / ESEMPI",
+   "16 NOVOS VALORES ALEATÓRIOS POR AJUSTE / EXEMPLOS",
+   "毎回16個の新しい乱数／例",
+   "每次拟合生成16个新随机值／示例",
+   "हर फ़िट में 16 नए यादृच्छिक मान / उदाहरण",
+   "16 NEUE ZUFALLSWERTE JE MODELL / BEISPIELE"
+  ],
+  "FIT 2 / 1,000": [
+   "AJUSTE 2 / 1.000",
+   "AJUSTEMENT 2 / 1 000",
+   "MODELLO 2 / 1.000",
+   "AJUSTE 2 / 1.000",
+   "学習 2 / 1,000",
+   "拟合 2 / 1,000",
+   "फ़िट 2 / 1,000",
+   "MODELL 2 / 1.000"
+  ],
+  "FIT 3 / 1,000": [
+   "AJUSTE 3 / 1.000",
+   "AJUSTEMENT 3 / 1 000",
+   "MODELLO 3 / 1.000",
+   "AJUSTE 3 / 1.000",
+   "学習 3 / 1,000",
+   "拟合 3 / 1,000",
+   "फ़िट 3 / 1,000",
+   "MODELL 3 / 1.000"
+  ],
+  "FIT 1,000 / 1,000": [
+   "AJUSTE 1.000 / 1.000",
+   "AJUSTEMENT 1 000 / 1 000",
+   "MODELLO 1.000 / 1.000",
+   "AJUSTE 1.000 / 1.000",
+   "学習 1,000 / 1,000",
+   "拟合 1,000 / 1,000",
+   "फ़िट 1,000 / 1,000",
+   "MODELL 1.000 / 1.000"
+  ],
+  "THREE-FACTOR RSM / SIMULATION": [
+   "RSM DE TRES FACTORES / SIMULACIÓN",
+   "RSM À TROIS FACTEURS / SIMULATION",
+   "RSM A TRE FATTORI / SIMULAZIONE",
+   "RSM COM TRÊS FATORES / SIMULAÇÃO",
+   "3因子RSM／シミュレーション",
+   "三因素响应面／模拟",
+   "तीन कारकों का RSM / सिमुलेशन",
+   "RSM MIT DREI FAKTOREN / SIMULATION"
+  ],
+  "1,000 FITS / SAME 16 RUNS": [
+   "1.000 AJUSTES / LOS MISMOS 16 ENSAYOS",
+   "1 000 AJUSTEMENTS / MÊMES 16 ESSAIS",
+   "1.000 MODELLI / STESSE 16 PROVE",
+   "1.000 AJUSTES / MESMOS 16 ENSAIOS",
+   "学習1,000回／同じ16試験",
+   "拟合1,000次／相同16次试验",
+   "1,000 फ़िट / वही 16 प्रयोग",
+   "1.000 MODELLE / DIESELBEN 16 VERSUCHE"
+  ],
+  "How often does noise outrank a factor?": [
+   "¿Con qué frecuencia supera el ruido a un factor?",
+   "À quelle fréquence le bruit dépasse-t-il un facteur ?",
+   "Quante volte il rumore supera un fattore?",
+   "Com que frequência o ruído supera um fator?",
+   "ノイズが因子を上回る頻度は？",
+   "噪声超过某个因素的频率有多高？",
+   "शोर कितनी बार कारक से आगे निकलता है?",
+   "Wie oft übertrifft Rauschen einen Faktor?"
+  ],
+  "SHARE OF FOREST IMPORTANCE": [
+   "IMPORTANCIA RELATIVA EN EL BOSQUE",
+   "IMPORTANCE RELATIVE DANS LA FORÊT",
+   "IMPORTANZA RELATIVA NELLA FORESTA",
+   "IMPORTÂNCIA RELATIVA NA FLORESTA",
+   "フォレスト内の相対重要度",
+   "森林中的相对重要性",
+   "फ़ॉरेस्ट में सापेक्ष महत्त्व",
+   "RELATIVE WICHTIGKEIT IM WALD"
+  ],
+  "NOISE WINS": [
+   "GANA EL RUIDO",
+   "BRUIT EN TÊTE",
+   "VINCE IL RUMORE",
+   "RUÍDO VENCE",
+   "ノイズが優位",
+   "噪声胜出",
+   "शोर आगे",
+   "RAUSCHEN VORN"
+  ],
+  "CLOSE CALL": [
+   "CASI EMPATE",
+   "TRÈS SERRÉ",
+   "QUASI PARI",
+   "QUASE EMPATE",
+   "僅差",
+   "接近",
+   "मामूली अंतर",
+   "KNAPP"
+  ],
+  "REFERENCE": [
+   "REFERENCIA",
+   "RÉFÉRENCE",
+   "RIFERIMENTO",
+   "REFERÊNCIA",
+   "基準",
+   "参照",
+   "संदर्भ",
+   "REFERENZ"
+  ],
+  "PEAKS SCALED PER ROW": [
+   "MÁXIMOS NORMALIZADOS POR FILA",
+   "PICS NORMALISÉS PAR LIGNE",
+   "PICCHI NORMALIZZATI PER RIGA",
+   "PICOS NORMALIZADOS POR LINHA",
+   "行ごとにピークを正規化",
+   "逐行归一化峰值",
+   "हर पंक्ति के शिखर सामान्यीकृत",
+   "MAXIMA JE ZEILE NORMIERT"
+  ],
+  "04 / GAUSSIAN PROCESS": [
+   "04 / PROCESO GAUSSIANO",
+   "04 / PROCESSUS GAUSSIEN",
+   "04 / PROCESSO GAUSSIANO",
+   "04 / PROCESSO GAUSSIANO",
+   "04 / ガウス過程",
+   "04 / 高斯过程",
+   "04 / गाउसीय प्रक्रिया",
+   "04 / GAUSS-PROZESS"
+  ],
+  "INPUTS ON COMPARABLE SCALES": [
+   "VARIABLES EN ESCALAS COMPARABLES",
+   "ENTRÉES À DES ÉCHELLES COMPARABLES",
+   "INGRESSI SU SCALE COMPARABILI",
+   "ENTRADAS EM ESCALAS COMPARÁVEIS",
+   "入力を同程度の尺度に統一",
+   "将输入缩放到可比尺度",
+   "तुलनीय पैमानों पर इनपुट",
+   "EINGABEN AUF VERGLEICHBAREN SKALEN"
+  ],
+  "How quickly can the prediction change?": [
+   "¿Con qué rapidez puede cambiar la predicción?",
+   "À quelle vitesse la prévision peut-elle varier ?",
+   "Quanto rapidamente può cambiare la previsione?",
+   "Com que rapidez a previsão pode mudar?",
+   "予測はどれだけ速く変化する？",
+   "预测能变化多快？",
+   "पूर्वानुमान कितनी जल्दी बदल सकता है?",
+   "Wie schnell kann sich die Prognose ändern?"
+  ],
+  "Short scale": [
+   "Escala corta",
+   "Échelle courte",
+   "Scala corta",
+   "Escala curta",
+   "短い尺度",
+   "短尺度",
+   "छोटा पैमाना",
+   "Kurze Skala"
+  ],
+  "Long scale": [
+   "Escala larga",
+   "Échelle longue",
+   "Scala lunga",
+   "Escala longa",
+   "長い尺度",
+   "长尺度",
+   "बड़ा पैमाना",
+   "Lange Skala"
+  ],
+  "ILLUSTRATION": [
+   "EJEMPLO",
+   "ILLUSTRATION",
+   "ESEMPIO",
+   "ILUSTRAÇÃO",
+   "説明図",
+   "示意图",
+   "उदाहरण",
+   "BEISPIEL"
+  ],
+  "GAUSSIAN PROCESS / SIMULATION": [
+   "PROCESO GAUSSIANO / SIMULACIÓN",
+   "PROCESSUS GAUSSIEN / SIMULATION",
+   "PROCESSO GAUSSIANO / SIMULAZIONE",
+   "PROCESSO GAUSSIANO / SIMULAÇÃO",
+   "ガウス過程／シミュレーション",
+   "高斯过程／模拟",
+   "गाउसियन प्रक्रिया / सिमुलेशन",
+   "GAUSS-PROZESS / SIMULATION"
+  ],
+  "9 STARTING POINTS": [
+   "9 PUNTOS INICIALES",
+   "9 POINTS DE DÉPART",
+   "9 PUNTI INIZIALI",
+   "9 PONTOS INICIAIS",
+   "初期点9個",
+   "9个起始点",
+   "9 शुरुआती बिंदु",
+   "9 STARTPUNKTE"
+  ],
+  "Length scales as trials accumulate": [
+   "Evolución de las escalas de longitud",
+   "Échelles de longueur au fil des essais",
+   "Scale di lunghezza al crescere delle prove",
+   "Escalas de comprimento ao longo dos testes",
+   "試験を重ねたときの長さ尺度",
+   "长度尺度随试验次数的变化",
+   "परीक्षण बढ़ने के साथ लंबाई के पैमाने",
+   "Längenskalen im Versuchsverlauf"
+  ],
+  "EXPERIMENT NUMBER": [
+   "NÚMERO DE ENSAYO",
+   "N° D’EXPÉRIENCE",
+   "NUMERO ESPERIMENTO",
+   "NÚMERO DO EXPERIMENTO",
+   "実験番号",
+   "实验编号",
+   "प्रयोग संख्या",
+   "VERSUCHSNUMMER"
+  ],
+  "X3 / DUMMY": [
+   "X3 / FICTICIO",
+   "X3 / FICTIF",
+   "X3 / FITTIZIO",
+   "X3 / FICTÍCIO",
+   "X3／ダミー",
+   "X3／虚拟因素",
+   "X3 / काल्पनिक",
+   "X3 / SCHEINFAKTOR"
+  ],
+  "LOG SCALE": [
+   "ESCALA LOGARÍTMICA",
+   "ÉCHELLE LOG",
+   "SCALA LOG",
+   "ESCALA LOG",
+   "対数目盛",
+   "对数刻度",
+   "लघुगणकीय पैमाना",
+   "LOGARITHMISCHE SKALA"
+  ],
+  "Check before dropping a factor.": [
+   "Comprobar antes de descartar un factor.",
+   "Vérifier avant d’écarter un facteur.",
+   "Verificare prima di escludere un fattore.",
+   "Verificar antes de excluir um fator.",
+   "因子を除く前に確認。",
+   "剔除因素前先检查。",
+   "कारक हटाने से पहले जाँचें।",
+   "Vor dem Ausschluss eines Faktors prüfen."
+  ],
+  "PILOT / ACTIVE LEARNING": [
+   "PLANTA PILOTO / APRENDIZAJE ACTIVO",
+   "PILOTE / APPRENTISSAGE ACTIF",
+   "PILOTA / APPRENDIMENTO ATTIVO",
+   "PILOTO / APRENDIZADO ATIVO",
+   "パイロット／能動学習",
+   "中试／主动学习",
+   "पायलट / सक्रिय अधिगम",
+   "PILOTANLAGE / AKTIVES LERNEN"
+  ],
+  "3 OF 4 TRIALS COMPLETE": [
+   "3 DE 4 ENSAYOS COMPLETADOS",
+   "3 ESSAIS SUR 4 TERMINÉS",
+   "3 PROVE SU 4 COMPLETATE",
+   "3 DE 4 ENSAIOS CONCLUÍDOS",
+   "4回中3回完了",
+   "已完成4次中的3次",
+   "4 में से 3 प्रयोग पूरे",
+   "3 VON 4 VERSUCHEN ABGESCHLOSSEN"
+  ],
+  "When do we stop?": [
+   "¿Cuándo paramos?",
+   "Quand s’arrêter ?",
+   "Quando fermarsi?",
+   "Quando parar?",
+   "いつ止める？",
+   "何时停止？",
+   "कब रुकें?",
+   "Wann hören wir auf?"
+  ],
+  "Goal": [
+   "Objetivo",
+   "But",
+   "Scopo",
+   "Objetivo",
+   "目標",
+   "目标",
+   "उद्देश्य",
+   "Ziel"
+  ],
+  "best so far": [
+   "mejor resultado",
+   "meilleur score",
+   "miglior risultato",
+   "melhor resultado",
+   "最高値",
+   "目前最佳",
+   "अब तक सर्वश्रेष्ठ",
+   "bisheriger Bestwert"
+  ],
+  "target": [
+   "meta",
+   "objectif",
+   "obiettivo",
+   "meta",
+   "目標値",
+   "目标值",
+   "लक्ष्य",
+   "Zielwert"
+  ],
+  "Budget": [
+   "Presupuesto",
+   "Budget",
+   "Budget",
+   "Orçamento",
+   "予算",
+   "预算",
+   "बजट",
+   "Budget"
+  ],
+  "trials used": [
+   "ensayos realizados",
+   "essais réalisés",
+   "prove svolte",
+   "ensaios feitos",
+   "試験回数",
+   "已用次数",
+   "किए गए प्रयोग",
+   "Versuche verbraucht"
+  ],
+  "LENGTH SCALES": [
+   "ESCALAS DE LONGITUD",
+   "ÉCHELLES DE LONGUEUR",
+   "SCALE DI LUNGHEZZA",
+   "ESCALAS DE COMPRIMENTO",
+   "長さ尺度",
+   "长度尺度",
+   "लंबाई के पैमाने",
+   "LÄNGENSKALEN"
+  ],
+  "Pause and review factors that track noise.": [
+   "Parar y revisar los factores que se comportan como ruido.",
+   "Réexaminer les facteurs qui suivent le bruit.",
+   "Rivedere i fattori che seguono il rumore.",
+   "Revisar os fatores que acompanham o ruído.",
+   "ノイズに似た因子を再確認。",
+   "暂停并复查与噪声相似的因素。",
+   "शोर जैसे कारकों की फिर जाँच करें।",
+   "Innehalten und Faktoren mit ähnlichem Verlauf wie Rauschen prüfen."
+  ],
+  "The study started with nine points. Four are too few here.": [
+   "El estudio comenzó con nueve puntos. Aquí cuatro son insuficientes.",
+   "L’étude partait de neuf points. Ici, quatre ne suffisent pas.",
+   "Lo studio partiva da nove punti. Qui quattro non bastano.",
+   "O estudo começou com nove pontos. Aqui, quatro são insuficientes.",
+   "研究は9点から開始。ここでは4点では少ない。",
+   "研究从9个点开始。这里4个点太少。",
+   "अध्ययन नौ बिंदुओं से शुरू हुआ। यहाँ चार बहुत कम हैं।",
+   "Die Studie begann mit neun Punkten. Vier sind hier zu wenig."
+  ],
+  "TEN MINUTES TO REVIEW": [
+   "DIEZ MINUTOS PARA LA EVALUACIÓN",
+   "DIX MINUTES AVANT LE BILAN",
+   "DIECI MINUTI ALLA VERIFICA",
+   "DEZ MINUTOS PARA A AVALIAÇÃO",
+   "評価まであと10分",
+   "距评审还有十分钟",
+   "समीक्षा में दस मिनट बाकी",
+   "ZEHN MINUTEN BIS ZUR BESPRECHUNG"
+  ],
+  "AI SEARCH / SCANNED ARCHIVE": [
+   "BÚSQUEDA CON IA / ARCHIVO DIGITALIZADO",
+   "RECHERCHE PAR IA / ARCHIVES NUMÉRISÉES",
+   "RICERCA CON IA / ARCHIVIO DIGITALIZZATO",
+   "BUSCA POR IA / ARQUIVO DIGITALIZADO",
+   "AI検索 / 電子化した資料",
+   "人工智能检索 / 扫描档案",
+   "एआई खोज / स्कैन किए अभिलेख",
+   "KI-SUCHE / DIGITALISIERTES ARCHIV"
+  ],
+  "Coating trial brief": [
+   "Ensayo del recubrimiento",
+   "Dossier d’essai du revêtement",
+   "Scheda di prova del rivestimento",
+   "Resumo do teste de revestimento",
+   "コーティング試験概要",
+   "涂层试验简报",
+   "कोटिंग परीक्षण का सार",
+   "Versuchsauftrag Beschichtung"
+  ],
+  "ALIAS MATCH / PROJECT TIDE": [
+   "NOMBRE ANTERIOR / PROYECTO MAREA",
+   "ALIAS TROUVÉ / PROJET TIDE",
+   "ALIAS TROVATO / PROGETTO TIDE",
+   "NOME ALTERNATIVO / PROJETO TIDE",
+   "別名一致 / プロジェクトTIDE",
+   "别名匹配 / TIDE 项目",
+   "उपनाम मिला / परियोजना TIDE",
+   "ALIAS GEFUNDEN / PROJEKT TIDE"
+  ],
+  "Cabinet 04": [
+   "Archivador 04",
+   "Armoire 04",
+   "Armadio 04",
+   "Armário 04",
+   "保管庫 04",
+   "档案柜 04",
+   "अलमारी 04",
+   "Schrank 04"
+  ],
+  "Review criteria / Revision 04": [
+   "Criterios de evaluación / Revisión 04",
+   "Critères d’évaluation / Révision 04",
+   "Criteri di verifica / Revisione 04",
+   "Critérios de avaliação / Revisão 04",
+   "評価基準 / 第04版",
+   "评审标准 / 第04版",
+   "समीक्षा मानदंड / संशोधन 04",
+   "Bewertungskriterien / Fassung 04"
+  ],
+  "PILOT / TRIAL 4": [
+   "PLANTA PILOTO / ENSAYO 4",
+   "PILOTE / ESSAI 4",
+   "PILOTA / PROVA 4",
+   "PILOTO / ENSAIO 4",
+   "パイロット／試験4",
+   "中试／试验4",
+   "पायलट / प्रयोग 4",
+   "PILOTANLAGE / VERSUCH 4"
+  ],
+  "GAUSSIAN PROCESS / MEAN FORECAST": [
+   "PROCESO GAUSSIANO / PREDICCIÓN MEDIA",
+   "PROCESSUS GAUSSIEN / PRÉVISION MOYENNE",
+   "PROCESSO GAUSSIANO / PREVISIONE MEDIA",
+   "PROCESSO GAUSSIANO / PREVISÃO MÉDIA",
+   "ガウス過程／予測平均",
+   "高斯过程／预测均值",
+   "गाउसियन प्रक्रिया / औसत अनुमान",
+   "GAUSS-PROZESS / MITTLERE PROGNOSE"
+  ],
+  "Three options at one temperature": [
+   "Tres opciones a la misma temperatura",
+   "Trois options à température fixe",
+   "Tre opzioni a temperatura fissa",
+   "Três opções à mesma temperatura",
+   "同じ温度で3つの選択肢",
+   "同一温度下的三个选项",
+   "एक तापमान पर तीन विकल्प",
+   "Drei Optionen bei gleicher Temperatur"
+  ],
+  "FLOW": [
+   "CAUDAL",
+   "DÉBIT",
+   "PORTATA",
+   "VAZÃO",
+   "流量",
+   "流量",
+   "प्रवाह",
+   "DURCHFLUSS"
+  ],
+  "FORECAST": [
+   "PREDICCIÓN",
+   "PRÉVISION",
+   "PREVISIONE",
+   "PREVISÃO",
+   "予測",
+   "预测",
+   "अनुमान",
+   "PROGNOSE"
+  ],
+  "TEMPERATURE +0.67": [
+   "TEMPERATURA +0,67",
+   "TEMPÉRATURE +0,67",
+   "TEMPERATURA +0,67",
+   "TEMPERATURA +0,67",
+   "温度 +0.67",
+   "温度 +0.67",
+   "तापमान +0.67",
+   "TEMPERATUR +0,67"
+  ],
+  "B has the highest forecast.": [
+   "B tiene la predicción más alta.",
+   "B a la meilleure prévision.",
+   "B ha la previsione più alta.",
+   "B tem a maior previsão.",
+   "予測値はBが最高。",
+   "B的预测值最高。",
+   "B का अनुमान सबसे अधिक है।",
+   "B hat die höchste Prognose."
+  ],
+  "PILOT / SAMPLE 04": [
+   "PLANTA PILOTO / MUESTRA 04",
+   "PILOTE / ÉCHANTILLON 04",
+   "PILOTA / CAMPIONE 04",
+   "PILOTO / AMOSTRA 04",
+   "パイロット／試料04",
+   "中试／样品04",
+   "पायलट / नमूना 04",
+   "PILOTANLAGE / PROBE 04"
+  ],
+  "MODEL ESTIMATE / PENDING TRIAL": [
+   "ESTIMACIÓN DEL MODELO / ENSAYO PENDIENTE",
+   "ESTIMATION DU MODÈLE / EN ATTENTE",
+   "STIMA DEL MODELLO / IN ATTESA",
+   "ESTIMATIVA DO MODELO / ENSAIO PENDENTE",
+   "モデル推定／試験待ち",
+   "模型估计／待试验",
+   "मॉडल का अनुमान / प्रयोग बाक़ी",
+   "MODELLSCHÄTZUNG / VERSUCH STEHT AUS"
+  ],
+  "The forecast falls short": [
+   "La predicción no llega al objetivo",
+   "La prévision reste sous l’objectif",
+   "Previsione sotto l’obiettivo",
+   "Previsão abaixo da meta",
+   "予測は目標未満",
+   "预测低于目标",
+   "अनुमान लक्ष्य से कम है",
+   "Die Prognose liegt unter dem Ziel"
+  ],
+  "Forecast": [
+   "Predicción",
+   "Prévision",
+   "Previsione",
+   "Previsão",
+   "予測",
+   "预测",
+   "अनुमान",
+   "Prognose"
+  ],
+  "Best measured": [
+   "Mejor medida",
+   "Meilleure mesure",
+   "Miglior misura",
+   "Melhor medição",
+   "最高実測値",
+   "最佳实测值",
+   "सर्वश्रेष्ठ माप",
+   "Bester Messwert"
+  ],
+  "Target": [
+   "Meta",
+   "Objectif",
+   "Obiettivo",
+   "Meta",
+   "目標",
+   "目标",
+   "लक्ष्य",
+   "Ziel"
+  ],
+  "ONLY A MEASURED RESULT COUNTS": [
+   "SOLO CUENTA EL RESULTADO MEDIDO",
+   "SEUL UN RÉSULTAT MESURÉ COMPTE",
+   "CONTA SOLO IL RISULTATO MISURATO",
+   "SÓ VALE O RESULTADO MEDIDO",
+   "実測値のみで判定",
+   "只看实测结果",
+   "केवल मापा गया परिणाम मान्य है",
+   "NUR EIN MESSWERT ZÄHLT"
+  ],
+  "0.93 measured": [
+   "Valor medido de 0,93",
+   "Mesure de 0,93",
+   "Misura 0,93",
+   "Medição de 0,93",
+   "実測値 0.93",
+   "实测值 0.93",
+   "मापा मान 0.93",
+   "0,93 gemessen"
+  ],
+  "SAMPLE 04 / PILOT ONLY": [
+   "MUESTRA 04 / SOLO PLANTA PILOTO",
+   "ÉCHANTILLON 04 / PILOTE SEUL",
+   "CAMPIONE 04 / SOLO PILOTA",
+   "AMOSTRA 04 / SÓ PILOTO",
+   "試料04 / パイロットのみ",
+   "样本 04 / 仅限中试",
+   "नमूना 04 / केवल पायलट",
+   "PROBE 04 / NUR PILOTMASSSTAB"
+  ],
+  "Production on hold": [
+   "Producción en espera",
+   "Production suspendue",
+   "Produzione sospesa",
+   "Produção suspensa",
+   "生産は保留",
+   "暂缓生产",
+   "उत्पादन रुका है",
+   "Produktion ausgesetzt"
+  ],
+  "NEXT / REPEAT AND VALIDATE": [
+   "SIGUIENTE PASO / REPETIR Y VALIDAR",
+   "SUITE / RÉPÉTER ET VALIDER",
+   "POI / RIPETERE E CONVALIDARE",
+   "A SEGUIR / REPETIR E VALIDAR",
+   "次は再試験と検証",
+   "下一步 / 重复并验证",
+   "अगला चरण / दोहराएँ और सत्यापित करें",
+   "DANACH / WIEDERHOLEN UND VALIDIEREN"
+  ],
+  "Refit with the fourth result": [
+   "Nuevo ajuste con el cuarto resultado",
+   "Réajuster avec le quatrième résultat",
+   "Ristimare con il quarto risultato",
+   "Reajustar com o quarto resultado",
+   "4番目の結果を加えて再学習",
+   "加入第四个结果重新拟合",
+   "चौथे नतीजे से फिर फ़िट करें",
+   "Modell mit dem vierten Ergebnis neu anpassen"
+  ],
+  "TARGET MET / 0.90": [
+   "META ALCANZADA / 0,90",
+   "OBJECTIF ATTEINT / 0,90",
+   "OBIETTIVO RAGGIUNTO / 0,90",
+   "META ATINGIDA / 0,90",
+   "目標達成／0.90",
+   "达到目标／0.90",
+   "लक्ष्य पूरा / 0.90",
+   "ZIEL ERREICHT / 0,90"
+  ],
+  "4 OF 4 TRIALS USED": [
+   "4 DE 4 ENSAYOS REALIZADOS",
+   "4 ESSAIS SUR 4 RÉALISÉS",
+   "4 PROVE SU 4 ESEGUITE",
+   "4 DE 4 ENSAIOS REALIZADOS",
+   "4回中4回実施",
+   "4次试验全部用完",
+   "4 में से 4 प्रयोग पूरे",
+   "4 VON 4 VERSUCHEN GENUTZT"
+  ],
+  "THE FOURTH POINT / EAST QUAY / III": [
+   "EL CUARTO PUNTO / EAST QUAY / III",
+   "LE QUATRIÈME POINT / EAST QUAY / III",
+   "IL QUARTO PUNTO / EAST QUAY / III",
+   "O QUARTO PONTO / EAST QUAY / III",
+   "４つ目の点 / EAST QUAY / III",
+   "第四个点 / EAST QUAY / III",
+   "चौथा बिंदु / EAST QUAY / III",
+   "DER VIERTE PUNKT / EAST QUAY / III"
+  ],
+  "“I’d still like to check.”": [
+   "«Aun así, me gustaría comprobarlo».",
+   "« Je voudrais quand même vérifier. »",
+   "«Vorrei comunque verificare.»",
+   "“Mesmo assim, quero conferir.”",
+   "「それでも確認したいです」",
+   "“我还是想核实一下。”",
+   "“फिर भी मैं जाँचना चाहूँगा।”",
+   "„Ich würde es trotzdem gern prüfen.“"
+  ],
+  "LEO GRANT / INCOMING PROCESS ENGINEER": [
+   "LEO GRANT / NUEVO INGENIERO DE PROCESOS",
+   "LEO GRANT / NOUVEL INGÉNIEUR PROCÉDÉS",
+   "LEO GRANT / NUOVO INGEGNERE DI PROCESSO",
+   "LEO GRANT / NOVO ENGENHEIRO DE PROCESSOS",
+   "レオ・グラント／新人プロセス技術者",
+   "利奥·格兰特／新任工艺工程师",
+   "लियो ग्रांट / नए प्रक्रिया अभियंता",
+   "LEO GRANT / NEUER VERFAHRENSINGENIEUR"
+  ],
+  "With industrial AI to guide new trials and check plant documentation,": [
+   "La IA industrial ayuda a planificar ensayos y revisar la documentación de planta.",
+   "L’IA industrielle aide à guider les essais et à vérifier les documents de l’usine.",
+   "L’IA industriale aiuta a pianificare le prove e verificare la documentazione.",
+   "A IA industrial ajuda a orientar ensaios e verificar a documentação da planta.",
+   "産業AIで試験を計画し、工場の文書を確認することで、",
+   "工业人工智能辅助规划试验和核查工厂文件，",
+   "औद्योगिक एआई प्रयोग चुनने और संयंत्र के दस्तावेज़ जाँचने में मदद करता है।",
+   "Industrielle KI hilft bei der Versuchsplanung und der Prüfung von Anlagendokumenten."
+  ],
+  "engineers can design manufacturing processes that are": [
+   "Así, los ingenieros pueden diseñar procesos seguros y fiables",
+   "Les ingénieurs peuvent concevoir des procédés sûrs et fiables",
+   "Gli ingegneri possono così progettare processi sicuri e affidabili",
+   "Assim os engenheiros podem projetar processos seguros e confiáveis",
+   "技術者は安全で信頼性の高い製造工程を設計し、",
+   "工程师可以设计安全可靠的生产工艺，",
+   "इससे इंजीनियर सुरक्षित और भरोसेमंद प्रक्रियाएँ बना सकते हैं",
+   "So können Ingenieure sichere und zuverlässige Prozesse entwickeln,"
+  ],
+  "safe, reliable, and optimized to cut waste and costs.": [
+   "que generen menos residuos y reduzcan los costes.",
+   "qui réduisent les déchets et les coûts.",
+   "che riducono sprechi e costi.",
+   "que reduzam resíduos e custos.",
+   "廃棄物とコストを減らせます。",
+   "减少废弃物并降低成本。",
+   "जो अपशिष्ट और लागत घटाएँ।",
+   "die weniger Abfall verursachen und Kosten senken."
+  ],
+  "RESEARCH / DIGITAL CHEMICAL ENGINEERING 18 (2026) 100290": [
+   "INVESTIGACIÓN / DIGITAL CHEMICAL ENGINEERING 18 (2026) 100290",
+   "ÉTUDE / DIGITAL CHEMICAL ENGINEERING 18 (2026) 100290",
+   "STUDIO / DIGITAL CHEMICAL ENGINEERING 18 (2026) 100290",
+   "PESQUISA / DIGITAL CHEMICAL ENGINEERING 18 (2026) 100290",
+   "研究 / DIGITAL CHEMICAL ENGINEERING 18 (2026) 100290",
+   "研究 / DIGITAL CHEMICAL ENGINEERING 18 (2026) 100290",
+   "शोध / DIGITAL CHEMICAL ENGINEERING 18 (2026) 100290",
+   "FORSCHUNG / DIGITAL CHEMICAL ENGINEERING 18 (2026) 100290"
+  ],
+  "All you need is noise": [
+   "All you need is noise",
+   "All you need is noise",
+   "All you need is noise",
+   "All you need is noise",
+   "All you need is noise",
+   "All you need is noise",
+   "All you need is noise",
+   "All you need is noise"
+  ],
+  "From feature selection to explainable industrial AI": [
+   "From feature selection to explainable industrial AI",
+   "From feature selection to explainable industrial AI",
+   "From feature selection to explainable industrial AI",
+   "From feature selection to explainable industrial AI",
+   "From feature selection to explainable industrial AI",
+   "From feature selection to explainable industrial AI",
+   "From feature selection to explainable industrial AI",
+   "From feature selection to explainable industrial AI"
+  ],
+  "Mattia Vallerio, Antonio del Rio Chanona": [
+   "Mattia Vallerio, Antonio del Rio Chanona",
+   "Mattia Vallerio, Antonio del Rio Chanona",
+   "Mattia Vallerio, Antonio del Rio Chanona",
+   "Mattia Vallerio, Antonio del Rio Chanona",
+   "Mattia Vallerio, Antonio del Rio Chanona",
+   "Mattia Vallerio, Antonio del Rio Chanona",
+   "Mattia Vallerio, Antonio del Rio Chanona",
+   "Mattia Vallerio, Antonio del Rio Chanona"
+  ],
+  "and Francisco J. Navarro-Brull": [
+   "and Francisco J. Navarro-Brull",
+   "and Francisco J. Navarro-Brull",
+   "and Francisco J. Navarro-Brull",
+   "and Francisco J. Navarro-Brull",
+   "and Francisco J. Navarro-Brull",
+   "and Francisco J. Navarro-Brull",
+   "and Francisco J. Navarro-Brull",
+   "and Francisco J. Navarro-Brull"
+  ],
+  "COATING SIMULATION": [
+   "SIMULACIÓN DEL RECUBRIMIENTO",
+   "SIMULATION DU REVÊTEMENT",
+   "SIMULAZIONE DEL RIVESTIMENTO",
+   "SIMULAÇÃO DO REVESTIMENTO",
+   "塗料シミュレーション",
+   "涂料模拟",
+   "कोटिंग सिमुलेशन",
+   "BESCHICHTUNGSSIMULATION"
+  ],
+  "RSM GRID BEST 0.64": [
+   "MEJOR VALOR DE LA MALLA RSM 0,64",
+   "MEILLEUR SCORE RSM 0,64",
+   "MIGLIORE RSM 0,64",
+   "MELHOR DA GRADE RSM 0,64",
+   "RSM格子最高値 0.64",
+   "响应面网格最佳值 0.64",
+   "RSM ग्रिड में सर्वोच्च 0.64",
+   "RSM-RASTER BESTWERT 0,64"
+  ],
+  "TRIAL 4 0.93": [
+   "ENSAYO 4 0,93",
+   "ESSAI 4 0,93",
+   "PROVA 4 0,93",
+   "ENSAIO 4 0,93",
+   "試験4 0.93",
+   "试验4 0.93",
+   "प्रयोग 4 0.93",
+   "VERSUCH 4 0,93"
+  ],
+  "Data adapted from the companion repository under CC BY 4.0.": [
+   "Datos adaptados del repositorio del artículo con licencia CC BY 4.0.",
+   "Données adaptées du dépôt associé sous licence CC BY 4.0.",
+   "Dati adattati dall’archivio associato con licenza CC BY 4.0.",
+   "Dados adaptados do repositório associado sob licença CC BY 4.0.",
+   "関連リポジトリのデータを CC BY 4.0 に基づき加工。",
+   "数据改编自配套代码库，遵循 CC BY 4.0 许可。",
+   "संबंधित संग्रह का डेटा CC BY 4.0 के तहत रूपांतरित।",
+   "Daten aus dem begleitenden Repository, bearbeitet unter CC BY 4.0."
+  ],
+  "The setting, review threshold and characters are fictional.": [
+   "La planta, el umbral de evaluación y los personajes son ficticios.",
+   "Le lieu, le seuil d’évaluation et les personnages sont fictifs.",
+   "Luogo, soglia di valutazione e personaggi sono fittizi.",
+   "O cenário, o limite de avaliação e os personagens são fictícios.",
+   "舞台、評価の基準値、登場人物は架空です。",
+   "场景、评审门槛和人物均属虚构。",
+   "परिवेश, समीक्षा सीमा और पात्र काल्पनिक हैं।",
+   "Schauplatz, Zielwert und Figuren sind fiktiv."
+  ],
+  "EAST QUAY / THE THIRD AND FINAL FILM": [
+   "EAST QUAY / TERCERA Y ÚLTIMA PELÍCULA",
+   "EAST QUAY / TROISIÈME ET DERNIER FILM",
+   "EAST QUAY / TERZO E ULTIMO FILM",
+   "EAST QUAY / TERCEIRO E ÚLTIMO FILME",
+   "EAST QUAY / 最終作・第3作",
+   "EAST QUAY / 第三部暨完结篇",
+   "EAST QUAY / तीसरी और अंतिम फ़िल्म",
+   "EAST QUAY / DRITTER UND LETZTER FILM"
+  ],
+  "The Fourth Point": [
+   "El cuarto punto",
+   "Le quatrième point",
+   "Il quarto punto",
+   "O quarto ponto",
+   "４つ目の点",
+   "第四个点",
+   "चौथा बिंदु",
+   "Der vierte Punkt"
+  ],
+  "3D animation in Blender / Character meshes adapted from MakeHuman (CC0)": [
+   "Animación 3D en Blender / Personajes adaptados de MakeHuman (CC0)",
+   "Animation 3D sous Blender / Personnages adaptés de MakeHuman (CC0)",
+   "Animazione 3D in Blender / Personaggi adattati da MakeHuman (CC0)",
+   "Animação 3D no Blender / Personagens adaptados do MakeHuman (CC0)",
+   "3Dアニメーション Blender／人物モデル MakeHuman（CC0）を改変",
+   "Blender 三维动画／角色模型改编自 MakeHuman (CC0)",
+   "ब्लेंडर में 3D एनीमेशन / पात्र MakeHuman (CC0) से रूपांतरित",
+   "3D-Animation in Blender / Figuren nach MakeHuman (CC0)"
+  ],
+  "English voices, music and effects / ElevenLabs": [
+   "Voces originales, música y efectos / ElevenLabs",
+   "Voix originales, musique et effets / ElevenLabs",
+   "Voci originali, musica ed effetti / ElevenLabs",
+   "Vozes originais, música e efeitos / ElevenLabs",
+   "原語音声・音楽・効果音／ElevenLabs",
+   "原版配音、音乐和音效／ElevenLabs",
+   "मूल आवाज़ें, संगीत और प्रभाव / ElevenLabs",
+   "Originalstimmen, Musik und Effekte / ElevenLabs"
+  ],
+  "Ten High": [
+   "Diez seguidos",
+   "Dix lots de suite",
+   "Dieci di fila",
+   "Dez seguidos",
+   "１０バッチ連続",
+   "连续十批超标",
+   "लगातार दस बैच",
+   "Zehnmal zu hoch"
+  ],
+  "EAST QUAY / TEN HIGH": [
+   "EAST QUAY / DIEZ SEGUIDOS",
+   "EAST QUAY / DIX LOTS DE SUITE",
+   "EAST QUAY / DIECI DI FILA",
+   "EAST QUAY / DEZ SEGUIDOS",
+   "EAST QUAY / １０バッチ連続",
+   "EAST QUAY / 连续十批超标",
+   "EAST QUAY / लगातार दस बैच",
+   "EAST QUAY / ZEHNMAL ZU HOCH"
+  ],
+  "Batch 71": [
+   "Lote 71",
+   "Lot 71",
+   "Lotto 71",
+   "Lote 71",
+   "バッチ71",
+   "批次71",
+   "बैच 71",
+   "CHARGE 71"
+  ],
+  "Solvent left in the solids (%)": [
+   "Disolvente residual en los sólidos (%)",
+   "Solvant résiduel dans les solides (%)",
+   "Solvente rimasto nei solidi (%)",
+   "Solvente restante nos sólidos (%)",
+   "固形物中の残留溶媒 (%)",
+   "固体中的残留溶剂 (%)",
+   "ठोस में बचा विलायक (%)",
+   "Restlösemittel im Feststoff (%)"
+  ],
+  "Batch number": [
+   "N.º de lote",
+   "N° du lot",
+   "N. lotto",
+   "Nº do lote",
+   "バッチ番号",
+   "批次号",
+   "बैच संख्या",
+   "Chargennummer"
+  ],
+  "Final lab result": [
+   "Resultado del laboratorio",
+   "Résultat du labo",
+   "Esito del laboratorio",
+   "Resultado do laboratório",
+   "最終分析結果",
+   "最终化验结果",
+   "अंतिम जाँच",
+   "Laborergebnis"
+  ],
+  "DISPATCH": [
+   "Expediciones",
+   "Expédition",
+   "Spedizioni",
+   "Expedição",
+   "出荷",
+   "发运",
+   "प्रेषण",
+   "Versand"
+  ],
+  "Truck waiting": [
+   "Camión en espera",
+   "Camion en attente",
+   "Camion in attesa",
+   "Caminhão à espera",
+   "待機中のトラック",
+   "货车在等",
+   "ट्रक इंतज़ार में",
+   "Lkw wartet"
+  ],
+  "INSIDE THE DRYER": [
+   "EN EL SECADOR",
+   "DANS LE SÉCHEUR",
+   "NELL’ESSICCATORE",
+   "DENTRO DO SECADOR",
+   "乾燥機の内部",
+   "干燥器内部",
+   "ड्रायर के अंदर",
+   "IM TROCKNER"
+  ],
+  "Wet filter cake": [
+   "Torta húmeda",
+   "Gâteau humide",
+   "Panello umido",
+   "Torta úmida",
+   "湿ったケーキ",
+   "湿滤饼",
+   "गीला फ़िल्टर केक",
+   "Feuchter Filterkuchen"
+  ],
+  "SOLVENT RECOVERY": [
+   "Recuperación del disolvente",
+   "Récupération du solvant",
+   "Recupero del solvente",
+   "Recuperação de solvente",
+   "溶媒回収",
+   "溶剂回收",
+   "विलायक की पुनर्प्राप्ति",
+   "Lösemittelrückgewinnung"
+  ],
+  "Condensate tank": [
+   "Depósito de condensado",
+   "Cuve de condensat",
+   "Serbatoio di condensa",
+   "Tanque de condensado",
+   "凝縮液タンク",
+   "冷凝液罐",
+   "संघनित द्रव की टंकी",
+   "Kondensatbehälter"
+  ],
+  "BATCH DRYER": [
+   "Secador por lotes",
+   "Sécheur discontinu",
+   "Essiccatore discontinuo",
+   "Secador em batelada",
+   "回分乾燥機",
+   "间歇式干燥机",
+   "बैच ड्रायर",
+   "Chargentrockner"
+  ],
+  "Heat, then cool": [
+   "Calentar y enfriar",
+   "Chauffer puis refroidir",
+   "Scaldare e raffreddare",
+   "Aquecer e resfriar",
+   "加熱後に冷却",
+   "先加热，再冷却",
+   "गर्म करें, फिर ठंडा",
+   "Heizen, dann kühlen"
+  ],
+  "71 lab results": [
+   "71 análisis",
+   "71 analyses",
+   "71 analisi",
+   "71 análises",
+   "分析結果71件",
+   "71次化验",
+   "71 जाँच नतीजे",
+   "71 Laborwerte"
+  ],
+  "High residual solvent": [
+   "Exceso de disolvente",
+   "Trop de solvant",
+   "Troppo solvente",
+   "Excesso de solvente",
+   "残留溶媒が多い",
+   "残留溶剂超标",
+   "अधिक अवशिष्ट विलायक",
+   "Zu viel Restlösemittel"
+  ],
+  "What predicts": [
+   "¿Qué predice el",
+   "Comment prédire",
+   "Come prevedere",
+   "O que prevê o",
+   "残留溶媒を",
+   "什么能预测",
+   "विलायक का अनुमान",
+   "Was verrät den"
+  ],
+  "solvent?": [
+   "disolvente residual?",
+   "le solvant résiduel ?",
+   "il solvente residuo?",
+   "solvente residual?",
+   "何で予測する？",
+   "残留溶剂？",
+   "कैसे लगाएँ?",
+   "Restgehalt?"
+  ],
+  "Random forest / Top four inputs": [
+   "Bosque aleatorio / 4 variables clave",
+   "Forêt aléatoire / 4 variables clés",
+   "Foresta casuale / 4 variabili chiave",
+   "Floresta aleatória / 4 variáveis",
+   "ランダムフォレスト／上位4変数",
+   "随机森林／前4个变量",
+   "रैंडम फ़ॉरेस्ट / 4 मुख्य चर",
+   "Random Forest / Top 4"
+  ],
+  "Breaking up the cake": [
+   "Desagregar la torta",
+   "Émotter le gâteau",
+   "Frantumare il panello",
+   "Desagregar a torta",
+   "ケーキ解砕",
+   "滤饼破碎",
+   "केक तोड़ना",
+   "Kuchen zerteilen"
+  ],
+  "Share of total model importance": [
+   "Importancia relativa",
+   "Importance relative",
+   "Importanza relativa",
+   "Importância relativa",
+   "重要度の割合",
+   "相对重要性",
+   "सापेक्ष महत्त्व",
+   "Relative Wichtigkeit"
+  ],
+  "THE DRIVE": [
+   "ACCIONAMIENTO",
+   "ENTRAÎNEMENT",
+   "AZIONAMENTO",
+   "ACIONAMENTO",
+   "駆動部",
+   "驱动装置",
+   "ड्राइव",
+   "ANTRIEB"
+  ],
+  "DURING HEATING": [
+   "AL CALENTAR",
+   "AU CHAUFFAGE",
+   "IN RISCALDAMENTO",
+   "NO AQUECIMENTO",
+   "加熱中",
+   "加热时",
+   "गर्म करते समय",
+   "BEIM AUFHEIZEN"
+  ],
+  "BREAKING UP THE CAKE": [
+   "Desagregar la torta",
+   "Émotter le gâteau",
+   "Frantumare il panello",
+   "Desagregar a torta",
+   "ケーキ解砕",
+   "滤饼破碎",
+   "केक तोड़ना",
+   "Kuchen zerteilen"
+  ],
+  "APPRENTICE": [
+   "APRENDIZ",
+   "APPRENTIE",
+   "APPRENDISTA",
+   "APRENDIZ",
+   "見習い",
+   "学徒",
+   "प्रशिक्षु",
+   "AUSZUBILDENDE"
+  ],
+  "Two batches": [
+   "Dos lotes",
+   "Deux lots",
+   "Due lotti",
+   "Dois lotes",
+   "2バッチ",
+   "两批",
+   "दो बैच",
+   "Zwei Chargen"
+  ],
+  "Agitator torque (N·m)": [
+   "Par del agitador (N·m)",
+   "Couple de l’agitateur (N·m)",
+   "Coppia dell’agitatore (N·m)",
+   "Torque do agitador (N·m)",
+   "撹拌機のトルク (N·m)",
+   "搅拌器转矩 (N·m)",
+   "विलोडक का टॉर्क (N·m)",
+   "Drehmoment des Rührwerks (N·m)"
+  ],
+  "Batch 34": [
+   "Lote 34",
+   "Lot 34",
+   "Lotto 34",
+   "Lote 34",
+   "バッチ34",
+   "批次34",
+   "बैच 34",
+   "CHARGE 34"
+  ],
+  "4.30% solvent": [
+   "4,30 % de disolvente",
+   "4,30 % de solvant",
+   "4,30% di solvente",
+   "4,30% de solvente",
+   "溶媒4.30%",
+   "溶剂4.30%",
+   "4.30% विलायक",
+   "4,30 % Lösemittel"
+  ],
+  "Batch 69": [
+   "Lote 69",
+   "Lot 69",
+   "Lotto 69",
+   "Lote 69",
+   "バッチ69",
+   "批次69",
+   "बैच 69",
+   "CHARGE 69"
+  ],
+  "5.50% solvent": [
+   "5,50 % de disolvente",
+   "5,50 % de solvant",
+   "5,50% di solvente",
+   "5,50% de solvente",
+   "溶媒5.50%",
+   "溶剂5.50%",
+   "5.50% विलायक",
+   "5,50 % Lösemittel"
+  ],
+  "All 71 batches": [
+   "Los 71 lotes",
+   "Les 71 lots",
+   "Tutti i 71 lotti",
+   "Os 71 lotes",
+   "全71バッチ",
+   "全部71批",
+   "सभी 71 बैच",
+   "Alle 71 Chargen"
+  ],
+  "Last ten": [
+   "Últimos diez",
+   "Dix derniers",
+   "Ultimi dieci",
+   "Últimos dez",
+   "直近10件",
+   "最后十批",
+   "पिछले दस",
+   "Letzte zehn"
+  ],
+  "Earlier batches": [
+   "Lotes anteriores",
+   "Lots précédents",
+   "Lotti precedenti",
+   "Lotes anteriores",
+   "以前のバッチ",
+   "之前各批",
+   "पहले के बैच",
+   "Frühere Chargen"
+  ],
+  "Residual solvent (%)": [
+   "DISOLVENTE FINAL (%)",
+   "SOLVANT FINAL (%)",
+   "SOLVENTE FINALE (%)",
+   "SOLVENTE FINAL (%)",
+   "最終溶媒量 (%)",
+   "最终溶剂含量 (%)",
+   "अंतिम विलायक (%)",
+   "RESTLÖSEMITTEL (%)"
+  ],
+  "Average during heating (N·m)": [
+   "Media al calentar (N·m)",
+   "Moyenne au chauffage (N·m)",
+   "Media in riscaldamento (N·m)",
+   "Média no aquecimento (N·m)",
+   "加熱中の平均 (N·m)",
+   "加热时均值 (N·m)",
+   "गर्म करते समय औसत (N·m)",
+   "Mittel beim Heizen (N·m)"
+  ],
+  "Decision due": [
+   "Hora de decidir",
+   "Il faut décider",
+   "Ora di decidere",
+   "Hora de decidir",
+   "決断の時",
+   "该决定了",
+   "फ़ैसले का समय",
+   "Zeit zu entscheiden"
+  ],
+  "QUALITY CONTROL": [
+   "CONTROL DE CALIDAD",
+   "CONTRÔLE QUALITÉ",
+   "CONTROLLO QUALITÀ",
+   "CONTROLE DE QUALIDADE",
+   "品質管理",
+   "质量控制",
+   "गुणवत्ता नियंत्रण",
+   "QUALITÄTSKONTROLLE"
+  ],
+  "Product on hold": [
+   "Producto retenido",
+   "Produit bloqué",
+   "Prodotto bloccato",
+   "Produto retido",
+   "製品は保留",
+   "产品暂扣",
+   "माल रोका गया",
+   "Produkt gesperrt"
+  ],
+  "Lab release required": [
+   "Se exige el visto bueno del laboratorio",
+   "Accord du laboratoire requis",
+   "Serve il via libera del laboratorio",
+   "Exige liberação do laboratório",
+   "ラボの承認が必要",
+   "须经实验室放行",
+   "लैब की मंज़ूरी ज़रूरी",
+   "Laborfreigabe erforderlich"
+  ],
+  "WATCH THE FULL FILM": [
+   "VER LA PELÍCULA COMPLETA",
+   "VOIR LE FILM COMPLET",
+   "GUARDA IL FILM COMPLETO",
+   "VEJA O FILME COMPLETO",
+   "本編を見る",
+   "观看完整影片",
+   "पूरी फ़िल्म देखें",
+   "ZUM GANZEN FILM"
+  ],
+  "Recorded batches / Fictional story": [
+   "Lotes reales / Historia ficticia",
+   "Lots réels / Fiction",
+   "Lotti reali / Finzione",
+   "Lotes reais / Ficção",
+   "実測データ／物語は架空",
+   "真实批次／虚构故事",
+   "असली बैच / काल्पनिक कहानी",
+   "Reale Chargen / Fiktive Geschichte"
+  ],
+  "EAST QUAY / FILM III": [
+   "EAST QUAY / PELÍCULA III",
+   "EAST QUAY / FILM III",
+   "EAST QUAY / FILM III",
+   "EAST QUAY / FILME III",
+   "イーストキー／第3作",
+   "东码头／第三部",
+   "ईस्ट की / फ़िल्म 3",
+   "EAST QUAY / FILM III"
+  ],
+  "NEW COATING": [
+   "NUEVO RECUBRIMIENTO",
+   "NOUVEAU REVÊTEMENT",
+   "NUOVO RIVESTIMENTO",
+   "NOVO REVESTIMENTO",
+   "新しい塗料",
+   "新涂料",
+   "नई कोटिंग",
+   "NEUE BESCHICHTUNG"
+  ],
+  "40,000 litres": [
+   "40.000 litros",
+   "40 000 litres",
+   "40.000 litri",
+   "40 mil litros",
+   "4万リットル",
+   "4万升",
+   "40,000 लीटर",
+   "40.000 Liter"
+  ],
+  "SHIFT MANAGER": [
+   "JEFA DE TURNO",
+   "CHEFFE DE QUART",
+   "CAPOTURNO",
+   "CHEFE DE TURNO",
+   "シフト責任者",
+   "值班主管",
+   "शिफ़्ट प्रभारी",
+   "SCHICHTLEITUNG"
+  ],
+  "PILOT RIG": [
+   "PLANTA PILOTO",
+   "INSTALLATION PILOTE",
+   "IMPIANTO PILOTA",
+   "PLANTA PILOTO",
+   "パイロット設備",
+   "中试装置",
+   "पायलट संयंत्र",
+   "PILOTANLAGE"
+  ],
+  "Four trials": [
+   "Cuatro ensayos",
+   "Quatre essais",
+   "Quattro prove",
+   "Quatro testes",
+   "試験は4回",
+   "四次试验",
+   "चार प्रयोग",
+   "Vier Versuche"
+  ],
+  "EAST QUAY / THE FOURTH POINT": [
+   "EAST QUAY / EL CUARTO PUNTO",
+   "EAST QUAY / LE QUATRIÈME POINT",
+   "EAST QUAY / IL QUARTO PUNTO",
+   "EAST QUAY / O QUARTO PONTO",
+   "EAST QUAY / ４つ目の点",
+   "EAST QUAY / 第四个点",
+   "EAST QUAY / चौथा बिंदु",
+   "EAST QUAY / DER VIERTE PUNKT"
+  ],
+  "Plan the first three": [
+   "Planear los tres primeros",
+   "Prévoir les trois premiers",
+   "Pianifica le prime tre",
+   "Planejar os três primeiros",
+   "最初の3回を計画",
+   "先规划前三次",
+   "पहले तीन की योजना",
+   "Die ersten drei planen"
+  ],
+  "REVIEW AT 6 PM": [
+   "REVISIÓN A LAS 18:00",
+   "BILAN À 18 H",
+   "VERIFICA ALLE 18",
+   "REVISÃO ÀS 18H",
+   "18時に検討",
+   "18点评审",
+   "शाम 6 बजे समीक्षा",
+   "BESPRECHUNG UM 18 UHR"
+  ],
+  "Target 0.90": [
+   "Objetivo 0,90",
+   "Objectif 0,90",
+   "Obiettivo 0,90",
+   "Meta 0,90",
+   "目標 0.90",
+   "目标 0.90",
+   "लक्ष्य 0.90",
+   "Ziel 0,90"
+  ],
+  "PILOT SCORE / TARGET 0.90": [
+   "PUNTUACIÓN / META 0,90",
+   "SCORE PILOTE / BUT 0,90",
+   "PUNTEGGIO / META 0,90",
+   "NOTA / META 0,90",
+   "試験スコア／目標 0.90",
+   "中试评分／目标 0.90",
+   "पायलट स्कोर / लक्ष्य 0.90",
+   "PILOTWERT / ZIEL 0,90"
+  ],
+  "Sample 01": [
+   "Muestra 01",
+   "Échantillon 01",
+   "Campione 01",
+   "Amostra 01",
+   "試料 01",
+   "样品 01",
+   "नमूना 01",
+   "Probe 01"
+  ],
+  "Sample 02": [
+   "Muestra 02",
+   "Échantillon 02",
+   "Campione 02",
+   "Amostra 02",
+   "試料 02",
+   "样品 02",
+   "नमूना 02",
+   "Probe 02"
+  ],
+  "Sample 03": [
+   "Muestra 03",
+   "Échantillon 03",
+   "Campione 03",
+   "Amostra 03",
+   "試料 03",
+   "样品 03",
+   "नमूना 03",
+   "Probe 03"
+  ],
+  "MATERIAL LEFT": [
+   "MATERIAL RESTANTE",
+   "MATIÈRE RESTANTE",
+   "MATERIALE RIMASTO",
+   "MATERIAL RESTANTE",
+   "材料の残り",
+   "剩余材料",
+   "बची सामग्री",
+   "RESTMATERIAL"
+  ],
+  "One trial": [
+   "Un ensayo",
+   "Un essai",
+   "Una prova",
+   "Um teste",
+   "試験1回",
+   "一次试验",
+   "एक प्रयोग",
+   "Ein Versuch"
+  ],
+  "A rough map": [
+   "Mapa aproximado",
+   "Carte provisoire",
+   "Mappa indicativa",
+   "Mapa aproximado",
+   "大まかな地図",
+   "粗略分布图",
+   "एक मोटा नक्शा",
+   "Eine grobe Karte"
+  ],
+  "Three measured scores": [
+   "Tres mediciones",
+   "Trois scores mesurés",
+   "Tre punteggi misurati",
+   "Três medições",
+   "3つの測定値",
+   "三个实测值",
+   "तीन मापे गए स्कोर",
+   "Drei Messwerte"
+  ],
+  "Paler areas mean more uncertainty.": [
+   "Más claro, más incertidumbre.",
+   "Plus c’est clair, plus c’est incertain.",
+   "Più chiaro, più incerto.",
+   "Mais claro, mais incerteza.",
+   "淡い色ほど不確か。",
+   "颜色越浅，不确定性越高。",
+   "हल्का रंग, ज़्यादा अनिश्चितता।",
+   "Je heller, desto unsicherer."
+  ],
+  "Best forecast 0.76": [
+   "Mejor predicción 0,76",
+   "Meilleure prévision 0,76",
+   "Miglior previsione 0,76",
+   "Melhor previsão 0,76",
+   "最高予測値 0.76",
+   "最高预测值 0.76",
+   "सर्वोच्च अनुमान 0.76",
+   "Beste Prognose 0,76"
+  ],
+  "Three options": [
+   "Tres opciones",
+   "Trois options",
+   "Tre opzioni",
+   "Três opções",
+   "3つの候補",
+   "三个选项",
+   "तीन विकल्प",
+   "Drei Optionen"
+  ],
+  "Will it be enough?": [
+   "¿Será suficiente?",
+   "Est-ce suffisant ?",
+   "Basterà?",
+   "Será suficiente?",
+   "足りるか？",
+   "够了吗？",
+   "क्या इतना काफ़ी है?",
+   "Reicht das?"
+  ],
+  "Only the lab result counts.": [
+   "Solo cuenta el laboratorio.",
+   "Seul le résultat du labo compte.",
+   "Conta solo il risultato del laboratorio.",
+   "Só vale o resultado do laboratório.",
+   "ラボの結果がすべて。",
+   "只看实验室结果。",
+   "लैब का नतीजा ही मान्य है।",
+   "Nur der Laborwert zählt."
+  ],
+  "Trial 04": [
+   "Ensayo 04",
+   "Essai 04",
+   "Prova 04",
+   "Teste 04",
+   "試験 04",
+   "试验 04",
+   "प्रयोग 04",
+   "Versuch 04"
+  ],
+  "SAMPLE 04": [
+   "MUESTRA 04",
+   "ÉCHANTILLON 04",
+   "CAMPIONE 04",
+   "AMOSTRA 04",
+   "試料 04",
+   "样品 04",
+   "नमूना 04",
+   "PROBE 04"
+  ],
+  "Awaiting the lab": [
+   "Esperando al laboratorio",
+   "En attente du labo",
+   "In attesa del laboratorio",
+   "Aguardando o laboratório",
+   "分析結果待ち",
+   "等待化验",
+   "लैब का इंतज़ार",
+   "Warten aufs Labor"
+  ],
+  "TRIAL 04": [
+   "ENSAYO 04",
+   "ESSAI 04",
+   "PROVA 04",
+   "TESTE 04",
+   "試験 04",
+   "试验 04",
+   "प्रयोग 04",
+   "VERSUCH 04"
+  ],
+  "Lab confirmed": [
+   "Confirmado en laboratorio",
+   "Confirmé au labo",
+   "Conferma del laboratorio",
+   "Laboratório confirmou",
+   "ラボで確認",
+   "实验室确认",
+   "लैब ने पुष्टि की",
+   "Im Labor bestätigt"
+  ],
+  "Pilot scale only": [
+   "Solo a escala piloto",
+   "Échelle pilote seulement",
+   "Solo su scala pilota",
+   "Só em escala piloto",
+   "試験規模のみ",
+   "仅限中试",
+   "सिर्फ़ पायलट स्तर पर",
+   "Nur im Pilotmaßstab"
+  ],
+  "FOUR PILOT TRIALS": [
+   "CUATRO ENSAYOS PILOTO",
+   "QUATRE ESSAIS PILOTES",
+   "QUATTRO PROVE PILOTA",
+   "QUATRO TESTES PILOTO",
+   "パイロット試験4回",
+   "四次中试",
+   "चार पायलट प्रयोग",
+   "VIER PILOTVERSUCHE"
+  ],
+  "PRODUCTION ON HOLD": [
+   "PRODUCCIÓN EN ESPERA",
+   "PRODUCTION SUSPENDUE",
+   "PRODUZIONE SOSPESA",
+   "PRODUÇÃO SUSPENSA",
+   "生産は保留",
+   "暂缓生产",
+   "उत्पादन रुका है",
+   "PRODUKTION AUSGESETZT"
+  ],
+  "Repeat the trial": [
+   "Repetir el ensayo",
+   "Répéter l’essai",
+   "Ripetere la prova",
+   "Repetir o teste",
+   "再試験",
+   "重复试验",
+   "प्रयोग दोहराएँ",
+   "Versuch wiederholen"
+  ],
+  "Fictional story / Simulated trials": [
+   "Ficción / Ensayos simulados",
+   "Fiction / Essais simulés",
+   "Finzione / Prove simulate",
+   "Ficção / Testes simulados",
+   "架空の物語／模擬試験",
+   "虚构故事／模拟试验",
+   "काल्पनिक कथा / सिमुलेशन",
+   "Fiktion / Simulierte Versuche"
+  ]
+ }
+}

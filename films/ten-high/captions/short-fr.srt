@@ -1,0 +1,137 @@
+1
+00:00:00,195 --> 00:00:03,479
+Ruth · Encore trop de solvant en sortie de séchoir.
+
+2
+00:00:03,899 --> 00:00:05,302
+Tom · Ça fait combien ?
+
+3
+00:00:06,112 --> 00:00:07,646
+Ruth · Dix de suite.
+
+4
+00:00:08,626 --> 00:00:13,489
+Elena · Lot 71. Il reste 5,28 % de solvant dans les solides.
+
+5
+00:00:13,499 --> 00:00:17,166
+Ruth · Un camion attend. S’il repart vide, on perd la commande.
+
+6
+00:00:17,816 --> 00:00:20,566
+Tom · Sans l’accord du labo, il repart vide.
+
+7
+00:00:21,515 --> 00:00:24,868
+Elena · On charge le gâteau humide. L’agitateur brise les mottes.
+
+8
+00:00:24,962 --> 00:00:28,992
+Tom · Le solvant s’évapore. On le condense et on le recueille dans cette cuve.
+
+9
+00:00:29,222 --> 00:00:32,501
+Elena · On chauffe jusqu’à la consigne, on refroidit et on décharge.
+
+10
+00:00:32,650 --> 00:00:34,587
+Maya · Le labo mesure le reste ?
+
+11
+00:00:34,847 --> 00:00:37,746
+Elena · Un résultat par lot. 71 résultats.
+
+12
+00:00:38,248 --> 00:00:43,024
+Tom · Lance une forêt aléatoire. Quelles colonnes aident à prédire le solvant ?
+
+13
+00:00:44,041 --> 00:00:45,803
+Elena · Là. Le couple de l’agitateur.
+
+14
+00:00:46,646 --> 00:00:49,183
+Tom · L’effort du moteur pour tourner l’arbre.
+
+15
+00:00:49,523 --> 00:00:54,406
+Elena · Pendant le chauffage, c’est la variation du couple par rapport à sa moyenne qui ressort.
+
+16
+00:00:54,776 --> 00:00:58,465
+Tom · Avant, au démottage, c’est le couple moyen.
+
+17
+00:00:58,885 --> 00:01:02,621
+Maya · On peut voir les courbes, colorées selon le résultat du labo ?
+
+18
+00:01:03,451 --> 00:01:09,178
+Elena · Regarde les lots 34 et 69. Avec plus de solvant, le couple est plus élevé dans les deux phases.
+
+19
+00:01:09,188 --> 00:01:10,914
+Tom · Montre les 71.
+
+20
+00:01:11,766 --> 00:01:13,606
+Maya · Ça se chevauche beaucoup.
+
+21
+00:01:14,146 --> 00:01:18,624
+Elena · Oui. Pendant le chauffage, le couple moyen seul ne dit presque rien.
+
+22
+00:01:19,334 --> 00:01:23,108
+Ruth · Le chauffeur attend notre décision. C’est l’agitateur ?
+
+23
+00:01:23,878 --> 00:01:27,481
+Tom · Le couple revient toujours. On devrait changer la vitesse.
+
+24
+00:01:28,641 --> 00:01:29,714
+Maya · Papa ?
+
+25
+00:01:30,684 --> 00:01:31,663
+Tom · Dis-moi.
+
+26
+00:01:32,373 --> 00:01:35,806
+Maya · Et si le moteur forçait parce que la charge était plus humide ?
+
+27
+00:01:37,266 --> 00:01:39,397
+Tom · On connaît la teneur initiale ?
+
+28
+00:01:39,697 --> 00:01:42,234
+Elena · On connaît le poids, pas la teneur.
+
+29
+00:01:43,534 --> 00:01:45,964
+Tom · Elle a raison. C’est peut-être un symptôme.
+
+30
+00:01:46,676 --> 00:01:51,031
+Maya · L’IA repère la corrélation, sans dire ce qui cause quoi.
+
+31
+00:01:51,603 --> 00:01:54,289
+Elena · Vérifions la charge avant de toucher au moteur.
+
+32
+00:01:55,219 --> 00:02:00,444
+Elena · Ruth, bloque le produit. On ne change ni la vitesse ni le chauffage de tous les lots.
+
+33
+00:02:01,180 --> 00:02:03,860
+Ruth · Le camion repart vide.
+On a perdu la commande.
+
+34
+00:02:03,950 --> 00:02:07,870
+Tom · Si on corrige tôt, en amont, on économise
+de la matière, de la vapeur et du temps.

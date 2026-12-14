@@ -13,7 +13,8 @@ const src = path.join(original, 'source',portrait?'vertical':'')
 const captionFile = process.env.THREE_POINTS_ES_CUES
 const spanishCredits = captionFile && !portrait &&
   require(path.join(src, 'timeline.json'))[Number(process.argv[2])][2] === 'end'
-const resolve = id => id === './cues.json' && captionFile
+const resolve = id => id === './cues.json' && require.main !== module ? []
+  : id === './cues.json' && captionFile
   ? require(captionFile)
   : id === './fonts.cjs' && spanishCredits ? require(path.join(src, 'es', id))
   : id.startsWith('.') ? require(path.join(src, id)) : require(id)
@@ -100,4 +101,5 @@ async function edit() {
   const [code] = await done
   if (code || frame!==last || pos) throw Error('Incomplete edit '+[shot,frame,last,code])
 }
-edit().catch(error=>{console.error(error);process.exit(1)})
+if (require.main !== module) module.exports = {cv, draw, edl}
+else edit().catch(error=>{console.error(error);process.exit(1)})

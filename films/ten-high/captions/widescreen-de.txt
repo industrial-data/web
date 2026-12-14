@@ -1,0 +1,113 @@
+Zehnmal zu hoch · Ganzer Film
+
+00:01   Papa, du kannst meinen Ausweis jetzt loslassen.
+00:04   Letzte Woche dachte ich, du brauchst ihn nie.
+00:07   Erste Regel für die Ausbildung?
+00:10   Wenn dir etwas falsch vorkommt, sprich es aus.
+00:14   Tom, hier ist Ruth. Ich brauche dich und Elena in der Leitwarte.
+00:17   Was ist los?
+00:19   Schon wieder zu viel Restlösemittel nach dem Trocknen.
+00:23   Wie oft jetzt?
+00:25   Zehnmal. In Folge.
+00:32   Charge 71. Noch 5,28 Prozent
+00:35   Lösemittel im Feststoff.
+00:37   Ein Lkw wartet. Fährt der leer zurück, ist der Auftrag weg.
+00:41   Ohne Freigabe vom Labor fährt er leer zurück.
+00:45   Gut. Aber die nächste Charge wartet.
+00:47   Sollen wir jede Charge länger heizen?
+00:50   Das kostet viel Dampf, Ruth. Lass uns erst nachsehen.
+00:54   Maya, Einweisung erledigt?
+00:56   Ja. Ich darf dabei sein.
+00:58   Hol dir einen Stuhl. Hilf mir mit den Zeiten.
+01:02   Wir füllen nassen Filterkuchen ein. Das Rührwerk zerteilt ihn.
+01:05   Das Lösemittel verdampft. Wir kondensieren es und fangen es dort auf.
+01:09   Dann heizen wir bis zur Solltemperatur, kühlen ab und entleeren.
+01:13   Und das Labor misst den Rest?
+01:15   Ein Wert je Charge. 71 Ergebnisse.
+01:18   Und zehn Messsignale im Minutentakt.
+01:21   Leg die Temperaturkurven übereinander.
+01:24   Wie lange dauert eine Charge?
+01:26   Charge 12 dauerte eine Stunde und 38 Minuten.
+01:29   Charge 34 drei Stunden und 20 Minuten.
+01:32   Warte. Halt bei Minute 70 an.
+01:35   Die eine kühlt ab. Die andere heizt auf.
+01:38   Und bei 34 zerteilen wir noch den Kuchen.
+01:41   Was bringt dann der Vergleich zu diesem Zeitpunkt?
+01:44   Nichts. Zeig mir bei jedem Lauf den Heizbeginn.
+01:48   Hab ich. Und den Kühlbeginn.
+01:50   Leg die Übergänge übereinander. Gib jeder Phase dieselbe Breite.
+01:55   Jetzt bedeutet die Mitte der Heizphase
+01:56   bei allen dasselbe.
+01:59   Behalte die echten Zeiten. Eine Verzögerung könnte der Hinweis sein.
+02:03   Zurück zu den ursprünglichen Messwerten.
+02:05   Nimm jedes Signal für jede Phase einzeln.
+02:08   Mittelwert. Minimum. Maximum. Standardabweichung.
+02:12   Und die Streuung relativ zum Mittelwert. Das sind fünf Zahlen.
+02:15   Für zehn Signale in drei Phasen. 150 Spalten?
+02:20   Und nur 71 Zeilen.
+02:22   Eine je Charge, mit dem zugehörigen Laborwert.
+02:25   Jetzt ein Random Forest.
+02:26   Welche Spalten helfen den Bäumen, den Lösemittelgehalt vorherzusagen?
+02:30   Alle bekommen Punkte. Wo zieht ihr die Grenze?
+02:34   Weißt du noch, der miese Sensor an der Kolonne?
+02:37   Der, den wir erfunden haben?
+02:39   Reines Rauschen. Der schlechteste Sensor im Werk.
+02:42   Den habt ihr behalten?
+02:44   Der ist nützlich. Berechne für Zufallszahlen
+02:46   dieselben fünf Kennwerte in jeder Phase.
+02:49   Noch mal rechnen. Wie wichtig wirken sie
+02:51   allein durch Zufall?
+02:54   Dann suchen wir, was deutlich über dem besten Zufallssignal liegt.
+02:58   Da. Das Drehmoment des Rührwerks.
+03:00   Wie stark der Motor die Welle drehen muss.
+03:03   Beim Heizen fällt die Drehmomentstreuung
+03:06   im Verhältnis zum Mittelwert auf.
+03:08   Und beim Zerteilen des Kuchens
+03:11   das mittlere Drehmoment.
+03:12   Können wir die Messkurven nach dem Laborergebnis einfärben?
+03:17   Vergleiche 34 und 69.
+03:19   Mehr Lösemittel, mehr Drehmoment. In beiden Phasen.
+03:23   Zeig alle 71.
+03:25   Die überlappen sich ziemlich stark.
+03:28   Ja. Und das mittlere Drehmoment
+03:30   beim Heizen allein verrät uns fast nichts.
+03:33   Der Fahrer wartet auf eine Entscheidung. Liegt es am Rührwerk?
+03:37   Immer wieder das Drehmoment. Wir sollten die Drehzahl ändern.
+03:42   Papa?
+03:44   Sag schon.
+03:46   Was, wenn der Motor mehr leisten muss, weil der Kuchen feuchter war?
+03:51   Kennen wir die Lösemittelmenge beim Einfüllen?
+03:53   Wir kennen das Gewicht des Kuchens. Mehr nicht.
+03:57   Sie hat recht. Das könnte ein Symptom sein.
+04:00   Denk an einen Temperaturregler. Der Kuchen kühlt ab,
+04:03   also fordert der Regler mehr Wärme an.
+04:06   Im Protokoll sehe ich mehr Wärmezufuhr, wenn der Kuchen kälter ist.
+04:10   Genau. Im Regelkreis kann die Reaktion wie die Ursache aussehen.
+04:14   Das Rezept ändert auch mehrere Dinge gleichzeitig.
+04:18   Die KI erkennt den Zusammenhang. Aber was verursacht was?
+04:23   Da hilft uns die Physik.
+04:25   Was bestimmt die Last an der Welle?
+04:27   Der Widerstand des Kuchens gegen die Schaufeln.
+04:29   Und zusätzliches Lösemittel braucht mehr Energie zum Verdampfen.
+04:33   Erst den Zulauf prüfen, dann den Antrieb.
+04:36   Ruth, sperr die Ware. Die Drehzahl bleibt.
+04:39   Auch die Heizzeit verlängern wir nicht pauschal.
+04:43   Der Lkw fährt leer zurück. Der Auftrag ist weg.
+04:47   Was sage ich der nächsten Schicht?
+04:50   Vielleicht haben wir ein Frühwarnsignal.
+04:52   Zeigt den Drehmomentverlauf in der Leitwarte an.
+04:54   Prüft Antrieb und Filterkuchen mit der Schicht.
+04:58   Die Freigabe bleibt beim Labor.
+05:01   Ein beaufsichtigter Versuch im freigegebenen Bereich.
+05:04   Lösemittel, Dampf und Abfall pro Tonne erfassen.
+05:07   Genehmigt. Maya, schreib deine Frage ins Übergabeprotokoll.
+05:12   Ich dachte, wir sollten den Auftrag retten.
+05:15   Ich auch.
+05:17   Weißt du, was wir in jeder Schicht einsparen können?
+05:21   Geld für Dampf?
+05:23   Und Zeit. Lösen wir’s vor dem Trocknen, dauert der Zyklus nicht länger.
+05:26   Und an das Material, das wir nicht wegwerfen müssen.
+05:29   Das ist die größere Ersparnis.
+05:31   Papa? Ich habe die erste Regel aufgeschrieben.
+05:34   Du hast etwas Besseres getan.
+05:36   Du hast sie angewandt.

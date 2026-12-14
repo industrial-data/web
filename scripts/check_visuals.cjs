@@ -12,7 +12,8 @@ const root = path.resolve(__dirname, '..');
 const trilogy = ['three-points', 'ten-high', 'the-fourth-point'];
 const originals = ['index.html', 'credits.html', ...trilogy.map(slug=>'films/'+slug+'/index.html'), ...fs.readdirSync(path.join(root, 'publications'), {recursive:true})
   .filter(name => name.endsWith('.html')).map(name => 'publications/' + name)];
-const editions = {'':'en', es:'es', fr:'fr', it:'it', 'pt-br':'pt-BR', ja:'ja', zh:'zh-Hans', hi:'hi'};
+const editions = {'':'en', es:'es', fr:'fr', it:'it', 'pt-br':'pt-BR', ja:'ja', zh:'zh-Hans', hi:'hi', de:'de'};
+const videos = require('./i18n/youtube.json');
 const pages = Object.keys(editions).flatMap(code => originals.map(name => code ? code+'/'+name : name));
 const base = process.argv[2];
 const ids = new Map(), links = [], observations = new Map();
@@ -116,7 +117,7 @@ function inspect(file, width, counts) {
   const first = file.split('/')[0];
   const code = Object.hasOwn(editions, first) ? first : '';
   const spanish = code === 'es', extra = !!code && !spanish;
-  const comma = ['es','fr','it','pt-br'].includes(code);
+  const comma = ['es','fr','it','pt-br','de'].includes(code);
   const original = code ? file.slice(code.length+1) : file;
   const suffix = code ? '-'+code : '';
   const filename = path.resolve(root, file);
@@ -151,10 +152,13 @@ function inspect(file, width, counts) {
   function checkPlayer(link, slug, kind) {
     const id = link.dataset.youtube;
     assert.match(id, /^[a-zA-Z0-9_-]{11}$/);
+    const key=slug+(kind==='short'?'-short':'');
+    assert.equal(id,videos[code]?.[key] || videos.en[key]);
+    assert.equal(Boolean(link.dataset.captioned),Boolean(videos[code]?.[key]));
     assert.equal(link.getAttribute('href'), 'https://www.youtube.com/watch?v='+id);
     assert(link.getAttribute('aria-label'));
     const url = new URL(link.querySelector('img').getAttribute('src'),d.URL);
-    assert.equal(fileURLToPath(url),path.join(root,'films',slug,'watch',kind+'.webp'));
+    assert.equal(fileURLToPath(url),path.join(root,'films',slug,'watch',kind+(code?'-'+code:'')+'.webp'));
     assert.equal(url.searchParams.get('v'),createHash('sha256').update(fs.readFileSync(fileURLToPath(url))).digest('hex').slice(0,12));
   }
   try {
@@ -208,6 +212,7 @@ function inspect(file, width, counts) {
           assert.equal(one('.movie-meta a[href^="https://www.youtube.com/"]').href,one('.movie .play').href);
           assert.equal(fileURLToPath(one('.movie-meta a:not([download])').href),
             path.join(root,'films',slug,'captions',extra?'widescreen-'+code+'.txt':spanish?'Guion-es.txt':'Recording-script.txt'));
+          if (!code || videos[code]?.[slug+'-short']) checkPlayer(one('.episode-short .play'),slug,'short');
           const episode = trilogy.indexOf(slug);
           if (episode < trilogy.length-1) {
             assert.equal(fileURLToPath(one('.watch-link').href),filmPage(trilogy[episode+1]));
@@ -250,8 +255,16 @@ function inspect(file, width, counts) {
       assert.equal(url.origin,'https://www.youtube-nocookie.com');
       assert.equal(url.pathname, '/embed/'+link.dataset.youtube);
       assert.equal(url.searchParams.get('cc_lang_pref'),editions[code].split('-')[0]);
-      assert.equal(url.searchParams.get('cc_load_policy'),code ? '1' : null);
+      assert.equal(url.searchParams.get('cc_load_policy'),code && !link.dataset.captioned ? '1' : null);
       if (!isShort) {
+        const short = one('.episode-short .play');
+        if (short) {
+          short.click();
+          const frame = one('.episode-short iframe');
+          assert(frame && !link.hidden && short.hidden);
+          assert.equal(new URL(frame.src).pathname, '/embed/'+short.dataset.youtube);
+          assert.equal(all('.movie iframe').length,1);
+        }
         one('.navlinks .films').click();
         assert(!one('.movie iframe') && !link.hidden);
         assert(one('dialog[open] iframe'));
@@ -389,11 +402,18 @@ function inspect(file, width, counts) {
   }
 }
 
-for (const width of [275, 760]) {
-  const counts = {pages:pages.length, figures:0, switches:0, scenarios:0, scenes:0, answers:0};
-  for (const file of pages) inspect(file, width, counts);
-  console.log(width + 'px', counts);
+async function checkPages() {
+  for (const width of [275, 760]) {
+    const counts = {pages:pages.length, figures:0, switches:0, scenarios:0, scenes:0, answers:0};
+    for (const [i,file] of pages.entries()) {
+      inspect(file, width, counts);
+      // Let jsdom release closed windows and their pending events between batches.
+      if ((i+1)%12 === 0) await new Promise(resolve=>setImmediate(resolve));
+    }
+    console.log(width + 'px', counts);
+  }
+  for (const [from, to, fragment] of links) {
+    assert(ids.get(to)?.has(fragment), from + ' links to missing ' + to + '#' + fragment);
+  }
 }
-for (const [from, to, fragment] of links) {
-  assert(ids.get(to)?.has(fragment), from + ' links to missing ' + to + '#' + fragment);
-}
+checkPages().catch(error=>{ console.error(error); process.exitCode = 1; });

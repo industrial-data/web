@@ -11,7 +11,7 @@ I18N = ROOT / 'scripts/i18n'
 TIMES = json.loads((I18N / 'timeline.json').read_text())
 CARDS = json.loads((I18N / 'cards.json').read_text())
 DURATIONS = {'short':117, 'three-points':280, 'ten-high':372, 'the-fourth-point':392}
-CODES = {'fr':'fra', 'it':'ita', 'pt-br':'por', 'ja':'jpn', 'zh':'zho', 'hi':'hin'}
+CODES = {'fr':'fra', 'it':'ita', 'pt-br':'por', 'ja':'jpn', 'zh':'zho', 'hi':'hin', 'de':'deu'}
 
 
 def seconds(stamp):
@@ -34,23 +34,25 @@ def check_media(path, film, lang):
 
 if __name__ == '__main__':
     graphics = json.loads((I18N/'film-graphics.json').read_text())
-    assert graphics['languages'] == list(CODES)
+    assert graphics['languages'] == [code for code in CODES if code != 'de']
     for key, values in graphics['labels'].items():
-        assert len(values)==len(CODES) and all(v.strip() for v in values), key
+        assert len(values)==len(graphics["languages"]) and all(v.strip() for v in values), key
         assert all(key.count('#')==v.count('#') for v in values), key
     for lang in sys.argv[1:] or CODES:
         terms = json.loads((I18N/f'{lang}.json').read_text())
         for title in ('Three Points','Ten High','The Fourth Point'):
-            assert graphics['labels'][title.upper()][graphics['languages'].index(lang)] == terms[title]
-        for film in TIMES:
-            if film in DURATIONS:
-                folder = ROOT/'films'/('three-points' if film=='short' else film)
-                name = ('short' if film=='short' else 'widescreen')+'-'+lang
-                slug = 'three-points-short' if film == 'short' else film
-                (source,) = (ROOT/'youtube/films').glob(f'*/{slug}.{lang}.srt')
-                assert (folder/'captions'/(name+'.srt')).read_bytes() == source.read_bytes()
-                continue
+            if lang == 'de':
+                slug = title.lower().replace(' ', '-')
+                source, = (ROOT/'youtube/films').glob(f'*/{slug}.de.txt')
+                assert terms[title] == source.read_text().split(' | ')[0]
             else:
-                path = ROOT/'assets/narration'/f'{lang}-{film}.mp3'
-            check_media(path,film,lang)
+                assert graphics['labels'][title.upper()][graphics['languages'].index(lang)] == terms[title]
+        for folder in (ROOT/'youtube/films').glob('0*-*'):
+            cut = folder.name[3:]
+            slug = cut.removesuffix('-short')
+            kind = 'short' if cut.endswith('-short') else 'widescreen'
+            track = ROOT/'films'/slug/'captions'/f'{kind}-{lang}.srt'
+            assert track.read_bytes() == (folder/f'{cut}.{lang}.srt').read_bytes()
+        for film in TIMES.keys() - DURATIONS.keys():
+            check_media(ROOT/'assets/narration'/f'{lang}-{film}.mp3',film,lang)
         print(lang, 'passed', flush=True)

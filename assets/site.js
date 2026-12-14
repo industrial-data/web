@@ -58,7 +58,7 @@ const shortCard = document.querySelector('#short');
 const shortTemplate = document.querySelector('#short-player');
 const filmsLink = document.querySelector('.navlinks .films');
 const preview = shortCard?.querySelector('.movie .play');
-const mainFilm = document.querySelector('.movie-page .movie .play');
+let mainFilm;
 let mainFrame;
 
 function makePlayer(link) {
@@ -68,7 +68,7 @@ function makePlayer(link) {
     autoplay: '1', playsinline: '1', rel: '0', hl: locale,
     cc_lang_pref: locale.split('-')[0]
   });
-  if (locale !== 'en') options.set('cc_load_policy', '1');
+  if (locale !== 'en' && !link.dataset.captioned) options.set('cc_load_policy', '1');
   player.title = link.getAttribute('aria-label');
   player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   player.allowFullscreen = true;
@@ -86,8 +86,13 @@ function intercept(event) {
   return true;
 }
 
-mainFilm?.addEventListener('click', event => {
+for (const link of document.querySelectorAll('.movie-page .movie .play')) link.addEventListener('click', event => {
   if (!intercept(event)) return;
+  if (mainFrame) {
+    mainFrame.remove();
+    mainFilm.hidden = false;
+  }
+  mainFilm = link;
   mainFrame = makePlayer(mainFilm);
   mainFilm.parentNode.append(mainFrame);
   mainFilm.hidden = true;

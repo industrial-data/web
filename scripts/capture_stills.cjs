@@ -6,7 +6,7 @@ const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const root = path.resolve(__dirname, '..');
 const languages = process.argv.slice(2);
-if (!languages.length) languages.push('fr','it','pt-br','ja','zh','hi');
+if (!languages.length) languages.push('fr','it','pt-br','ja','zh','hi','de');
 
 (async () => {
   const browser = await chromium.launch({channel:'chrome', headless:true,

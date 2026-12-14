@@ -1,0 +1,10 @@
+{
+  "es": [["LLEGAR AL 70 %","O CERRAR"],["71 LOTES.","FALTA UN DATO."],["40.000 LITROS","EN JUEGO"],["NO MIDE","NADA."],["5,28 % DE DISOLVENTE","¿SE ENVÍA O NO?"],["3 ENSAYOS.","3 FALLOS."]],
+  "de": [["70 % SCHAFFEN","ODER SCHLIESSEN"],["71 CHARGEN.","EIN WERT FEHLT."],["40.000 LITER","STEHEN AUF DEM SPIEL"],["ER MISST","NICHTS."],["5,28 % LÖSEMITTEL","LIEFERN ODER WARTEN?"],["3 VERSUCHE.","3 FEHLSCHLÄGE."]],
+  "fr": [["ATTEINDRE 70 %","OU FERMER"],["71 LOTS.","UNE DONNÉE MANQUE."],["40 000 LITRES","EN JEU"],["IL NE MESURE","RIEN."],["5,28 % DE SOLVANT","EXPÉDIER OU ATTENDRE ?"],["3 ESSAIS.","3 ÉCHECS."]],
+  "it": [["ARRIVARE AL 70%","O CHIUDERE"],["71 LOTTI.","MANCA UN DATO."],["40.000 LITRI","IN GIOCO"],["NON MISURA","NULLA."],["5,28% DI SOLVENTE","SPEDIRE O ASPETTARE?"],["3 PROVE.","3 INSUCCESSI."]],
+  "pt-br": [["ATINGIR 70%","OU FECHAR"],["71 LOTES.","FALTA UM DADO."],["40 MIL LITROS","EM JOGO"],["NÃO MEDE","NADA."],["5,28% DE SOLVENTE","ENVIAR OU RETER?"],["3 TENTATIVAS.","3 FALHAS."]],
+  "ja": [["収率70%か","工場閉鎖か"],["71バッチ","足りない変数は？"],["4万リットルの","行方は？"],["何も測らない","センサー"],["残留溶媒5.28%","出荷？ 保留？"],["試験は3回","すべて失敗"]],
+  "zh": [["收率达到70%","否则就停产"],["71批数据","还缺一个变量"],["4万升产品","成败在此一举"],["这个传感器","什么都不测"],["残留溶剂5.28%","发货还是暂扣？"],["试验3次","失败3次"]],
+  "hi": [["70% तक पहुँचो","या संयंत्र बंद"],["71 बैच","एक मान ग़ायब"],["40,000 लीटर","दाँव पर"],["यह कुछ भी","नहीं मापता।"],["5.28% विलायक","भेजें या रोकें?"],["3 प्रयोग","3 नाकामियाँ"]]
+}

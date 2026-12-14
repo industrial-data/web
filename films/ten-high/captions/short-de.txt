@@ -1,0 +1,43 @@
+Zehnmal zu hoch · Kurzfilm
+
+00:00   Schon wieder zu viel Restlösemittel nach dem Trocknen.
+00:03   Wie oft jetzt?
+00:06   Zehnmal. In Folge.
+00:08   Charge 71. Noch 5,28 Prozent
+00:11   Lösemittel im Feststoff.
+00:13   Ein Lkw wartet. Fährt der leer zurück, ist der Auftrag weg.
+00:17   Ohne Freigabe vom Labor fährt er leer zurück.
+00:21   Wir füllen nassen Filterkuchen ein. Das Rührwerk zerteilt ihn.
+00:24   Das Lösemittel verdampft. Wir kondensieren es und fangen es dort auf.
+00:29   Dann heizen wir bis zur Solltemperatur, kühlen ab und entleeren.
+00:32   Und das Labor misst den Rest?
+00:34   Ein Wert je Charge. 71 Ergebnisse.
+00:38   Jetzt ein Random Forest.
+00:39   Welche Spalten helfen den Bäumen, den Lösemittelgehalt vorherzusagen?
+00:44   Da. Das Drehmoment des Rührwerks.
+00:46   Wie stark der Motor die Welle drehen muss.
+00:49   Beim Heizen fällt die Drehmomentstreuung
+00:52   im Verhältnis zum Mittelwert auf.
+00:54   Und beim Zerteilen des Kuchens
+00:57   das mittlere Drehmoment.
+00:58   Können wir die Messkurven nach dem Laborergebnis einfärben?
+01:03   Vergleiche 34 und 69.
+01:05   Mehr Lösemittel, mehr Drehmoment. In beiden Phasen.
+01:09   Zeig alle 71.
+01:11   Die überlappen sich ziemlich stark.
+01:14   Ja. Und das mittlere Drehmoment
+01:16   beim Heizen allein verrät uns fast nichts.
+01:19   Der Fahrer wartet auf eine Entscheidung. Liegt es am Rührwerk?
+01:23   Immer wieder das Drehmoment. Wir sollten die Drehzahl ändern.
+01:28   Papa?
+01:30   Sag schon.
+01:32   Was, wenn der Motor mehr leisten muss, weil der Kuchen feuchter war?
+01:37   Kennen wir die Lösemittelmenge beim Einfüllen?
+01:39   Wir kennen das Gewicht des Kuchens. Mehr nicht.
+01:43   Sie hat recht. Das könnte ein Symptom sein.
+01:46   Die KI erkennt den Zusammenhang. Aber was verursacht was?
+01:51   Erst den Zulauf prüfen, dann den Antrieb.
+01:55   Ruth, sperr die Ware. Die Drehzahl bleibt.
+01:58   Auch die Heizzeit verlängern wir nicht pauschal.
+02:01   Der Lkw fährt leer zurück. Der Auftrag ist weg.
+02:03   Früh erkennen, an der Quelle beheben. Weniger Ausschuss, weniger Dampf, kürzere Zyklen.

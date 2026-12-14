@@ -4,7 +4,7 @@
   const es = document.documentElement.lang === 'es';
   const tr = window.SiteLanguage?.label ?? (text => text);
   const locale = window.SiteLanguage ? document.documentElement.lang : es ? 'es-ES' : 'en-GB';
-  const fixed = n => /^(fr|it|pt|es)/.test(locale) ? n.toFixed(2).replace('.', ',') : n.toFixed(2);
+  const fixed = n => /^(fr|it|pt|es|de)/.test(locale) ? n.toFixed(2).replace('.', ',') : n.toFixed(2);
   const batchName = es ? 'Lote ' : tr('Batch')+' ';
   const {vector} = ArticlePlots;
   const panel = document.querySelector('.pathfinder');
