@@ -41,6 +41,11 @@ class Edition:
             return '← ' + tr(key[2:])
         if key.endswith(' →'):
             return tr(key[:-2]) + ' →'
+        # Translate the complete German heading before interpreting "Batch"
+        # as a numbered batch label in a composite page title.
+        if self.code == 'de' and key.startswith('Batch ') and ' · ' in key:
+            heading, rest = key.split(' · ', 1)
+            return tr(heading) + ' · ' + tr(rest)
         for prefix in ('Data preview · ', 'Watch the two-minute summary of ', 'Jump to ',
                        'Section ', 'Batch ', 'PDF page ', 'Paper, p. '):
             if key.startswith(prefix):
