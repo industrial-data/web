@@ -208,7 +208,7 @@ def local_players(html, path, code, edition, videos):
         if code:
             kind = 'short' if slug.endswith('-short') else 'widescreen'
             html = html.replace(f'watch/{kind}.webp', f'watch/{kind}-{code}.webp')
-    if not path.startswith('films/'):
+    if not path.startswith('films/') or path == 'films/index.html':
         return html
     slug = path.split('/')[1]
     short = slug + '-short'

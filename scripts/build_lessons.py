@@ -216,15 +216,8 @@ def version_assets(pages):
 
 
 def shared_header(home, prefix):
-    """Keep the short available off the homepage without preloading a second player."""
-    header = re.search(r'<header>.*?</header>', home, re.S)[0].replace('./index.html', prefix+'index.html')
-    short = re.search(r'<section class="short".*?</section>', home, re.S)[0]
-    video = re.search(r'<a class="play".*?</a>', short, re.S)[0]
-    link = re.search(r'<a class="watch-link".*?</a>', short, re.S)[0]
-    label = re.search(r'aria-label="[^"]+"', video)[0]
-    dialog = re.search(r'<dialog .*?</dialog>', short, re.S)[0].replace('aria-labelledby="short-title"', label)
-    dialog = dialog.replace('</dialog>', video + link + '</dialog>').replace('"films/', '"'+prefix+'films/')
-    return header.replace('</header>', '<template id="short-player">'+dialog+'</template></header>')
+    header = re.search(r'<header>.*?</header>', home, re.S)[0]
+    return header.replace('href="./', f'href="{prefix}')
 
 
 def build():
@@ -238,8 +231,13 @@ def build():
     header = skip + shared_header(home, '../../')
     credits = ROOT/'credits.html'
     credits.write_text(re.sub(r'<header>.*?</header>', shared_header(home, './'), credits.read_text(), flags=re.S))
-    footer = re.search(r'<footer>.*?</footer>',home,re.S)[0].replace('./index.html','../../index.html').replace('./credits.html','../../credits.html')
-    paths = ['index.html', 'credits.html']
+    home_footer = re.search(r'<footer>.*?</footer>', home, re.S)[0]
+    footer = home_footer.replace('href="./', 'href="../../')
+    paths = ['index.html', 'credits.html', 'films/index.html']
+    collection = ROOT/'films/index.html'
+    nav = shared_header(home, '../').replace('class="films"', 'class="films" aria-current="page"')
+    collection_page = replace_block(collection.read_text(), 'site-header', skip + nav)
+    collection.write_text(replace_block(collection_page, 'site-footer', home_footer.replace('href="./', 'href="../')))
     for film in ('three-points', 'ten-high', 'the-fourth-point'):
         path = f'films/{film}/index.html'
         movie = ROOT/path

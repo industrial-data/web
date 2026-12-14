@@ -55,8 +55,6 @@ if (languages) {
 
 // Only contact YouTube after a play request. Ordinary links work without JavaScript.
 const shortCard = document.querySelector('#short');
-const shortTemplate = document.querySelector('#short-player');
-const filmsLink = document.querySelector('.navlinks .films');
 const preview = shortCard?.querySelector('.movie .play');
 let mainFilm;
 let mainFrame;
@@ -99,40 +97,33 @@ for (const link of document.querySelectorAll('.movie-page .movie .play')) link.a
   mainFrame.focus({preventScroll:true});
 });
 
-if (filmsLink && (preview || shortTemplate) && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
-  let screen = shortCard?.querySelector('.short-screen');
-  function openShort(event) {
-    if (!intercept(event)) return;
-    if (mainFrame) {
-      mainFrame.remove();
-      mainFilm.hidden = false;
-      mainFrame = null;
-    }
-    const opener = event.currentTarget;
-    if (!screen) {
-      screen = document.importNode(shortTemplate.content.querySelector('dialog'), true);
-      document.body.append(screen);
-    }
-    const link = preview || screen.querySelector('.play');
-    const frame = makePlayer(link);
-    if (!preview) link.hidden = true;
-    screen.insertBefore(frame, screen.querySelector('.watch-link'));
-    screen.addEventListener('click', dismiss);
-    screen.addEventListener('close', () => {
-      screen.removeEventListener('click', dismiss);
-      frame.remove();
-      opener.focus({preventScroll:true});
-    }, {once:true});
-    screen.showModal();
-  }
-  function dismiss(event) {
+// The Films menu is an ordinary link. Only a poster opens a dialog.
+function enableScreen(screen, links) {
+  if (!screen || typeof screen.showModal !== 'function') return;
+  const heading = screen.querySelector('h2');
+  const next = screen.querySelector('.watch-link');
+  screen.addEventListener('click', event => {
     if (event.target === screen || event.target.closest('button')) screen.close();
-  }
-  filmsLink.setAttribute('aria-haspopup', 'dialog');
-  filmsLink.addEventListener('click', openShort);
-  if (preview) {
-    screen.append(shortCard.querySelector('.watch-link').cloneNode(true));
-    preview.setAttribute('aria-haspopup', 'dialog');
-    preview.addEventListener('click', openShort);
+  });
+  screen.addEventListener('close', () => screen.querySelector('iframe')?.remove());
+  for (const link of links) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (!intercept(event)) return;
+      const frame = makePlayer(link);
+      if (heading) {
+        heading.textContent = link.closest('article').querySelector('h2').textContent;
+        frame.title = heading.textContent;
+      }
+      screen.insertBefore(frame, next);
+      screen.showModal();
+    });
   }
 }
+
+if (preview) {
+  const screen = shortCard.querySelector('.short-screen');
+  screen.append(shortCard.querySelector('.watch-link').cloneNode(true));
+  enableScreen(screen, [preview]);
+}
+enableScreen(document.querySelector('.trilogy-screen'), document.querySelectorAll('.trilogy .screening'));

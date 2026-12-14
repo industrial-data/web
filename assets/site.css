@@ -504,9 +504,9 @@ nav .navlinks { margin-left:auto }
   background:transparent;
   color:white;
 }
-.short-screen::backdrop { background:#04151cf5 }
+:is(.short-screen,.trilogy-screen)::backdrop { background:#04151cf5 }
 .short-screen iframe { display:block; width:100%; aspect-ratio:9/16; border:0; border-radius:8px }
-.short-screen button {
+:is(.short-screen,.trilogy-screen) button {
   display:block;
   margin-left:auto;
   width:44px;
@@ -518,7 +518,7 @@ nav .navlinks { margin-left:auto }
   border:none;
 }
 .short-screen .watch-link { display:block; text-align:center; padding:12px 0; color:#8ce7d4 }
-html:has(.short-screen[open]) { overflow:hidden }
+html:has(.short-screen[open],.trilogy-screen[open]) { overflow:hidden }
 :lang(es) .instrumented text[x="255"] { font-size:9.5px }
 :lang(es) .instrumented text[x="257"] { font-size:10.5px }
 :lang(es) .dryer .engraving { font-size:17px }
@@ -534,7 +534,6 @@ html:has(.short-screen[open]) { overflow:hidden }
 }
 .languages .language { display:block; padding:9px 12px; margin:0; border:0; border-radius:5px; text-decoration:none }
 .languages .language:hover, .languages .language:focus-visible { background:#e2eeec }
-.short-transcript { display:block; font-size:14px; color:var(--teal); margin-top:10px }
 html:not(:lang(en),:lang(es)) .intro h1 { font-size:clamp(36px,4.55vw,70px); line-height:1.1 }
 html:is(:lang(ja),:lang(zh),:lang(hi)) :is(h1,h2,h3,small,.art span) { letter-spacing:normal; line-height:1.28 }
 html:lang(hi) .intro h1 { line-height:1.35 }
@@ -550,7 +549,6 @@ html:not(:lang(en),:lang(es)) .actions { flex-wrap:wrap }
   .languages { font-size:13px }
   .languages:lang(pt-BR) summary { max-width:110px; white-space:normal; line-height:1.2 }
   html:not(:lang(en),:lang(es)) .intro h1 { font-size:clamp(32px,9vw,54px) }
-  .short-transcript { font-size:13px }
   footer>.wrap { flex-wrap:wrap; gap:12px }
 }
 
@@ -565,4 +563,42 @@ html:not(:lang(en),:lang(es)) .actions { flex-wrap:wrap }
 :lang(de):is(h1,h2,h3,p,li,a,label,button,summary,th,td) { hyphens:auto; overflow-wrap:anywhere }
 @media (max-width:375px) {
   .short:lang(de) h2 { font-size:clamp(18px,6.6vw,24px) }
+}
+
+/* East Quay collection */
+.navlinks .films[aria-current] { color:var(--teal); text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:2px }
+.trilogy { padding:clamp(34px,4.4vw,70px) 0 clamp(54px,6vw,94px) }
+.trilogy>small { display:flex; gap:10px; align-items:center; color:var(--teal) }
+.trilogy h1 { font-size:clamp(40px,5.25vw,76px); line-height:1.07; margin:14px 0 16px; text-wrap:balance }
+.trilogy .lead { max-width:76ch; font-size:clamp(17px,1.42vw,21px); text-wrap:pretty }
+.film-list { list-style:none; margin:clamp(28px,3vw,48px) 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.1vw,34px); counter-reset:episode }
+.film-list li { counter-increment:episode }
+.film-list article { display:flex; flex-direction:column; height:100% }
+.screening { display:grid; grid-template-columns:1fr auto; align-items:center; background:var(--ink); color:white; border-radius:10px; overflow:hidden; text-decoration:none; box-shadow:0 6px 16px #132f3817 }
+.screening img { grid-column:1/-1; display:block; width:100%; aspect-ratio:16/9; object-fit:cover }
+.screening span { display:flex; align-items:center; gap:11px; font-size:15px; font-weight:600; padding:13px 10px 13px 18px; line-height:1.35 }
+.screening span::before { content:""; border:7px solid transparent; border-left:11px solid #85e7d6; border-right:0 }
+.screening time { margin-right:18px; color:#d5e8e7; font:500 14px ui-monospace,Menlo,monospace }
+.screening:is(:hover,:focus-visible) { background:var(--teal) }
+.film-list h2 { display:flex; gap:12px; align-items:baseline; margin:23px 0 11px; font-size:clamp(25px,2.35vw,36px); line-height:1.15; letter-spacing:-.04em }
+.film-list h2::before { content:counter(episode,decimal-leading-zero); font:600 14px ui-monospace,Menlo,monospace; color:var(--accent) }
+.film-list p { color:var(--muted); line-height:1.5; margin-bottom:18px; text-wrap:pretty }
+.film-info { margin-top:auto; align-self:flex-start; font-size:15px; font-weight:650; color:var(--teal) }
+.film-info:hover { color:var(--accent) }
+.trilogy-screen { width:min(94vw,1100px,calc((100dvh - 74px)*16/9)); max-width:none; max-height:100dvh; border:0; background:transparent; color:white; padding:0; margin:auto }
+.trilogy-screen>div { display:flex; align-items:center; gap:12px; padding:5px 0 }
+.trilogy-screen h2 { font-size:clamp(19px,2.1vw,26px); line-height:1.2; letter-spacing:-.02em }
+.trilogy-screen iframe { display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:8px }
+@media(max-width:900px) {
+  .film-list { grid-template-columns:1fr; gap:36px }
+  .film-list article { display:grid; grid-template-columns:45% 1fr; gap:10px 24px; align-content:start }
+  .screening { grid-row:1/4; align-self:start }
+  .film-list h2,.film-list p { margin:0 }
+  .film-info { justify-self:start }
+}
+@media(max-width:640px) {
+  .film-list article { display:flex; gap:0 }
+  .screening { width:100% }
+  .film-list h2 { margin:19px 0 10px; font-size:29px }
+  .film-list p { margin-bottom:12px }
 }

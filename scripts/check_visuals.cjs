@@ -10,7 +10,7 @@ const { JSDOM } = require('jsdom');
 
 const root = path.resolve(__dirname, '..');
 const trilogy = ['three-points', 'ten-high', 'the-fourth-point'];
-const originals = ['index.html', 'credits.html', ...trilogy.map(slug=>'films/'+slug+'/index.html'), ...fs.readdirSync(path.join(root, 'publications'), {recursive:true})
+const originals = ['index.html', 'credits.html', 'films/index.html', ...trilogy.map(slug=>'films/'+slug+'/index.html'), ...fs.readdirSync(path.join(root, 'publications'), {recursive:true})
   .filter(name => name.endsWith('.html')).map(name => 'publications/' + name)];
 const editions = {'':'en', es:'es', fr:'fr', it:'it', 'pt-br':'pt-BR', ja:'ja', zh:'zh-Hans', hi:'hi', de:'de'};
 const videos = require('./i18n/youtube.json');
@@ -119,6 +119,7 @@ function inspect(file, width, counts) {
   const spanish = code === 'es', extra = !!code && !spanish;
   const comma = ['es','fr','it','pt-br','de'].includes(code);
   const original = code ? file.slice(code.length+1) : file;
+  const collection = original === 'films/index.html';
   const suffix = code ? '-'+code : '';
   const filename = path.resolve(root, file);
   const html = fs.readFileSync(filename, 'utf8');
@@ -156,7 +157,9 @@ function inspect(file, width, counts) {
     assert.equal(id,videos[code]?.[key] || videos.en[key]);
     assert.equal(Boolean(link.dataset.captioned),Boolean(videos[code]?.[key]));
     assert.equal(link.getAttribute('href'), 'https://www.youtube.com/watch?v='+id);
-    assert(link.getAttribute('aria-label'));
+    if (link.hasAttribute('aria-labelledby')) {
+      for (const id of link.getAttribute('aria-labelledby').split(' ')) check(d.getElementById(id));
+    } else assert(link.getAttribute('aria-label'));
     const url = new URL(link.querySelector('img').getAttribute('src'),d.URL);
     assert.equal(fileURLToPath(url),path.join(root,'films',slug,'watch',kind+(code?'-'+code:'')+'.webp'));
     assert.equal(url.searchParams.get('v'),createHash('sha256').update(fs.readFileSync(fileURLToPath(url))).digest('hex').slice(0,12));
@@ -173,17 +176,10 @@ function inspect(file, width, counts) {
       if (!extra) assert.equal(films.textContent, spanish ? 'Películas' : 'Films');
       assert.equal(films.previousElementSibling.hash, '#publications');
       assert.equal(films.nextElementSibling.hash, '#software');
-      assert.equal(films.hash, '#short');
-      assert.equal(fileURLToPath(films.href), path.join(root,code,'index.html'));
-      if (original !== 'index.html') {
-        const dialog = one('#short-player').content.querySelector('dialog.short-screen');
-        assert(!one(downloads, dialog), file + ' exposes a download in the Short dialog');
-        checkPlayer(dialog.querySelector('.play'),'three-points','short');
-        const target = selector => fileURLToPath(new URL(dialog.querySelector(selector).getAttribute('href'),d.URL));
-        assert.equal(target('.watch-link'),path.join(root,code,'films/three-points/index.html'));
-        assert(dialog.querySelector('button').getAttribute('aria-label'));
-        if (!extra) assert.equal(dialog.querySelector('button').getAttribute('aria-label'),spanish?'Cerrar vídeo':'Close video');
-      }
+      assert.equal(films.hash, '');
+      assert.equal(fileURLToPath(films.href), path.join(root,code,'films/index.html'));
+      assert.equal(films.getAttribute('aria-current'), collection ? 'page' : null);
+      assert(!one('#short-player'));
       assert.equal(one('link[rel=canonical]').href, 'https://industrialdata.org/'+file.replace(/index\.html$/, ''));
       for (const [dir,language] of Object.entries(editions)) {
         const alt = one('link[hreflang="'+language+'"]');
@@ -193,7 +189,19 @@ function inspect(file, width, counts) {
           assert.equal(fileURLToPath(link.href),path.join(root,dir,original));
         }
       }
-      if (original==='index.html' || original.startsWith('films/')) {
+      if (collection) {
+        const items = all('.film-list article');
+        assert.equal(items.length, trilogy.length);
+        for (const [i,slug] of trilogy.entries()) {
+          const article = items[i];
+          const target = fileURLToPath(one('.film-info', article).href);
+          assert.equal(target, path.join(root,code,'films',slug,'index.html'));
+          const detail = fs.readFileSync(target, 'utf8');
+          assert.equal(one('h2', article).textContent, detail.match(/<h1>(.*?)<\/h1>/)[1]);
+          assert.equal(one('time', article).textContent, detail.match(/class="movie-meta"><span>(.*?)<\/span>/)[1]);
+          checkPlayer(one('.screening',article),slug,'widescreen');
+        }
+      } else if (original==='index.html' || original.startsWith('films/')) {
         const short = original==='index.html';
         const slug = short ? 'three-points' : original.split('/')[1];
         const kind = short ? 'short' : 'widescreen';
@@ -243,6 +251,23 @@ function inspect(file, width, counts) {
       if (src.includes('/vendor/')) continue;
       vm.runInContext(fs.readFileSync(src, 'utf8'), dom.getInternalVMContext(), {filename:src});
     }
+    assert(!one('.navlinks .films').hasAttribute('aria-haspopup'));
+    if (collection) {
+      for (const link of all('.screening')) {
+        assert(!one('iframe'));
+        link.click();
+        const dialog = one('.trilogy-screen[open]');
+        const frame = one('iframe', dialog);
+        assert.equal(frame.title, one('h2', link.closest('article')).textContent);
+        const url = new URL(frame.src);
+        assert.equal(url.origin,'https://www.youtube-nocookie.com');
+        assert.equal(url.pathname, '/embed/'+link.dataset.youtube);
+        assert.equal(url.searchParams.get('hl'),editions[code]);
+        assert(!url.searchParams.has('cc_load_policy'));
+        one('button',dialog).click();
+        assert(!one('dialog[open],iframe'));
+      }
+    }
     if (one('.movie .play')) {
       const link = one('.movie .play');
       const isShort = original === 'index.html';
@@ -264,12 +289,13 @@ function inspect(file, width, counts) {
           assert.equal(new URL(frame.src).pathname, '/embed/'+short.dataset.youtube);
           assert.equal(all('.movie iframe').length,1);
         }
-        one('.navlinks .films').click();
-        assert(!one('.movie iframe') && !link.hidden);
-        assert(one('dialog[open] iframe'));
+        assert(!one('dialog[open]'));
+      } else {
+        const dialog = one('dialog[open]');
+        assert.equal(fileURLToPath(one('.watch-link',dialog).href), path.join(root,code,'films/three-points/index.html'));
+        one('button',dialog).click();
+        assert(!one('dialog[open],iframe'));
       }
-      one('dialog[open] button').click();
-      assert(!one('dialog[open]'));
     }
     const film = one('[data-film]');
     if (film) {

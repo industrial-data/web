@@ -59,7 +59,7 @@ The homepage and article navigation follow the review, the September 2022 chapte
 
 ## Languages and translations
 
-English pages live at the root, with no language prefix. Localized pages mirror those paths under `es/`, `fr/`, `it/`, `pt-br/`, `ja/`, `zh/`, `hi/` and `de/`. Each page has a canonical URL, alternate links and a sitemap entry. The language-specific video IDs live in scripts/i18n/youtube.json. Each film page pairs a feature with its Short and uses local WebP posters.
+English pages live at the root, with no language prefix. Localized pages mirror those paths under `es/`, `fr/`, `it/`, `pt-br/`, `ja/`, `zh/`, `hi/` and `de/`. Each page has a canonical URL, alternate links and a sitemap entry. The language-specific video IDs live in scripts/i18n/youtube.json. The [Films page](https://industrialdata.org/films/) lists the three films in order of release, with a link to the individual page for each film and its Short. Each edition uses its own WebP posters.
 
 Edit the English sources first. Update the matching English keys in the [Spanish catalogs](scripts/es/) and the [other seven catalogs](scripts/i18n/). Run `python3 -B scripts/build_lessons.py` with Python 3.9 or later to regenerate the localized pages, menus, client dictionaries and asset hashes. Keep the original papers, source identifiers, measurements and model inputs intact. The seven catalogs under `scripts/i18n/` use machine-assisted translation with manual edits, including rewritten dialogue. Have a fluent subject specialist review new translations before publication.
 
