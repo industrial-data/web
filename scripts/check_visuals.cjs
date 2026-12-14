@@ -17,6 +17,7 @@ const originals = ['index.html', 'credits.html', 'privacy.html', 'films/index.ht
   .filter(name => name.endsWith('.html')).map(name => 'publications/' + name)];
 const editions = {'':'en', es:'es', fr:'fr', it:'it', 'pt-br':'pt-BR', ja:'ja', zh:'zh-Hans', hi:'hi', de:'de'};
 const repositories = {
+  review: 'https://github.com/industrial-data/predictor-explainer/blob/main/code/python-only/Dist_column_SHAP.ipynb',
   batch: 'https://github.com/industrial-data/predictor-explainer',
   noise: 'https://github.com/industrial-data/all-you-need-is-noise'
 };
@@ -251,7 +252,7 @@ function inspect(file, width, counts) {
       assert.equal(films.nextElementSibling.hash, '#authors');
       assert(!one('#software, [href$="#software"], .navlinks [href*="github.com"], [href*="JMP-MES-connector"]'), file);
       if (original === 'index.html') {
-        assert.equal(all('.card .repo-link').length, 2, file);
+        assert.equal(all('.card .repo-link').length, Object.keys(repositories).length, file);
         for (const [paper, repo] of Object.entries(repositories)) {
           const card = one(`.card a[href="publications/${paper}.html"]`).closest('.card');
           assert.equal(one('.repo-link', card).href, repo, file);
@@ -260,8 +261,8 @@ function inspect(file, width, counts) {
         const [, paper, lesson] = original.match(/^publications\/(\w+)(\/.*)?\.html$/);
         const link = one(lesson ? '.lesson .source .repo-link' : '.guide-links .repo-link');
         const repo = repositories[paper];
-        if (!repo) assert(!link, file);
-        else if (lesson && paper === 'noise') {
+        assert(link && repo, file);
+        if (lesson && paper === 'noise') {
           assert(link.href === repo || link.href.startsWith(repo+'/tree/main/'), file);
         } else assert.equal(link.href, repo, file);
       }

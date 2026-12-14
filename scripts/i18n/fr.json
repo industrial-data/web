@@ -376,6 +376,7 @@
   "Finding unusual shapes in sensor histories": "Trouver des formes inhabituelles dans l'histoire des capteurs",
   "Functional principal component analysis describes aligned trajectories using an average curve and a small set of recurring shape changes. The authors use the resulting scores in a control chart, then trace an unusual run back to dryer temperature and collection-tank level. Phase duration is monitored separately because alignment can conceal an unusually long processing step.": "L'analyse fonctionnelle des composantes principales décrit les trajectoires alignées à l'aide d'une courbe moyenne et d'un petit ensemble de changements de forme récurrents. Les auteurs utilisent les scores obtenus dans un tableau de contrôle, puis tracent un retour inhabituel à la température du sécheur et au niveau du réservoir de collecte. La durée de la phase est surveillée séparément parce que l'alignement peut masquer une étape de traitement exceptionnellement longue.",
   "Analysis notebook": "Carnet d'analyse",
+  "SHAP notebook on GitHub ↗": "Notebook SHAP sur GitHub ↗",
   "Predictor Explainer on GitHub ↗": "Predictor Explainer sur GitHub ↗",
   "Data and code on GitHub ↗": "Données et code sur GitHub ↗",
   "Full text": "Texte intégral",

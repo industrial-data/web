@@ -376,6 +376,7 @@
   "Finding unusual shapes in sensor histories": "सेंसर इतिहास में असामान्य आकृतियों का पता लगाना",
   "Functional principal component analysis describes aligned trajectories using an average curve and a small set of recurring shape changes. The authors use the resulting scores in a control chart, then trace an unusual run back to dryer temperature and collection-tank level. Phase duration is monitored separately because alignment can conceal an unusually long processing step.": "कार्यात्मक मूल घटक विश्लेषण एक औसत वक्र और आवर्ती आकार परिवर्तन का एक छोटा सेट का उपयोग करके संरेखित ट्रेजेक्टरी का वर्णन करता है। लेखक एक नियंत्रण चार्ट में परिणामी स्कोर का उपयोग करते हैं, फिर ड्रायर तापमान और संग्रह-टैंक स्तर पर एक असामान्य रन का पता लगाते हैं। चरण अवधि अलग से निगरानी की जाती है क्योंकि संरेखण असामान्य रूप से लंबे प्रसंस्करण चरण को छुपा सकता है।",
   "Analysis notebook": "विश्लेषण नोटबुक",
+  "SHAP notebook on GitHub ↗": "GitHub पर SHAP नोटबुक ↗",
   "Predictor Explainer on GitHub ↗": "GitHub पर Predictor Explainer ↗",
   "Data and code on GitHub ↗": "GitHub पर डेटा और कोड ↗",
   "Full text": "पूर्ण पाठ",

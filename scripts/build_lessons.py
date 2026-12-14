@@ -19,6 +19,7 @@ BASE = "https://industrialdata.org/"
 GITHUB = "https://github.com/industrial-data/"
 TITLES = {"review": "Industrial data science review", "batch": "Industrial data science for batch manufacturing processes", "noise": "All you need is noise"}
 REPOS = {
+    'review': ('predictor-explainer/blob/main/code/python-only/Dist_column_SHAP.ipynb', 'SHAP notebook on GitHub ↗'),
     'batch': ('predictor-explainer', 'Predictor Explainer on GitHub ↗'),
     'noise': ('all-you-need-is-noise', 'Data and code on GitHub ↗'),
 }
@@ -123,10 +124,8 @@ def contents(paper, sections):
     return '<section class="contents" id="sections"><h2>Explore the paper by section</h2><p>Choose a chapter or start with '+section_link(sections[0], paper+'/')+'.</p>'+ '\n'.join(blocks)+'</section>'
 
 def repository(paper, number=None):
-    if paper not in REPOS:
-        return ''
-    repo, label = REPOS[paper]
-    link = GITHUB + repo
+    path, label = REPOS[paper]
+    link = GITHUB + path
     if paper == 'noise' and number:
         folder = {'2':'01_supervised','3':'02_unsupervised','4':'04_Act_Learning'}.get(number.split('.')[0])
         if number == '4.2':
@@ -157,9 +156,7 @@ def render(paper, sections, index, header, footer):
         following = sections[index+1]
         navigation.append(f'<a rel="next" href="{following.filename}">{escape(following.title)} →</a>')
     parent = f'../{paper}.html'
-    sources = [f'<a href="../../papers/{paper}.pdf#page={item.page}">Read the source · PDF page {item.page}</a>']
-    if repo := repository(paper, item.number):
-        sources.append(repo)
+    source = f'<a href="../../papers/{paper}.pdf#page={item.page}">Read the source · PDF page {item.page}</a>'
     desc = escape(item.explanation, quote=True)
     metadata = {'@context':'https://schema.org','@type':'LearningResource','name':item.title,
                 'url':url,'description':item.explanation,'isPartOf':BASE+f'publications/{paper}.html',
@@ -179,7 +176,7 @@ def render(paper, sections, index, header, footer):
 {diagrams}
 {experiment}
 {related}
-<div class="source">{' &nbsp; / &nbsp; '.join(sources)}</div>
+<div class="source">{source} &nbsp; / &nbsp; {repository(paper, item.number)}</div>
 <div class="lessonlinks" role="navigation" aria-label="Adjacent lessons">{''.join(navigation)}</div>
 </main>{footer}<script src="../../assets/site.js" defer></script><script src="../../assets/lessons.js" defer></script>{scripts}<script src="../../assets/data-explorer.js" defer></script></body></html>
 '''

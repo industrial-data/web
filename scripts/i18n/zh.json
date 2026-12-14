@@ -376,6 +376,7 @@
   "Finding unusual shapes in sensor histories": "在感官历史中查找不寻常的形状",
   "Functional principal component analysis describes aligned trajectories using an average curve and a small set of recurring shape changes. The authors use the resulting scores in a control chart, then trace an unusual run back to dryer temperature and collection-tank level. Phase duration is monitored separately because alignment can conceal an unusually long processing step.": "功能主元件分析采用平均曲线和小组反复出现的形状变化来描述对齐的轨迹。作者在对照图中使用所得出的分数，然后追踪一个不寻常的跑回干燥温度和收集-坦克水平。阶段持续时间被单独监测，因为对齐可以隐藏一个异常长的处理步骤。",
   "Analysis notebook": "分析笔记本",
+  "SHAP notebook on GitHub ↗": "在 GitHub 上查看 SHAP 笔记本 ↗",
   "Predictor Explainer on GitHub ↗": "在 GitHub 上查看 Predictor Explainer ↗",
   "Data and code on GitHub ↗": "在 GitHub 上查看数据和代码 ↗",
   "Full text": "全文",
