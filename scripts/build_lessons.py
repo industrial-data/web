@@ -173,7 +173,7 @@ def render(paper, sections, index, header, footer):
 </main>{footer}<script src="../../assets/site.js" defer></script><script src="../../assets/lessons.js" defer></script>{scripts}<script src="../../assets/data-explorer.js" defer></script></body></html>
 '''
 
-ASSET_URL = re.compile(r'((?:src|href)="[./]*assets/)([\w.-]+\.(?:js|css)|film-stills/[\w-]+\.webp)(?:\?v=[0-9a-f]+)?(?=")')
+ASSET_URL = re.compile(r'((?:src|href)="[./]*assets/)([\w.-]+\.(?:js|css|svg)|film-stills/[\w-]+\.webp)(?:\?v=[0-9a-f]+)?(?=")')
 
 
 FILM_URL = re.compile(r'((?:src|href|poster)=")((?:(?:[./]*films/[\w-]+/)?(?:watch|captions)|[./]*assets/narration)/[\w.-]+)(?:\?v=[0-9a-f]+)?(?=")')
@@ -183,7 +183,7 @@ def version_assets(pages):
     """Keep styles, scripts and fallback scenes in sync for returning readers."""
     assets = ROOT / 'assets'
     versions = {file.name: sha256(file.read_bytes()).hexdigest()[:12]
-                for file in assets.iterdir() if file.suffix in {'.css', '.js'}}
+                for file in assets.iterdir() if file.suffix in {'.css', '.js', '.svg'}}
     # The player carries the first frame's version over to every scene in that film.
     for paper in [code+'-'+key if code else key for code in LANGUAGES for key in TITLES]:
         digest = sha256()
@@ -215,9 +215,10 @@ def version_assets(pages):
             page.write_text(updated)
 
 
-def shared_header(home, prefix):
-    header = re.search(r'<header>.*?</header>', home, re.S)[0]
-    return header.replace('href="./', f'href="{prefix}')
+def shared_block(home, tag, prefix):
+    """Rebase both navigation links and the logo on nested pages."""
+    block = re.search(rf'<{tag}>.*?</{tag}>', home, re.S)[0]
+    return block.replace('="./', f'="{prefix}')
 
 
 def build():
@@ -228,18 +229,17 @@ def build():
     home = replace_block(home, 'scene-scripts', article_scripts('./')+'<script defer src="./assets/process-history.js"></script>')
     home_path.write_text(home)
     skip = re.search(r'<a class="skip".*?</a>', home)[0]
-    header = skip + shared_header(home, '../../')
-    home_footer = re.search(r'<footer>.*?</footer>', home, re.S)[0]
-    footer = home_footer.replace('href="./', 'href="../../')
+    header = skip + shared_block(home, 'header', '../../')
+    footer = shared_block(home, 'footer', '../../')
     paths = ['index.html', 'credits.html', 'privacy.html', 'films/index.html']
     for name in ('credits.html', 'privacy.html'):
         page = ROOT/name
-        source = re.sub(r'<header>.*?</header>', shared_header(home, './'), page.read_text(), flags=re.S)
-        page.write_text(re.sub(r'<footer>.*?</footer>', home_footer, source, flags=re.S))
+        source = re.sub(r'<header>.*?</header>', shared_block(home, 'header', './'), page.read_text(), flags=re.S)
+        page.write_text(re.sub(r'<footer>.*?</footer>', shared_block(home, 'footer', './'), source, flags=re.S))
     collection = ROOT/'films/index.html'
-    nav = shared_header(home, '../').replace('class="films"', 'class="films" aria-current="page"')
+    nav = shared_block(home, 'header', '../').replace('class="films"', 'class="films" aria-current="page"')
     collection_page = replace_block(collection.read_text(), 'site-header', skip + nav)
-    collection.write_text(replace_block(collection_page, 'site-footer', home_footer.replace('href="./', 'href="../')))
+    collection.write_text(replace_block(collection_page, 'site-footer', shared_block(home, 'footer', '../')))
     for film in ('three-points', 'ten-high', 'the-fourth-point'):
         path = f'films/{film}/index.html'
         movie = ROOT/path
@@ -251,8 +251,8 @@ def build():
         dest = ROOT/'publications'/paper
         dest.mkdir(exist_ok=True)
         hub = ROOT/'publications'/f'{paper}.html'
-        source = re.sub(r'<header>.*?</header>', shared_header(home, '../'), hub.read_text(), flags=re.S)
-        source = re.sub(r'<footer>.*?</footer>', home_footer.replace('href="./', 'href="../'), source, flags=re.S)
+        source = re.sub(r'<header>.*?</header>', shared_block(home, 'header', '../'), hub.read_text(), flags=re.S)
+        source = re.sub(r'<footer>.*?</footer>', shared_block(home, 'footer', '../'), source, flags=re.S)
         featured = {'batch':'2.2','noise':'2','review':'1'}[paper]
         source = replace_block(source,'lessons',reading_path(paper)+render_film(paper, sections))
         source = replace_block(source,'section-guide',render_figure(paper, featured, '../')+contents(paper,sections))

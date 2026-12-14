@@ -1,3 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="29" height="29" viewBox="0 0 29 29">
-<title>Industrial Data</title><rect width="29" height="29" rx="4" fill="#ae461d"/><path fill="#fff8df" d="M5.5 23v-9h3v9h-3zm5 0v-15h3v15h-3zm5 0v-12h3v12h-3zm5 0v-18h3v18h-3z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img"><title>Industrial Data — Signal ID</title><path d="M1 12H10V45H1Z M13 12H30A17 16.5 0 0 1 46.8 26H41C37 26 37 18 31.5 18C24 18 25.5 31 19 31H13Z M13 36H19C29 36 28.5 24 31.5 24C33.5 24 34 31 41 31H46.8A17 16.5 0 0 1 30 45H13Z" fill="#086c69"/><circle cx="5.5" cy="5" r="4.8" fill="#c54c1d"/></svg>

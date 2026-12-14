@@ -129,8 +129,10 @@ async function make() {
     const ctx = (short ? tall : wide)(k % 3, ...pair, mark)
     const file = path.join(dir,names[k] + '.jpg')
     const info = await sharp(ctx.canvas.toBuffer('image/png')).jpeg({quality:92, chromaSubsampling:'4:4:4'}).toFile(file)
-    if(lang){
-      const poster=path.join(__dirname,'../films',slugs[k%3],'watch',(short?'short-':'widescreen-')+lang+'.webp')
+    // The first four English players use original film stills instead of covers.
+    if(lang || k >= 4){
+      const suffix = lang ? '-' + lang : ''
+      const poster=path.join(__dirname,'../films',slugs[k%3],'watch',(short?'short':'widescreen')+suffix+'.webp')
       await sharp(file).resize(short?720:1440).webp({quality:84}).toFile(poster)
     }
     console.log(names[k], info.width, info.height, info.size)

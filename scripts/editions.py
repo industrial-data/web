@@ -262,9 +262,11 @@ def build_editions(root, paths, base):
         source = re.sub(r'<aside class="episode-short">.*?</aside>', '', (root/path).read_text(), flags=re.S)
         # The homepage and article hubs are also input templates for the next build.
         clean = re.sub(r'<details class="languages">.*?</details>|<a class="language"[^>]*>.*?</a>'
-                       r'|<link rel="alternate" hreflang="[^"]+"[^>]*>'
+                       r'|<link rel="alternate" hreflang="[^"]+"[^>]*>|<link rel="icon"[^>]*>'
                        r'|<track kind="subtitles"[^>]*>', '', source, flags=re.S)
         depth = '../' * len(Path(path).parent.parts)
+        icon = f'<link rel="icon" type="image/svg+xml" href="{depth}assets/signal-id.svg">'
+        clean = clean.replace('</head>', icon+'</head>')
         urls = {key:base + join(key,path).removesuffix('index.html') for key in LANGUAGES}
         links = ''.join(f'<link rel="alternate" hreflang="{LANGUAGES[key][0]}" href="{url}">'
                         for key,url in urls.items())

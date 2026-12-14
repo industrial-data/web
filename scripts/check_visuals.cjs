@@ -42,7 +42,7 @@ function checkLinks(doc, filename) {
     if (url.protocol !== 'file:') continue;
     const target = fileURLToPath(url);
     assert(fs.existsSync(target), filename + ' links to missing ' + target);
-    if (path.dirname(target) === path.join(root, 'assets') && /\.(js|css)$/.test(target)) {
+    if (path.dirname(target) === path.join(root, 'assets') && /\.(js|css|svg)$/.test(target)) {
       const version = createHash('sha256').update(fs.readFileSync(target)).digest('hex').slice(0, 12);
       assert.equal(url.searchParams.get('v'), version, filename + ' stale ' + target);
     }
@@ -170,6 +170,14 @@ function inspect(file, width, counts) {
   try {
     if (width === 275) {
       checkLinks(d, filename);
+      const icons = all('link[rel="icon"]');
+      assert.equal(icons.length, 1, file);
+      assert.equal(fileURLToPath(icons[0].href), path.join(root, 'assets', 'signal-id.svg'), file);
+      for (const section of ['header', 'footer']) {
+        const logo = one(section + ' .brand img.mark');
+        assert.equal(logo.src, icons[0].href, file);
+        assert.equal(logo.getAttribute('alt'), '', file);
+      }
       const downloads = '.short-transcript, a[href*="captions/"], a[href*=".srt"]';
       assert(!one(downloads), file + ' exposes a transcript or SRT link');
       assert.equal(d.documentElement.lang, editions[code]);
