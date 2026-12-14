@@ -57,6 +57,12 @@ The [Industrial Data homepage](https://industrialdata.org/) links three publicat
 
 The homepage and article navigation follow the review, the September 2022 chapter preprint, and the 2026 noise paper. The guides and matching lessons use responsive HTML tables and inline SVG figures built from the same published data as the films. Readers can compare models, select operating conditions and inspect plotted measurements by touch, mouse or keyboard. The article figures run without WebGL. Three.js is loaded only on publication hubs for the video player. Edit the written captions in `scripts/sections/visuals.txt`, then rebuild the pages. The `study` comments in the article HTML place comparisons beside their written explanations.
 
+### Audience survey
+
+The `<!-- survey -->` block in `index.html` supplies the invitation on the homepage, film pages and publication overviews. The button near the homepage title uses the same link. Edit the invitation there and rebuild with `python3 -B scripts/build_lessons.py`. All editions link to the same English Microsoft Forms response page. The form opens only when a visitor follows the link. The [privacy notice](privacy.html#survey) explains how responses are used. Keep email signups separate from survey responses.
+
+The shared footer in `index.html` links to the [Substack signup page](https://industrialdata.substack.com/subscribe) for research updates and the [YouTube channel](https://www.youtube.com/@Industrial_Data) for videos. Both are ordinary external links. The site passes no survey details to either service.
+
 ## Languages and translations
 
 English pages live at the root, with no language prefix. Localized pages mirror those paths under `es/`, `fr/`, `it/`, `pt-br/`, `ja/`, `zh/`, `hi/` and `de/`. Each page has a canonical URL, alternate links and a sitemap entry. The language-specific video IDs live in scripts/i18n/youtube.json. The [Films page](https://industrialdata.org/films/) lists the three films in order of release, with a link to the individual page for each film and its Short. Each edition uses its own WebP posters.

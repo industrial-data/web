@@ -232,7 +232,9 @@ def local_players(html, path, code, edition, videos):
             f'<img src="{folder}watch/short{suffix}.webp" loading="lazy" alt=""></a></div>'
             f'<div><h2>{label}</h2><div class="movie-meta"><span>{length}</span>'
             f'<a href="{url}">YouTube ↗</a></div>{notice}</div></aside>')
-    return html.replace('</main>',card+'</main>')
+    # Keep both film players together, even on pages without an invitation.
+    anchor = '<!-- survey -->' if '<!-- survey -->' in html else '</main>'
+    return html.replace(anchor, card+anchor, 1)
 
 
 def build_editions(root, paths, base):

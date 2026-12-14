@@ -17,6 +17,7 @@ const videos = require('./i18n/youtube.json');
 const pages = Object.keys(editions).flatMap(code => originals.map(name => code ? code+'/'+name : name));
 const base = process.argv[2];
 const ids = new Map(), links = [], observations = new Map();
+let surveyUrl;
 
 function fromGit(file) {
   return execFileSync('git', ['show', base + ':' + file], {cwd:root, maxBuffer:16 * 1024 * 1024});
@@ -183,10 +184,36 @@ function inspect(file, width, counts) {
       assert.equal(d.documentElement.lang, editions[code]);
       const privacy = one('footer a[href$="privacy.html"]');
       assert.equal(fileURLToPath(privacy.href), path.join(root,code,'privacy.html'), file);
+      const subscriptions = all('footer .subscribe-links a[rel~="noreferrer"]');
+      assert.deepEqual(subscriptions.map(a => a.href), [
+        'https://industrialdata.substack.com/subscribe',
+        'https://www.youtube.com/@Industrial_Data?sub_confirmation=1'
+      ], file);
+      assert(!one('[src*="substack.com"], footer iframe, footer form'), file);
+      const hasSurvey = original === 'index.html' || original.startsWith('films/') ||
+        /^publications\/[^/]+\.html$/.test(original);
+      const forms = all('[href*="forms.cloud.microsoft"], [src*="forms.cloud.microsoft"]');
+      assert.equal(forms.length, original === 'index.html' ? 2 : hasSurvey ? 1 : 0, file);
+      if (hasSurvey) {
+        const link = one('#survey a.btn');
+        assert(link.matches('#survey a.btn[hreflang="en"][rel~="noreferrer"]'), file);
+        assert.match(link.href, /^https:\/\/forms\.cloud\.microsoft\/Pages\/ResponsePage\.aspx\?id=[\w.-]+$/, file);
+        surveyUrl ??= link.href;
+        assert.equal(link.href, surveyUrl, file);
+        assert.equal(one('#survey .survey-privacy a').href, privacy.href+'#survey', file);
+        assert(one('link[href*="assets/survey.css"]'), file);
+        if (original === 'index.html') {
+          const top = one('.intro .actions a.btn[hreflang="en"][rel~="noreferrer"]');
+          assert.equal(top.href, surveyUrl, file);
+          assert.equal(top.title, one('#survey small').textContent.trim(), file);
+        }
+      }
       if (original === 'privacy.html') {
         assert.equal(one('h1').textContent, privacy.textContent);
         assert.match(one('main').textContent, /Google Analytics/);
         assert.match(one('main').textContent, /YouTube/);
+        assert.match(one('main').textContent, /Microsoft Forms/);
+        assert.match(one('#subscriptions + p').textContent, /Substack/);
         const language = code === 'zh' ? 'zh-CN' : editions[code];
         assert.equal(one('main a[rel="noreferrer"]').href, 'https://policies.google.com/privacy?hl='+language);
       }
@@ -255,7 +282,10 @@ function inspect(file, width, counts) {
         for (const script of all('[data-explorer] script')) {
           assert(source.includes(script.textContent), file+' changed embedded scenario data');
         }
-        for (const tag of all('h1, .lesson > .lead, .evidence .caption, .film-transcript li p:first-of-type')) {
+        const translatedText = 'h1, .lesson > .lead, .evidence .caption, .film-transcript li p:first-of-type, ' +
+          '.intro .actions a[hreflang], .survey h2, .survey a, .survey small, .survey p, .lesson #survey ~ p, ' +
+          '.subscriptions h2, .subscriptions p, .subscribe-links a';
+        for (const tag of all(translatedText)) {
           if (extra && tag.matches('h1')) continue; // Short titles may be cognates.
           assert(!source.includes('>'+tag.innerHTML+'<'), file+' missing translation of '+tag.textContent);
         }

@@ -227,10 +227,19 @@ def build():
     for paper, index in [('review',2), ('batch',4), ('noise',4)]:
         home = replace_block(home, f'topic-{paper}', process_topic(paper,index))
     home = replace_block(home, 'scene-scripts', article_scripts('./')+'<script defer src="./assets/process-history.js"></script>')
+    survey = re.search(r'<!-- survey -->\s*(.*?)\s*<!-- /survey -->', home, re.S)[1]
+    survey_url = re.search(r'<a class="btn" href="([^"]+)"', survey)[1]
+    home = replace_block(home, 'survey-button',
+        f'<a class="btn survey-link" href="{survey_url}" rel="noreferrer" hreflang="en" '
+        'title="Microsoft Forms · Survey in English">Research survey ↗</a>')
     home_path.write_text(home)
     skip = re.search(r'<a class="skip".*?</a>', home)[0]
     header = skip + shared_block(home, 'header', '../../')
     footer = shared_block(home, 'footer', '../../')
+
+    def with_survey(source, prefix):
+        return replace_block(source, 'survey', survey.replace('href="./', f'href="{prefix}'))
+
     paths = ['index.html', 'credits.html', 'privacy.html', 'films/index.html']
     for name in ('credits.html', 'privacy.html'):
         page = ROOT/name
@@ -238,12 +247,13 @@ def build():
         page.write_text(re.sub(r'<footer>.*?</footer>', shared_block(home, 'footer', './'), source, flags=re.S))
     collection = ROOT/'films/index.html'
     nav = shared_block(home, 'header', '../').replace('class="films"', 'class="films" aria-current="page"')
-    collection_page = replace_block(collection.read_text(), 'site-header', skip + nav)
+    collection_page = replace_block(with_survey(collection.read_text(), '../'), 'site-header', skip + nav)
     collection.write_text(replace_block(collection_page, 'site-footer', shared_block(home, 'footer', '../')))
     for film in ('three-points', 'ten-high', 'the-fourth-point'):
         path = f'films/{film}/index.html'
         movie = ROOT/path
-        movie.write_text(replace_block(replace_block(movie.read_text(), 'site-header', header), 'site-footer', footer))
+        movie_page = replace_block(with_survey(movie.read_text(), '../../'), 'site-header', header)
+        movie.write_text(replace_block(movie_page, 'site-footer', footer))
         paths.append(path)
     for paper in TITLES:
         rows = (ROOT/'scripts/sections'/f'{paper}.txt').read_text().splitlines()
@@ -266,7 +276,7 @@ def build():
         source = re.sub(r'<script defer src="\.\./assets/data-explorer\.js(?:\?v=[0-9a-f]+)?"></script>', '', source)
         source = source.replace('</body>', explorer+'</body>')
         source = replace_block(source, 'scene-scripts', article_scripts('../', film_paper=paper))
-        hub.write_text(source)
+        hub.write_text(with_survey(source, '../'))
         paths.append(f'publications/{paper}.html')
         for index,section in enumerate(sections):
             (dest/section.filename).write_text(render(paper,sections,index,header,footer))
