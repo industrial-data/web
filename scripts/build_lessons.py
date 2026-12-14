@@ -18,7 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://industrialdata.org/"
 GITHUB = "https://github.com/industrial-data/"
 TITLES = {"review": "Industrial data science review", "batch": "Industrial data science for batch manufacturing processes", "noise": "All you need is noise"}
-REPOS = {"noise": "all-you-need-is-noise", "batch": "JMP-MES-connector", "review": "predictor-explainer"}
+REPOS = {
+    'batch': ('predictor-explainer', 'Predictor Explainer on GitHub ↗'),
+    'noise': ('all-you-need-is-noise', 'Data and code on GitHub ↗'),
+}
 READING_ORDER = {
     'review': ('Process applications', 'Review', 'Industrial data science – a review',
                'At lower temperatures, yield peaks in the middle flow range. Explore how the review uncovers this nonlinear relationship in 253 column records.'),
@@ -40,7 +43,7 @@ def home_publications():
         cards.append(f'''<li class="card" data-year="{published.year}"><a href="{url}">
 <div class="art {paper}">{thumbnail(paper)}<span>{position} · {escape(topic)}</span></div>
 <div class="pad"><small><time datetime="{published.isoformat()}">{display_date}</time> · {escape(kind)}</small><h3>{escape(title)}</h3>
-<p>{escape(lead)}</p><b>Read the {'chapter' if paper=='batch' else 'paper'} <span>→</span></b></div></a>
+<p>{escape(lead)}</p><b>Read the {'chapter' if paper=='batch' else 'paper'} <span>→</span></b></div></a>{repository(paper)}
 <a class="film-link" href="{url}#summary" aria-label="Watch the two-minute summary of {escape(title,quote=True)}"><span aria-hidden="true">▷</span> Watch the two-minute summary</a></li>''')
         items.append({'@type':'ListItem','position':position,'url':BASE+url,'name':meta['headline']})
     metadata = {'@context':'https://schema.org','@type':'ItemList','name':'Industrial data science publications',
@@ -55,7 +58,8 @@ def reading_path(paper):
         links.append(f'<li><a href="{slug}.html"{current}>{i} · {escape(topic)}</a></li>')
     return ('<div class="reading-path" role="navigation" aria-label="Publication reading order"><ol>'+''.join(links)+'</ol></div>'
             +f'<p class="paper-bridge">{escape(READING_ORDER[paper][3])}</p>'
-            +'<div class="guide-links"><a href="#illustrated-guide">Read the illustrated guide ↓</a><a href="#sections">Browse sections ↓</a></div>')
+            +'<div class="guide-links"><a href="#illustrated-guide">Read the illustrated guide ↓</a><a href="#sections">Browse sections ↓</a>'
+            +repository(paper)+'</div>')
 
 
 def replace_block(source, name, content):
@@ -118,16 +122,19 @@ def contents(paper, sections):
     blocks.append(f'<p class="source"><a href="../papers/{paper}.pdf#page={page}">{label} · PDF page {page}</a></p>')
     return '<section class="contents" id="sections"><h2>Explore the paper by section</h2><p>Choose a chapter or start with '+section_link(sections[0], paper+'/')+'.</p>'+ '\n'.join(blocks)+'</section>'
 
-def repository(paper, number):
-    repo = REPOS[paper]
+def repository(paper, number=None):
+    if paper not in REPOS:
+        return ''
+    repo, label = REPOS[paper]
     link = GITHUB + repo
-    if paper == 'noise':
+    if paper == 'noise' and number:
         folder = {'2':'01_supervised','3':'02_unsupervised','4':'04_Act_Learning'}.get(number.split('.')[0])
         if number == '4.2':
             folder = '03_DoE'
         if folder:
-            return f'<a href="{link}/tree/main/{folder}">Study data and code ↗</a>'
-    return f'<a href="{link}">{repo} ↗</a>'
+            link += f'/tree/main/{folder}'
+            label = 'Study data and code ↗'
+    return f'<a class="repo-link" href="{link}">{escape(label)}</a>'
 
 def render(paper, sections, index, header, footer):
     item = sections[index]
@@ -150,6 +157,9 @@ def render(paper, sections, index, header, footer):
         following = sections[index+1]
         navigation.append(f'<a rel="next" href="{following.filename}">{escape(following.title)} →</a>')
     parent = f'../{paper}.html'
+    sources = [f'<a href="../../papers/{paper}.pdf#page={item.page}">Read the source · PDF page {item.page}</a>']
+    if repo := repository(paper, item.number):
+        sources.append(repo)
     desc = escape(item.explanation, quote=True)
     metadata = {'@context':'https://schema.org','@type':'LearningResource','name':item.title,
                 'url':url,'description':item.explanation,'isPartOf':BASE+f'publications/{paper}.html',
@@ -169,7 +179,7 @@ def render(paper, sections, index, header, footer):
 {diagrams}
 {experiment}
 {related}
-<div class="source"><a href="../../papers/{paper}.pdf#page={item.page}">Read the source · PDF page {item.page}</a> &nbsp; / &nbsp; {repository(paper,item.number)}</div>
+<div class="source">{' &nbsp; / &nbsp; '.join(sources)}</div>
 <div class="lessonlinks" role="navigation" aria-label="Adjacent lessons">{''.join(navigation)}</div>
 </main>{footer}<script src="../../assets/site.js" defer></script><script src="../../assets/lessons.js" defer></script>{scripts}<script src="../../assets/data-explorer.js" defer></script></body></html>
 '''

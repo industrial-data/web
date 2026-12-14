@@ -16,6 +16,10 @@ assert(Number.isInteger(released) && released >= 1 && released <= trilogy.length
 const originals = ['index.html', 'credits.html', 'privacy.html', 'films/index.html', ...trilogy.map(slug=>'films/'+slug+'/index.html'), ...fs.readdirSync(path.join(root, 'publications'), {recursive:true})
   .filter(name => name.endsWith('.html')).map(name => 'publications/' + name)];
 const editions = {'':'en', es:'es', fr:'fr', it:'it', 'pt-br':'pt-BR', ja:'ja', zh:'zh-Hans', hi:'hi', de:'de'};
+const repositories = {
+  batch: 'https://github.com/industrial-data/predictor-explainer',
+  noise: 'https://github.com/industrial-data/all-you-need-is-noise'
+};
 const videos = require('./i18n/youtube.json');
 const withheld = Object.values(videos).flatMap(ids => trilogy.slice(released)
   .flatMap(slug => [ids[slug], ids[slug+'-short']])).filter(Boolean);
@@ -244,7 +248,23 @@ function inspect(file, width, counts) {
       check(films);
       if (!extra) assert.equal(films.textContent, spanish ? 'Películas' : 'Films');
       assert.equal(films.previousElementSibling.hash, '#publications');
-      assert.equal(films.nextElementSibling.hash, '#software');
+      assert.equal(films.nextElementSibling.hash, '#authors');
+      assert(!one('#software, [href$="#software"], .navlinks [href*="github.com"], [href*="JMP-MES-connector"]'), file);
+      if (original === 'index.html') {
+        assert.equal(all('.card .repo-link').length, 2, file);
+        for (const [paper, repo] of Object.entries(repositories)) {
+          const card = one(`.card a[href="publications/${paper}.html"]`).closest('.card');
+          assert.equal(one('.repo-link', card).href, repo, file);
+        }
+      } else if (original.startsWith('publications/')) {
+        const [, paper, lesson] = original.match(/^publications\/(\w+)(\/.*)?\.html$/);
+        const link = one(lesson ? '.lesson .source .repo-link' : '.guide-links .repo-link');
+        const repo = repositories[paper];
+        if (!repo) assert(!link, file);
+        else if (lesson && paper === 'noise') {
+          assert(link.href === repo || link.href.startsWith(repo+'/tree/main/'), file);
+        } else assert.equal(link.href, repo, file);
+      }
       assert.equal(films.hash, '');
       assert.equal(fileURLToPath(films.href), path.join(root,code,'films/index.html'));
       assert.equal(films.getAttribute('aria-current'), collection ? 'page' : null);

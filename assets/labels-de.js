@@ -774,7 +774,6 @@ window.SiteLabels = {
   "The largest displacement on this path is 7 sample positions. Departures from the diagonal pair measurements taken at different relative times.": "Die größte Verschiebung auf diesem Pfad beträgt 7 Messpositionen. Abseits der Diagonalen werden Messwerte von unterschiedlichen relativen Zeitpunkten einander zugeordnet.",
   "The largest displacement on this path is 4 sample positions. Departures from the diagonal pair measurements taken at different relative times.": "Die größte Verschiebung auf diesem Pfad beträgt 4 Messpositionen. Abseits der Diagonalen werden Messwerte von unterschiedlichen relativen Zeitpunkten einander zugeordnet.",
   "The largest displacement on this path is 12 sample positions. Departures from the diagonal pair measurements taken at different relative times.": "Die größte Verschiebung auf diesem Pfad beträgt 12 Messpositionen. Abseits der Diagonalen werden Messwerte von unterschiedlichen relativen Zeitpunkten einander zugeordnet.",
-  "Software": "Software",
   "Data preview": "Datenvorschau",
   "Watch the two-minute summary of": "Zweiminütige Zusammenfassung ansehen",
   "Read the source": "Zur Quelle",
